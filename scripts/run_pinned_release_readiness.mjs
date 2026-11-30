@@ -12,20 +12,20 @@ import { resolve, sep } from "node:path";
 // Verify the immutable official package before executing its runner. Local
 // checker/module digests remain review tripwires; the package runner supplies
 // the core and enforces proof that every applicable source policy was invoked.
-const RELEASE_READINESS_COMMIT = "16aab5287de498e858ff3b85d9e66d7c9f7ebb74";
+const RELEASE_READINESS_COMMIT = "f1bfe27f6a732adb9e8dc65252dd4070f34470da";
 const RELEASE_READINESS_CORE_SHA256 =
-  "56ae3823215f5bca908d2fce3c9304d4ea6bab0334038f37ebe33023dadb8594";
+  "ac5a8cff0404a9f433664ee4ff10a7c402773e6d442a4b6e48c39d4301ff01bb";
 const LOCAL_CHECKER_SHA256 =
-  "afff72d145882186fee7bc9020a6506693eaa2830c632a93fca7ec82d21e2897";
+  "1541400fc2a2a03009c321a66f7cccea7ccd9329f485aaef23d67c5f96264d39";
 const RELEASE_READINESS_CORE_URL =
   `https://raw.githubusercontent.com/reallyme/release-readiness/${RELEASE_READINESS_COMMIT}/core.mjs`;
 const RELEASE_READINESS_RUNNER_SHA256 =
   "952e4770e7380269e497b9700c48766ec614f250b53ca8f4773cc16842d445b4";
 const RELEASE_READINESS_PACKAGE_SHA256 =
-  "6ad52751e8bdecb5fe6298f399201dacf2b4146e1c500f5c1f00a4436ab085df";
+  "3f127ba6c69246e370b2252d0b98f01d9aa22e9728fb9a5b3345f22eba923efd";
 const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/publication-paths.py", "34de1a347aae95feb873f978ccf1357e5c9ee0d668965c669f636163c6eabe18"],
-  ["scripts/repository-privacy.mjs", "545d02c0bfb5a50623c7439761fb329c2eb0299ee3d182ea1c14f6078a85faa8"],
+  ["scripts/repository-privacy.mjs", "dc390faa7da4b786e2d4a1ac7f778b435093efc043a6337a8ff0051622ad5089"],
   ["scripts/public-ci.mjs", "9b64390152f9b440f2045a6f2bd91965ce7c09c12b5b0eb41e20298bbab22686"],
   ["scripts/public-release.mjs", "187ac87a288d14bdfaec38a2e22a547dcda8fa7df8f3a8701063306ea2bd78e0"],
   ["scripts/public-repo-policy.mjs", "fdad8fe9c0e85043b764a0321558af7a85324bceb7724c693a2824d955b0a204"],
@@ -34,7 +34,7 @@ const RELEASE_READINESS_SUPPORT_FILES = [
   ["templates/cla.yaml", "7330ffa42b9a514642b4c59755164fe8d612661d4c216590fc24d991f80c045b"],
   ["scripts/dependency-maintenance.mjs", "3c715b69db5012675f5ed84c149da4b9289effac0e35cd021a62cc9809249723"],
   ["scripts/dependency-versions.mjs", "56c2a16283aceb05121d1038bdf9e1d99de130d1d24d296ec2eb544847a07003"],
-  ["scripts/documentation-policy.mjs", "c9cc9393cd8e3c93a5e835841e4d34c5837ca8858a27e8b717c00ce9ea6b5301"],
+  ["scripts/documentation-policy.mjs", "4fa4bd08e01bca59e9ef3c80e331c371b56ab769195be84366f5a71a6c548859"],
 ];
 const LOCAL_CHECKER_PATH = "scripts/check_release_readiness.mjs";
 const MAX_CORE_BYTES = 262_144;
