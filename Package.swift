@@ -43,7 +43,14 @@ let runtimeFfiPathExists = FileManager.default.fileExists(
 if useRuntimeFfiProvider &&
     (runtimeFfiLibraryPath.isEmpty ||
      !runtimeFfiPathExists || runtimeFfiPathIsDirectory.boolValue) {
-    fputs("REALLYME_CODEC_SWIFTPM_RUNTIME_FFI requires an existing FFI library file.\n", stderr)
+    do {
+        try FileHandle.standardError.write(contentsOf: Data(
+            "REALLYME_CODEC_SWIFTPM_RUNTIME_FFI requires an existing FFI library file.\n".utf8
+        ))
+    } catch {
+        // An unavailable diagnostic stream must still reject the configuration.
+        exit(1)
+    }
     exit(1)
 }
 
