@@ -79,13 +79,13 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install dependency maintenance tools
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-audit@0.23.0
           fallback: none
 
       - name: Install cargo-outdated
-        run: cargo +1.100.1 install cargo-outdated --version '=0.19.0' --locked
+        run: cargo +1.100.1 install cargo-outdated --version '=0.20.0' --locked
 
       - name: Authenticate release-readiness package
         run: node scripts/run_pinned_release_readiness.mjs --check-pins
@@ -147,7 +147,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8, cargo-audit
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12, cargo-audit
         with:
           tool: cargo-audit@0.23.0
 
