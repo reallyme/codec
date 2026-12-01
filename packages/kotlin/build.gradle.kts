@@ -20,7 +20,7 @@ plugins {
 }
 
 group = "me.really"
-version = "0.4.6"
+version = "0.4.7"
 
 // The JVM jar and Android AAR expose the same me.really.codec classes.
 // The shared capability makes Gradle reject a graph containing both.

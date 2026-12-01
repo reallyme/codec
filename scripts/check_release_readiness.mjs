@@ -376,8 +376,10 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.4.6";
-const codecProtoPackageVersion = "0.4.6";
+const codecPackageVersion = "0.4.7";
+const codecProtoPackageVersion = "0.4.7";
+// Installation examples must use the version available on crates.io.
+const publishedRustPackageVersion = "0.4.6";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -467,7 +469,7 @@ assertContains(
   "crates/codec/Cargo.toml",
   'include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/NOTICE"]',
 );
-assertContains("crates/codec/README.md", `reallyme-codec = "${codecPackageVersion}"`);
+assertContains("crates/codec/README.md", `reallyme-codec = "${publishedRustPackageVersion}"`);
 
 assertContains("crates/ffi/Cargo.toml", 'name = "reallyme-codec-ffi"');
 assertContains("Cargo.toml", "publish = false");
@@ -927,7 +929,7 @@ assertContains(
 );
 assertContains(
   "crates/proto/README.md",
-  `reallyme-codec-proto = { version = "${codecProtoPackageVersion}", features = ["generated"] }`,
+  `reallyme-codec-proto = { version = "${publishedRustPackageVersion}", features = ["generated"] }`,
 );
 assertProtoContract("crates/proto/proto/reallyme/codec/v1/codec.proto");
 if (findManualProtoPresenceFields(readText("crates/proto/proto/reallyme/codec/v1/codec.proto")).length !== 0) {
