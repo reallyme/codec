@@ -21,11 +21,11 @@ assert.equal(identityResult.status, 0, identityResult.stderr);
 const [authorName, authorEmail] = identityResult.stdout.trimEnd().split("\0");
 assert.ok(authorName && authorEmail);
 
-function fixture(t) {
+function fixture(t, inheritedEnv = process.env) {
   const root = mkdtempSync(join(tmpdir(), "codec-ignore-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const env = {
-    ...process.env,
+    ...inheritedEnv,
     GIT_CONFIG_NOSYSTEM: "1",
     GIT_CONFIG_GLOBAL: join(root, "no-global-config"),
     GIT_AUTHOR_NAME: authorName,
@@ -33,8 +33,12 @@ function fixture(t) {
     GIT_COMMITTER_NAME: authorName,
     GIT_COMMITTER_EMAIL: authorEmail,
   };
-  // A hook can supply its own index and worktree; fixtures must not inherit it.
-  for (const name of ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_PREFIX"]) {
+  // Fixture repositories have their own history, index and worktree. The
+  // enclosing Actions event cannot supply their documentation approval base.
+  for (const name of [
+    "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_PREFIX",
+    "CI", "GITHUB_ACTIONS", "GITHUB_EVENT_NAME", "GITHUB_EVENT_PATH", "GITHUB_REF",
+  ]) {
     delete env[name];
   }
   const git = (...args) => {
@@ -64,7 +68,35 @@ test("clean index passes and explicit negations remain supported", (t) => {
   write("example.env", "public example\n");
   write("private.env", "local only\n");
   git("add", ".gitignore", "example.env");
-  assert.equal(check().status, 0);
+  const result = check();
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("privacy fixtures remain isolated from the hosting Actions event", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "codec-ignore-event-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const revision = spawnSync("git", ["-C", repositoryRoot, "rev-parse", "HEAD"], {
+    encoding: "utf8",
+  });
+  assert.equal(revision.status, 0, revision.stderr);
+  const eventPath = join(root, "event.json");
+  writeFileSync(eventPath, JSON.stringify({
+    pull_request: { base: { sha: revision.stdout.trim() } },
+    repository: { default_branch: "main" },
+  }));
+  const { git, write, check } = fixture(t, {
+    ...process.env,
+    CI: "true",
+    GITHUB_ACTIONS: "true",
+    GITHUB_EVENT_NAME: "pull_request",
+    GITHUB_EVENT_PATH: eventPath,
+    GITHUB_REF: "refs/pull/1/merge",
+  });
+  write("README.md", "# Public package\n");
+  git("add", "README.md");
+  const result = check();
+  assert.equal(result.error, undefined);
+  assert.equal(result.status, 0, result.stderr);
 });
 
 test("staged work reports fail even when unstaged bytes look like a README", (t) => {

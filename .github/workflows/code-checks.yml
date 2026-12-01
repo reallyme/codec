@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 16aab5287de498e858ff3b85d9e66d7c9f7ebb74
+          ref: 1b4d80de7c1ddf4cbfb8787cab8fde97f117088e
           path: .release-readiness
           persist-credentials: false
 
@@ -91,7 +91,7 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
 
@@ -108,7 +108,7 @@ jobs:
           tool: cargo-nextest@0.9.152
 
       - name: Install cargo-deny
-        run: cargo +1.100.0 install cargo-deny --version '=0.22.0' --locked
+        run: cargo +1.100.1 install cargo-deny --version '=0.22.0' --locked
 
       - name: Install cargo-audit
         uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8, cargo-audit
@@ -135,7 +135,7 @@ jobs:
         run: cargo nextest run --workspace --all-features --locked
 
       - name: Test on the release toolchain
-        run: cargo +1.100.0 test --locked --workspace --all-features
+        run: cargo +1.100.1 test --locked --workspace --all-features
 
       - name: Check codec feature subsets
         run: |
@@ -170,7 +170,7 @@ jobs:
         run: npm audit --prefix packages/ts --omit=dev --audit-level=high
 
       - name: Dependency policy
-        run: cargo +1.100.0 deny --locked --workspace --all-features --config deny.toml check advisories licenses sources
+        run: cargo +1.100.1 deny --locked --workspace --all-features --config deny.toml check advisories licenses sources
 
       - name: Security advisory audit
         run: scripts/audit_committed_lockfiles.sh
@@ -249,7 +249,7 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
 
       - name: Verify release artifact through C sanitizer harness
         run: scripts/test_ffi_abi_release_artifact.sh
@@ -306,7 +306,7 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
 
       - name: Install Node for JNI resource staging
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

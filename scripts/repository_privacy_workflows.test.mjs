@@ -35,7 +35,7 @@ for (const [name, packageBoundaries] of workflows) {
       assert.match(verificationJob, /fallback: none/u);
       assert.doesNotMatch(verificationJob, /tool:.*cargo-outdated/u);
       assert.match(verificationJob,
-        /run: cargo \+1\.100\.0 install cargo-outdated --version '=0\.19\.0' --locked/u);
+        /run: cargo \+1\.100\.1 install cargo-outdated --version '=0\.19\.0' --locked/u);
     }
     const checks = source.match(/- name: Verify publication privacy/gu) ?? [];
     assert.equal(checks.length, packageBoundaries + (name.includes("preflight") ? 1 : 0));

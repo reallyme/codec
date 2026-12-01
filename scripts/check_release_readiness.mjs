@@ -324,7 +324,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.9" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.11" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -875,11 +875,11 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "16aab5287de498e858ff3b85d9e66d7c9f7ebb74"',
+  'const RELEASE_READINESS_COMMIT = "1b4d80de7c1ddf4cbfb8787cab8fde97f117088e"',
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  '"56ae3823215f5bca908d2fce3c9304d4ea6bab0334038f37ebe33023dadb8594"',
+  '"44b4028ff35bc78d77a045d598a06ae5c1449e39348f3e1c91759637b1e9c166"',
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
@@ -2140,8 +2140,6 @@ assertContains(".github/workflows/release-readiness.yml", 'test "$(uname -m)" = 
 assertContains("scripts/release-readiness/sdk-source-policy.mjs", '"test", "--arch", "arm64"');
 assertContains(".github/workflows/release-readiness.yml", 'REALLYME_CODEC_SWIFTPM_RUNTIME_FFI: "1"');
 assertContains(".github/workflows/code-checks.yml", "npm audit --prefix packages/ts --omit=dev --audit-level=high");
-assertContains(".github/dependabot.yml", "package-ecosystem: cargo");
-assertContains(".github/dependabot.yml", "package-ecosystem: gradle");
 assertContains("scripts/verify_release_dependency_security.mjs", "DEPENDENCY_SECURITY_WORKFLOW");
 for (const path of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-scheduled.yml"]) {
   assertContains(path, "toolchain: nightly-2026-11-10");

@@ -246,6 +246,8 @@ for (const module of [
   "scripts/public-ci.mjs",
   "scripts/dependency-maintenance.mjs",
   "scripts/dependency-versions.mjs",
+  "scripts/cargo-dependencies.mjs",
+  "scripts/dependency-updates.mjs",
   "scripts/documentation-policy.mjs",
 ]) {
   test(`tampered ${module} fails authentication before execution`, (t) => {
