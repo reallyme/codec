@@ -324,7 +324,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.11" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.12" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -875,11 +875,11 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "1b4d80de7c1ddf4cbfb8787cab8fde97f117088e"',
+  'const RELEASE_READINESS_COMMIT = "6846528ed9ada3f1d2a0d34004b01e9a8dcf053d"',
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  '"44b4028ff35bc78d77a045d598a06ae5c1449e39348f3e1c91759637b1e9c166"',
+  '"9dedc519becfd603a797bd97d892fac35b0f74f7bcec8aa9b910a325f2fa8850"',
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",

@@ -64,7 +64,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 1b4d80de7c1ddf4cbfb8787cab8fde97f117088e
+          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
           path: .release-readiness
           persist-credentials: false
 
@@ -143,7 +143,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 1b4d80de7c1ddf4cbfb8787cab8fde97f117088e
+          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
           path: .release-readiness
           persist-credentials: false
 

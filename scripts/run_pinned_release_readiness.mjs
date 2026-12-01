@@ -12,17 +12,17 @@ import { resolve, sep } from "node:path";
 // Verify the immutable official package before executing its runner. Local
 // checker/module digests remain review tripwires; the package runner supplies
 // the core and enforces proof that every applicable source policy was invoked.
-const RELEASE_READINESS_COMMIT = "1b4d80de7c1ddf4cbfb8787cab8fde97f117088e";
+const RELEASE_READINESS_COMMIT = "6846528ed9ada3f1d2a0d34004b01e9a8dcf053d";
 const RELEASE_READINESS_CORE_SHA256 =
-  "44b4028ff35bc78d77a045d598a06ae5c1449e39348f3e1c91759637b1e9c166";
+  "9dedc519becfd603a797bd97d892fac35b0f74f7bcec8aa9b910a325f2fa8850";
 const LOCAL_CHECKER_SHA256 =
-  "1ef818577246b037548cdca6c089d7e656d52751a8bf7e33397852a86c9ccd76";
+  "e77f4451521024920e7c6fcd041bfeda2f4e3c4ad0d50ac33e57c6593f434cf7";
 const RELEASE_READINESS_CORE_URL =
   `https://raw.githubusercontent.com/reallyme/release-readiness/${RELEASE_READINESS_COMMIT}/core.mjs`;
 const RELEASE_READINESS_RUNNER_SHA256 =
   "cba30cad7e9991a034a862bab6b2d5c316410ab93c88844dc73ae8417750202b";
 const RELEASE_READINESS_PACKAGE_SHA256 =
-  "ddb281d501a3e75f0131369090a7cd2d4096f3408909f57ac7dff56463761e18";
+  "875e0b0c908140d2a63c063babbbcb5bedd2650000b8ea73205f2293ae1b6cf4";
 const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/publication-paths.py", "34de1a347aae95feb873f978ccf1357e5c9ee0d668965c669f636163c6eabe18"],
   ["scripts/repository-privacy.mjs", "dc390faa7da4b786e2d4a1ac7f778b435093efc043a6337a8ff0051622ad5089"],
@@ -34,7 +34,7 @@ const RELEASE_READINESS_SUPPORT_FILES = [
   ["templates/cla.yaml", "7330ffa42b9a514642b4c59755164fe8d612661d4c216590fc24d991f80c045b"],
   ["scripts/dependency-maintenance.mjs", "a2d22235d804d8480775fc1a04ac5056723b84ba1384a8eaf53205e560697f70"],
   ["scripts/cargo-dependencies.mjs", "11b22baeedc5294f55bf895ad362d80c8331723717f61895448b5055d8bff18a"],
-  ["scripts/dependency-updates.mjs", "22bb76782c514dabe5e20da80f28ff1d7384d9ffb388f802bde5c4ff29ecd345"],
+  ["scripts/dependency-updates.mjs", "5df2d5ebc836871133a258c64d59bf97b18cf43b0c8495c5839c81b090ad7b25"],
   ["scripts/dependency-versions.mjs", "5f6db21662bfcdc0c2ad3b5ee4151e3a529c0be3343bb5bd7939da206682c8f3"],
   ["scripts/documentation-policy.mjs", "4fa4bd08e01bca59e9ef3c80e331c371b56ab769195be84366f5a71a6c548859"],
 ];
