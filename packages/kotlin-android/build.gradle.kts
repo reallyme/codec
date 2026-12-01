@@ -16,7 +16,7 @@ plugins {
 }
 
 group = "me.really"
-version = "0.4.6"
+version = "0.4.7"
 
 
 // AGP's publication component reads these generated configurations, rather
