@@ -1906,11 +1906,11 @@ assertContains("packages/kotlin/build.gradle.kts", "dependencyLocking {");
 assertContains("packages/kotlin/build.gradle.kts", "lockAllConfigurations()");
 assertContains(
   "packages/kotlin/gradle/wrapper/gradle-wrapper.properties",
-  "distributionSha256Sum=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b",
+  "distributionSha256Sum=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b",
 );
 assertContains(
   "packages/kotlin/gradle/wrapper/gradle-wrapper.properties",
-  "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.9.2-bin.zip",
+  "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.9.3-bin.zip",
 );
 assertContains(
   "packages/kotlin/gradle.properties",
