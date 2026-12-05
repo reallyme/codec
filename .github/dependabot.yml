@@ -83,7 +83,6 @@ updates:
   - package-ecosystem: "swift"
     directories:
       - "/"
-      - "/packages/swift/Tests/Fixtures/TwoBinaryTargets"
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
