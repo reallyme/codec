@@ -56,7 +56,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_codec_proto_support.mjs", "e42a90a8e01125a318850c53320e7ef03289e2b6a263ba20687a13360a26ef69"],
   ["scripts/harden_codec_sdk_proto.mjs", "4bf1c51dcb1f1a29f0d31d9d7dc4c8c01fd61208ead65cc26a997858c60d3255"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
-  ["scripts/verify_release_version.mjs", "bc858e3f4bd98b808b5557b7c50755b4a0d3595393842d7cd01728f853d86215"],
+  ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
   ["scripts/codec_proto_sensitivity.mjs", "ebdfba18a6c14d5390d6016b7a414ac076eedd1f1a78a7ba0a0974bf68686c36"],
   ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
   ["scripts/generate_codec_limits.mjs", "9f566d26749206dffcabf2795b4ce5cd7f20d51ce6d863e0527b91b64d143256"],
@@ -324,7 +324,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.12" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.17" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -342,7 +342,7 @@ assertCargoMetadataPolicy({
     name: "reallyme-codec-proto",
     dependencies: [{
       name: "reallyme-buffa", rename: "buffa", source: "registry",
-      requirement: "=0.1.3", features: ["json", "zeroize"],
+      requirement: "^0.1.3", features: ["json", "zeroize"],
     }],
   }],
 });
@@ -431,7 +431,6 @@ if (rootCargo.includes("crates/crypto") || rootCargo.includes("crates/proto/cryp
   fail("root Cargo.toml still references removed crypto crates");
 }
 assertContains("Cargo.toml", 'repository = "https://github.com/reallyme/codec"');
-assertContains("Cargo.toml", 'buffa = { package = "reallyme-buffa", version = "=0.1.3", features = ["json", "zeroize"] }');
 for (const rustLeafCrate of codecRustLeafCrates) {
   const manifest = readText(rustLeafCrate);
   if (!manifest.includes(`version = "${codecPackageVersion}"`)) {
@@ -877,12 +876,12 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "6846528ed9ada3f1d2a0d34004b01e9a8dcf053d"',
+  'const RELEASE_READINESS_COMMIT = "a7af720ced150139e99c8655d160c89c25ee6fdc"',
 );
-assertContains(
-  "scripts/run_pinned_release_readiness.mjs",
-  '"9dedc519becfd603a797bd97d892fac35b0f74f7bcec8aa9b910a325f2fa8850"',
-);
+const readinessCoreDigest = createHash("sha256")
+  .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
+  .digest("hex");
+assertContains("scripts/run_pinned_release_readiness.mjs", `"${readinessCoreDigest}"`);
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
   "LOCAL_CHECKER_SHA256",
@@ -1850,7 +1849,11 @@ if (tsCodecPackage.private === true) {
   fail("packages/ts/package.json is private and cannot be published to npm");
 }
 assertContains("packages/ts/README.md", "@reallyme/codec/wasm/reallyme_codec_wasm.js");
-assertContains("packages/ts/package.json", '"@bufbuild/protobuf": "2.17.0"');
+assertContains("packages/ts/package.json", '"@bufbuild/protobuf": "^2.17.0"');
+const tsCodecLockPackages = readJson("packages/ts/package-lock.json").packages;
+if (tsCodecLockPackages?.["node_modules/@bufbuild/protobuf"]?.version !== "2.17.0") {
+  fail("packages/ts/package-lock.json must resolve the reviewed Protobuf-ES runtime");
+}
 assertContains("packages/ts/package.json", '"fast-check": "4.11.0"');
 assertContains("packages/ts/package.json", '"typescript": "7.0.2"');
 assertContains("packages/ts/package.json", '"NOTICE"');
@@ -1867,8 +1870,8 @@ if (!kotlinCodecBuild.includes(`version = "${codecPackageVersion}"`)) {
 assertContains("packages/kotlin/build.gradle.kts", 'kotlin("jvm") version "2.4.21"');
 assertContains("packages/kotlin/build.gradle.kts", 'artifactId = "codec"');
 assertContains("packages/kotlin/build.gradle.kts", "Java, Kotlin, JVM, and Android");
-assertContains("packages/kotlin/build.gradle.kts", "com.google.protobuf:protobuf-javalite:4.36.2");
-assertContains("packages/kotlin/build.gradle.kts", "com.google.protobuf:protobuf-kotlin-lite:4.36.2");
+assertContains("packages/kotlin/build.gradle.kts", 'api("com.google.protobuf:protobuf-javalite")');
+assertContains("packages/kotlin/build.gradle.kts", 'api("com.google.protobuf:protobuf-kotlin-lite")');
 for (const settings of ["packages/kotlin/settings.gradle.kts", "packages/kotlin-android/settings.gradle.kts"]) {
   assertContains(settings, 'apply(from = file("../dependency-security.gradle.kts"))');
 }
@@ -2593,6 +2596,8 @@ assertSubstringsInOrder(".github/workflows/swift-package-preflight.yml", [
   "Test SwiftPM consumer with two binary targets",
   "Prepare local SwiftPM binary manifest",
   "Test Swift package with linked binary target",
+  "Restore release SwiftPM manifest",
+  "Verify published dependency metadata",
   "Upload Swift release candidate",
 ]);
 assertContains("packages/ts/src/multiformat.ts", "ensureStringValue(encoded)");
@@ -2866,8 +2871,8 @@ assertContains("packages/kotlin-android/consumer-r8-runtime/build.gradle.kts", "
 assertContains("scripts/test_android_consumer_r8_runtime.sh", 'ANDROID_R8_PLATFORM="platforms;android-37.0"');
 assertContains("scripts/test_android_consumer_r8_runtime.sh", 'ANDROID_R8_SYSTEM_IMAGE="system-images;android-37.1;google_apis_ps16k;x86_64"');
 assertContains("packages/kotlin-android/build.gradle.kts", 'artifactId = "codec-android"');
-assertContains("packages/kotlin-android/build.gradle.kts", "com.google.protobuf:protobuf-javalite:4.36.2");
-assertContains("packages/kotlin-android/build.gradle.kts", "com.google.protobuf:protobuf-kotlin-lite:4.36.2");
+assertContains("packages/kotlin-android/build.gradle.kts", 'api("com.google.protobuf:protobuf-javalite")');
+assertContains("packages/kotlin-android/build.gradle.kts", 'api("com.google.protobuf:protobuf-kotlin-lite")');
 assertContains("packages/kotlin-android/build.gradle.kts", "jniLibs.directories");
 assertContains("packages/kotlin-android/build.gradle.kts", "assets.directories");
 assertContains("packages/kotlin-android/build.gradle.kts", "reallyme-codec/native-manifest.json");

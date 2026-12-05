@@ -266,10 +266,19 @@ val writeHostNativeDigest =
     }
 
 dependencies {
-    api("com.google.protobuf:protobuf-javalite:4.36.2")
-    api("com.google.protobuf:protobuf-kotlin-lite:4.36.2")
+    api("com.google.protobuf:protobuf-javalite") {
+        version { strictly("[4.36.2,5.0.0)") }
+    }
+    api("com.google.protobuf:protobuf-kotlin-lite") {
+        version { strictly("[4.36.2,5.0.0)") }
+    }
+    api("org.jetbrains.kotlin:kotlin-stdlib") {
+        version { strictly("[2.4.21,3.0.0)") }
+    }
     constraints {
-        api("org.jetbrains:annotations:26.1.0")
+        api("org.jetbrains:annotations") {
+            version { strictly("[26.1.0,27.0.0)") }
+        }
     }
     testImplementation("com.google.code.gson:gson:2.15.0")
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")

@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -159,7 +159,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -223,7 +223,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -254,6 +254,16 @@ jobs:
         run: ./gradlew test publishAllPublicationsToLocalReleaseRepository -Preallyme.maven.localReleaseRepositoryDir="$MAVEN_REPOSITORY" -Preallyme.codec.nativeResourcesDir=${{ github.workspace }}/build/kotlin-native-resources -Preallyme.codec.requireFullNativeResources=true
         env:
           MAVEN_REPOSITORY: ${{ runner.temp }}/maven-jvm
+
+      - name: Authenticate release-readiness package
+        run: node scripts/run_pinned_release_readiness.mjs --check-pins
+
+      - name: Verify published dependency metadata
+        shell: bash
+        working-directory: .
+        env:
+          PUBLICATION_PATH: ${{ runner.temp }}/maven-jvm/
+        run: node .release-readiness/scripts/run-consumer-check.mjs --check-package-dependencies maven "$PUBLICATION_PATH"
 
       - name: Verify publication privacy
         shell: bash
@@ -315,7 +325,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -342,6 +352,13 @@ jobs:
         env:
           SOURCE_SHA: ${{ needs.verify-source-sha.outputs.release_sha }}
           RELEASE_VERSION: ${{ inputs.version }}
+
+      - name: Verify published dependency metadata
+        shell: bash
+        working-directory: .
+        env:
+          PUBLICATION_PATH: ${{ runner.temp }}/android-publication/
+        run: node .release-readiness/scripts/run-consumer-check.mjs --check-package-dependencies maven "$PUBLICATION_PATH"
 
       - name: Verify publication privacy
         shell: bash

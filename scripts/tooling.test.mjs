@@ -53,6 +53,11 @@ function localPublisherEnvironment(root) {
   return env;
 }
 
+function copyPublisher(root) {
+  copy(root, "scripts/verify_release_version.mjs");
+  return copy(root, "scripts/publish_crates_in_order.mjs");
+}
+
 for (const scenario of ["success", "package-unavailable", "mount-unavailable", "activity-failure"]) {
   test(`Android runtime gate handles ${scenario}`, { skip: !posixHost }, (t) => {
     const root = fixture(t);
@@ -229,7 +234,7 @@ test("Swift binary manifest rejects ancestor path components", (t) => {
 for (const succeeds of [false, true]) {
   test(`publish retries ${succeeds ? "accept a later success" : "fail after exhaustion"}`, { skip: !posixHost }, (t) => {
     const root = fixture(t);
-    const script = copy(root, "scripts/publish_crates_in_order.mjs");
+    const script = copyPublisher(root);
     const preload = join(root, "skip-wait.mjs");
     // Keep the real retry loop, but omit wall-clock sleeps in the child process.
     writeFileSync(preload, 'Atomics.wait = () => "timed-out"; globalThis.fetch = async () => ({ status: 404 });\n');
@@ -265,7 +270,7 @@ for (const succeeds of [false, true]) {
 
 test("crate packaging waits for the preceding workspace release to reach the index", { skip: !posixHost }, (t) => {
   const root = fixture(t);
-  const script = copy(root, "scripts/publish_crates_in_order.mjs");
+  const script = copyPublisher(root);
   const preload = join(root, "registry.mjs");
   writeFileSync(preload, 'Atomics.wait = () => "timed-out"; globalThis.fetch = async () => ({ status: 404 });\n');
   command(root, "cargo", `
@@ -276,7 +281,7 @@ test("crate packaging waits for the preceding workspace release to reach the ind
       console.log(JSON.stringify({ target_directory: path.join(root, "target"), packages: [
         { name: "base", version: "0.3.1", publish: null, dependencies: [] },
         { name: "fixture", version: "0.3.1", publish: null, dependencies: [
-          { name: "base", source: null, path: path.join(root, "base"), req: "=0.3.1" },
+          { name: "base", source: null, path: path.join(root, "base"), req: "^0.3.1" },
         ] },
       ] }));
     } else if (process.argv[2] === "package") {
@@ -286,7 +291,7 @@ test("crate packaging waits for the preceding workspace release to reach the ind
         const count = fs.existsSync(counter) ? Number(fs.readFileSync(counter, "utf8")) + 1 : 1;
         fs.writeFileSync(counter, String(count));
         if (count < 3) {
-          console.error('failed to select a version for the requirement \`base = "=0.3.1"\`');
+          console.error('failed to select a version for the requirement \`base = "^0.3.1"\`');
           process.exit(101);
         }
       }
@@ -310,7 +315,7 @@ test("crate packaging waits for the preceding workspace release to reach the ind
 for (const matches of [false, true]) {
   test(`already published crate ${matches ? "requires a matching" : "rejects a different"} checksum`, { skip: !posixHost }, (t) => {
     const root = fixture(t);
-    const script = copy(root, "scripts/publish_crates_in_order.mjs");
+    const script = copyPublisher(root);
     const checksum = createHash("sha256").update("package fixture").digest("hex");
     const registryChecksum = matches ? checksum : "0".repeat(64);
     const preload = join(root, "registry.mjs");
@@ -347,7 +352,7 @@ for (const scenario of [
 ]) {
   test(`publish verification ${scenario.name}`, { skip: !posixHost }, (t) => {
     const root = fixture(t);
-    const script = copy(root, "scripts/publish_crates_in_order.mjs");
+    const script = copyPublisher(root);
     const checksum = createHash("sha256").update("package fixture").digest("hex");
     const registryChecksum = scenario.registryChecksum === "matching" ? checksum : "0".repeat(64);
     const preload = join(root, "registry.mjs");

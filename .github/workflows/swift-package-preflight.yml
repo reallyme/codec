@@ -64,7 +64,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -143,7 +143,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -204,6 +204,21 @@ jobs:
           mkdir -p target/debug
           cp target/aarch64-apple-darwin/release/libreallyme_codec_ffi.dylib target/debug/
           swift test --arch arm64 --verbose
+
+      - name: Restore release SwiftPM manifest
+        run: |
+          checksum="$(cat build/swift/ReallyMeCodecFFI.xcframework.checksum)"
+          node scripts/prepare_swift_binary_manifest.mjs "${RELEASE_VERSION}" "${checksum}"
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+
+      - name: Authenticate release-readiness package
+        run: node scripts/run_pinned_release_readiness.mjs --check-pins
+
+      - name: Verify published dependency metadata
+        shell: bash
+        working-directory: .
+        run: node .release-readiness/scripts/run-consumer-check.mjs --check-package-dependencies swift Package.swift
 
       # Publication promotes the exact archive tested by both the binary
       # consumer and the linked-provider suite.

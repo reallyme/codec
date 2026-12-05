@@ -85,6 +85,8 @@ export const verifyReleaseVersion = (expected, sources, workspaceVersions) => {
   }
 };
 
+export const usesReleasePathRequirement = (requirement, version) => requirement === `^${version}`;
+
 export const verifyWorkspacePathRequirements = (expected, packages, workspaceMembers) => {
   if (!Array.isArray(packages) || !Array.isArray(workspaceMembers)) {
     fail("invalid-workspace-metadata");
@@ -104,7 +106,7 @@ export const verifyWorkspacePathRequirements = (expected, packages, workspaceMem
         continue;
       }
       const packageName = dependency.package ?? dependency.name;
-      if (!memberNames.has(packageName) || dependency.req !== `=${expected}`) {
+      if (!memberNames.has(packageName) || !usesReleasePathRequirement(dependency.req, expected)) {
         fail("workspace-path-requirement-mismatch");
       }
     }
