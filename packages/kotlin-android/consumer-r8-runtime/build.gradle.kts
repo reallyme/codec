@@ -6,6 +6,25 @@ plugins {
     id("com.android.application")
 }
 
+dependencyLocking {
+    lockMode = LockMode.STRICT
+    // The runtime job verifies the candidate AAR by checksum. The same
+    // third-party locks also apply when analysis builds against the project.
+    ignoredDependencies.add("me.really:codec-android")
+}
+
+val releaseDependencyClasspaths =
+    setOf("releaseCompileClasspath", "releaseLintChecksClasspath", "releaseRuntimeClasspath")
+configurations.matching { it.name in releaseDependencyClasspaths }.configureEach {
+    // Gradle's numeric ranges can otherwise select unreviewed prereleases.
+    resolutionStrategy.activateDependencyLocking()
+    resolutionStrategy.componentSelection.all {
+        if (candidate.group == "com.google.protobuf" && '-' in candidate.version) {
+            reject("The Android release consumer verifies stable Protobuf releases.")
+        }
+    }
+}
+
 android {
     namespace = "me.really.codec.consumer.r8"
     compileSdk = 37
