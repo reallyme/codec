@@ -28,6 +28,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # A full authenticated checkout includes origin/main and release tags.
           fetch-depth: 0
 
       - name: Install buf
@@ -38,9 +39,6 @@ jobs:
           github_token: ${{ github.token }}
           setup_only: true
 
-      - name: Fetch main and published tags for breaking-change comparison
-        run: git fetch origin main:refs/remotes/origin/main --tags
-
       - name: Check protobuf breaking changes
         run: |
           release_tag="$(git tag --list 'v[0-9]*' --sort=-version:refname | head -n 1)"
@@ -50,6 +48,7 @@ jobs:
           fi
           buf breaking --against ".git#tag=${release_tag}"
           if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == merge_group ]]; then
+            git show-ref --verify refs/remotes/origin/main >/dev/null
             buf breaking --against '.git#branch=origin/main'
           fi
 

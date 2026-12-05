@@ -1813,6 +1813,7 @@ assertContains("crates/proto/tests/generated_tests/error_wire.rs", "json_decode_
 assertContains(".github/workflows/release-readiness.yml", "scripts/run_pinned_release_readiness.mjs");
 assertContains(".github/workflows/release-readiness.yml", "cargo install reallyme-protoc-gen-buffa-packaging");
 assertContains("scripts/generate_codec_proto.mjs", '["buf", ["lint"]]');
+assertContains(".github/workflows/protobuf-ci.yml", "fetch-depth: 0");
 assertContains(".github/workflows/protobuf-ci.yml", "buf breaking --against \".git#tag=${release_tag}\"");
 assertContains(".github/workflows/protobuf-ci.yml", "buf breaking --against '.git#branch=origin/main'");
 assertContains(
