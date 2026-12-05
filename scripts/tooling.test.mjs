@@ -167,6 +167,49 @@ for (const scenario of ["success", "package-unavailable", "mount-unavailable", "
   });
 }
 
+for (const { name, launchStatus, runtimeResult, status, diagnostic } of [
+  { name: "allows a slow cold start", launchStatus: 0, runtimeResult: "PASS", status: 0,
+    diagnostic: /Android consumer R8 runtime gate passed/u },
+  { name: "reports a bounded launch timeout", launchStatus: 124, status: 1,
+    diagnostic: /Android consumer R8 activity launch timed out after 45 seconds/u },
+  { name: "reports an activity launch error", launchStatus: 1, status: 1,
+    diagnostic: /Android consumer R8 activity launch failed \(exit 1\)/u },
+  { name: "propagates a consumer runtime failure", launchStatus: 0, runtimeResult: "FAIL", status: 1,
+    diagnostic: /Android consumer R8 runtime gate failed/u },
+]) {
+  test(`Android consumer CI ${name}`, { skip: !posixHost }, (t) => {
+    const root = fixture(t);
+    const script = copy(root, "scripts/test-android-runtime.sh");
+    const adb = join(root, "bin", "adb");
+    command(root, "timeout", `
+      import assert from "node:assert/strict";
+      const [killAfter, limit, adb, selector, device, ...args] = process.argv.slice(2);
+      assert.deepEqual([killAfter, adb, selector, device],
+        ["--kill-after=2s", ${JSON.stringify(adb)}, "-s", "emulator-5554"]);
+      const command = args.join(" ");
+      if (command === "shell am start -W -n me.really.codec.consumer.r8/me.really.codec.consumer.r8.ConsumerR8RuntimeActivity") {
+        if (limit === "10s") process.exit(124);
+        assert.equal(limit, "45s");
+        if (${launchStatus} === 0) console.log("Status: ok");
+        process.exit(${launchStatus});
+      }
+      assert.equal(limit, "10s");
+      switch (command) {
+        case "shell getconf PAGE_SIZE": console.log("16384"); break;
+        case "shell am force-stop me.really.codec.consumer.r8": break;
+        case "logcat -d -v raw -s ReallyMeCodecR8Gate:I": console.log(${JSON.stringify(runtimeResult)}); break;
+        default: assert.fail(command);
+      }
+    `);
+    const result = spawnSync("bash", [script, "emulator-5554"], {
+      cwd: root, env: { ...environment(root), ADB: adb }, encoding: "utf8", timeout: toolFixtureTimeoutMs,
+    });
+    assert.equal(result.error, undefined);
+    assert.equal(result.status, status, result.stderr);
+    assert.match(status === 0 ? result.stdout : result.stderr, diagnostic);
+  });
+}
+
 for (const { name, outcomes, status, events } of [
   { name: "rechecks a warm device", outcomes: [0, 75, 0, 0], status: 0,
     events: ["wait 420", "install", "sleep 5", "wait 60", "install"] },
