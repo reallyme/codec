@@ -29,7 +29,9 @@ if [[ "$(swift package compute-checksum "${secp256k1_archive}")" != "${SECP256K1
   exit 1
 fi
 
-cp -R "${FIXTURE_DIR}/." "${CONSUMER_DIR}"
+# Expose the manifest only in the staged package, where its local binaries exist.
+cp "${FIXTURE_DIR}/ConsumerPackage.swift" "${CONSUMER_DIR}/Package.swift"
+cp -R "${FIXTURE_DIR}/Sources" "${CONSUMER_DIR}/Sources"
 ditto -x -k "$1" "${CONSUMER_DIR}"
 ditto -x -k "${secp256k1_archive}" "${CONSUMER_DIR}"
 
