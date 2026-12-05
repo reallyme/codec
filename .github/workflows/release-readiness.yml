@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 6846528ed9ada3f1d2a0d34004b01e9a8dcf053d
+          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
           path: .release-readiness
           persist-credentials: false
 
@@ -108,6 +108,7 @@ jobs:
 
       - name: Build and stage native codec for both SDKs
         run: |
+          cargo fetch --locked
           scripts/build_kotlin_native_resource.sh build/sdk-native-resources
           node scripts/write_native_manifest.mjs build/sdk-native-resources build/sdk-native-resources/me/really/codec/native/native-manifest.json
 

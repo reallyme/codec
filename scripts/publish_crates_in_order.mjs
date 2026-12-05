@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, constants, mkdirSync, readFileSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { usesReleasePathRequirement } from "./verify_release_version.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("..", import.meta.url));
 const MODE_INSPECT = "inspect";
@@ -96,12 +97,6 @@ function isWorkspacePathDependency(dep) {
   return dep.source === null && typeof dep.path === "string" && publishable.has(dep.name);
 }
 
-// A published crate must not silently resolve a different release of an
-// internal dependency after the next lockstep version becomes available.
-function matchesReleasedVersion(req, version) {
-  return req === `=${version}`;
-}
-
 function checkPathDependencyVersions() {
   const failures = [];
   for (const pkg of publishable.values()) {
@@ -111,7 +106,7 @@ function checkPathDependencyVersions() {
       }
 
       const target = publishable.get(dep.name);
-      if (!matchesReleasedVersion(dep.req, target.version)) {
+      if (!usesReleasePathRequirement(dep.req, target.version)) {
         failures.push(
           `${pkg.name} depends on ${dep.name} with ${dep.req}; local version is ${target.version}`,
         );

@@ -41,18 +41,18 @@ test("mistyped release and stale internal package versions fail closed", () => {
   }
 });
 
-test("workspace path dependencies require the exact release version", () => {
+test("workspace path dependencies require a caret starting at the release version", () => {
   const packages = [
     { id: "base", name: "reallyme-base", version: "0.3.1", dependencies: [] },
     {
       id: "codec",
       name: "reallyme-codec",
       version: "0.3.1",
-      dependencies: [{ source: null, path: "/workspace/base", name: "reallyme-base", req: "=0.3.1" }],
+      dependencies: [{ source: null, path: "/workspace/base", name: "reallyme-base", req: "^0.3.1" }],
     },
   ];
   assert.doesNotThrow(() => verifyWorkspacePathRequirements("0.3.1", packages, ["base", "codec"]));
-  for (const req of ["^0.3.1", "=0.2.9"]) {
+  for (const req of ["=0.3.1", "^0.2.9", "^0.3.2", "*"]) {
     const stale = structuredClone(packages);
     stale[1].dependencies[0].req = req;
     assert.throws(

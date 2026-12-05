@@ -1,5 +1,16 @@
 {
   "schema": 1,
+  "cargoCaretExceptions": [
+    {
+      "path": "Cargo.toml",
+      "table": ["workspace", "dependencies"],
+      "dependency": "serde_json",
+      "package": "serde_json",
+      "requirement": "=1.0.154",
+      "reason": "Guarded JSON decoding relies on this reviewed borrowed RawValue reader. Remove the pin after requalifying allocation, Unicode, and feature-unification behavior for compatible releases.",
+      "expires": "2027-03-01"
+    }
+  ],
   "exceptions": [
     {
       "kind": "crate",
