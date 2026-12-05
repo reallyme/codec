@@ -244,11 +244,15 @@ for (const [extension, language] of [["rs", "rust"], ["ts", "typescript"], ["swi
 
 for (const module of [
   "scripts/public-ci.mjs",
+  "scripts/dependency-compatibility.mjs",
   "scripts/dependency-maintenance.mjs",
+  "scripts/dependency-metadata.py",
   "scripts/dependency-versions.mjs",
   "scripts/cargo-dependencies.mjs",
   "scripts/dependency-updates.mjs",
   "scripts/documentation-policy.mjs",
+  "scripts/secondary-dependencies.mjs",
+  "scripts/tooling-compatibility.mjs",
 ]) {
   test(`tampered ${module} fails authentication before execution`, (t) => {
     const f = fixture(t);
