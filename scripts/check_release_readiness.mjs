@@ -1831,7 +1831,7 @@ assertWorkflowUsesStepPinnedTo(
 );
 assertContains(
   ".github/workflows/release-readiness.yml",
-  "checksum: f71b009ebd8530b12fd85b060c6c245e15d6e5110ccc8da48d8b6fa71e59330b",
+  "checksum: e911a56bc976944429e4435e754a7bcd2431354e797be622eeed891611f2664c",
 );
 assertContains(".github/workflows/release-readiness.yml", "github_token: ${{ github.token }}");
 assertContains(".github/workflows/release-readiness.yml", "setup_only: true");
