@@ -13,7 +13,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.4.7
+        default: 0.4.8
       source_sha:
         description: Full commit SHA on main used for this release
         required: true
@@ -79,7 +79,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install dependency maintenance tools
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
           tool: cargo-audit@0.23.0
           fallback: none
@@ -166,12 +166,12 @@ jobs:
           targets: wasm32-unknown-unknown
 
       - name: Install wasm-pack
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12, wasm-pack
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16, wasm-pack
         with:
           tool: wasm-pack@0.15.1
 
       - name: Install wasm-bindgen-cli
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12, wasm-bindgen-cli
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16, wasm-bindgen-cli
         with:
           tool: wasm-bindgen-cli@0.2.130
 

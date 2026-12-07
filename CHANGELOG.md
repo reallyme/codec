@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.8
+
+- Update the Rust `serde_json` pin to 1.0.157 for RUSTSEC-2026-0649 and
+  RUSTSEC-2026-0650. Rust consumers can resolve `serde_json` 1.0.157 with Codec 0.4.8.
+
 ## 0.4.6 (unreleased)
 
 - Update Rust, TypeScript and Kotlin dependencies and the Swift protobuf generator.

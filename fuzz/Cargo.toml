@@ -27,17 +27,17 @@ cargo-fuzz = true
 libfuzzer-sys = "0.4.13"
 stats_alloc = "=0.1.10"
 
-codec-base64url = { package = "reallyme-codec-base64url", version = "^0.4.7", path = "../crates/base64url" }
-codec-base64 = { package = "reallyme-codec-base64", version = "^0.4.7", path = "../crates/base64" }
-codec-hex = { package = "reallyme-codec-hex", version = "^0.4.7", path = "../crates/hex" }
-codec-pem = { package = "reallyme-codec-pem", version = "^0.4.7", path = "../crates/pem" }
-codec-multibase = { package = "reallyme-codec-multibase", version = "^0.4.7", path = "../crates/multibase" }
-codec-multicodec = { package = "reallyme-codec-multicodec", version = "^0.4.7", path = "../crates/multicodec" }
-codec-multikey = { package = "reallyme-codec-multikey", version = "^0.4.7", path = "../crates/multikey" }
-codec-cbor = { package = "reallyme-codec-cbor", version = "^0.4.7", path = "../crates/cbor" }
-codec-jcs = { package = "reallyme-codec-jcs", version = "^0.4.7", path = "../crates/jcs" }
-reallyme-codec = { version = "^0.4.7", path = "../crates/codec", default-features = false, features = ["operation-contract", "der"] }
-codec-proto = { package = "reallyme-codec-proto", version = "^0.4.7", path = "../crates/proto", features = ["generated"] }
+codec-base64url = { package = "reallyme-codec-base64url", version = "^0.4.8", path = "../crates/base64url" }
+codec-base64 = { package = "reallyme-codec-base64", version = "^0.4.8", path = "../crates/base64" }
+codec-hex = { package = "reallyme-codec-hex", version = "^0.4.8", path = "../crates/hex" }
+codec-pem = { package = "reallyme-codec-pem", version = "^0.4.8", path = "../crates/pem" }
+codec-multibase = { package = "reallyme-codec-multibase", version = "^0.4.8", path = "../crates/multibase" }
+codec-multicodec = { package = "reallyme-codec-multicodec", version = "^0.4.8", path = "../crates/multicodec" }
+codec-multikey = { package = "reallyme-codec-multikey", version = "^0.4.8", path = "../crates/multikey" }
+codec-cbor = { package = "reallyme-codec-cbor", version = "^0.4.8", path = "../crates/cbor" }
+codec-jcs = { package = "reallyme-codec-jcs", version = "^0.4.8", path = "../crates/jcs" }
+reallyme-codec = { version = "^0.4.8", path = "../crates/codec", default-features = false, features = ["operation-contract", "der"] }
+codec-proto = { package = "reallyme-codec-proto", version = "^0.4.8", path = "../crates/proto", features = ["generated"] }
 
 [[bin]]
 name = "multibase"

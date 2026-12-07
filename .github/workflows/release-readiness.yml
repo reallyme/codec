@@ -15,7 +15,7 @@ permissions:
 
 env:
   BUFFA_VERSION: 0.1.3
-  BUF_VERSION: 1.75.0
+  BUF_VERSION: 1.76.0
 
 jobs:
   protobuf:
@@ -62,7 +62,7 @@ jobs:
         uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
         with:
           version: ${{ env.BUF_VERSION }}
-          checksum: f71b009ebd8530b12fd85b060c6c245e15d6e5110ccc8da48d8b6fa71e59330b
+          checksum: e911a56bc976944429e4435e754a7bcd2431354e797be622eeed891611f2664c
           github_token: ${{ github.token }}
           setup_only: true
 
@@ -88,12 +88,12 @@ jobs:
           java-version: '21'
 
       - name: Install wasm-pack
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
           tool: wasm-pack@0.15.1
 
       - name: Install wasm-bindgen-cli
-        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
         with:
           tool: wasm-bindgen-cli@0.2.130
 

@@ -6,7 +6,7 @@
       "table": ["workspace", "dependencies"],
       "dependency": "serde_json",
       "package": "serde_json",
-      "requirement": "=1.0.154",
+      "requirement": "=1.0.157",
       "reason": "Guarded JSON decoding relies on this reviewed borrowed RawValue reader. Remove the pin after requalifying allocation, Unicode, and feature-unification behavior for compatible releases.",
       "expires": "2027-03-01"
     }
@@ -28,15 +28,6 @@
       "current": "0.4.3",
       "latest": "1.1.0",
       "reason": "base256emoji 1.0.2 requires const-str ^0.4.3; Cargo rejects 1.1.0. Revisit after its multibase dependency chain supports const-str 1.x.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "Cargo.lock",
-      "name": "r-efi",
-      "current": "6.0.0",
-      "latest": "7.2.0",
-      "reason": "getrandom 0.4.3 requires r-efi ^6; Cargo rejects 7.2.0. Revisit when getrandom supports r-efi 7.x.",
       "expires": "2026-12-20"
     },
     {
@@ -82,15 +73,6 @@
       "current": "0.4.3",
       "latest": "1.1.0",
       "reason": "base256emoji 1.0.2 requires const-str ^0.4.3; Cargo rejects 1.1.0. Revisit after its multibase dependency chain supports const-str 1.x.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "fuzz/Cargo.lock",
-      "name": "r-efi",
-      "current": "6.0.0",
-      "latest": "7.2.0",
-      "reason": "getrandom 0.4.3 requires r-efi ^6; Cargo rejects 7.2.0. Revisit when getrandom supports r-efi 7.x.",
       "expires": "2026-12-20"
     },
     {

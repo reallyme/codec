@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  BUF_VERSION: 1.75.0
+  BUF_VERSION: 1.76.0
 
 jobs:
   protobuf:
@@ -35,7 +35,7 @@ jobs:
         uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
         with:
           version: ${{ env.BUF_VERSION }}
-          checksum: f71b009ebd8530b12fd85b060c6c245e15d6e5110ccc8da48d8b6fa71e59330b
+          checksum: e911a56bc976944429e4435e754a7bcd2431354e797be622eeed891611f2664c
           github_token: ${{ github.token }}
           setup_only: true
 
