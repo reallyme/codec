@@ -3013,16 +3013,15 @@ assertSubstringsInOrder(".github/workflows/kotlin-android-package-preflight.yml"
 assertNotContains(".github/workflows/kotlin-android-package-preflight.yml", ":consumer-r8-runtime:assembleRelease");
 assertNotContains(".github/workflows/kotlin-android-package-release.yml", "gradlew");
 
-if (!/val\s+localReleaseRepositoryDir\s*=\s*providers\s*\.gradleProperty\("reallyme\.maven\.localReleaseRepositoryDir"\)/u.test(
-  scrubCommentsForAssertion("packages/kotlin/build.gradle.kts", readText("packages/kotlin/build.gradle.kts")),
-)) {
-  fail("packages/kotlin/build.gradle.kts must derive its local release repository from the configured property");
+const localReleaseRepositoryProperty =
+  /val\s+localReleaseRepositoryDir\s*=\s*providers\s*\.\s*gradleProperty\(\s*"reallyme\.maven\.localReleaseRepositoryDir"\s*\)/u;
+for (const path of ["packages/kotlin/build.gradle.kts", "packages/kotlin-android/build.gradle.kts"]) {
+  if (!localReleaseRepositoryProperty.test(scrubCommentsForAssertion(path, readText(path)))) {
+    fail(`${path} must derive its local release repository from the configured property`);
+  }
+  assertContains(path, 'name = "localRelease"');
+  assertContains(path, 'if (name.endsWith("ToRemoteReleaseRepository"))');
 }
-assertContains("packages/kotlin/build.gradle.kts", 'name = "localRelease"');
-assertContains("packages/kotlin/build.gradle.kts", 'if (name.endsWith("ToRemoteReleaseRepository"))');
-assertContains("packages/kotlin-android/build.gradle.kts", 'val localReleaseRepositoryDir = providers.gradleProperty("reallyme.maven.localReleaseRepositoryDir")');
-assertContains("packages/kotlin-android/build.gradle.kts", 'name = "localRelease"');
-assertContains("packages/kotlin-android/build.gradle.kts", 'if (name.endsWith("ToRemoteReleaseRepository"))');
 
 assertContains("packages/ts/package.json", '"test:browser": "npm run build && npm run test:browser:built"');
 assertContains("packages/ts/package.json", '"test:browser:built": "node scripts/browser-wasm-test.mjs"');
