@@ -44,7 +44,8 @@ done
 
 node "$REPO_ROOT/scripts/write_native_manifest.mjs" "$JNILIBS_DIR" "$NATIVE_ASSETS_DIR/reallyme-codec/native-manifest.json"
 
-ANDROID_NDK_HOME="$ANDROID_NDK_HOME_VALUE" "$REPO_ROOT/packages/kotlin/gradlew" \
+ANDROID_NDK_HOME="$ANDROID_NDK_HOME_VALUE" bash "$REPO_ROOT/scripts/with_maven_download_retries.sh" \
+    "$REPO_ROOT/packages/kotlin/gradlew" \
     -p "$REPO_ROOT/packages/kotlin-android" \
     :ktlintCheck verifyReleaseAarContainsJniLibs publishAllPublicationsToLocalReleaseRepository \
     "-Preallyme.maven.localReleaseRepositoryDir=$MAVEN_REPOSITORY" \
