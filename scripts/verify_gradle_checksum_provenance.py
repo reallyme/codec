@@ -44,6 +44,18 @@ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 # Gradle records the variant's file name; its published module metadata points
 # to a different Maven filename. Verify the publisher bytes at that URL.
 PUBLISHED_ARTIFACT_NAMES = {
+    ("com.github.ajalt.clikt", "clikt-core-jvm", "5.2.1", "clikt-jvm-5.2.1.jar"):
+        "clikt-core-jvm-5.2.1.jar",
+    ("com.github.ajalt.clikt", "clikt-jvm", "5.2.1", "clikt-mordant-jvm-5.2.1.jar"):
+        "clikt-jvm-5.2.1.jar",
+    ("com.github.ajalt.colormath", "colormath-jvm", "3.7.0", "colormath-jvm.jar"):
+        "colormath-jvm-3.7.0.jar",
+    ("com.github.ajalt.mordant", "mordant-core-jvm", "3.1.1", "mordant-jvm-3.1.1.jar"):
+        "mordant-core-jvm-3.1.1.jar",
+    ("com.github.ajalt.mordant", "mordant-jvm", "3.1.1", "mordant-omnibus-jvm-3.1.1.jar"):
+        "mordant-jvm-3.1.1.jar",
+    ("one.util", "streamex", "0.7.2", "streamex-0.7.2.multi-release-jar"):
+        "streamex-0.7.2.jar",
     ("com.github.ajalt.clikt", "clikt-jvm", "5.0.2", "clikt-mordant-jvm-sources.jar"):
         "clikt-jvm-5.0.2-sources.jar",
     ("com.github.ajalt.clikt", "clikt-jvm", "5.0.3", "clikt-mordant-jvm-sources.jar"):

@@ -179,7 +179,9 @@ class ReallyMeCodecTest {
         assertEquals(vectors.string("ed25519CodecName"), parsed.codecName)
         assertEquals(vectors.string("ed25519AlgorithmName"), parsed.algorithmName)
         assertContentEquals(publicKey, parsed.publicKey())
-        assertTrue(codec.bindingTypeMatchesCodec(vectors.string("multikeyBindingType"), vectors.string("ed25519CodecName")))
+        assertTrue(
+            codec.bindingTypeMatchesCodec(vectors.string("multikeyBindingType"), vectors.string("ed25519CodecName")),
+        )
         codec.requireSupportedMulticodec(vectors.string("ed25519CodecName"))
         codec.validateKeyBinding(vectors.string("multikeyBindingType"), null, vectors.string("ed25519Multikey"))
         assertFailsWith<ReallyMeCodecException.InvalidInput> {
@@ -200,7 +202,12 @@ class ReallyMeCodecTest {
             )
         }
         assertFailsWith<ReallyMeCodecException.InvalidInput> {
-            codec.validateKeyBinding("P256Key2024", vectors.string("emptyBindingAlgorithm"), vectors.string("p256Multikey"))
+            codec
+                .validateKeyBinding(
+                    "P256Key2024",
+                    vectors.string("emptyBindingAlgorithm"),
+                    vectors.string("p256Multikey"),
+                )
         }
         assertFailsWith<ReallyMeCodecException.InvalidInput> {
             codec.validateKeyBinding("Multikey", "", vectors.string("ed25519Multikey"))
@@ -219,8 +226,14 @@ class ReallyMeCodecTest {
         assertEquals(vectors.string("dagCborCid"), codec.tryParseCid(vectors.string("dagCborCid")))
         assertNull(codec.tryParseCid(vectors.string("invalidCid")))
 
-        assertEquals(vectors.string("jcsObjectCanonicalJson"), codec.canonicalizeJson(vectors.string("jcsObjectInputJson")))
-        assertEquals(vectors.string("jcsNumberCanonicalJson"), codec.canonicalizeJson(vectors.string("jcsNumberInputJson")))
+        assertEquals(
+            vectors.string("jcsObjectCanonicalJson"),
+            codec.canonicalizeJson(vectors.string("jcsObjectInputJson")),
+        )
+        assertEquals(
+            vectors.string("jcsNumberCanonicalJson"),
+            codec.canonicalizeJson(vectors.string("jcsNumberInputJson")),
+        )
 
         val privateDer = vectors.hexBytes("pemPrivateDerHex")
         assertContentEquals(
@@ -450,7 +463,11 @@ class ReallyMeCodecTest {
         val emptyCidResult = codec.dagCborVerifyCid("", encoded)
         assertFalse(emptyCidResult.valid)
         assertEquals(cid, emptyCidResult.expectedCid)
-        for (invalidBlock in listOf(byteArrayOf(0xff.toByte()), byteArrayOf(0x18, 0x01), byteArrayOf(0xf6.toByte(), 0xf6.toByte()))) {
+        for (invalidBlock in listOf(
+            byteArrayOf(0xff.toByte()),
+            byteArrayOf(0x18, 0x01),
+            byteArrayOf(0xf6.toByte(), 0xf6.toByte()),
+        )) {
             val invalidCid = codec.dagCborComputeCid(invalidBlock)
             assertFailsWith<ReallyMeCodecException.InvalidInput> {
                 codec.dagCborVerifyCid(invalidCid, invalidBlock)

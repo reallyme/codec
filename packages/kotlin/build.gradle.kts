@@ -13,10 +13,28 @@ import java.util.zip.ZipFile
 
 plugins {
     kotlin("jvm") version "2.4.21"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
     `java-library`
     `maven-publish`
     signing
+}
+
+apply(from = file("../../gradle/ktlint-dependencies.gradle.kts"))
+
+ktlint {
+    version.set("2.0.0")
+    // The schema generation gate checks these bindings against the generator output.
+    val generatedRoots =
+        listOf(
+            file("../../gen/kotlin").normalize(),
+            file("src/main/kotlin/me/really/codec/generated").normalize(),
+        )
+    filter {
+        exclude { entry ->
+            val source = entry.file.normalize().toPath()
+            generatedRoots.any { source.startsWith(it.toPath()) }
+        }
+    }
 }
 
 group = "me.really"
@@ -185,20 +203,6 @@ kotlin {
     }
 }
 
-ktlint {
-    version.set("1.8.0")
-    filter {
-        // Generated bindings are verified by Buf freshness, not style rules.
-        exclude { entry ->
-            entry.file
-                .toPath()
-                .normalize()
-                .startsWith(rootProject.file("../../gen").toPath().normalize())
-        }
-        exclude("**/generated/**")
-    }
-}
-
 java {
     withSourcesJar()
     withJavadocJar()
@@ -323,7 +327,9 @@ val verifyBundledNativeResources =
                     "missing ReallyMe codec native resources: ${missing.joinToString(", ")}",
                 )
             }
-            for (relativePath in requiredNativeResources.filter { it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll") }) {
+            for (relativePath in requiredNativeResources.filter {
+                it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll")
+            }) {
                 val library = root.resolve(relativePath)
                 val sidecar = root.resolve("$relativePath.sha256")
                 val expected = expectedNativeDigestMetadata(library)

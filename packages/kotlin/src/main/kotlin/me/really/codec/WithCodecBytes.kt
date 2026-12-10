@@ -35,10 +35,7 @@ internal fun bytes(text: String): ByteArray {
  * JVM string. The caller retains the original string, but every additional
  * buffer created by this facade is wiped on success and failure paths.
  */
-internal fun <T> withTextBytes(
-    text: String,
-    action: (ByteArray) -> T,
-): T {
+internal fun <T> withTextBytes(text: String, action: (ByteArray) -> T): T {
     val encoded = bytes(text)
     return try {
         action(encoded)
@@ -47,11 +44,7 @@ internal fun <T> withTextBytes(
     }
 }
 
-internal fun <T> withTextBytes(
-    first: String,
-    second: String,
-    action: (ByteArray, ByteArray) -> T,
-): T =
+internal fun <T> withTextBytes(first: String, second: String, action: (ByteArray, ByteArray) -> T): T =
     withTextBytes(first) { firstBytes ->
         withTextBytes(second) { secondBytes ->
             action(firstBytes, secondBytes)

@@ -441,10 +441,7 @@ class DeterministicCborVectorTest {
         }
     }
 
-    private fun balancedArrayTree(
-        branching: Int,
-        levels: Int,
-    ): ReallyMeDeterministicCborValue {
+    private fun balancedArrayTree(branching: Int, levels: Int): ReallyMeDeterministicCborValue {
         var value: ReallyMeDeterministicCborValue = ReallyMeDeterministicCborValue.Null
         repeat(levels) {
             value = ReallyMeDeterministicCborValue.Array(List(branching) { value })

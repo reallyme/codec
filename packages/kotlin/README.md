@@ -61,7 +61,7 @@ Android applications.
 From the repository root:
 
 ```sh
-packages/kotlin/gradlew -p packages/kotlin test
+packages/kotlin/gradlew -p packages/kotlin check
 ```
 
 Host tests build and stage the native library automatically. To test an
@@ -69,7 +69,7 @@ explicit resource tree:
 
 ```sh
 scripts/build_kotlin_native_resource.sh build/kotlin-native-resources
-packages/kotlin/gradlew -p packages/kotlin test \
+packages/kotlin/gradlew -p packages/kotlin check \
   -Preallyme.codec.nativeResourcesDir="$PWD/build/kotlin-native-resources"
 ```
 

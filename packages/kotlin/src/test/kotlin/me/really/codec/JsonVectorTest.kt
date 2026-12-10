@@ -50,7 +50,11 @@ class JsonVectorTest {
                 if (actual.outcomeCase == CodecApiOperationResponse.OutcomeCase.ERROR) {
                     assertEquals(CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER, actual.error.origin, name)
                     assertEquals(CodecApiError.ErrorCase.CANONICALIZATION, actual.error.errorCase, name)
-                    assertNotEquals(CodecErrorReason.CODEC_ERROR_REASON_UNSPECIFIED, actual.error.canonicalization.reason, name)
+                    assertNotEquals(
+                        CodecErrorReason.CODEC_ERROR_REASON_UNSPECIFIED,
+                        actual.error.canonicalization.reason,
+                        name,
+                    )
                 }
             } finally {
                 requestBytes.fill(0)

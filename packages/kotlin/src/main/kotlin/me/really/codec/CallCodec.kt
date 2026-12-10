@@ -37,10 +37,7 @@ internal fun process(
  * are wiped on every path. Each public method must still require its exact
  * generated result case before converting to an SDK domain value.
  */
-internal fun <T> processOperation(
-    request: CodecOperationRequest,
-    consume: (CodecOperationResult) -> T,
-): T {
+internal fun <T> processOperation(request: CodecOperationRequest, consume: (CodecOperationResult) -> T): T {
     ReallyMeCodecRustNativeProvider.requireLoaded()
     val serializedSize = request.serializedSize
     if (serializedSize < 0) {
@@ -132,7 +129,12 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
             }
 
             CodecError.ErrorCase.PEM -> {
-                if (!knownProviderReason(codecError.pem.reallyMeHasUnknownFieldsForValidation(), codecError.pem.reason, 200..299)) {
+                if (!knownProviderReason(
+                        codecError.pem.reallyMeHasUnknownFieldsForValidation(),
+                        codecError.pem.reason,
+                        200..299,
+                    )
+                ) {
                     return ReallyMeCodecException.ProviderFailure()
                 }
                 CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER
@@ -170,7 +172,12 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
             }
 
             CodecError.ErrorCase.BACKEND -> {
-                if (!knownProviderReason(codecError.backend.reallyMeHasUnknownFieldsForValidation(), codecError.backend.reason, 500..599)) {
+                if (!knownProviderReason(
+                        codecError.backend.reallyMeHasUnknownFieldsForValidation(),
+                        codecError.backend.reason,
+                        500..599,
+                    )
+                ) {
                     return ReallyMeCodecException.ProviderFailure()
                 }
                 CodecErrorOrigin.CODEC_ERROR_ORIGIN_PROVIDER
@@ -244,11 +251,7 @@ private fun knownProviderReason(
         reason != CodecErrorReason.UNRECOGNIZED &&
         reason.number in expectedRange
 
-internal fun processBool(
-    operation: Int,
-    first: ByteArray,
-    second: ByteArray,
-): Boolean {
+internal fun processBool(operation: Int, first: ByteArray, second: ByteArray): Boolean {
     ReallyMeCodecRustNativeProvider.requireLoaded()
     return try {
         when (ReallyMeCodecNative.processBoolNative(operation, first, second)) {

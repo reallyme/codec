@@ -185,15 +185,14 @@ public object ReallyMeCodecRustNativeProvider {
 
     internal fun parseDigestMetadata(metadata: ByteArray): ExpectedNativeDigest? = parseNativeDigestMetadata(metadata)
 
-    internal fun createPrivateExtractionDirectory(configuredRoot: String? = System.getProperty("java.io.tmpdir")): Path? =
-        createNativeExtractionDirectory(configuredRoot)
+    internal fun createPrivateExtractionDirectory(
+        configuredRoot: String? = System.getProperty("java.io.tmpdir"),
+    ): Path? = createNativeExtractionDirectory(configuredRoot)
 
     internal fun isSecurePosixTempMode(mode: Int): Boolean = isSecureNativePosixTempMode(mode)
 
-    internal fun isTrustedPosixTempOwner(
-        owner: String,
-        currentUser: String,
-    ): Boolean = isTrustedNativePosixTempOwner(owner, currentUser)
+    internal fun isTrustedPosixTempOwner(owner: String, currentUser: String): Boolean =
+        isTrustedNativePosixTempOwner(owner, currentUser)
 
     internal fun lookupTrustedAclPrincipal(
         lookup: UserPrincipalLookupService,
@@ -296,11 +295,7 @@ public object ReallyMeCodecRustNativeProvider {
 
     internal fun isCompatibleAbiVersion(actualVersion: Int): Boolean = actualVersion == EXPECTED_CODEC_ABI_VERSION
 
-    internal fun isCompatiblePackageVersion(
-        major: Int,
-        minor: Int,
-        patch: Int,
-    ): Boolean =
+    internal fun isCompatiblePackageVersion(major: Int, minor: Int, patch: Int): Boolean =
         major == EXPECTED_CODEC_PACKAGE_MAJOR &&
             minor == EXPECTED_CODEC_PACKAGE_MINOR &&
             patch == EXPECTED_CODEC_PACKAGE_PATCH
@@ -342,14 +337,7 @@ public object ReallyMeCodecRustNativeProvider {
         return true
     }
 
-    internal data class NativeResource(
-        val fileName: String,
-        val path: String,
-        val digestPath: String,
-    )
+    internal data class NativeResource(val fileName: String, val path: String, val digestPath: String)
 
-    internal data class ExpectedNativeDigest(
-        val sha256: ByteArray,
-        val size: Long,
-    )
+    internal data class ExpectedNativeDigest(val sha256: ByteArray, val size: Long)
 }

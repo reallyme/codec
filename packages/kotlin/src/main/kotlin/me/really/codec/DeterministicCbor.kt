@@ -5,18 +5,14 @@
 package me.really.codec
 
 public sealed class ReallyMeDeterministicCborInteger {
-    public class Unsigned public constructor(
-        public val value: ULong,
-    ) : ReallyMeDeterministicCborInteger() {
+    public class Unsigned public constructor(public val value: ULong) : ReallyMeDeterministicCborInteger() {
         /** Java-friendly exact decimal view of the unsigned value. */
         public fun toUnsignedDecimalString(): String = value.toString()
 
         override fun toString(): String = "ReallyMeDeterministicCborInteger(<redacted>)"
     }
 
-    public class Negative private constructor(
-        public val value: Long,
-    ) : ReallyMeDeterministicCborInteger() {
+    public class Negative private constructor(public val value: Long) : ReallyMeDeterministicCborInteger() {
         public companion object {
             public fun of(value: Long): Negative {
                 if (value >= 0) {
@@ -38,15 +34,12 @@ public sealed class ReallyMeDeterministicCborInteger {
 }
 
 public sealed class ReallyMeDeterministicCborMapKey {
-    public class Integer public constructor(
-        public val value: ReallyMeDeterministicCborInteger,
-    ) : ReallyMeDeterministicCborMapKey() {
-        override fun toString(): String = "ReallyMeDeterministicCborMapKey(<redacted>)"
-    }
+    public class Integer public constructor(public val value: ReallyMeDeterministicCborInteger) :
+        ReallyMeDeterministicCborMapKey() {
+            override fun toString(): String = "ReallyMeDeterministicCborMapKey(<redacted>)"
+        }
 
-    public class Text public constructor(
-        public val value: String,
-    ) : ReallyMeDeterministicCborMapKey() {
+    public class Text public constructor(public val value: String) : ReallyMeDeterministicCborMapKey() {
         override fun toString(): String = "ReallyMeDeterministicCborMapKey(<redacted>)"
     }
 }
@@ -213,7 +206,8 @@ public object ReallyMeDagCbor {
     public fun bytes(value: ByteArray): ReallyMeDeterministicCborValue = ReallyMeDeterministicCbor.bytes(value)
 
     @JvmStatic
-    public fun array(values: List<ReallyMeDeterministicCborValue>): ReallyMeDeterministicCborValue = ReallyMeDeterministicCbor.array(values)
+    public fun array(values: List<ReallyMeDeterministicCborValue>): ReallyMeDeterministicCborValue =
+        ReallyMeDeterministicCbor.array(values)
 
     @JvmStatic
     public fun mapText(entries: List<Pair<String, ReallyMeDeterministicCborValue>>): ReallyMeDeterministicCborValue =
@@ -229,61 +223,52 @@ public sealed class ReallyMeDeterministicCborValue {
         override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
     }
 
-    public class Bool public constructor(
-        public val value: Boolean,
-    ) : ReallyMeDeterministicCborValue() {
+    public class Bool public constructor(public val value: Boolean) : ReallyMeDeterministicCborValue() {
         override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
     }
 
-    public class Integer public constructor(
-        public val value: ReallyMeDeterministicCborInteger,
-    ) : ReallyMeDeterministicCborValue() {
-        override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
-    }
-
-    public class Text public constructor(
-        public val value: String,
-    ) : ReallyMeDeterministicCborValue() {
-        override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
-    }
-
-    public class Bytes private constructor(
-        bytes: ByteArray,
-        takeOwnership: Boolean,
-    ) : ReallyMeDeterministicCborValue() {
-        private val bytes: ByteArray = if (takeOwnership) bytes else bytes.copyOf()
-
-        public constructor(bytes: ByteArray) : this(bytes, false)
-
-        internal companion object {
-            /**
-             * Transfers one freshly allocated provider-result array into the
-             * public value owner. This avoids copying the bytes only to leave
-             * the short-lived source array unwipeable until garbage collection.
-             */
-            internal fun fromOwnedProviderBytes(bytes: ByteArray): Bytes = Bytes(bytes, true)
+    public class Integer public constructor(public val value: ReallyMeDeterministicCborInteger) :
+        ReallyMeDeterministicCborValue() {
+            override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
         }
 
-        public fun bytes(): ByteArray = bytes.copyOf()
-
-        internal fun borrowedBytes(): ByteArray = bytes
-
+    public class Text public constructor(public val value: String) : ReallyMeDeterministicCborValue() {
         override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
     }
 
-    public class Array public constructor(
-        values: List<ReallyMeDeterministicCborValue>,
-    ) : ReallyMeDeterministicCborValue() {
-        public val values: List<ReallyMeDeterministicCborValue> = values.toList()
+    public class Bytes private constructor(bytes: ByteArray, takeOwnership: Boolean) :
+        ReallyMeDeterministicCborValue() {
+            private val bytes: ByteArray = if (takeOwnership) bytes else bytes.copyOf()
 
-        override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
-    }
+            public constructor(bytes: ByteArray) : this(bytes, false)
 
-    public class Map public constructor(
-        entries: List<ReallyMeDeterministicCborMapEntry>,
-    ) : ReallyMeDeterministicCborValue() {
-        public val entries: List<ReallyMeDeterministicCborMapEntry> = entries.toList()
+            internal companion object {
+                /**
+                 * Transfers one freshly allocated provider-result array into the
+                 * public value owner. This avoids copying the bytes only to leave
+                 * the short-lived source array unwipeable until garbage collection.
+                 */
+                internal fun fromOwnedProviderBytes(bytes: ByteArray): Bytes = Bytes(bytes, true)
+            }
 
-        override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
-    }
+            public fun bytes(): ByteArray = bytes.copyOf()
+
+            internal fun borrowedBytes(): ByteArray = bytes
+
+            override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
+        }
+
+    public class Array public constructor(values: List<ReallyMeDeterministicCborValue>) :
+        ReallyMeDeterministicCborValue() {
+            public val values: List<ReallyMeDeterministicCborValue> = values.toList()
+
+            override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
+        }
+
+    public class Map public constructor(entries: List<ReallyMeDeterministicCborMapEntry>) :
+        ReallyMeDeterministicCborValue() {
+            public val entries: List<ReallyMeDeterministicCborMapEntry> = entries.toList()
+
+            override fun toString(): String = "ReallyMeDeterministicCborValue(<redacted>)"
+        }
 }

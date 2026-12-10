@@ -21,20 +21,11 @@ internal object ReallyMeCodecNative {
 
     external fun maxOperationResponseBytesNative(): Long
 
-    external fun processNative(
-        operation: Int,
-        first: ByteArray,
-        second: ByteArray,
-        third: ByteArray,
-    ): ByteArray
+    external fun processNative(operation: Int, first: ByteArray, second: ByteArray, third: ByteArray): ByteArray
 
     external fun processOperationNative(request: ByteArray): ByteArray
 
     external fun processOperationJsonNative(requestJson: ByteArray): ByteArray
 
-    external fun processBoolNative(
-        operation: Int,
-        first: ByteArray,
-        second: ByteArray,
-    ): Int
+    external fun processBoolNative(operation: Int, first: ByteArray, second: ByteArray): Int
 }

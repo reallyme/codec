@@ -49,10 +49,7 @@ internal fun multikeyParseRequest(multikey: String): CodecOperationRequest {
         .build()
 }
 
-internal fun dagCborVerifyCidRequest(
-    cid: String,
-    bytes: ByteArray,
-): CodecOperationRequest {
+internal fun dagCborVerifyCidRequest(cid: String, bytes: ByteArray): CodecOperationRequest {
     requireBoundaryAggregate(utf8Length(cid), bytes.size)
     return CodecOperationRequest
         .newBuilder()
@@ -64,10 +61,7 @@ internal fun dagCborVerifyCidRequest(
         ).build()
 }
 
-internal fun pemDecodeRequest(
-    pem: ByteArray,
-    options: ReallyMePemDecodeOptions,
-): CodecOperationRequest {
+internal fun pemDecodeRequest(pem: ByteArray, options: ReallyMePemDecodeOptions): CodecOperationRequest {
     requireBoundaryAggregate(pem.size)
     val optionBuilder =
         CodecPemDecodeOptions

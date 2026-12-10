@@ -10,52 +10,90 @@ import java.util.zip.ZipFile
 
 plugins {
     id("com.android.library") version "9.5.3"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
     id("com.android.application") version "9.5.3" apply false
     `maven-publish`
     signing
 }
 
+apply(from = file("../../gradle/ktlint-dependencies.gradle.kts"))
+
+ktlint {
+    version.set("2.0.0")
+    // The schema generation gate checks these bindings against the generator output.
+    val generatedRoots =
+        listOf(
+            file("../../gen/kotlin").normalize(),
+            file("../kotlin/src/main/kotlin/me/really/codec/generated").normalize(),
+        )
+    filter {
+        exclude { entry ->
+            val source = entry.file.normalize().toPath()
+            generatedRoots.any { source.startsWith(it.toPath()) }
+        }
+    }
+}
+
 group = "me.really"
 version = "0.4.8"
-
 
 // AGP's publication component reads these generated configurations, rather
 // than releaseApiElements/releaseRuntimeElements. Keep the implicit identity
 // and the shared duplicate-class capability in both published variants.
-configurations.matching {
-    it.name in setOf("releaseVariantReleaseApiPublication", "releaseVariantReleaseRuntimePublication")
-}.configureEach {
-    outgoing.capability("me.really:codec-android:${project.version}")
-    outgoing.capability("me.really:codec-classes:${project.version}")
-}
+configurations
+    .matching {
+        it.name in setOf("releaseVariantReleaseApiPublication", "releaseVariantReleaseRuntimePublication")
+    }.configureEach {
+        outgoing.capability("me.really:codec-android:${project.version}")
+        outgoing.capability("me.really:codec-classes:${project.version}")
+    }
 
 dependencyLocking {
     lockAllConfigurations()
 }
 
-val configuredAndroidJniLibsDir = providers.gradleProperty("reallyme.codec.androidJniLibsDir")
-    .map { file(it) }
-val jniLibsDir = configuredAndroidJniLibsDir
-    .orElse(layout.buildDirectory.dir("generated/android-jniLibs").map { it.asFile })
+val configuredAndroidJniLibsDir =
+    providers
+        .gradleProperty("reallyme.codec.androidJniLibsDir")
+        .map { file(it) }
+val jniLibsDir =
+    configuredAndroidJniLibsDir
+        .orElse(layout.buildDirectory.dir("generated/android-jniLibs").map { it.asFile })
 val configuredNativeAssetsDir = providers.gradleProperty("reallyme.codec.androidNativeAssetsDir")
-val nativeAssetsDir = configuredNativeAssetsDir
-    .map { file(it) }
-    .orElse(layout.buildDirectory.dir("generated/android-native-assets").map { it.asFile })
-val requireJniLibs = providers.gradleProperty("reallyme.codec.requireAndroidJniLibs")
-    .map { it == "true" }
-    .orElse(false)
-val remoteMavenRepositoryUrl = providers.gradleProperty("reallyme.maven.repositoryUrl")
-    .orElse(providers.environmentVariable("REALLYME_MAVEN_REPOSITORY_URL"))
-val remoteMavenUsername = providers.gradleProperty("reallyme.maven.username")
-    .orElse(providers.environmentVariable("REALLYME_MAVEN_USERNAME"))
-val remoteMavenPassword = providers.gradleProperty("reallyme.maven.password")
-    .orElse(providers.environmentVariable("REALLYME_MAVEN_PASSWORD"))
-val signingKey = providers.gradleProperty("signingInMemoryKey")
-    .orElse(providers.environmentVariable("MAVEN_SIGNING_KEY"))
-val signingPassword = providers.gradleProperty("signingInMemoryKeyPassword")
-    .orElse(providers.environmentVariable("MAVEN_SIGNING_PASSWORD"))
-val localReleaseRepositoryDir = providers.gradleProperty("reallyme.maven.localReleaseRepositoryDir")
-    .map { file(it) }
+val nativeAssetsDir =
+    configuredNativeAssetsDir
+        .map { file(it) }
+        .orElse(layout.buildDirectory.dir("generated/android-native-assets").map { it.asFile })
+val requireJniLibs =
+    providers
+        .gradleProperty("reallyme.codec.requireAndroidJniLibs")
+        .map { it == "true" }
+        .orElse(false)
+val remoteMavenRepositoryUrl =
+    providers
+        .gradleProperty("reallyme.maven.repositoryUrl")
+        .orElse(providers.environmentVariable("REALLYME_MAVEN_REPOSITORY_URL"))
+val remoteMavenUsername =
+    providers
+        .gradleProperty("reallyme.maven.username")
+        .orElse(providers.environmentVariable("REALLYME_MAVEN_USERNAME"))
+val remoteMavenPassword =
+    providers
+        .gradleProperty("reallyme.maven.password")
+        .orElse(providers.environmentVariable("REALLYME_MAVEN_PASSWORD"))
+val signingKey =
+    providers
+        .gradleProperty("signingInMemoryKey")
+        .orElse(providers.environmentVariable("MAVEN_SIGNING_KEY"))
+val signingPassword =
+    providers
+        .gradleProperty("signingInMemoryKeyPassword")
+        .orElse(providers.environmentVariable("MAVEN_SIGNING_PASSWORD"))
+val localReleaseRepositoryDir =
+    providers
+        .gradleProperty("reallyme.maven.localReleaseRepositoryDir")
+        .map { file(it) }
+
 fun nonBlank(value: String?): String? = value?.trim()?.takeIf { it.isNotEmpty() }
 
 val remoteMavenRepositoryUrlValue = nonBlank(remoteMavenRepositoryUrl.orNull)
@@ -63,32 +101,35 @@ val remoteMavenUsernameValue = nonBlank(remoteMavenUsername.orNull)
 val remoteMavenPasswordValue = nonBlank(remoteMavenPassword.orNull)
 val signingKeyValue = nonBlank(signingKey.orNull)
 val signingPasswordValue = nonBlank(signingPassword.orNull)
-val remoteMavenRepositoryUri = remoteMavenRepositoryUrlValue?.let { value ->
-    val parsed = try {
-        URI(value)
-    } catch (_: IllegalArgumentException) {
-        throw GradleException("remote Maven repository URL is invalid")
+val remoteMavenRepositoryUri =
+    remoteMavenRepositoryUrlValue?.let { value ->
+        val parsed =
+            try {
+                URI(value)
+            } catch (_: IllegalArgumentException) {
+                throw GradleException("remote Maven repository URL is invalid")
+            }
+        if (
+            parsed.scheme != "https" ||
+            parsed.host.isNullOrBlank() ||
+            parsed.userInfo != null ||
+            parsed.query != null ||
+            parsed.fragment != null
+        ) {
+            throw GradleException(
+                "remote Maven repository URL must be an absolute HTTPS URL without embedded credentials, a query, or a fragment",
+            )
+        }
+        parsed
     }
-    if (
-        parsed.scheme != "https" ||
-        parsed.host.isNullOrBlank() ||
-        parsed.userInfo != null ||
-        parsed.query != null ||
-        parsed.fragment != null
-    ) {
-        throw GradleException(
-            "remote Maven repository URL must be an absolute HTTPS URL without embedded credentials, a query, or a fragment"
-        )
-    }
-    parsed
-}
 
-val requiredAndroidJniLibs = listOf(
-    "arm64-v8a/libreallyme_codec_ffi.so",
-    "armeabi-v7a/libreallyme_codec_ffi.so",
-    "x86_64/libreallyme_codec_ffi.so",
-    "x86/libreallyme_codec_ffi.so",
-)
+val requiredAndroidJniLibs =
+    listOf(
+        "arm64-v8a/libreallyme_codec_ffi.so",
+        "armeabi-v7a/libreallyme_codec_ffi.so",
+        "x86_64/libreallyme_codec_ffi.so",
+        "x86/libreallyme_codec_ffi.so",
+    )
 val requiredAndroidNativeManifest = "reallyme-codec/native-manifest.json"
 
 fun sha256Hex(bytes: ByteArray): String {
@@ -97,10 +138,14 @@ fun sha256Hex(bytes: ByteArray): String {
 }
 
 fun checkedOutCommitSha(): String {
-    val checkedOutSha = providers.exec {
-        workingDir = layout.projectDirectory.dir("../..").asFile
-        commandLine("git", "rev-parse", "HEAD")
-    }.standardOutput.asText.get().trim()
+    val checkedOutSha =
+        providers
+            .exec {
+                workingDir = layout.projectDirectory.dir("../..").asFile
+                commandLine("git", "rev-parse", "HEAD")
+            }.standardOutput.asText
+            .get()
+            .trim()
     val fullSha = Regex("^[0-9a-f]{40}$")
     if (!fullSha.matches(checkedOutSha)) {
         throw GradleException("checked-out git commit SHA is not a lowercase full SHA")
@@ -117,18 +162,15 @@ fun checkedOutCommitSha(): String {
     return checkedOutSha
 }
 
-fun verifyAndroidNativeManifestEntry(
-    manifestText: String,
-    relativePath: String,
-    bytes: ByteArray,
-) {
+fun verifyAndroidNativeManifestEntry(manifestText: String, relativePath: String, bytes: ByteArray) {
     val expectedDigest = sha256Hex(bytes)
-    val pattern = Regex(
-        """\{[^{}]*"path"\s*:\s*"${Regex.escape(relativePath)}"[^{}]*"sha256"\s*:\s*"$expectedDigest"[^{}]*"size"\s*:\s*${bytes.size}[^{}]*}""",
-    )
+    val pattern =
+        Regex(
+            """\{[^{}]*"path"\s*:\s*"${Regex.escape(relativePath)}"[^{}]*"sha256"\s*:\s*"$expectedDigest"[^{}]*"size"\s*:\s*${bytes.size}[^{}]*}""",
+        )
     if (!pattern.containsMatchIn(manifestText)) {
         throw GradleException(
-            "Android native manifest digest does not match $relativePath"
+            "Android native manifest digest does not match $relativePath",
         )
     }
 }
@@ -194,77 +236,89 @@ dependencies {
     }
 }
 
-val generateAndroidNativeManifest = tasks.register("generateAndroidNativeManifest") {
-    group = "build"
-    description = "Generates the Android native checksum manifest for local AAR builds."
-    onlyIf {
-        !configuredNativeAssetsDir.isPresent &&
-            (requireJniLibs.get() || jniLibsDir.get().isDirectory)
+val generateAndroidNativeManifest =
+    tasks.register("generateAndroidNativeManifest") {
+        group = "build"
+        description = "Generates the Android native checksum manifest for local AAR builds."
+        onlyIf {
+            !configuredNativeAssetsDir.isPresent &&
+                (requireJniLibs.get() || jniLibsDir.get().isDirectory)
+        }
+        inputs.dir(jniLibsDir).optional()
+        outputs.file(nativeAssetsDir.map { it.resolve(requiredAndroidNativeManifest) })
+        doLast {
+            val root = jniLibsDir.get()
+            val nativeFiles =
+                requiredAndroidJniLibs.map { relativePath ->
+                    val file = root.resolve(relativePath)
+                    if (!file.isFile) {
+                        throw GradleException(
+                            "missing freshly built ReallyMe codec Android jniLib for manifest: $relativePath; " +
+                                "run scripts/build_android_native_resources.sh and pass " +
+                                "-Preallyme.codec.androidJniLibsDir",
+                        )
+                    }
+                    file
+                }
+            val commitSha = checkedOutCommitSha()
+            val entries =
+                nativeFiles
+                    .map { file ->
+                        val relativePath =
+                            root
+                                .toPath()
+                                .relativize(file.toPath())
+                                .toString()
+                                .replace(File.separatorChar, '/')
+                        val bytes = file.readBytes()
+                        """{"path":"$relativePath","sha256":"${sha256Hex(bytes)}","size":${bytes.size}}"""
+                    }.joinToString(",")
+            val manifest =
+                """
+                {"schemaVersion":1,"package":"reallyme-codec-native","commitSha":"$commitSha","entries":[$entries]}
+                """.trimIndent() + "\n"
+            val manifestFile = nativeAssetsDir.get().resolve(requiredAndroidNativeManifest)
+            manifestFile.parentFile.mkdirs()
+            manifestFile.writeText(manifest)
+        }
     }
-    inputs.dir(jniLibsDir).optional()
-    outputs.file(nativeAssetsDir.map { it.resolve(requiredAndroidNativeManifest) })
-    doLast {
-        val root = jniLibsDir.get()
-        val nativeFiles = requiredAndroidJniLibs.map { relativePath ->
-            val file = root.resolve(relativePath)
-            if (!file.isFile) {
+
+val verifyAndroidJniLibs =
+    tasks.register("verifyAndroidJniLibs") {
+        group = "verification"
+        description = "Verifies that release Android AARs include every supported Rust JNI library."
+        dependsOn(generateAndroidNativeManifest)
+        inputs.dir(jniLibsDir).optional()
+        inputs.dir(nativeAssetsDir).optional()
+        onlyIf { requireJniLibs.get() }
+        doLast {
+            val root = jniLibsDir.get()
+            val assetsRoot = nativeAssetsDir.get()
+            val missing =
+                requiredAndroidJniLibs.filter { relativePath ->
+                    !root.resolve(relativePath).isFile
+                }
+            if (missing.isNotEmpty()) {
                 throw GradleException(
-                    "missing freshly built ReallyMe codec Android jniLib for manifest: $relativePath; " +
-                        "run scripts/build_android_native_resources.sh and pass " +
-                        "-Preallyme.codec.androidJniLibsDir"
+                    "missing ReallyMe codec Android jniLibs: ${missing.joinToString(", ")}",
                 )
             }
-            file
-        }
-        val commitSha = checkedOutCommitSha()
-        val entries = nativeFiles.map { file ->
-            val relativePath = root.toPath().relativize(file.toPath()).toString().replace(File.separatorChar, '/')
-            val bytes = file.readBytes()
-            """{"path":"$relativePath","sha256":"${sha256Hex(bytes)}","size":${bytes.size}}"""
-        }.joinToString(",")
-        val manifest = """
-            {"schemaVersion":1,"package":"reallyme-codec-native","commitSha":"$commitSha","entries":[$entries]}
-        """.trimIndent() + "\n"
-        val manifestFile = nativeAssetsDir.get().resolve(requiredAndroidNativeManifest)
-        manifestFile.parentFile.mkdirs()
-        manifestFile.writeText(manifest)
-    }
-}
-
-val verifyAndroidJniLibs = tasks.register("verifyAndroidJniLibs") {
-    group = "verification"
-    description = "Verifies that release Android AARs include every supported Rust JNI library."
-    dependsOn(generateAndroidNativeManifest)
-    inputs.dir(jniLibsDir).optional()
-    inputs.dir(nativeAssetsDir).optional()
-    onlyIf { requireJniLibs.get() }
-    doLast {
-        val root = jniLibsDir.get()
-        val assetsRoot = nativeAssetsDir.get()
-        val missing = requiredAndroidJniLibs.filter { relativePath ->
-            !root.resolve(relativePath).isFile
-        }
-        if (missing.isNotEmpty()) {
-            throw GradleException(
-                "missing ReallyMe codec Android jniLibs: ${missing.joinToString(", ")}"
-            )
-        }
-        if (!assetsRoot.resolve(requiredAndroidNativeManifest).isFile) {
-            throw GradleException(
-                "missing ReallyMe codec Android native manifest: $requiredAndroidNativeManifest"
-            )
-        }
-        val manifestText = assetsRoot.resolve(requiredAndroidNativeManifest).readText()
-        for (relativePath in requiredAndroidJniLibs) {
-            val bytes = root.resolve(relativePath).readBytes()
-            try {
-                verifyAndroidNativeManifestEntry(manifestText, relativePath, bytes)
-            } finally {
-                bytes.fill(0)
+            if (!assetsRoot.resolve(requiredAndroidNativeManifest).isFile) {
+                throw GradleException(
+                    "missing ReallyMe codec Android native manifest: $requiredAndroidNativeManifest",
+                )
+            }
+            val manifestText = assetsRoot.resolve(requiredAndroidNativeManifest).readText()
+            for (relativePath in requiredAndroidJniLibs) {
+                val bytes = root.resolve(relativePath).readBytes()
+                try {
+                    verifyAndroidNativeManifestEntry(manifestText, relativePath, bytes)
+                } finally {
+                    bytes.fill(0)
+                }
             }
         }
     }
-}
 
 tasks.named("preBuild") {
     dependsOn(generateAndroidNativeManifest, verifyAndroidJniLibs)
@@ -275,26 +329,34 @@ tasks.register("verifyReleaseAarContainsJniLibs") {
     description = "Verifies that the release AAR contains the expected jniLibs entries."
     dependsOn(generateAndroidNativeManifest, "bundleReleaseAar")
     doLast {
-        val aarFiles = layout.buildDirectory.dir("outputs/aar").get().asFile
-            .listFiles { file -> file.isFile && file.name.endsWith("-release.aar") }
-            ?.toList()
-            .orEmpty()
+        val aarFiles =
+            layout.buildDirectory
+                .dir("outputs/aar")
+                .get()
+                .asFile
+                .listFiles { file -> file.isFile && file.name.endsWith("-release.aar") }
+                ?.toList()
+                .orEmpty()
         if (aarFiles.size != 1) {
             throw GradleException(
-                "expected exactly one release AAR, found ${aarFiles.size}"
+                "expected exactly one release AAR, found ${aarFiles.size}",
             )
         }
         ZipFile(aarFiles.single()).use { archive ->
-            val manifestEntry = archive.getEntry("assets/$requiredAndroidNativeManifest")
-                ?: throw GradleException(
-                    "release AAR is missing native manifest asset: $requiredAndroidNativeManifest"
-                )
-            val manifestText = archive.getInputStream(manifestEntry)
-                .bufferedReader()
-                .use { it.readText() }
+            val manifestEntry =
+                archive.getEntry("assets/$requiredAndroidNativeManifest")
+                    ?: throw GradleException(
+                        "release AAR is missing native manifest asset: $requiredAndroidNativeManifest",
+                    )
+            val manifestText =
+                archive
+                    .getInputStream(manifestEntry)
+                    .bufferedReader()
+                    .use { it.readText() }
             for (relativePath in requiredAndroidJniLibs) {
-                val entry = archive.getEntry("jni/$relativePath")
-                    ?: throw GradleException("release AAR is missing JNI entry: $relativePath")
+                val entry =
+                    archive.getEntry("jni/$relativePath")
+                        ?: throw GradleException("release AAR is missing JNI entry: $relativePath")
                 val bytes = archive.getInputStream(entry).use { it.readBytes() }
                 try {
                     verifyAndroidNativeManifestEntry(manifestText, relativePath, bytes)
@@ -314,34 +376,36 @@ tasks.withType<PublishToMavenRepository>().configureEach {
     dependsOn("verifyReleaseAarContainsJniLibs")
 }
 
-val verifyRemoteMavenPublishingConfigured = tasks.register("verifyRemoteMavenPublishingConfigured") {
-    group = "verification"
-    description = "Verifies that remote Maven publishing credentials are configured."
-    doLast {
-        val missing = buildList {
-            if (remoteMavenRepositoryUrlValue == null) {
-                add("REALLYME_MAVEN_REPOSITORY_URL or -Preallyme.maven.repositoryUrl")
+val verifyRemoteMavenPublishingConfigured =
+    tasks.register("verifyRemoteMavenPublishingConfigured") {
+        group = "verification"
+        description = "Verifies that remote Maven publishing credentials are configured."
+        doLast {
+            val missing =
+                buildList {
+                    if (remoteMavenRepositoryUrlValue == null) {
+                        add("REALLYME_MAVEN_REPOSITORY_URL or -Preallyme.maven.repositoryUrl")
+                    }
+                    if (remoteMavenUsernameValue == null) {
+                        add("REALLYME_MAVEN_USERNAME or -Preallyme.maven.username")
+                    }
+                    if (remoteMavenPasswordValue == null) {
+                        add("REALLYME_MAVEN_PASSWORD or -Preallyme.maven.password")
+                    }
+                    if (signingKeyValue == null) {
+                        add("MAVEN_SIGNING_KEY or -PsigningInMemoryKey")
+                    }
+                    if (signingPasswordValue == null) {
+                        add("MAVEN_SIGNING_PASSWORD or -PsigningInMemoryKeyPassword")
+                    }
+                }
+            if (missing.isNotEmpty()) {
+                throw GradleException(
+                    "remote Maven publishing is not configured; missing non-empty ${missing.joinToString(", ")}",
+                )
             }
-            if (remoteMavenUsernameValue == null) {
-                add("REALLYME_MAVEN_USERNAME or -Preallyme.maven.username")
-            }
-            if (remoteMavenPasswordValue == null) {
-                add("REALLYME_MAVEN_PASSWORD or -Preallyme.maven.password")
-            }
-            if (signingKeyValue == null) {
-                add("MAVEN_SIGNING_KEY or -PsigningInMemoryKey")
-            }
-            if (signingPasswordValue == null) {
-                add("MAVEN_SIGNING_PASSWORD or -PsigningInMemoryKeyPassword")
-            }
-        }
-        if (missing.isNotEmpty()) {
-            throw GradleException(
-                "remote Maven publishing is not configured; missing non-empty ${missing.joinToString(", ")}"
-            )
         }
     }
-}
 
 tasks.named("publish") {
     dependsOn(verifyRemoteMavenPublishingConfigured)

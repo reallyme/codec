@@ -96,11 +96,7 @@ private fun deterministicCborChildDepth(depth: Int): Int {
     return depth + 1
 }
 
-private fun addDeterministicCborCount(
-    current: Int,
-    increment: Int,
-    maximum: Int,
-): Int {
+private fun addDeterministicCborCount(current: Int, increment: Int, maximum: Int): Int {
     if (increment < 0 || current > maximum - increment) {
         throw ReallyMeCodecException.InvalidInput()
     }

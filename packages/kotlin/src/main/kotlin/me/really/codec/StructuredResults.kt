@@ -34,9 +34,7 @@ public class ReallyMeMulticodecLookupResult internal constructor(
     override fun toString(): String = "ReallyMeMulticodecLookupResult(<redacted>)"
 }
 
-public class ReallyMeMulticodecTable internal constructor(
-    entries: List<ReallyMeMulticodecMetadata>,
-) {
+public class ReallyMeMulticodecTable internal constructor(entries: List<ReallyMeMulticodecMetadata>) {
     public val entries: List<ReallyMeMulticodecMetadata> = entries.toList()
 
     override fun toString(): String = "ReallyMeMulticodecTable(<redacted>)"
@@ -93,29 +91,27 @@ public class ReallyMePemEncodeOptions
         }
     }
 
-public class ReallyMePemDocument internal constructor(
-    public val label: ReallyMePemLabel,
-    der: ByteArray,
-) : AutoCloseable {
-    private var derBytes: ByteArray = der.copyOf()
-    private var closed: Boolean = false
+public class ReallyMePemDocument internal constructor(public val label: ReallyMePemLabel, der: ByteArray) :
+    AutoCloseable {
+        private var derBytes: ByteArray = der.copyOf()
+        private var closed: Boolean = false
 
-    @Synchronized
-    public fun der(): ByteArray {
-        if (closed) {
-            throw ReallyMeCodecException.InvalidInput()
+        @Synchronized
+        public fun der(): ByteArray {
+            if (closed) {
+                throw ReallyMeCodecException.InvalidInput()
+            }
+            return derBytes.copyOf()
         }
-        return derBytes.copyOf()
-    }
 
-    @Synchronized
-    override fun close() {
-        derBytes.fill(0)
-        closed = true
-    }
+        @Synchronized
+        override fun close() {
+            derBytes.fill(0)
+            closed = true
+        }
 
-    override fun toString(): String = "ReallyMePemDocument(<redacted>)"
-}
+        override fun toString(): String = "ReallyMePemDocument(<redacted>)"
+    }
 
 internal fun sdkMulticodecLookupResult(result: CodecMulticodecLookupResult): ReallyMeMulticodecLookupResult {
     if (result.reallyMeHasUnknownFieldsForValidation() || !result.hasMetadata()) {

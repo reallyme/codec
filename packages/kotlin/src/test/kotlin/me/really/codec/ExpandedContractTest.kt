@@ -32,7 +32,9 @@ class ExpandedContractTest {
             CodecApiOperationRequest
                 .newBuilder()
                 .setBase64Encode(
-                    CodecBytesRequest.newBuilder().setValue(ByteString.copyFrom(byteArrayOf(0xfb.toByte(), 0xff.toByte()))),
+                    CodecBytesRequest
+                        .newBuilder()
+                        .setValue(ByteString.copyFrom(byteArrayOf(0xfb.toByte(), 0xff.toByte()))),
                 ).build()
         val scalarResult = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(scalar.toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, scalarResult.outcomeCase)
@@ -70,7 +72,8 @@ class ExpandedContractTest {
         val block = "-----BEGIN CERTIFICATE-----\rAQID\r-----END CERTIFICATE-----\r"
         val pem = CodecPemBundleDecodeRequest.newBuilder().setPem(ByteString.copyFromUtf8(block + block))
         val request = CodecApiOperationRequest.newBuilder().setPemBundleDecode(pem)
-        val response = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+        val response =
+            CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, response.outcomeCase)
         assertEquals(CodecApiOperationResult.ResultCase.PEM_BUNDLE_DECODE, response.result.resultCase)
         assertEquals(2, response.result.pemBundleDecode.blocksCount)
@@ -89,7 +92,8 @@ class ExpandedContractTest {
         )
         pem.setOptions(CodecPemBundleDecodeOptions.newBuilder().setMaxBlocks(1))
         request.setPemBundleDecode(pem)
-        val rejected = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+        val rejected =
+            CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.ERROR, rejected.outcomeCase)
         assertEquals(CodecErrorReason.CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED, rejected.error.pem.reason)
     }
@@ -105,7 +109,8 @@ class ExpandedContractTest {
                 .newBuilder()
                 .setEncoded(ByteString.copyFromUtf8("""{"hello":"world\u0021"}"""))
         val request = CodecApiOperationRequest.newBuilder().setJsonDecode(json)
-        val response = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+        val response =
+            CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, response.outcomeCase)
         assertEquals(CodecApiOperationResult.ResultCase.JSON_DECODE, response.result.resultCase)
         val member =
@@ -115,8 +120,12 @@ class ExpandedContractTest {
         assertEquals("world!", member.value.stringValue)
         json.setEncoded(ByteString.copyFromUtf8("""{"x":1,"\u0078":2}"""))
         request.setJsonDecode(json)
-        val rejected = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+        val rejected =
+            CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.ERROR, rejected.outcomeCase)
-        assertEquals(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_JSON_DUPLICATE_PROPERTY, rejected.error.canonicalization.reason)
+        assertEquals(
+            CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_JSON_DUPLICATE_PROPERTY,
+            rejected.error.canonicalization.reason,
+        )
     }
 }

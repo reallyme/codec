@@ -21,10 +21,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class FieldPresenceTest {
-    private fun metadata(
-        fixed: Int,
-        variable: Boolean,
-    ): CodecMulticodecSpec =
+    private fun metadata(fixed: Int, variable: Boolean): CodecMulticodecSpec =
         CodecMulticodecSpec
             .newBuilder()
             .setTag(CodecTag.CODEC_TAG_KEY)
