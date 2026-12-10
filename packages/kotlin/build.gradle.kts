@@ -6,17 +6,38 @@ import org.gradle.api.publish.maven.tasks.PublishToMavenLocal
 import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
 import org.gradle.jvm.tasks.Jar
+import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import java.io.File
 import java.net.URI
 import java.security.MessageDigest
 import java.util.zip.ZipFile
 
 plugins {
-    kotlin("jvm") version "2.4.21"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    kotlin("jvm") version "2.5.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
     `java-library`
     `maven-publish`
     signing
+}
+
+apply(from = file("../../gradle/ktlint-dependencies.gradle.kts"))
+
+ktlint {
+    version.set("2.0.0")
+    // The schema generation gate checks these bindings against the generator output.
+    val generatedRoots =
+        listOf(
+            file("../../gen/kotlin").normalize(),
+            file("src/main/kotlin/me/really/codec/generated").normalize(),
+        )
+    filter {
+        exclude { entry ->
+            val source = entry.file.normalize().toPath()
+            generatedRoots.any { source.startsWith(it.toPath()) }
+        }
+    }
 }
 
 group = "me.really"
@@ -175,27 +196,19 @@ fun expectedNativeDigestMetadata(bytes: ByteArray): String = "${sha256Hex(bytes)
 kotlin {
     jvmToolchain(21)
     explicitApi()
+    // Keep the production compiler within the version supported by CodeQL.
+    @OptIn(ExperimentalBuildToolsApi::class, ExperimentalKotlinGradlePluginApi::class)
+    val reviewedCompiler = compilerVersion
+    reviewedCompiler.set("2.4.21")
     compilerOptions {
         allWarningsAsErrors.set(true)
+        languageVersion.set(KotlinVersion.KOTLIN_2_4)
+        apiVersion.set(KotlinVersion.KOTLIN_2_4)
     }
     sourceSets {
         main {
             kotlin.srcDir("../../gen/kotlin")
         }
-    }
-}
-
-ktlint {
-    version.set("1.8.0")
-    filter {
-        // Generated bindings are verified by Buf freshness, not style rules.
-        exclude { entry ->
-            entry.file
-                .toPath()
-                .normalize()
-                .startsWith(rootProject.file("../../gen").toPath().normalize())
-        }
-        exclude("**/generated/**")
     }
 }
 
@@ -273,7 +286,10 @@ dependencies {
         version { strictly("[4.36.2,5.0.0)") }
     }
     api("org.jetbrains.kotlin:kotlin-stdlib") {
-        version { strictly("[2.4.21,3.0.0)") }
+        version {
+            strictly("[2.4.21,3.0.0)")
+            prefer("2.4.21")
+        }
     }
     constraints {
         api("org.jetbrains:annotations") {
@@ -282,7 +298,7 @@ dependencies {
     }
     testImplementation("com.google.code.gson:gson:2.15.0")
     testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
-    testImplementation(kotlin("test"))
+    testImplementation(kotlin("test", "2.4.21"))
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:6.1.3")
 }
 
@@ -323,7 +339,9 @@ val verifyBundledNativeResources =
                     "missing ReallyMe codec native resources: ${missing.joinToString(", ")}",
                 )
             }
-            for (relativePath in requiredNativeResources.filter { it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll") }) {
+            for (relativePath in requiredNativeResources.filter {
+                it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll")
+            }) {
                 val library = root.resolve(relativePath)
                 val sidecar = root.resolve("$relativePath.sha256")
                 val expected = expectedNativeDigestMetadata(library)

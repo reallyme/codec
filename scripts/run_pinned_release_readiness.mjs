@@ -12,17 +12,17 @@ import { resolve, sep } from "node:path";
 // Verify the immutable official package before executing its runner. Local
 // checker/module digests remain review tripwires; the package runner supplies
 // the core and enforces proof that every applicable source policy was invoked.
-const RELEASE_READINESS_COMMIT = "a7af720ced150139e99c8655d160c89c25ee6fdc";
+const RELEASE_READINESS_COMMIT = "edded9c6625f9fca72dd523fa900989e261f8a5d";
 const RELEASE_READINESS_CORE_SHA256 =
-  "3fd1374dd3ab480aa74825b32bba2a0541ec7692c366a4c201e7039a52e20fe4";
+  "37109f53b6420bc5fc88319c165254bf85e88364485a6557a356e10c0c74aafc";
 const LOCAL_CHECKER_SHA256 =
-  "0315f976afcfadfec9d14a2f21f28127b9a7dc54810150eab3bbd8083a6035cf";
+  "f4955e6b2912c46f476642828cb1cb9b121ad40713a9bc2f7fece04317cb8de0";
 const RELEASE_READINESS_CORE_URL =
   `https://raw.githubusercontent.com/reallyme/release-readiness/${RELEASE_READINESS_COMMIT}/core.mjs`;
 const RELEASE_READINESS_RUNNER_SHA256 =
   "30630ca4a65fc0467430f10a81ca47c811b5d3c27f3613d1c2b58cd5ce8ddee9";
 const RELEASE_READINESS_PACKAGE_SHA256 =
-  "f1945f578a24c8e47cdd80f5f5ee6ae1d140b85be374262b7c1fe6c456f9a39f";
+  "694fc10bd63bca46817fb069123b5c5fe88d93e02e6d0ce4b10dcb0e1b543eb9";
 const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/android-publication.mjs", "539660a91b7b9150a9d85cafff35c5bbefd97a57541d2343f55f1d1243e3be7b"],
   ["scripts/android-runtime.mjs", "5e80d5dee4a1ac225dfe155dd6d5477e1c52bc18be103f7b6fef181a0d4cb3c9"],

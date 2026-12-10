@@ -50,7 +50,11 @@ class Base64LimitVectorTest {
                 if (actual.outcomeCase == CodecApiOperationResponse.OutcomeCase.ERROR) {
                     assertEquals(CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER, actual.error.origin, name)
                     assertEquals(CodecApiError.ErrorCase.BASE_ENCODING, actual.error.errorCase, name)
-                    assertNotEquals(CodecErrorReason.CODEC_ERROR_REASON_UNSPECIFIED, actual.error.baseEncoding.reason, name)
+                    assertNotEquals(
+                        CodecErrorReason.CODEC_ERROR_REASON_UNSPECIFIED,
+                        actual.error.baseEncoding.reason,
+                        name,
+                    )
                 }
             } finally {
                 requestBytes.fill(0)

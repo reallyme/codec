@@ -15,10 +15,7 @@ private val jsonNumberPattern =
         """"([A-Za-z0-9]+)"\s*:\s*([0-9]+)""",
     )
 
-internal class CodecVectors(
-    private val strings: Map<String, String>,
-    private val numbers: Map<String, Int>,
-) {
+internal class CodecVectors(private val strings: Map<String, String>, private val numbers: Map<String, Int>) {
     fun string(key: String): String = strings[key] ?: error("missing codec vector string: $key")
 
     fun int(key: String): Int = numbers[key] ?: error("missing codec vector number: $key")
@@ -60,7 +57,8 @@ internal fun String.hexToBytes(): ByteArray {
     }
 }
 
-internal fun ByteArray.toLowerHex(): String = joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
+internal fun ByteArray.toLowerHex(): String =
+    joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
 
 private fun String.jsonUnescaped(): String {
     val output = StringBuilder(length)

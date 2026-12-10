@@ -186,8 +186,12 @@ class NativeProviderSafetyTest {
                 .UserPrincipal { "Administrators (S-1-5-32-544)" }
         assertTrue(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(current, current, system, administrators))
         assertTrue(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(system, current, system, administrators))
-        assertTrue(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(administrators, current, system, administrators))
-        assertFalse(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(spoofedCurrent, current, system, administrators))
+        assertTrue(
+            ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(administrators, current, system, administrators),
+        )
+        assertFalse(
+            ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(spoofedCurrent, current, system, administrators),
+        )
         assertFalse(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(spoofedSid, current, system, administrators))
     }
 
@@ -240,7 +244,8 @@ class NativeProviderSafetyTest {
                         throw UserPrincipalNotFoundException(name)
                     }
 
-                override fun lookupPrincipalByGroupName(group: String): GroupPrincipal = throw UserPrincipalNotFoundException(group)
+                override fun lookupPrincipalByGroupName(group: String): GroupPrincipal =
+                    throw UserPrincipalNotFoundException(group)
             }
         val lookup =
             object : UserPrincipalLookupService() {
@@ -251,7 +256,8 @@ class NativeProviderSafetyTest {
                         throw UserPrincipalNotFoundException(name)
                     }
 
-                override fun lookupPrincipalByGroupName(group: String): GroupPrincipal = throw UserPrincipalNotFoundException(group)
+                override fun lookupPrincipalByGroupName(group: String): GroupPrincipal =
+                    throw UserPrincipalNotFoundException(group)
             }
         assertEquals(
             system,

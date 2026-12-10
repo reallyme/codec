@@ -32,9 +32,13 @@ class GeneralCborReceiptOptionsTest {
         try {
             val source = CodecGeneralCborSourceRequest.newBuilder().setEncoded(ByteString.copyFrom(encoded))
             val request = CodecApiOperationRequest.newBuilder().setGeneralCborValidateExact(source)
-            val rejected = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+            val rejected =
+                CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
             assertEquals(CodecApiOperationResponse.OutcomeCase.ERROR, rejected.outcomeCase)
-            assertEquals(CodecGeneralCborErrorReason.CODEC_GENERAL_CBOR_ERROR_REASON_INPUT_LIMIT, rejected.error.generalCbor.detail)
+            assertEquals(
+                CodecGeneralCborErrorReason.CODEC_GENERAL_CBOR_ERROR_REASON_INPUT_LIMIT,
+                rejected.error.generalCbor.detail,
+            )
             val options =
                 CodecGeneralCborOptions
                     .newBuilder()
@@ -46,7 +50,8 @@ class GeneralCborReceiptOptionsTest {
                     .setByteStringBytes(encoded.size.toLong())
             source.setOptions(options)
             request.setGeneralCborValidateExact(source)
-            val accepted = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+            val accepted =
+                CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
             assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, accepted.outcomeCase)
             val frame = accepted.result.generalCborValidateExact
             assertEquals(encoded.size.toLong(), frame.received.length)
@@ -65,7 +70,8 @@ class GeneralCborReceiptOptionsTest {
             ?.let { ReallyMeCodecRustNativeProvider.loadLibrary(it) }
         val source = CodecGeneralCborSourceRequest.newBuilder().setEncoded(ByteString.copyFrom(byteArrayOf(0, 1)))
         val request = CodecApiOperationRequest.newBuilder().setGeneralCborCursor(source)
-        val response = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+        val response =
+            CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, response.outcomeCase)
         assertEquals(CodecApiOperationResult.ResultCase.GENERAL_CBOR_CURSOR, response.result.resultCase)
         val frames = response.result.generalCborCursor
@@ -78,7 +84,8 @@ class GeneralCborReceiptOptionsTest {
 
         source.setEncoded(ByteString.copyFrom(byteArrayOf(0)))
         request.setGeneralCborFrameExact(source)
-        val standalone = CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
+        val standalone =
+            CodecApiOperationResponse.parseFrom(ReallyMeCodec.processOperation(request.build().toByteArray()))
         assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, standalone.outcomeCase)
         assertEquals(CodecApiOperationResult.ResultCase.GENERAL_CBOR_FRAME_EXACT, standalone.result.resultCase)
         assertTrue(standalone.result.generalCborFrameExact.hasOptions())

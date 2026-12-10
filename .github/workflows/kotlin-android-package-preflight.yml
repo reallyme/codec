@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
+          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
           path: .release-readiness
           persist-credentials: false
 
@@ -76,7 +76,7 @@ jobs:
           node-version: '26'
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.100.1
 
@@ -159,12 +159,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
+          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
           path: .release-readiness
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: 1.100.1
 
@@ -190,7 +190,7 @@ jobs:
 
       - name: Test host native loader
         working-directory: packages/kotlin
-        run: ./gradlew test -Preallyme.codec.nativeResourcesDir=../../build/kotlin-native-resources
+        run: ./gradlew check -Preallyme.codec.nativeResourcesDir=../../build/kotlin-native-resources
         shell: bash
 
       - name: Verify publication privacy
@@ -223,7 +223,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
+          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
           path: .release-readiness
           persist-credentials: false
 
@@ -251,7 +251,7 @@ jobs:
 
       - name: Test and stage JVM Maven publication
         working-directory: packages/kotlin
-        run: ./gradlew test publishAllPublicationsToLocalReleaseRepository -Preallyme.maven.localReleaseRepositoryDir="$MAVEN_REPOSITORY" -Preallyme.codec.nativeResourcesDir=${{ github.workspace }}/build/kotlin-native-resources -Preallyme.codec.requireFullNativeResources=true
+        run: ./gradlew check publishAllPublicationsToLocalReleaseRepository -Preallyme.maven.localReleaseRepositoryDir="$MAVEN_REPOSITORY" -Preallyme.codec.nativeResourcesDir=${{ github.workspace }}/build/kotlin-native-resources -Preallyme.codec.requireFullNativeResources=true
         env:
           MAVEN_REPOSITORY: ${{ runner.temp }}/maven-jvm
 
@@ -325,7 +325,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: a7af720ced150139e99c8655d160c89c25ee6fdc
+          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
           path: .release-readiness
           persist-credentials: false
 

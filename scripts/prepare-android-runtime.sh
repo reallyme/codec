@@ -25,12 +25,14 @@ node "$REPO_ROOT/.release-readiness/scripts/android-runtime.mjs" verify-publicat
 consumer_build="$(mktemp -d)"
 trap 'rm -rf -- "$consumer_build"' EXIT
 git -C "$REPO_ROOT" archive --format=tar "$source_sha" -- \
+    .editorconfig gradle/ktlint-dependencies.gradle.kts \
     packages/kotlin-android packages/dependency-security.gradle.kts |
     tar -xf - -C "$consumer_build"
 consumer_project="$consumer_build/packages/kotlin-android"
 node "$REPO_ROOT/scripts/pin_android_consumer_publication.mjs" \
     "$MAVEN_REPOSITORY" "$consumer_project/gradle/verification-metadata.xml"
-"$REPO_ROOT/packages/kotlin/gradlew" -p "$consumer_project" \
+bash "$REPO_ROOT/scripts/with_maven_download_retries.sh" \
+    "$REPO_ROOT/packages/kotlin/gradlew" -p "$consumer_project" \
     --dependency-verification strict :consumer-r8-runtime:assembleRelease \
     "-Preallyme.codec.androidPublicationRepository=$MAVEN_REPOSITORY"
 cp -- "$consumer_project/consumer-r8-runtime/build/outputs/apk/release/consumer-r8-runtime-release.apk" "$APK_PATH"

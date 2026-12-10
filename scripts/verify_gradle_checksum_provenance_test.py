@@ -15,6 +15,23 @@ from scripts import verify_gradle_checksum_provenance as provenance
 
 
 class ProvenanceTests(unittest.TestCase):
+    def test_published_maven_file_is_used_for_gradle_runtime_aliases(self):
+        digest = "0" * 64
+        cases = (
+            ("com.github.ajalt.clikt", "clikt-core-jvm", "5.2.1", "clikt-jvm-5.2.1.jar",
+             "clikt-core-jvm-5.2.1.jar"),
+            ("one.util", "streamex", "0.7.2", "streamex-0.7.2.multi-release-jar",
+             "streamex-0.7.2.jar"),
+        )
+        for group, artifact, version, variant, published in cases:
+            with self.subTest(variant=variant):
+                item = ((group, artifact, version, variant), digest)
+                response = subprocess.CompletedProcess(args=(), returncode=0, stdout=digest, stderr="")
+                with patch.object(provenance.subprocess, "run", return_value=response) as fetch:
+                    status, _, _ = provenance.verify(item)
+                self.assertEqual(status, "match-sha256")
+                self.assertTrue(fetch.call_args.args[0][-1].endswith(f"/{published}.sha256"))
+
     def test_metadata_rejects_missing_digest_and_unsafe_coordinate(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
