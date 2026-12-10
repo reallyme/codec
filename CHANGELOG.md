@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.9
+
+- Raise the Rust `serde` minimum to 1.0.230 and refresh locked dependencies.
+- Apply the shared Kotlin formatting checks to the JVM and Android SDK builds.
+
 ## 0.4.8
 
 - Update the Rust `serde_json` pin to 1.0.157 for RUSTSEC-2026-0649 and

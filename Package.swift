@@ -22,9 +22,9 @@ let ffiArtifactChecksumPlaceholder =
     "0000000000000000000000000000000000000000000000000000000000000000"
 // Keep the binary dependency disabled until preflight binds the matching archive.
 let ffiArtifactChecksum = "0000000000000000000000000000000000000000000000000000000000000000"
-let ffiArtifactVersion = "0.4.8"
+let ffiArtifactVersion = "0.4.9"
 let ffiArtifactLocalPathOverride = ""
-let packageVersion = "0.4.8"
+let packageVersion = "0.4.9"
 let hasReleasedFfiArtifact =
     ffiArtifactChecksum != ffiArtifactChecksumPlaceholder && ffiArtifactVersion == packageVersion
 let useRuntimeFfiProvider =

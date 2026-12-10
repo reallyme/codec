@@ -4,7 +4,7 @@
 
 [package]
 name = "reallyme-der-feature-unification-probe"
-version = "0.4.8"
+version = "0.4.9"
 edition = "2021"
 publish = false
 license = "MIT OR Apache-2.0"
@@ -12,7 +12,7 @@ license = "MIT OR Apache-2.0"
 [workspace]
 
 [dependencies]
-reallyme-codec = { version = "^0.4.8", path = "../../crates/codec", default-features = false, features = ["der"] }
+reallyme-codec = { version = "^0.4.9", path = "../../crates/codec", default-features = false, features = ["der"] }
 der = { version = "=0.8.3", default-features = false, features = ["ber", "alloc", "oid"] }
 
 [lints.rust]

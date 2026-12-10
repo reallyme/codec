@@ -45,7 +45,8 @@ class NativeProviderSafetyTest {
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(5))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(0))
 
-        assertTrue(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 8))
+        assertTrue(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 9))
+        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 8))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 7))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 6))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 5))

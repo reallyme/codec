@@ -376,8 +376,8 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.4.8";
-const codecProtoPackageVersion = "0.4.8";
+const codecPackageVersion = "0.4.9";
+const codecProtoPackageVersion = "0.4.9";
 // Installation examples must use the version available on crates.io.
 const publishedRustPackageVersion = "0.4.7";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);

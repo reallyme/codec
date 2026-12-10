@@ -647,7 +647,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "der",
  "proptest",
@@ -671,7 +671,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-adapter"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "reallyme-codec",
  "reallyme-codec-multibase",
@@ -679,7 +679,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-base64"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "base64",
  "reallyme-codec-proto",
@@ -689,7 +689,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-base64url"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "base64",
  "serde",
@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-cbor"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "cid",
  "half",
@@ -717,7 +717,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-ffi"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "jni",
  "reallyme-buffa",
@@ -729,7 +729,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-hex"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "thiserror",
  "zeroize",
@@ -737,7 +737,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-jcs"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "itoa",
  "ryu-js",
@@ -750,7 +750,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-multibase"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "base64",
  "bs58",
@@ -761,14 +761,14 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-multicodec"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "thiserror",
 ]
 
 [[package]]
 name = "reallyme-codec-multikey"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "reallyme-codec-base64url",
  "reallyme-codec-multibase",
@@ -779,7 +779,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-pem"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "base64",
  "pem",
@@ -791,7 +791,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-proto"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "base64",
  "reallyme-buffa",
@@ -804,7 +804,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-wasm"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "js-sys",
  "reallyme-codec",

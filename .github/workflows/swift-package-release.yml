@@ -11,7 +11,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.4.8
+        default: 0.4.9
       source_sha:
         description: Copy the full source SHA from the successful Swift Package Preflight summary
         required: true
