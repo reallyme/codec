@@ -48,7 +48,7 @@ multihash = "^0.19.5"
 multihash-codetable = "^0.2.2"
 proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
 ryu-js = "^1.0.4"
-serde = "^1.0.229"
+serde = "^1.0.230"
 # The guarded JSON operation relies on this audited borrowed RawValue reader.
 # Requalify allocator/Unicode/feature-unification tests before changing it.
 serde_json = { version = "=1.0.157", features = ["float_roundtrip", "unbounded_depth"] }

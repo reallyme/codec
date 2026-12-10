@@ -19,14 +19,19 @@ private object CodecOperation {
     val LOWER_HEX_DECODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE.number
     val BASE58BTC_ENCODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE.number
     val BASE58BTC_DECODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE.number
-    val MULTIBASE_BASE58BTC_ENCODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE.number
-    val MULTIBASE_BASE64URL_ENCODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE.number
+    val MULTIBASE_BASE58BTC_ENCODE: Int =
+        CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE.number
+    val MULTIBASE_BASE64URL_ENCODE: Int =
+        CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE.number
     val MULTIBASE_DECODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE.number
-    val MULTICODEC_STRIP_PREFIX: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX.number
+    val MULTICODEC_STRIP_PREFIX: Int =
+        CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX.number
     val MULTIKEY_ENCODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE.number
-    val REQUIRE_SUPPORTED_MULTICODEC: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC.number
+    val REQUIRE_SUPPORTED_MULTICODEC: Int =
+        CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC.number
     val DAG_CBOR_COMPUTE_CID: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID.number
-    val DAG_CBOR_SHA256_CONTENT_HASH: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH.number
+    val DAG_CBOR_SHA256_CONTENT_HASH: Int =
+        CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH.number
     val DAG_CBOR_MULTIHASH: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH.number
     val TRY_PARSE_CID: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID.number
     val DAG_CBOR_CODEC_CODE: Int = CodecLegacyScalarOperation.CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE.number
@@ -37,7 +42,8 @@ private object CodecOperation {
 }
 
 private object CodecBoolOperation {
-    val BINDING_TYPE_MATCHES_CODEC: Int = CodecLegacyBoolOperation.CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC.number
+    val BINDING_TYPE_MATCHES_CODEC: Int =
+        CodecLegacyBoolOperation.CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC.number
     val IS_VALID_CID_STRING: Int = CodecLegacyBoolOperation.CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING.number
 }
 
@@ -82,10 +88,12 @@ public object ReallyMeCodec {
         }
 
     @JvmStatic
-    public fun multibaseBase58btcEncode(bytes: ByteArray): String = text(process(CodecOperation.MULTIBASE_BASE58BTC_ENCODE, bytes))
+    public fun multibaseBase58btcEncode(bytes: ByteArray): String =
+        text(process(CodecOperation.MULTIBASE_BASE58BTC_ENCODE, bytes))
 
     @JvmStatic
-    public fun multibaseBase64urlEncode(bytes: ByteArray): String = text(process(CodecOperation.MULTIBASE_BASE64URL_ENCODE, bytes))
+    public fun multibaseBase64urlEncode(bytes: ByteArray): String =
+        text(process(CodecOperation.MULTIBASE_BASE64URL_ENCODE, bytes))
 
     @JvmStatic
     public fun multibaseDecode(text: String): ByteArray =
@@ -112,7 +120,8 @@ public object ReallyMeCodec {
         }
 
     @JvmStatic
-    public fun multicodecStripPrefix(bytes: ByteArray): ByteArray = process(CodecOperation.MULTICODEC_STRIP_PREFIX, bytes)
+    public fun multicodecStripPrefix(bytes: ByteArray): ByteArray =
+        process(CodecOperation.MULTICODEC_STRIP_PREFIX, bytes)
 
     @JvmStatic
     public fun multicodecTable(): ReallyMeMulticodecTable =
@@ -124,10 +133,7 @@ public object ReallyMeCodec {
         }
 
     @JvmStatic
-    public fun multikeyEncode(
-        codecName: String,
-        publicKey: ByteArray,
-    ): String =
+    public fun multikeyEncode(codecName: String, publicKey: ByteArray): String =
         withTextBytes(codecName) { encodedCodecName ->
             text(process(CodecOperation.MULTIKEY_ENCODE, encodedCodecName, publicKey))
         }
@@ -149,10 +155,7 @@ public object ReallyMeCodec {
     }
 
     @JvmStatic
-    public fun bindingTypeMatchesCodec(
-        bindingType: String,
-        codecName: String,
-    ): Boolean =
+    public fun bindingTypeMatchesCodec(bindingType: String, codecName: String): Boolean =
         withTextBytes(bindingType, codecName) { encodedBindingType, encodedCodecName ->
             processBool(
                 CodecBoolOperation.BINDING_TYPE_MATCHES_CODEC,
@@ -162,17 +165,19 @@ public object ReallyMeCodec {
         }
 
     @JvmStatic
-    public fun validateKeyBinding(
-        bindingType: String,
-        algorithm: String?,
-        multikey: String,
-    ) {
+    public fun validateKeyBinding(bindingType: String, algorithm: String?, multikey: String) {
         if (algorithm != null && algorithm.isEmpty()) {
             throw ReallyMeCodecException.InvalidInput()
         }
         withTextBytes(bindingType, algorithm ?: "", multikey) { encodedBindingType, encodedAlgorithm, encodedMultikey ->
             process(
-                if (algorithm == null) CodecOperation.VALIDATE_KEY_BINDING_NO_ALGORITHM else CodecOperation.VALIDATE_KEY_BINDING,
+                if (algorithm ==
+                    null
+                ) {
+                    CodecOperation.VALIDATE_KEY_BINDING_NO_ALGORITHM
+                } else {
+                    CodecOperation.VALIDATE_KEY_BINDING
+                },
                 encodedBindingType,
                 encodedAlgorithm,
                 encodedMultikey,
@@ -220,10 +225,7 @@ public object ReallyMeCodec {
     public fun dagCborComputeCid(bytes: ByteArray): String = text(process(CodecOperation.DAG_CBOR_COMPUTE_CID, bytes))
 
     @JvmStatic
-    public fun dagCborVerifyCid(
-        cid: String,
-        bytes: ByteArray,
-    ): ReallyMeDagCborCidVerification =
+    public fun dagCborVerifyCid(cid: String, bytes: ByteArray): ReallyMeDagCborCidVerification =
         processOperation(dagCborVerifyCidRequest(cid, bytes)) { result ->
             if (result.resultCase != CodecOperationResult.ResultCase.DAG_CBOR_VERIFY_CID) {
                 throw ReallyMeCodecException.ProviderFailure()
@@ -232,7 +234,8 @@ public object ReallyMeCodec {
         }
 
     @JvmStatic
-    public fun dagCborSha256ContentHash(bytes: ByteArray): ByteArray = process(CodecOperation.DAG_CBOR_SHA256_CONTENT_HASH, bytes)
+    public fun dagCborSha256ContentHash(bytes: ByteArray): ByteArray =
+        process(CodecOperation.DAG_CBOR_SHA256_CONTENT_HASH, bytes)
 
     @JvmStatic
     public fun dagCborMultihash(bytes: ByteArray): ByteArray = process(CodecOperation.DAG_CBOR_MULTIHASH, bytes)
@@ -378,5 +381,6 @@ public object ReallyMeCodec {
             pem.pem.toByteArray()
         }
 
-    internal fun validateProviderDeterministicCborValue(value: CodecDeterministicCborValue): Unit = validateProviderCborTree(value)
+    internal fun validateProviderDeterministicCborValue(value: CodecDeterministicCborValue): Unit =
+        validateProviderCborTree(value)
 }

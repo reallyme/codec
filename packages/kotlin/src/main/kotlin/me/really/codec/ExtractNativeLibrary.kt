@@ -74,10 +74,7 @@ internal fun parseNativeDigestMetadata(metadata: ByteArray): ExpectedNativeDiges
     return ExpectedNativeDigest(digest, size)
 }
 
-internal fun extractVerifiedLibrary(
-    resource: NativeResource,
-    expected: ExpectedNativeDigest,
-): File? {
+internal fun extractVerifiedLibrary(resource: NativeResource, expected: ExpectedNativeDigest): File? {
     val directory = createNativeExtractionDirectory() ?: return null
     val target = directory.resolve(resource.fileName)
     var completed = false
@@ -205,15 +202,10 @@ internal fun isSecureNativePosixTempMode(mode: Int): Boolean {
     return !writableByAnotherPrincipal || (mode and POSIX_STICKY) != 0
 }
 
-internal fun isTrustedNativePosixTempOwner(
-    owner: String,
-    currentUser: String,
-): Boolean = owner == currentUser || owner == "root" || owner == "0"
+internal fun isTrustedNativePosixTempOwner(owner: String, currentUser: String): Boolean =
+    owner == currentUser || owner == "root" || owner == "0"
 
-private fun isSecureAclTempRoot(
-    view: AclFileAttributeView,
-    currentUser: String,
-): Boolean {
+private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String): Boolean {
     // Windows display names are not identities: another domain can have
     // the same final username, and a name may contain a SID as text.
     // Resolve principals through the filesystem provider and compare the
@@ -283,10 +275,7 @@ internal fun isTrustedNativeAclPrincipal(
     administrators: UserPrincipal,
 ): Boolean = principal == currentUser || principal == system || principal == administrators
 
-private fun restrictAclToOwner(
-    path: Path,
-    writable: Boolean,
-): Boolean {
+private fun restrictAclToOwner(path: Path, writable: Boolean): Boolean {
     return try {
         val view =
             Files.getFileAttributeView(
@@ -346,10 +335,7 @@ private fun makeExtractedLibraryReadOnly(path: Path): Boolean =
         false
     }
 
-private fun verifyExtractedLibrary(
-    path: Path,
-    expected: ExpectedNativeDigest,
-): Boolean {
+private fun verifyExtractedLibrary(path: Path, expected: ExpectedNativeDigest): Boolean {
     return try {
         if (Files.size(path) != expected.size || Files.isSymbolicLink(path)) {
             return false
@@ -387,10 +373,7 @@ private fun verifyExtractedLibrary(
     }
 }
 
-private fun readBounded(
-    input: InputStream,
-    maximum: Int,
-): ByteArray? {
+private fun readBounded(input: InputStream, maximum: Int): ByteArray? {
     val result = ByteArray(maximum + 1)
     var offset = 0
     while (offset < result.size) {
@@ -425,10 +408,7 @@ private fun decodeLowerHex(value: String): ByteArray? {
     return output
 }
 
-internal fun deleteExtractionFiles(
-    target: Path,
-    directory: Path,
-) {
+internal fun deleteExtractionFiles(target: Path, directory: Path) {
     try {
         Files.deleteIfExists(target)
     } catch (_: IOException) {

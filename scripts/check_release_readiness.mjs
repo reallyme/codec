@@ -47,7 +47,7 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 const POLICY_MODULE_SHA256 = new Map([
   ["packages/ts/scripts/lint-typescript.mjs", "ac3fbad064d2655773cc5c8476eda63e5e1cff0e53cceb6d9cf0faca923df89d"],
   ["scripts/check_swift_source_style.mjs", "24a53cb703ea5763ace64a7c6e43a96ec721235cfe6efec6b0bec134b43d0455"],
-  ["scripts/release-readiness/sdk-source-policy.mjs", "bb1bfa3f8d05528f0e3589548600ae164e67066eb15d0dca92319e59f52b6def"],
+  ["scripts/release-readiness/sdk-source-policy.mjs", "530de2fdfc0994a9a2a6eea32978c352d459b0a85da4fbd7c9b4b13944a66c75"],
   ["scripts/generate_codec_sdk_contract.mjs", "1512ecb968019c0516d326540947981edafd10a328782fbff483586e0300ee12"],
   ["scripts/codec_proto_schema.mjs", "4ee81a8a3c896d70a871bfb4a0724c007d709891a88580c3eed777bb80ddcbc9"],
   ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
@@ -324,7 +324,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.17" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.18" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -876,7 +876,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "a7af720ced150139e99c8655d160c89c25ee6fdc"',
+  'const RELEASE_READINESS_COMMIT = "edded9c6625f9fca72dd523fa900989e261f8a5d"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
@@ -3013,16 +3013,15 @@ assertSubstringsInOrder(".github/workflows/kotlin-android-package-preflight.yml"
 assertNotContains(".github/workflows/kotlin-android-package-preflight.yml", ":consumer-r8-runtime:assembleRelease");
 assertNotContains(".github/workflows/kotlin-android-package-release.yml", "gradlew");
 
-if (!/val\s+localReleaseRepositoryDir\s*=\s*providers\s*\.gradleProperty\("reallyme\.maven\.localReleaseRepositoryDir"\)/u.test(
-  scrubCommentsForAssertion("packages/kotlin/build.gradle.kts", readText("packages/kotlin/build.gradle.kts")),
-)) {
-  fail("packages/kotlin/build.gradle.kts must derive its local release repository from the configured property");
+const localReleaseRepositoryProperty =
+  /val\s+localReleaseRepositoryDir\s*=\s*providers\s*\.\s*gradleProperty\(\s*"reallyme\.maven\.localReleaseRepositoryDir"\s*\)/u;
+for (const path of ["packages/kotlin/build.gradle.kts", "packages/kotlin-android/build.gradle.kts"]) {
+  if (!localReleaseRepositoryProperty.test(scrubCommentsForAssertion(path, readText(path)))) {
+    fail(`${path} must derive its local release repository from the configured property`);
+  }
+  assertContains(path, 'name = "localRelease"');
+  assertContains(path, 'if (name.endsWith("ToRemoteReleaseRepository"))');
 }
-assertContains("packages/kotlin/build.gradle.kts", 'name = "localRelease"');
-assertContains("packages/kotlin/build.gradle.kts", 'if (name.endsWith("ToRemoteReleaseRepository"))');
-assertContains("packages/kotlin-android/build.gradle.kts", 'val localReleaseRepositoryDir = providers.gradleProperty("reallyme.maven.localReleaseRepositoryDir")');
-assertContains("packages/kotlin-android/build.gradle.kts", 'name = "localRelease"');
-assertContains("packages/kotlin-android/build.gradle.kts", 'if (name.endsWith("ToRemoteReleaseRepository"))');
 
 assertContains("packages/ts/package.json", '"test:browser": "npm run build && npm run test:browser:built"');
 assertContains("packages/ts/package.json", '"test:browser:built": "node scripts/browser-wasm-test.mjs"');

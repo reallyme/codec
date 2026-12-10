@@ -285,11 +285,7 @@ private fun providerDeterministicCborChildDepth(depth: Int): Int {
     return depth + 1
 }
 
-private fun addProviderDeterministicCborCount(
-    current: Int,
-    increment: Int,
-    maximum: Int,
-): Int {
+private fun addProviderDeterministicCborCount(current: Int, increment: Int, maximum: Int): Int {
     if (increment < 0 || current > maximum - increment) {
         throw ReallyMeCodecException.ProviderFailure()
     }

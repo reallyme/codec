@@ -4,7 +4,7 @@
 
 export function assertSdkSourcePolicies(context) {
   const nativeResources = process.env.REALLYME_CODEC_KOTLIN_NATIVE_RESOURCES_DIR;
-  const kotlinTestArgs = ["ktlintMainSourceSetCheck", "ktlintTestSourceSetCheck", "test"];
+  const kotlinTestArgs = ["check"];
   if (nativeResources !== undefined) {
     kotlinTestArgs.push(`-Preallyme.codec.nativeResourcesDir=${nativeResources}`);
   }
@@ -56,10 +56,16 @@ export function assertSdkSourcePolicies(context) {
     ],
   });
   context.assertKotlinSourcePolicy({
+    houseStyle: {
+      gradleBuildFiles: [
+        "packages/kotlin/build.gradle.kts",
+        "packages/kotlin-android/build.gradle.kts",
+      ],
+    },
     generatedPrefixes: ["gen/kotlin", "packages/kotlin/src/main/kotlin/me/really/codec/generated"],
     configuration: { files: [{
       path: "packages/kotlin/build.gradle.kts",
-      required: ["explicitApi()", "allWarningsAsErrors.set(true)", 'version.set("1.8.0")'],
+      required: ["explicitApi()", "allWarningsAsErrors.set(true)", 'version.set("2.0.0")'],
     }] },
     verification: [
       { roles: ["format", "static-analysis", "compile", "test"], command: "./gradlew",

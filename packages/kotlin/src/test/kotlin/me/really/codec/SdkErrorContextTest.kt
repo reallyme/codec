@@ -40,31 +40,41 @@ class SdkErrorContextTest {
                     .newBuilder()
                     .setOrigin(caller)
                     .setBaseEncoding(
-                        CodecBaseEncodingError.newBuilder().setReason(CodecErrorReason.CODEC_ERROR_REASON_BASE_INVALID_BASE64),
+                        CodecBaseEncodingError
+                            .newBuilder()
+                            .setReason(CodecErrorReason.CODEC_ERROR_REASON_BASE_INVALID_BASE64),
                     ).build(),
                 CodecError
                     .newBuilder()
                     .setOrigin(caller)
                     .setPem(
-                        CodecPemError.newBuilder().setReason(CodecErrorReason.CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED),
+                        CodecPemError
+                            .newBuilder()
+                            .setReason(CodecErrorReason.CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED),
                     ).build(),
                 CodecError
                     .newBuilder()
                     .setOrigin(caller)
                     .setMultiformat(
-                        CodecMultiformatError.newBuilder().setReason(CodecErrorReason.CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC),
+                        CodecMultiformatError
+                            .newBuilder()
+                            .setReason(CodecErrorReason.CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC),
                     ).build(),
                 CodecError
                     .newBuilder()
                     .setOrigin(caller)
                     .setCanonicalization(
-                        CodecCanonicalizationError.newBuilder().setReason(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON),
+                        CodecCanonicalizationError
+                            .newBuilder()
+                            .setReason(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON),
                     ).build(),
                 CodecError
                     .newBuilder()
                     .setOrigin(provider)
                     .setCanonicalization(
-                        CodecCanonicalizationError.newBuilder().setReason(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_INTERNAL),
+                        CodecCanonicalizationError
+                            .newBuilder()
+                            .setReason(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_INTERNAL),
                     ).build(),
                 CodecError
                     .newBuilder()
@@ -166,10 +176,7 @@ class SdkErrorContextTest {
         }
     }
 
-    private fun boundary(
-        reason: Int,
-        origin: CodecErrorOrigin,
-    ): CodecError =
+    private fun boundary(reason: Int, origin: CodecErrorOrigin): CodecError =
         CodecError
             .newBuilder()
             .setOrigin(origin)
