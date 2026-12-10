@@ -6,7 +6,6 @@
 // are created. Otherwise vulnerable plugin dependencies escape project locks.
 val dependencyVersions =
     mapOf(
-        "org.jetbrains.kotlin:kotlin-gradle-plugin" to "2.4.21",
         // Lint reflects over the selected standard library while constructing its
         // detectors; an older reflection runtime cannot resolve the newer metadata.
         "org.jetbrains.kotlin:kotlin-reflect" to "2.4.21",
@@ -69,6 +68,12 @@ gradle.beforeProject {
             resolutionStrategy.eachDependency {
                 val selected =
                     when {
+                        requested.group == "org.jetbrains.kotlin" &&
+                            requested.name == "kotlin-gradle-plugin" &&
+                            rootProject.name == "reallyme-codec-android" -> {
+                            "2.4.21"
+                        }
+
                         requested.group == "org.bouncycastle" && requested.name.contains("jdk18on") -> {
                             "1.87"
                         }

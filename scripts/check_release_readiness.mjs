@@ -1868,7 +1868,8 @@ const kotlinCodecBuild = readText("packages/kotlin/build.gradle.kts");
 if (!kotlinCodecBuild.includes(`version = "${codecPackageVersion}"`)) {
   fail(`packages/kotlin/build.gradle.kts is not versioned ${codecPackageVersion}`);
 }
-assertContains("packages/kotlin/build.gradle.kts", 'kotlin("jvm") version "2.4.21"');
+assertContains("packages/kotlin/build.gradle.kts", 'kotlin("jvm") version "2.5.0"');
+assertContains("packages/kotlin/build.gradle.kts", 'reviewedCompiler.set("2.4.21")');
 assertContains("packages/kotlin/build.gradle.kts", 'artifactId = "codec"');
 assertContains("packages/kotlin/build.gradle.kts", "Java, Kotlin, JVM, and Android");
 assertContains("packages/kotlin/build.gradle.kts", 'api("com.google.protobuf:protobuf-javalite")');
