@@ -19,7 +19,7 @@ env:
 jobs:
   protobuf:
     name: Protobuf compatibility
-    runs-on: macos-26
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       verified_sha: ${{ steps.verified.outputs.sha }}
@@ -35,7 +35,7 @@ jobs:
         uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
         with:
           version: ${{ env.BUF_VERSION }}
-          checksum: e911a56bc976944429e4435e754a7bcd2431354e797be622eeed891611f2664c
+          checksum: a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8
           github_token: ${{ github.token }}
           setup_only: true
 
