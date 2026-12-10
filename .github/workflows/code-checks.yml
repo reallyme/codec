@@ -59,7 +59,7 @@ jobs:
 
       - name: Install ShellCheck
         if: matrix.os == 'ubuntu-24.04'
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16
+        uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f # v2.90.18
         with:
           tool: shellcheck@0.11.0
 
@@ -103,7 +103,7 @@ jobs:
           cache-bin: false
 
       - name: Install nextest
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16, nextest
+        uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f # v2.90.18
         with:
           tool: cargo-nextest@0.9.152
 
@@ -111,7 +111,7 @@ jobs:
         run: cargo +1.100.1 install cargo-deny --version '=0.22.3' --locked
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@ba5e746c23a7afe3397118297613968c6e2d46e6 # v2.90.16, cargo-audit
+        uses: taiki-e/install-action@ddbdb3c12fbe943b2930a6348dda5ca57d70454f # v2.90.18
         with:
           tool: cargo-audit@0.23.0
 
