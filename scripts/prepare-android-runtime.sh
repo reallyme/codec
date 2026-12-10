@@ -25,6 +25,7 @@ node "$REPO_ROOT/.release-readiness/scripts/android-runtime.mjs" verify-publicat
 consumer_build="$(mktemp -d)"
 trap 'rm -rf -- "$consumer_build"' EXIT
 git -C "$REPO_ROOT" archive --format=tar "$source_sha" -- \
+    .editorconfig gradle/ktlint-dependencies.gradle.kts \
     packages/kotlin-android packages/dependency-security.gradle.kts |
     tar -xf - -C "$consumer_build"
 consumer_project="$consumer_build/packages/kotlin-android"
