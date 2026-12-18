@@ -10,7 +10,7 @@ option java_multiple_files = true;
 option java_package = "me.really.codec.v1";
 option swift_prefix = "ReallyMeProto";
 
-// CodecError is the public, non-PII error envelope for codec boundary failures.
+// CodecApiError is the public, non-PII error envelope for codec boundary failures.
 // The oneof keeps base encoding, PEM, multiformat, and canonicalization
 // failures distinct while the shared CodecErrorReason enum provides stable
 // cross-language reason codes.
@@ -46,22 +46,6 @@ enum CodecSdkErrorCategory {
   CODEC_SDK_ERROR_CATEGORY_NON_CANONICAL = 9;
   // sdk: swift,typescript,kotlin
   CODEC_SDK_ERROR_CATEGORY_PROVIDER_FAILURE = 10;
-}
-
-message CodecError {
-  oneof error {
-    CodecBaseEncodingError base_encoding = 1;
-    CodecPemError pem = 2;
-    CodecMultiformatError multiformat = 3;
-    CodecCanonicalizationError canonicalization = 4;
-    CodecBackendError backend = 5;
-    CodecBoundaryError boundary = 6;
-  }
-
-  // Error origin is explicit so SDKs never infer caller-versus-provider
-  // attribution from branch-specific numeric reason ranges. Missing, unknown,
-  // or inconsistent origin values must fail closed as provider failures.
-  CodecErrorOrigin origin = 100;
 }
 
 // CodecPemLabel is the typed protobuf representation of the PEM labels accepted
@@ -316,76 +300,6 @@ message CodecDeterministicCborDecodeResult {
   CodecDeterministicCborValue value = 1;
 }
 
-// CodecOperationResult is the fully discriminated generated result contract for
-// structured operations.
-message CodecOperationResult {
-  // Structured result fields use the same permanent family bands as their
-  // corresponding requests. Reserve the pre-family range so a future result
-  // cannot accidentally introduce a second compact numbering convention.
-  reserved 1 to 999;
-
-  oneof result {
-    CodecMulticodecSpec multicodec_prefix_for_name = 1000;
-    CodecMulticodecLookupResult multicodec_lookup_prefix = 1001;
-    CodecMulticodecTableResult multicodec_table = 1002;
-    CodecMultikeyParseResult multikey_parse = 2000;
-    CodecDagCborVerifyCidResult dag_cbor_verify_cid = 3000;
-    CodecDagCborEncodeResult dag_cbor_encode = 3001;
-    CodecDagCborDecodeResult dag_cbor_decode = 3002;
-    CodecPemDecodeResult pem_decode = 4000;
-    CodecPemEncodeResult pem_encode = 4001;
-    CodecDeterministicCborEncodeResult deterministic_cbor_encode = 5000;
-    CodecDeterministicCborDecodeResult deterministic_cbor_decode = 5001;
-
-    // Schema-defined scalar, borrowed-parser, and provider metadata operations.
-  }
-}
-
-// CodecOperationResponse removes invalid status/payload combinations for new
-// structured callers by making success and failure explicit generated variants.
-message CodecOperationResponse {
-  oneof outcome {
-    CodecOperationResult result = 1;
-    CodecError error = 2;
-  }
-}
-
-// CodecOperationRequest is the single executable protobuf request. Native SDK
-// callers continue to use typed methods; binary protobuf and generated
-// ProtoJSON adapters select exactly one operation through this oneof. Sparse
-// field bands keep related codec families together without creating a second
-// out-of-band operation namespace.
-message CodecOperationRequest {
-  reserved 1 to 999;
-
-  oneof operation {
-    // 1000-1999: multicodec table and prefix lookups. The upstream registry
-    // is intentionally broad, so keep ample room for validation and lookup
-    // operations without mixing them with adjacent codec families.
-    CodecMulticodecPrefixForNameRequest multicodec_prefix_for_name = 1000;
-    CodecMulticodecLookupPrefixRequest multicodec_lookup_prefix = 1001;
-    CodecMulticodecTableRequest multicodec_table = 1002;
-
-    // 2000-2999: multikey parsing and validation.
-    CodecMultikeyParseRequest multikey_parse = 2000;
-
-    // 3000-3999: DAG-CBOR and content-addressed canonicalization helpers.
-    CodecDagCborVerifyCidRequest dag_cbor_verify_cid = 3000;
-    CodecDagCborEncodeRequest dag_cbor_encode = 3001;
-    CodecDagCborDecodeRequest dag_cbor_decode = 3002;
-
-    // 4000-4999: PEM armor and DER envelope helpers.
-    CodecPemDecodeRequest pem_decode = 4000;
-    CodecPemEncodeRequest pem_encode = 4001;
-
-    // 5000-5999: deterministic generic-CBOR encode/decode.
-    CodecDeterministicCborEncodeRequest deterministic_cbor_encode = 5000;
-    CodecDeterministicCborDecodeRequest deterministic_cbor_decode = 5001;
-
-    // Schema-defined scalar, borrowed-parser, and provider metadata operations.
-  }
-}
-
 // CodecKeyMaterialKind classifies the material described by a multicodec
 // table entry. The enum is intentionally small and owned by this package so
 // SDKs do not pass ad hoc strings across FFI or RPC boundaries.
@@ -416,6 +330,103 @@ enum CodecTag {
   CODEC_TAG_MULTIKEY = 5;
 }
 
+// Registered wire codes and immutable validation metadata.
+enum CodecMulticodecName {
+  CODEC_MULTICODEC_NAME_UNSPECIFIED = 0;
+  // registry: Multihash NotKey SHA2-256 32
+  CODEC_MULTICODEC_NAME_SHA2_256 = 18;
+  // registry: Multihash NotKey SHA2-512 64
+  CODEC_MULTICODEC_NAME_SHA2_512 = 19;
+  // registry: Multihash NotKey SHA3-512 64
+  CODEC_MULTICODEC_NAME_SHA3_512 = 20;
+  // registry: Multihash NotKey SHA3-384 48
+  CODEC_MULTICODEC_NAME_SHA3_384 = 21;
+  // registry: Multihash NotKey SHA3-256 32
+  CODEC_MULTICODEC_NAME_SHA3_256 = 22;
+  // registry: Multihash NotKey SHA3-224 28
+  CODEC_MULTICODEC_NAME_SHA3_224 = 23;
+  // registry: Multihash NotKey SHA2-384 48
+  CODEC_MULTICODEC_NAME_SHA2_384 = 32;
+  // registry: Key SymmetricKey AES-128 16
+  CODEC_MULTICODEC_NAME_AES_128 = 160;
+  // registry: Key SymmetricKey AES-192 24
+  CODEC_MULTICODEC_NAME_AES_192 = 161;
+  // registry: Key SymmetricKey AES-256 32
+  CODEC_MULTICODEC_NAME_AES_256 = 162;
+  // registry: Key SymmetricKey ChaCha-128 16
+  CODEC_MULTICODEC_NAME_CHACHA_128 = 163;
+  // registry: Key SymmetricKey ChaCha-256 32
+  CODEC_MULTICODEC_NAME_CHACHA_256 = 164;
+  // registry: Key PublicKey Ed25519 32
+  // key: Ed25519
+  CODEC_MULTICODEC_NAME_ED25519_PUB = 237;
+  // registry: Key PublicKey X25519 32
+  // key: X25519
+  CODEC_MULTICODEC_NAME_X25519_PUB = 236;
+  // registry: Key PublicKey P-256 33
+  // key: P256
+  CODEC_MULTICODEC_NAME_P256_PUB = 4608;
+  // registry: Key PublicKey P-384 49
+  // key: P384
+  CODEC_MULTICODEC_NAME_P384_PUB = 4609;
+  // registry: Key PublicKey P-521 67
+  // key: P521
+  CODEC_MULTICODEC_NAME_P521_PUB = 4610;
+  // registry: Key PublicKey Ed448 57
+  // key: Ed448
+  CODEC_MULTICODEC_NAME_ED448_PUB = 4611;
+  // registry: Key PublicKey RSA Variable
+  // key: Rsa
+  CODEC_MULTICODEC_NAME_RSA_PUB = 4613;
+  // registry: Key PublicKey secp256k1 33
+  // key: Secp256k1
+  CODEC_MULTICODEC_NAME_SECP256K1_PUB = 231;
+  // registry: Key PublicKey ML-DSA-44 1312
+  // key: MlDsa44
+  CODEC_MULTICODEC_NAME_MLDSA_44_PUB = 4624;
+  // registry: Key PublicKey ML-DSA-65 1952
+  // key: MlDsa65
+  CODEC_MULTICODEC_NAME_MLDSA_65_PUB = 4625;
+  // registry: Key PublicKey ML-DSA-87 2592
+  // key: MlDsa87
+  CODEC_MULTICODEC_NAME_MLDSA_87_PUB = 4626;
+  // registry: Key PublicKey ML-KEM-512 800
+  // key: MlKem512
+  CODEC_MULTICODEC_NAME_MLKEM_512_PUB = 4619;
+  // registry: Key PublicKey ML-KEM-768 1184
+  // key: MlKem768
+  CODEC_MULTICODEC_NAME_MLKEM_768_PUB = 4620;
+  // registry: Key PublicKey ML-KEM-1024 1568
+  // key: MlKem1024
+  CODEC_MULTICODEC_NAME_MLKEM_1024_PUB = 4621;
+  // registry: Key PrivateKey Ed25519 32
+  CODEC_MULTICODEC_NAME_ED25519_PRIV = 4864;
+  // registry: Key PrivateKey secp256k1 32
+  CODEC_MULTICODEC_NAME_SECP256K1_PRIV = 4865;
+  // registry: Key PrivateKey X25519 32
+  CODEC_MULTICODEC_NAME_X25519_PRIV = 4866;
+  // registry: Key PrivateKey RSA Variable
+  CODEC_MULTICODEC_NAME_RSA_PRIV = 4869;
+  // registry: Key PrivateKey P-256 32
+  CODEC_MULTICODEC_NAME_P256_PRIV = 4870;
+  // registry: Key PrivateKey P-384 48
+  CODEC_MULTICODEC_NAME_P384_PRIV = 4871;
+  // registry: Key PrivateKey P-521 66
+  CODEC_MULTICODEC_NAME_P521_PRIV = 4872;
+  // registry: Key PrivateKey Ed448 57
+  CODEC_MULTICODEC_NAME_ED448_PRIV = 4881;
+  // registry: Key PrivateKey ML-KEM-512 1632
+  CODEC_MULTICODEC_NAME_MLKEM_512_PRIV = 4883;
+  // registry: Key PrivateKey ML-KEM-768 2400
+  CODEC_MULTICODEC_NAME_MLKEM_768_PRIV = 4884;
+  // registry: Key PrivateKey ML-KEM-1024 3168
+  CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV = 4885;
+  // registry: Encryption NotKey AES-256-GCM NotApplicable
+  CODEC_MULTICODEC_NAME_AES_GCM_256 = 8192;
+  // registry: Multikey NotKey ChaCha20-Poly1305 NotApplicable
+  CODEC_MULTICODEC_NAME_CHACHA20_POLY1305 = 40960;
+}
+
 // CodecMulticodecSpec is the protobuf form of a multicodec table entry.
 message CodecMulticodecSpec {
   string name = 1;
@@ -429,7 +440,7 @@ message CodecMulticodecSpec {
   bytes prefix = 3;
   CodecTag tag = 4;
   CodecKeyMaterialKind key_material_kind = 5;
-  // Legacy length rule: nonzero/false is fixed, zero/true is variable, and
+  // Length rule: nonzero/false is fixed, zero/true is variable, and
   // zero/false is not applicable. Nonzero/true is invalid provider metadata.
   uint32 fixed_length = 6;
   bool variable_length = 7;
@@ -455,10 +466,19 @@ message CodecMultikeyParseResult {
   string algorithm_name = 2;
   // SENSITIVE: payload ownership requires redaction and zeroization.
   bytes public_key = 3;
-  // Legacy length rule: nonzero/false is fixed and must match public_key's
+  // Length rule: nonzero/false is fixed and must match public_key's
   // byte length; zero/true is variable. The other combinations are invalid.
   uint32 expected_public_key_length = 4;
   bool variable_public_key_length = 5;
+}
+
+// Native verification detail. Only MATCH projects to valid on the wire.
+enum CodecCidVerificationStatus {
+  CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED = 0;
+  CODEC_CID_VERIFICATION_STATUS_MATCH = 1;
+  CODEC_CID_VERIFICATION_STATUS_MISMATCH = 2;
+  CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL = 3;
+  CODEC_CID_VERIFICATION_STATUS_INVALID_CID = 4;
 }
 
 // CodecDagCborVerifyCidResult contains the deterministic CID verification
@@ -539,47 +559,137 @@ enum CodecErrorReason {
 
   // Base encodings and generic byte-envelope limits.
   CODEC_ERROR_REASON_BASE_UNSUPPORTED_CODEC = 100;
+  // rust-failure: Base58Error DecodeFailed base58btc decode failed
+  // rust-failure: Base58Error InvalidCharacter invalid base58btc character
+  // rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
   CODEC_ERROR_REASON_BASE_INVALID_ENCODING = 101;
+  // rust-error: hex OddLength odd-length hex input
   CODEC_ERROR_REASON_BASE_INVALID_LENGTH = 102;
+  // rust-error: base64 InputTooLarge base64 input too large
+  // rust-error: base64url InputTooLarge base64url input too large
+  // rust-failure: Base58Error InputTooLarge base58btc input too large
+  // rust-failure: MultibaseError InputTooLarge multibase input too large
+  // rust-failure: PemError InputTooLarge pem: input too large
   CODEC_ERROR_REASON_BASE_INPUT_TOO_LARGE = 103;
+  // rust-error: base64 OutputTooLarge base64 output too large
+  // rust-error: hex OutputCapacityExceeded hex output capacity exceeded
+  // rust-failure: Base58Error BufferTooSmall base58btc output buffer too small
+  // rust-failure: MultibaseError LengthOverflow multibase encoded length overflow
   CODEC_ERROR_REASON_BASE_OUTPUT_TOO_LARGE = 104;
+  // rust-error: base64 InvalidLimits invalid base64 limits
   CODEC_ERROR_REASON_BASE_INVALID_LIMITS = 105;
+  // rust-error: base64 LengthOverflow base64 length overflow
   CODEC_ERROR_REASON_BASE_LENGTH_OVERFLOW = 106;
+  // rust-error: base64 AllocationFailure base64 allocation failed
   CODEC_ERROR_REASON_BASE_ALLOCATION_FAILURE = 107;
+  // rust-error: base64 Invalid invalid base64
   CODEC_ERROR_REASON_BASE_INVALID_BASE64 = 110;
+  // rust-error: base64url Invalid invalid base64url
+  // rust-failure: MultibaseError Base64Url invalid base64url
   CODEC_ERROR_REASON_BASE_INVALID_BASE64URL = 111;
+  // rust-error: hex InvalidCharacter invalid hex input
   CODEC_ERROR_REASON_BASE_INVALID_HEX = 120;
+  // rust-error: hex Uppercase uppercase hex input
   CODEC_ERROR_REASON_BASE_NON_CANONICAL_HEX = 121;
 
   // PEM armor.
+  // rust-failure: PemError InvalidBoundary pem: invalid boundary
   CODEC_ERROR_REASON_PEM_INVALID_BOUNDARY = 200;
+  // rust-failure: PemError LabelMismatch pem: label mismatch
   CODEC_ERROR_REASON_PEM_LABEL_MISMATCH = 201;
+  // rust-failure: PemError UnsupportedLabel pem: unsupported label
   CODEC_ERROR_REASON_PEM_UNSUPPORTED_LABEL = 202;
+  // rust-failure: PemError InvalidBody pem: invalid body
   CODEC_ERROR_REASON_PEM_INVALID_BODY = 203;
+  // rust-failure: PemError DerTooLarge pem: der body too large
   CODEC_ERROR_REASON_PEM_DER_TOO_LARGE = 204;
+  // rust-failure: PemError EmptyInput pem: empty input
   CODEC_ERROR_REASON_PEM_EMPTY_INPUT = 205;
+  // rust-failure: PemError EmptyDer pem: empty der body
   CODEC_ERROR_REASON_PEM_EMPTY_DER = 206;
+  // rust-failure: PemError InvalidOptions pem: invalid options
   CODEC_ERROR_REASON_PEM_INVALID_OPTIONS = 207;
+  // rust-failure: PemError MissingBegin pem: missing begin boundary
   CODEC_ERROR_REASON_PEM_MISSING_BEGIN = 208;
+  // rust-failure: PemError MissingEnd pem: missing end boundary
   CODEC_ERROR_REASON_PEM_MISSING_END = 209;
+  // rust-failure: PemError InvalidBase64 pem: invalid base64
   CODEC_ERROR_REASON_PEM_INVALID_BASE64 = 210;
+  // rust-failure: PemError ResourceLimitExceeded pem: resource limit exceeded
   CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED = 211;
 
   // Multiformats and key envelopes.
+  // rust-failure: MultibaseError TooShort invalid multibase string: too short
+  // rust-failure: MultibaseError UnsupportedPrefix unsupported multibase prefix
   CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTIBASE_PREFIX = 300;
+  // rust-failure: CodecPrefixError InvalidPrefix invalid multicodec prefix
+  // rust-failure: CodecPrefixError NonPublicKeyMaterial multicodec does not identify public key material
+  // rust-failure: CodecPrefixError InvalidLength invalid multicodec payload length
+  // rust-failure: CodecPrefixError InvalidCompressedPoint invalid compressed public key point tag
+  // rust-failure: CodecPrefixError KeyTooLarge public key payload exceeds size limit
+  // rust-failure: MulticodecOperationError InvalidPrefix invalid multicodec prefix
   CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTICODEC_PREFIX = 301;
+  // rust-failure: MulticodecOperationError UnknownName unknown multicodec name
+  // rust-failure: MultikeyError UnknownCodecPrefix multikey: unknown multicodec prefix
+  // rust-failure: MultikeyError UnknownCodecName multikey: unknown codec name: {reason}
   CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC = 302;
+  // rust-failure: MultikeyError InvalidMultibase multikey: invalid multibase string
+  // rust-failure: MultikeyError DecodedTooShort multikey: decoded key too short: length={0}
+  // rust-failure: MultikeyError NonPublicKeyMaterial multikey: key material is not public
+  // rust-failure: MultikeyError EmptyKey multikey: empty public key
+  // rust-failure: MultikeyError InvalidCompressedPoint multikey: invalid compressed EC point tag
+  // rust-failure: MultikeyError KeyLengthMismatch multikey: key length mismatch for {codec}: expected {expected}, got {actual}
+  // rust-failure: MultikeyError KeyTooLarge multikey: key too large for {codec}: maximum {max}, got {actual}
+  // rust-failure: MultikeyError EncodedPayloadTooLarge multikey: encoded payload too large
+  // rust-failure: MultikeyError BindingTypeCodecMismatch multikey: binding type '{binding_type}' does not match codec '{codec}' (alg={algorithm})
+  // rust-failure: MultikeyError BindingAlgorithmMismatch multikey: algorithm mismatch: binding.algorithm='{binding_alg}' but codec implies '{codec_algorithm}'
+  // rust-failure: MultikeyError BindingAlgorithmMissing multikey: binding.algorithm missing but binding type '{binding_type}' requires an explicit algorithm
   CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTIKEY = 303;
 
   // CBOR, DAG-CBOR, JCS, and JSON canonicalization.
+  // rust-failure: CborError UnexpectedEnd CBOR: unexpected end of input
+  // rust-failure: CborError IntegerOutOfRange CBOR: integer is outside supported i64 range
+  // rust-failure: CborError TruncatedArgument CBOR: truncated numeric argument
+  // rust-failure: CborError TruncatedBytes CBOR: truncated byte string
+  // rust-failure: CborError InvalidUtf8 CBOR: invalid UTF-8 string
+  // rust-failure: CborError MapKeyMustBeString CBOR: map key must be text string
+  // rust-failure: CborError DisallowedSimpleValue CBOR: simple value not allowed in DAG-CBOR
+  // rust-failure: CborError DisallowedMajorType CBOR: major type not allowed in DAG-CBOR
+  // rust-failure: CborError UnsupportedAdditionalInfo CBOR: value too large or indefinite length not allowed
+  // rust-failure: DeterministicCborProfileError NegativeIntegerMustBeNegative deterministic CBOR: negative integer must be less than zero
+  // rust-failure: DeterministicCborError UnexpectedEnd deterministic CBOR: unexpected end of input
+  // rust-failure: DeterministicCborError NegativeIntegerOutOfRange deterministic CBOR: negative integer outside supported range
+  // rust-failure: DeterministicCborError NegativeIntegerMustBeNegative deterministic CBOR: negative integer must be less than zero
+  // rust-failure: DeterministicCborError TruncatedArgument deterministic CBOR: truncated numeric argument
+  // rust-failure: DeterministicCborError TruncatedBytes deterministic CBOR: truncated byte or text string
+  // rust-failure: DeterministicCborError InvalidUtf8 deterministic CBOR: invalid UTF-8 string
+  // rust-failure: DeterministicCborError UnsupportedMapKeyType deterministic CBOR: unsupported map key type
+  // rust-failure: DeterministicCborError UnsupportedSimpleValue deterministic CBOR: unsupported simple value
+  // rust-failure: DeterministicCborError UnsupportedMajorType deterministic CBOR: unsupported major type
+  // rust-failure: DeterministicCborError UnsupportedAdditionalInfo deterministic CBOR: unsupported additional information
   CODEC_ERROR_REASON_CANONICAL_INVALID_CBOR = 400;
   CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_CBOR = 401;
+  // rust-error: jcs InvalidJson invalid json text
+  // rust-error: jcs NonFiniteNumber non-finite number
+  // rust-error: jcs IntegerOutsideInteroperableRange integer outside interoperable range
+  // rust-error: jcs DepthExceeded nesting depth exceeded
+  // rust-error: jcs Noncharacter unicode noncharacter
   CODEC_ERROR_REASON_CANONICAL_INVALID_JSON = 402;
+  // rust-error: jcs DuplicateProperty duplicate object member name
   CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON = 403;
+  // rust-error: jcs SerializationError serialization failure
   CODEC_ERROR_REASON_CANONICAL_INTERNAL = 404;
+  // rust-failure: CborError NonCanonicalInteger CBOR: non-canonical integer encoding
+  // rust-failure: DeterministicCborError NonCanonicalInteger deterministic CBOR: non-canonical integer or length encoding
   CODEC_ERROR_REASON_CANONICAL_NON_MINIMAL_CBOR_INTEGER = 405;
+  // rust-failure: CborError DuplicateMapKey CBOR: duplicate map key
+  // rust-failure: DeterministicCborError DuplicateMapKey deterministic CBOR: duplicate map key
   CODEC_ERROR_REASON_CANONICAL_DUPLICATE_CBOR_MAP_KEY = 406;
+  // rust-failure: CborError MapKeysOutOfOrder CBOR: map keys out of canonical order
+  // rust-failure: DeterministicCborError MapKeysOutOfOrder deterministic CBOR: map keys out of deterministic order
   CODEC_ERROR_REASON_CANONICAL_CBOR_MAP_KEYS_OUT_OF_ORDER = 407;
+  // rust-failure: CborError TrailingBytes CBOR: trailing bytes after top-level value
+  // rust-failure: DeterministicCborError TrailingBytes deterministic CBOR: trailing bytes after top-level value
   CODEC_ERROR_REASON_CANONICAL_CBOR_TRAILING_BYTES = 408;
   CODEC_ERROR_REASON_CANONICAL_UNSUPPORTED_IPLD_VALUE = 409;
   CODEC_ERROR_REASON_CANONICAL_INVALID_DER = 410;
@@ -601,11 +711,33 @@ enum CodecErrorReason {
   CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_VALUE = 426;
 
   // Backend failures.
+  // rust-failure: DeterministicCborError OffsetOverflow deterministic CBOR: offset arithmetic overflow
+  // rust-failure: DeterministicCborError PreflightLengthMismatch deterministic CBOR: preflight length mismatch
+  // rust-failure: DeterministicCborError AllocationFailure deterministic CBOR: bounded allocation failed
+  // rust-failure: MulticodecOperationError RegistryInvariant multicodec registry invariant violation
+  // rust-failure: MulticodecOperationError AllocationFailure multicodec result allocation failed
   CODEC_ERROR_REASON_BACKEND_INTERNAL = 500;
 
   // Caller-controlled wire-boundary failures.
   CODEC_ERROR_REASON_BOUNDARY_MALFORMED_PROTOBUF = 600;
   CODEC_ERROR_REASON_BOUNDARY_MALFORMED_JSON = 601;
+  // rust-failure: CborError InputTooLarge CBOR: input too large
+  // rust-failure: CborError OutputTooLarge CBOR: encoded output too large
+  // rust-failure: CborError OffsetOverflow CBOR: offset arithmetic overflow
+  // rust-failure: CborError LengthTooLarge CBOR: length does not fit in platform usize
+  // rust-failure: CborError ContainerLengthExceedsInput CBOR: declared container length exceeds remaining input
+  // rust-failure: CborError DepthExceeded CBOR: nesting depth limit exceeded
+  // rust-failure: CborError NodeLimitExceeded CBOR: node limit exceeded
+  // rust-failure: CborError ContainerEntriesExceeded CBOR: container entry limit exceeded
+  // rust-failure: DeterministicCborError InputTooLarge deterministic CBOR: input too large
+  // rust-failure: DeterministicCborError OutputTooLarge deterministic CBOR: encoded output too large
+  // rust-failure: DeterministicCborError LengthTooLarge deterministic CBOR: length does not fit in platform usize
+  // rust-failure: DeterministicCborError DepthExceeded deterministic CBOR: nesting depth limit exceeded
+  // rust-failure: DeterministicCborError NodeLimitExceeded deterministic CBOR: node limit exceeded
+  // rust-failure: DeterministicCborError ContainerEntriesExceeded deterministic CBOR: container entry limit exceeded
+  // rust-failure: DeterministicCborError AggregateTextBytesExceeded deterministic CBOR: aggregate text byte limit exceeded
+  // rust-failure: DeterministicCborError AggregateByteStringBytesExceeded deterministic CBOR: aggregate byte-string limit exceeded
+  // rust-failure: DeterministicCborError ContainerLengthExceedsInput deterministic CBOR: declared container length exceeds remaining input
   CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED = 602;
   CODEC_ERROR_REASON_BOUNDARY_MISSING_OPERATION = 603;
 }
@@ -674,6 +806,32 @@ message CodecMultikeyEncodeRequest {
   string codec_name = 1;
   // SENSITIVE: payload ownership requires redaction and zeroization.
   bytes public_key = 2;
+}
+
+enum CodecKeyBindingType {
+  CODEC_KEY_BINDING_TYPE_UNSPECIFIED = 0;
+  // binding: Multikey Multikey *
+  CODEC_KEY_BINDING_TYPE_MULTIKEY = 1;
+  // binding: P256Key2024 P256Key2024 p256-pub
+  CODEC_KEY_BINDING_TYPE_P256_KEY2024 = 2;
+  // binding: P384Key2024 P384Key2024 p384-pub
+  CODEC_KEY_BINDING_TYPE_P384_KEY2024 = 3;
+  // binding: P521Key2024 P521Key2024 p521-pub
+  CODEC_KEY_BINDING_TYPE_P521_KEY2024 = 4;
+  // binding: RsaVerificationKey2024 RsaVerificationKey2024 rsa-pub
+  CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024 = 5;
+  // binding: MlDsa44Key2024 ML_DSA_44Key2024 mldsa-44-pub
+  CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024 = 6;
+  // binding: MlDsa65Key2024 ML_DSA_65Key2024 mldsa-65-pub
+  CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024 = 7;
+  // binding: MlDsa87Key2024 ML_DSA_87Key2024 mldsa-87-pub
+  CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024 = 8;
+  // binding: MlKem512Key2024 MLKEM512Key2024 mlkem-512-pub
+  CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024 = 9;
+  // binding: MlKem768Key2024 MLKEM768Key2024 mlkem-768-pub
+  CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024 = 10;
+  // binding: MlKem1024Key2024 MLKEM1024Key2024 mlkem-1024-pub
+  CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024 = 11;
 }
 
 message CodecBindingTypeMatchesCodecRequest {
@@ -1276,8 +1434,7 @@ message CodecTlvError {
 // Guarded RFC 8259 decoding rejects duplicate decoded object names at every
 // level, invalid Unicode scalar sequences, trailing data and numbers outside
 // finite binary64 range unless they fit an exact i64/u64. Number text retains
-// the original spelling; the native typed projection follows Serde JSON's
-// integer/floating-point visitor conventions. Object member order is retained.
+// the original spelling. Object member order is retained.
 // Every native output allocation containing decoded text or scalar payloads is wiped
 // on clear/drop, including partial results and escaped-string scratch.
 // Caller-owned source bytes, SDK-decoded and exported copies remain the caller's
@@ -1344,6 +1501,60 @@ message CodecJsonDecodeResult {
 
 message CodecProviderInfoRequest {}
 
+// Shared resource limits for the native provider and generated SDKs.
+// limit: provider.abiVersion 7
+// limit: provider.inputBytes 1048576
+// limit: provider.outputBytes 67108864
+// limit: deterministicCbor.inputBytes 1048576
+// limit: deterministicCbor.outputBytes 1048576
+// limit: deterministicCbor.nestingDepth 64
+// limit: deterministicCbor.nodes 65536
+// limit: deterministicCbor.containerEntries 16384
+// limit: deterministicCbor.aggregateTextBytes 1048576
+// limit: deterministicCbor.aggregateByteStringBytes 1048576
+// limit: pem.inputBytes 1572864
+// limit: pem.derBytes 1048576
+// limit: pem.lineWidth 64
+// limit: base58btc.inputBytes 5600
+// limit: base58btc.decodedBytes 4098
+// limit: multicodec.rsaDerBytes 4096
+// limit: dagCbor.codec 113
+// limit: dagCbor.cidStringBytes 1024
+// limit: dagCbor.inputBytes 1048576
+// limit: dagCbor.nestingDepth 64
+// limit: dagCbor.nodes 65536
+// limit: dagCbor.containerEntries 16384
+// limit: generalCbor.defaultBytes 1048576
+// limit: generalCbor.maxBytes 2097152
+// limit: generalCbor.maxTextBytes 1048576
+// limit: generalCbor.maxDepth 64
+// limit: generalCbor.maxNodes 65536
+// limit: generalCbor.maxEntries 65536
+// limit: generalCbor.defaultEntries 4096
+// limit: generalCbor.maxWork 67108864
+// limit: generalCbor.defaultWork 16777216
+// limit: der.inputLen 1048576
+// limit: der.nestingDepth 32
+// limit: der.elements 4096
+// limit: der.integerLen 4096
+// limit: tlv.maxIdentifierOctets 32
+// limit: tlv.maxLengthOctets 8
+// limit: tlv.defaultIdentifierOctets 4
+// limit: tlv.defaultLengthOctets 4
+// limit: tlv.defaultInputBytes 1048576
+// limit: tlv.maximumInputBytes 16777216
+// limit: protobuf.structuralBytesPerNode 128
+// limit: protobuf.fixedOperationBytes 4096
+// limit: protobuf.jsonTextEscapeExpansion 6
+// limit: protobuf.jsonTokensPerNode 9
+// limit: protobuf.jsonFixedOperationTokens 128
+// limit: protobuf.elementMemoryBytesPerNode 224
+// limit: protobuf.messageLayersPerMapDepth 3
+// limit: protobuf.messageOuterLayers 5
+// limit: protobuf.jsonContainersPerMapDepth 4
+// limit: protobuf.jsonOuterContainers 8
+// limit: protobuf.typescriptExtraRecursionLayers 1
+// limit: protobuf.swiftExtraRecursionLayers 1
 message CodecProviderInfo {
   uint32 abi_version = 1;
   uint32 package_major = 2;
@@ -1427,58 +1638,16 @@ message CodecWasmInitializeRequest {
 // A caller cannot supply an unverified compiled module through this operation.
 message CodecWasmReinstantiateRequest {}
 
-// Legacy scalar selectors remain available only as compatibility adapters.
-// New callers select operations through CodecApiOperationRequest instead.
-enum CodecLegacyScalarOperation {
-  CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED = 0;
-  CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE = 1;
-  CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE = 2;
-  CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE = 3;
-  CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE = 4;
-  CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE = 5;
-  CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE = 6;
-  CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE = 7;
-  CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE = 8;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE = 9;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE = 10;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE = 11;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME = 12;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX = 13;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX = 14;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE = 15;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE = 16;
-  CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE = 17;
-  CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC = 18;
-  CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID = 21;
-  CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID = 22;
-  CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH = 23;
-  CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH = 24;
-  CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID = 25;
-  CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE = 26;
-  CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON = 27;
-  CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE = 28;
-  CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE = 29;
-  CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING = 30;
-  CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM = 31;
+// C transport status only. A zero status means the response was written.
+// Operation errors are always carried in CodecApiOperationResponse.
+enum CodecAbiStatus {
+  CODEC_ABI_STATUS_UNSPECIFIED = 0;
+  CODEC_ABI_STATUS_INVALID_ARGUMENT = -1;
+  CODEC_ABI_STATUS_BUFFER_TOO_SMALL = -5;
+  CODEC_ABI_STATUS_INTERNAL_ERROR = -128;
 }
 
-enum CodecLegacyBoolOperation {
-  CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED = 0;
-  CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC = 1;
-  CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING = 2;
-}
-
-// No error status (zero) is success in the legacy C ABI. Structured protobuf
-// responses always use their explicit outcome oneof instead of this selector.
-enum CodecLegacyAbiStatus {
-  CODEC_LEGACY_ABI_STATUS_UNSPECIFIED = 0;
-  CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT = -1;
-  CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL = -5;
-  CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR = -128;
-}
-
-// Expanded operation envelope. Existing CodecOperation* messages retain their
-// original branches and field numbers, preserving their wire bytes.
+// The codec API uses the same operation tags for requests and results.
 message CodecApiOperationRequest {
   reserved 1 to 999;
 
@@ -1508,16 +1677,27 @@ message CodecApiOperationRequest {
     CodecDeterministicCborDecodeRequest deterministic_cbor_decode = 5001;
 
     // Schema-defined scalar, borrowed-parser, and provider metadata operations.
+    // wasm: multiformat multicodec_strip_prefix multicodecStripPrefix
     CodecBytesRequest multicodec_strip_prefix = 1003;
+    // wasm: multiformat multikey_encode multikeyEncode
     CodecMultikeyEncodeRequest multikey_encode = 2001;
+    // wasm: multiformat binding_type_matches_codec_wasm bindingTypeMatchesCodec
     CodecBindingTypeMatchesCodecRequest binding_type_matches_codec = 2002;
+    // wasm: multiformat validate_key_binding_wasm validateKeyBinding
     CodecValidateKeyBindingRequest validate_key_binding = 2003;
+    // wasm: multiformat require_supported_multicodec requireSupportedMulticodec
     CodecTextRequest require_supported_multicodec = 2004;
+    // wasm: cbor dag_cbor_compute_cid dagCborComputeCid
     CodecBytesRequest dag_cbor_compute_cid = 3003;
+    // wasm: cbor dag_cbor_multihash_wasm dagCborMultihash
     CodecBytesRequest dag_cbor_multihash = 3004;
+    // wasm: cbor dag_cbor_sha256_content_hash dagCborSha256ContentHash
     CodecBytesRequest dag_cbor_sha256_content_hash = 3005;
+    // wasm: cbor is_valid_cid_string_wasm isValidCidString
     CodecTextRequest is_valid_cid_string = 3006;
+    // wasm: cbor try_parse_cid_wasm tryParseCid
     CodecTextRequest try_parse_cid = 3007;
+    // wasm: cbor dag_cbor_codec_code dagCborCodecCode
     CodecEmptyRequest dag_cbor_codec_code = 3008;
     CodecGeneralCborSourceRequest general_cbor_read_header = 6000;
     CodecGeneralCborSourceRequest general_cbor_frame_exact = 6001;
@@ -1531,19 +1711,41 @@ message CodecApiOperationRequest {
     CodecDerDecodeRequest der_decode = 7000;
     CodecDerPairRequest der_decode_unsigned_integer_pair = 7001;
     CodecDerReadRequest der_read = 7002;
+    // rust-api: base64 bytes_to_base64
+    // wasm: base_encoding base64_encode base64Encode
     CodecBytesRequest base64_encode = 8000;
+    // rust-api: base64 base64_to_bytes input=2097152 output=1572864
+    // wasm: base_encoding base64_decode base64Decode
     CodecTextRequest base64_decode = 8001;
+    // rust-api: base64 base64_to_bytes_with_limits
     CodecBase64DecodeRequest base64_decode_with_limits = 8002;
+    // rust-api: base64url bytes_to_base64url
+    // wasm: base_encoding base64url_encode base64urlEncode
     CodecBytesRequest base64url_encode = 8010;
+    // rust-api: base64url base64url_to_bytes input=2097152
+    // wasm: base_encoding base64url_decode base64urlDecode
     CodecTextRequest base64url_decode = 8011;
+    // rust-api: base64url base64url_bytes_to_bytes
+    // wasm: base_encoding base64url_decode_bytes base64urlDecodeBytes
     CodecBytesRequest base64url_decode_bytes = 8012;
+    // rust-api: hex bytes_to_lower_hex append=write_lower_hex
+    // wasm: base_encoding bytes_to_lower_hex_wasm bytesToLowerHex
     CodecBytesRequest lower_hex_encode = 8020;
+    // rust-api: hex lower_hex_to_bytes
+    // wasm: base_encoding lower_hex_to_bytes_wasm lowerHexToBytes
     CodecTextRequest lower_hex_decode = 8021;
+    // wasm: multiformat base58btc_encode_wasm base58btcEncode
     CodecBytesRequest base58btc_encode = 8030;
+    // wasm: multiformat base58btc_decode_wasm base58btcDecode
     CodecTextRequest base58btc_decode = 8031;
+    // wasm: multiformat multibase_base58btc_encode multibaseBase58btcEncode
     CodecBytesRequest multibase_base58btc_encode = 8040;
+    // wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
     CodecBytesRequest multibase_base64url_encode = 8041;
+    // wasm: multiformat multibase_decode multibaseDecode
     CodecTextRequest multibase_decode = 8042;
+    // rust-api: jcs canonicalize_json_text depth=128
+    // wasm: jcs canonicalize_json_wasm canonicalizeJson
     CodecTextRequest canonicalize_json = 9000;
     CodecProviderInfoRequest provider_info = 10000;
     CodecGeneralCborFloatPropertiesRequest general_cbor_float_properties = 6009;

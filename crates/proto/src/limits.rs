@@ -4,7 +4,7 @@
 
 // The recursive deterministic-CBOR protobuf tree adds wrapper and length-prefix
 // bytes around a semantic document. The values are generated from
-// scripts/codec_limits.json alongside the semantic and SDK ceilings. Protobuf
+// codec.proto alongside the semantic and SDK ceilings. Protobuf
 // is a lower-level transport package and must not acquire a semantic codec
 // dependency. Compile-time assertions below and the generation check guard
 // these values against drift.
@@ -46,34 +46,8 @@ const CODEC_PROTO_MAX_STRUCTURAL_BYTES_PER_CBOR_NODE: usize = 128;
 const CODEC_PROTO_MAX_FIXED_OPERATION_BYTES: usize = 4_096;
 const CODEC_PROTO_JSON_MAX_TEXT_ESCAPE_EXPANSION: usize = 6;
 
-/// Hard ceiling on actual source bytes for the five TLV operations.
-pub const MAX_CODEC_TLV_INPUT_BYTES: usize = 16_777_216;
-
-/// Transport budget for structured operations before the TLV source allowance.
-pub const MAX_CODEC_PROTO_STRUCTURED_MESSAGE_BYTES: usize =
-    max_codec_proto_cbor_message_bytes_const();
-
-/// Maximum accepted binary protobuf message size at codec wire boundaries.
-///
-/// Covers the largest permitted TLV source and deterministic-CBOR tree with
-/// their generated framing. Individual operations apply their own limits.
-pub const MAX_CODEC_PROTO_MESSAGE_BYTES: usize = larger_transport_limit(
-    MAX_CODEC_PROTO_STRUCTURED_MESSAGE_BYTES,
-    MAX_CODEC_TLV_INPUT_BYTES.checked_add(CODEC_PROTO_MAX_FIXED_OPERATION_BYTES),
-);
-
-/// Maximum accepted `CodecError` envelope size at codec wire boundaries.
-pub const MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES: usize = 4096;
-
-/// Maximum accepted proto3 JSON message size at codec wire boundaries.
-///
-/// The derivation includes worst-case JSON escaping for text, base64 expansion
-/// for byte strings, recursive generated field structure, and fixed operation
-/// framing, as well as the base64 representation of the largest TLV source.
-pub const MAX_CODEC_PROTO_JSON_BYTES: usize = larger_transport_limit(
-    max_codec_proto_cbor_json_bytes_const(),
-    max_codec_proto_tlv_json_bytes_const(),
-);
+const TLV_INPUT_BYTES: usize = 16_777_216;
+include!("generated/transport_limits.rs");
 
 const fn larger_transport_limit(other: usize, tlv: Option<usize>) -> usize {
     match tlv {

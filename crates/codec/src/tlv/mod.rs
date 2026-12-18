@@ -25,9 +25,7 @@ mod view;
 #[path = "proof_tests.rs"]
 mod proofs;
 
-pub use codec_proto::generated::proto::reallyme::codec::v1::{
-    CodecTlvLimits as Limits, CodecTlvOptions as Options, CodecTlvProfile as Profile,
-};
+include!("../generated/tlv_aliases.rs");
 pub use error::{ErrorReason, TlvError};
 pub use frame::{frame_exact, frame_prefix};
 pub use read_header::read_header;

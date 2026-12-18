@@ -13,7 +13,7 @@ import {
   DETERMINISTIC_CBOR_I64_MIN,
   DETERMINISTIC_CBOR_NEGATIVE_MAX,
   DETERMINISTIC_CBOR_U64_MAX,
-} from "./deterministicCborBoundary.js";
+} from "./proto/generated/limits.js";
 import { ensureBytesInput, ensureStringValue, snapshotBoundedBytesInput } from "./readOutput.js";
 import { invalidCborInput, validateCborInteger } from "./validateDagCbor.js";
 

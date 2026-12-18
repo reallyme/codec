@@ -11,15 +11,7 @@ use zeroize::Zeroizing;
 
 use crate::{decode_dag_cbor, CborError};
 
-/// dag-cbor multicodec code (IPLD)
-pub const DAG_CBOR_CODEC: u64 = 0x71;
-
-/// Maximum CID string size accepted before multibase decoding.
-///
-/// A CID with a bounded 64-byte opaque digest and four u64 varints occupies at
-/// most 104 binary bytes. This budget accommodates even base2 and the UTF-8
-/// base256emoji representation, while bounding quadratic base conversions.
-pub const MAX_CID_STRING_LEN: usize = 1024;
+include!("generated/cid.rs");
 
 const CID_V0_STRING_LEN: usize = 46;
 const CID_MAX_DIGEST_BYTES: usize = 64;
@@ -29,53 +21,6 @@ const CID_V1_VERSION: u8 = 1;
 const VARINT_GROUP_BITS: usize = 7;
 const VARINT_CONTINUATION: u8 = 0x80;
 const VARINT_PAYLOAD: u8 = VARINT_CONTINUATION - 1;
-
-/// Hash output for sha2-256
-pub type ContentHash = [u8; CID_V0_DIGEST_BYTES];
-
-/// SHA-256 multihash for a DAG-CBOR block.
-///
-/// The wrapper keeps the upstream multihash representation out of the public
-/// API while preserving the canonical wire bytes.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct DagCborMultihash(Multihash<CID_MAX_DIGEST_BYTES>);
-
-impl DagCborMultihash {
-    /// Return the multihash algorithm code.
-    pub fn code(&self) -> u64 {
-        self.0.code()
-    }
-
-    /// Return the digest length.
-    pub fn size(&self) -> u8 {
-        self.0.size()
-    }
-
-    /// Borrow the digest bytes.
-    pub fn digest(&self) -> &[u8] {
-        self.0.digest()
-    }
-
-    /// Return canonical multihash wire bytes.
-    pub fn to_bytes(&self) -> Vec<u8> {
-        self.0.to_bytes()
-    }
-}
-
-/// Syntax-validated CID, independent of the upstream CID type.
-///
-/// CIDv1 hash codes and digest lengths remain opaque. This type establishes
-/// framing and resource bounds; hash support and content integrity require a
-/// separate verifier such as [`verify_dag_cbor_cid`].
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ParsedCid(Cid);
-
-impl ParsedCid {
-    /// Return the syntax-validated CID's canonical binary representation.
-    pub fn to_bytes(&self) -> Vec<u8> {
-        self.0.to_bytes()
-    }
-}
 
 impl core::fmt::Display for ParsedCid {
     fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
@@ -104,49 +49,6 @@ pub fn compute_cid_dag_cbor(bytes: &[u8]) -> String {
 
 fn dag_cbor_cid(hash: DagCborMultihash) -> Cid {
     Cid::new_v1(DAG_CBOR_CODEC, hash.0)
-}
-
-/// Outcome of comparing a canonical DAG-CBOR block with a CID string.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum CidVerificationStatus {
-    /// The canonical CID matches the validated block.
-    Match,
-    /// A canonical CID differs in version, codec, hash parameters, or digest.
-    Mismatch,
-    /// The CID parses but its textual representation is not canonical.
-    NonCanonical,
-    /// The supplied text is not a valid CID.
-    InvalidCid,
-}
-
-/// Validated CID comparison with canonical, input-independent diagnostics.
-#[must_use]
-pub struct DagCborCidVerification {
-    status: CidVerificationStatus,
-    expected_cid: String,
-    actual_cid: String,
-}
-
-impl DagCborCidVerification {
-    /// Return the exact verification outcome.
-    pub const fn status(&self) -> CidVerificationStatus {
-        self.status
-    }
-
-    /// Return the canonical CID computed from the block.
-    pub fn expected_cid(&self) -> &str {
-        self.expected_cid.as_str()
-    }
-
-    /// Return the parsed CID in canonical form, or empty for invalid text.
-    pub fn actual_cid(&self) -> &str {
-        self.actual_cid.as_str()
-    }
-
-    /// Transfer the canonical strings to a transport adapter without copying.
-    pub fn into_parts(self) -> (CidVerificationStatus, String, String) {
-        (self.status, self.expected_cid, self.actual_cid)
-    }
 }
 
 /// Validate one canonical DAG-CBOR block and compare its CID text.

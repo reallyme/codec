@@ -5,11 +5,11 @@
 import Foundation
 import SwiftProtobuf
 
-private func operationRequest(
-    _ operation: ReallyMeProtoCodecOperationRequest.OneOf_Operation,
+func operationRequest(
+    _ operation: ReallyMeProtoCodecApiOperationRequest.OneOf_Operation,
     maxFfiInputLength: Int
 ) throws(ReallyMeCodecError) -> [UInt8] {
-    var request = ReallyMeProtoCodecOperationRequest()
+    var request = ReallyMeProtoCodecApiOperationRequest()
     request.operation = operation
     var serialized: Data
     do {

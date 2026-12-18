@@ -67,6 +67,10 @@ fn scalar_contract_matches_independent_literals() {
     literal!(Base64Encode, bytes(&[0xfb, 0xff]), "+/8=");
     literal!(Base64Decode, text("+/8="), [0xfb, 0xff]);
     literal!(Base64urlEncode, bytes(&[0xfb, 0xff]), "-_8");
+    literal!(Base64urlEncode, bytes(&[0, 1, 2, 0xfb, 0xff]), "AAEC-_8");
+    literal!(Base64urlDecode, text("AAEC-_8"), [0, 1, 2, 0xfb, 0xff]);
+    literal!(Base64urlEncode, bytes(&[3, 0xee]), "A-4");
+    literal!(Base64urlDecode, text("A-4"), [3, 0xee]);
     literal!(Base64urlDecode, text("-_8"), [0xfb, 0xff]);
     literal!(Base64urlDecodeBytes, bytes(b"-_8"), [0xfb, 0xff]);
     literal!(LowerHexEncode, bytes(&[0xfb, 0xff]), "fbff");
@@ -112,14 +116,14 @@ fn scalar_contract_matches_independent_literals() {
     let Output::ProviderInfo(ref result) = execute(Operation::ProviderInfo(Box::default())) else {
         panic!("wrong variant");
     };
-    assert_eq!(result.abi_version, 6);
+    assert_eq!(result.abi_version, 7);
     assert_eq!(
         (
             result.package_major,
             result.package_minor,
             result.package_patch
         ),
-        (0, 4, 9)
+        (0, 5, 0)
     );
 }
 
@@ -127,6 +131,8 @@ fn scalar_contract_matches_independent_literals() {
 fn scalar_invalid_input_has_a_caller_error_and_the_correct_family() {
     for operation in [
         Operation::Base64Decode(text("*")),
+        Operation::Base64urlDecode(text("AAEC+_8")),
+        Operation::Base64urlDecode(text("A-4=")),
         Operation::Base64urlDecode(text("=")),
         Operation::Base64urlDecodeBytes(bytes(&[0xff])),
         Operation::LowerHexDecode(text("FF")),
@@ -202,26 +208,17 @@ fn every_registered_default_operation_preserves_its_selector_across_transports()
 }
 
 #[test]
-fn legacy_and_expanded_envelopes_preserve_wire_bytes_and_results() {
-    let old = proto::CodecOperationRequest {
-        operation: Some(proto::codec_operation_request::Operation::MulticodecTable(
-            Box::default(),
-        )),
-    };
-    let expanded = proto::CodecApiOperationRequest {
+fn api_envelope_preserves_operation_tags_and_binary_json_parity() {
+    let request = proto::CodecApiOperationRequest {
         operation: Some(Operation::MulticodecTable(Box::default())),
     };
-    let old_bytes = encode_protobuf(&old).unwrap();
+    let encoded = encode_protobuf(&request).unwrap();
+    assert_eq!(encoded.as_slice(), &[0xd2, 0x3e, 0]);
+    let response = process_operation_response(&encoded);
+    let decoded: proto::CodecApiOperationResponse = decode_protobuf(&response).unwrap();
     assert_eq!(
-        old_bytes.as_slice(),
-        encode_protobuf(&expanded).unwrap().as_slice()
-    );
-    let response = process_operation_response(&old_bytes);
-    let old: proto::CodecOperationResponse = decode_protobuf(&response).unwrap();
-    let expanded: proto::CodecApiOperationResponse = decode_protobuf(&response).unwrap();
-    assert_eq!(
-        encode_protobuf(&old).unwrap().as_slice(),
-        encode_protobuf(&expanded).unwrap().as_slice()
+        encode_protobuf(&decoded).unwrap().as_slice(),
+        response.as_slice()
     );
     let binary = process_operation_response(
         &encode_protobuf(&proto::CodecApiOperationRequest {

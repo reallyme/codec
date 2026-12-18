@@ -5,7 +5,7 @@
 import Foundation
 
 extension ReallyMeCodecRustCAbiProvider {
-    static func errorForCodecError(_ codecError: ReallyMeProtoCodecError) -> ReallyMeCodecError {
+    static func errorForCodecError(_ codecError: ReallyMeProtoCodecApiError) -> ReallyMeCodecError {
         guard codecError.unknownFields.data.isEmpty else {
             return .providerFailure
         }
@@ -58,7 +58,7 @@ extension ReallyMeCodecRustCAbiProvider {
             else { return .providerFailure }
             expectedOrigin = .caller
             reason = error.reason
-        case nil:
+        case .generalCbor, .der, .tlv, nil:
             return .providerFailure
         }
         guard codecError.origin == expectedOrigin else {

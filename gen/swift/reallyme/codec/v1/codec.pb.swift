@@ -29,7 +29,7 @@ fileprivate nonisolated struct _GeneratedWithProtocGenSwiftVersion: SwiftProtobu
   typealias Version = _2
 }
 
-/// CodecError is the public, non-PII error envelope for codec boundary failures.
+/// CodecApiError is the public, non-PII error envelope for codec boundary failures.
 /// The oneof keeps base encoding, PEM, multiformat, and canonicalization
 /// failures distinct while the shared CodecErrorReason enum provides stable
 /// cross-language reason codes.
@@ -445,6 +445,332 @@ nonisolated enum ReallyMeProtoCodecTag: SwiftProtobuf.Enum, Swift.CaseIterable {
 
 }
 
+/// Registered wire codes and immutable validation metadata.
+nonisolated enum ReallyMeProtoCodecMulticodecName: SwiftProtobuf.Enum, Swift.CaseIterable {
+  typealias RawValue = Int
+  case unspecified // = 0
+
+  /// registry: Multihash NotKey SHA2-256 32
+  case sha2256 // = 18
+
+  /// registry: Multihash NotKey SHA2-512 64
+  case sha2512 // = 19
+
+  /// registry: Multihash NotKey SHA3-512 64
+  case sha3512 // = 20
+
+  /// registry: Multihash NotKey SHA3-384 48
+  case sha3384 // = 21
+
+  /// registry: Multihash NotKey SHA3-256 32
+  case sha3256 // = 22
+
+  /// registry: Multihash NotKey SHA3-224 28
+  case sha3224 // = 23
+
+  /// registry: Multihash NotKey SHA2-384 48
+  case sha2384 // = 32
+
+  /// registry: Key SymmetricKey AES-128 16
+  case aes128 // = 160
+
+  /// registry: Key SymmetricKey AES-192 24
+  case aes192 // = 161
+
+  /// registry: Key SymmetricKey AES-256 32
+  case aes256 // = 162
+
+  /// registry: Key SymmetricKey ChaCha-128 16
+  case chacha128 // = 163
+
+  /// registry: Key SymmetricKey ChaCha-256 32
+  case chacha256 // = 164
+
+  /// registry: Key PublicKey Ed25519 32
+  /// key: Ed25519
+  case ed25519Pub // = 237
+
+  /// registry: Key PublicKey X25519 32
+  /// key: X25519
+  case x25519Pub // = 236
+
+  /// registry: Key PublicKey P-256 33
+  /// key: P256
+  case p256Pub // = 4608
+
+  /// registry: Key PublicKey P-384 49
+  /// key: P384
+  case p384Pub // = 4609
+
+  /// registry: Key PublicKey P-521 67
+  /// key: P521
+  case p521Pub // = 4610
+
+  /// registry: Key PublicKey Ed448 57
+  /// key: Ed448
+  case ed448Pub // = 4611
+
+  /// registry: Key PublicKey RSA Variable
+  /// key: Rsa
+  case rsaPub // = 4613
+
+  /// registry: Key PublicKey secp256k1 33
+  /// key: Secp256k1
+  case secp256K1Pub // = 231
+
+  /// registry: Key PublicKey ML-DSA-44 1312
+  /// key: MlDsa44
+  case mldsa44Pub // = 4624
+
+  /// registry: Key PublicKey ML-DSA-65 1952
+  /// key: MlDsa65
+  case mldsa65Pub // = 4625
+
+  /// registry: Key PublicKey ML-DSA-87 2592
+  /// key: MlDsa87
+  case mldsa87Pub // = 4626
+
+  /// registry: Key PublicKey ML-KEM-512 800
+  /// key: MlKem512
+  case mlkem512Pub // = 4619
+
+  /// registry: Key PublicKey ML-KEM-768 1184
+  /// key: MlKem768
+  case mlkem768Pub // = 4620
+
+  /// registry: Key PublicKey ML-KEM-1024 1568
+  /// key: MlKem1024
+  case mlkem1024Pub // = 4621
+
+  /// registry: Key PrivateKey Ed25519 32
+  case ed25519Priv // = 4864
+
+  /// registry: Key PrivateKey secp256k1 32
+  case secp256K1Priv // = 4865
+
+  /// registry: Key PrivateKey X25519 32
+  case x25519Priv // = 4866
+
+  /// registry: Key PrivateKey RSA Variable
+  case rsaPriv // = 4869
+
+  /// registry: Key PrivateKey P-256 32
+  case p256Priv // = 4870
+
+  /// registry: Key PrivateKey P-384 48
+  case p384Priv // = 4871
+
+  /// registry: Key PrivateKey P-521 66
+  case p521Priv // = 4872
+
+  /// registry: Key PrivateKey Ed448 57
+  case ed448Priv // = 4881
+
+  /// registry: Key PrivateKey ML-KEM-512 1632
+  case mlkem512Priv // = 4883
+
+  /// registry: Key PrivateKey ML-KEM-768 2400
+  case mlkem768Priv // = 4884
+
+  /// registry: Key PrivateKey ML-KEM-1024 3168
+  case mlkem1024Priv // = 4885
+
+  /// registry: Encryption NotKey AES-256-GCM NotApplicable
+  case aesGcm256 // = 8192
+
+  /// registry: Multikey NotKey ChaCha20-Poly1305 NotApplicable
+  case chacha20Poly1305 // = 40960
+  case UNRECOGNIZED(Int)
+
+  init() {
+    self = .unspecified
+  }
+
+  init?(rawValue: Int) {
+    switch rawValue {
+    case 0: self = .unspecified
+    case 18: self = .sha2256
+    case 19: self = .sha2512
+    case 20: self = .sha3512
+    case 21: self = .sha3384
+    case 22: self = .sha3256
+    case 23: self = .sha3224
+    case 32: self = .sha2384
+    case 160: self = .aes128
+    case 161: self = .aes192
+    case 162: self = .aes256
+    case 163: self = .chacha128
+    case 164: self = .chacha256
+    case 231: self = .secp256K1Pub
+    case 236: self = .x25519Pub
+    case 237: self = .ed25519Pub
+    case 4608: self = .p256Pub
+    case 4609: self = .p384Pub
+    case 4610: self = .p521Pub
+    case 4611: self = .ed448Pub
+    case 4613: self = .rsaPub
+    case 4619: self = .mlkem512Pub
+    case 4620: self = .mlkem768Pub
+    case 4621: self = .mlkem1024Pub
+    case 4624: self = .mldsa44Pub
+    case 4625: self = .mldsa65Pub
+    case 4626: self = .mldsa87Pub
+    case 4864: self = .ed25519Priv
+    case 4865: self = .secp256K1Priv
+    case 4866: self = .x25519Priv
+    case 4869: self = .rsaPriv
+    case 4870: self = .p256Priv
+    case 4871: self = .p384Priv
+    case 4872: self = .p521Priv
+    case 4881: self = .ed448Priv
+    case 4883: self = .mlkem512Priv
+    case 4884: self = .mlkem768Priv
+    case 4885: self = .mlkem1024Priv
+    case 8192: self = .aesGcm256
+    case 40960: self = .chacha20Poly1305
+    default: self = .UNRECOGNIZED(rawValue)
+    }
+  }
+
+  var rawValue: Int {
+    switch self {
+    case .unspecified: return 0
+    case .sha2256: return 18
+    case .sha2512: return 19
+    case .sha3512: return 20
+    case .sha3384: return 21
+    case .sha3256: return 22
+    case .sha3224: return 23
+    case .sha2384: return 32
+    case .aes128: return 160
+    case .aes192: return 161
+    case .aes256: return 162
+    case .chacha128: return 163
+    case .chacha256: return 164
+    case .secp256K1Pub: return 231
+    case .x25519Pub: return 236
+    case .ed25519Pub: return 237
+    case .p256Pub: return 4608
+    case .p384Pub: return 4609
+    case .p521Pub: return 4610
+    case .ed448Pub: return 4611
+    case .rsaPub: return 4613
+    case .mlkem512Pub: return 4619
+    case .mlkem768Pub: return 4620
+    case .mlkem1024Pub: return 4621
+    case .mldsa44Pub: return 4624
+    case .mldsa65Pub: return 4625
+    case .mldsa87Pub: return 4626
+    case .ed25519Priv: return 4864
+    case .secp256K1Priv: return 4865
+    case .x25519Priv: return 4866
+    case .rsaPriv: return 4869
+    case .p256Priv: return 4870
+    case .p384Priv: return 4871
+    case .p521Priv: return 4872
+    case .ed448Priv: return 4881
+    case .mlkem512Priv: return 4883
+    case .mlkem768Priv: return 4884
+    case .mlkem1024Priv: return 4885
+    case .aesGcm256: return 8192
+    case .chacha20Poly1305: return 40960
+    case .UNRECOGNIZED(let i): return i
+    }
+  }
+
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  static let allCases: [ReallyMeProtoCodecMulticodecName] = [
+    .unspecified,
+    .sha2256,
+    .sha2512,
+    .sha3512,
+    .sha3384,
+    .sha3256,
+    .sha3224,
+    .sha2384,
+    .aes128,
+    .aes192,
+    .aes256,
+    .chacha128,
+    .chacha256,
+    .ed25519Pub,
+    .x25519Pub,
+    .p256Pub,
+    .p384Pub,
+    .p521Pub,
+    .ed448Pub,
+    .rsaPub,
+    .secp256K1Pub,
+    .mldsa44Pub,
+    .mldsa65Pub,
+    .mldsa87Pub,
+    .mlkem512Pub,
+    .mlkem768Pub,
+    .mlkem1024Pub,
+    .ed25519Priv,
+    .secp256K1Priv,
+    .x25519Priv,
+    .rsaPriv,
+    .p256Priv,
+    .p384Priv,
+    .p521Priv,
+    .ed448Priv,
+    .mlkem512Priv,
+    .mlkem768Priv,
+    .mlkem1024Priv,
+    .aesGcm256,
+    .chacha20Poly1305,
+  ]
+
+}
+
+/// Native verification detail. Only MATCH projects to valid on the wire.
+nonisolated enum ReallyMeProtoCodecCidVerificationStatus: SwiftProtobuf.Enum, Swift.CaseIterable {
+  typealias RawValue = Int
+  case unspecified // = 0
+  case match // = 1
+  case mismatch // = 2
+  case nonCanonical // = 3
+  case invalidCid // = 4
+  case UNRECOGNIZED(Int)
+
+  init() {
+    self = .unspecified
+  }
+
+  init?(rawValue: Int) {
+    switch rawValue {
+    case 0: self = .unspecified
+    case 1: self = .match
+    case 2: self = .mismatch
+    case 3: self = .nonCanonical
+    case 4: self = .invalidCid
+    default: self = .UNRECOGNIZED(rawValue)
+    }
+  }
+
+  var rawValue: Int {
+    switch self {
+    case .unspecified: return 0
+    case .match: return 1
+    case .mismatch: return 2
+    case .nonCanonical: return 3
+    case .invalidCid: return 4
+    case .UNRECOGNIZED(let i): return i
+    }
+  }
+
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  static let allCases: [ReallyMeProtoCodecCidVerificationStatus] = [
+    .unspecified,
+    .match,
+    .mismatch,
+    .nonCanonical,
+    .invalidCid,
+  ]
+
+}
+
 /// CodecErrorReason is the component-owned reason-code enum for reallyme/codec.
 /// Values are stable public boundary codes; local parser errors must map into
 /// one of these before crossing RPC, SDK, FFI, storage, audit, or telemetry
@@ -461,47 +787,169 @@ nonisolated public enum ReallyMeProtoCodecErrorReason: SwiftProtobuf.Enum, Swift
 
   /// Base encodings and generic byte-envelope limits.
   case baseUnsupportedCodec // = 100
+
+  /// rust-failure: Base58Error DecodeFailed base58btc decode failed
+  /// rust-failure: Base58Error InvalidCharacter invalid base58btc character
+  /// rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
   case baseInvalidEncoding // = 101
+
+  /// rust-error: hex OddLength odd-length hex input
   case baseInvalidLength // = 102
+
+  /// rust-error: base64 InputTooLarge base64 input too large
+  /// rust-error: base64url InputTooLarge base64url input too large
+  /// rust-failure: Base58Error InputTooLarge base58btc input too large
+  /// rust-failure: MultibaseError InputTooLarge multibase input too large
+  /// rust-failure: PemError InputTooLarge pem: input too large
   case baseInputTooLarge // = 103
+
+  /// rust-error: base64 OutputTooLarge base64 output too large
+  /// rust-error: hex OutputCapacityExceeded hex output capacity exceeded
+  /// rust-failure: Base58Error BufferTooSmall base58btc output buffer too small
+  /// rust-failure: MultibaseError LengthOverflow multibase encoded length overflow
   case baseOutputTooLarge // = 104
+
+  /// rust-error: base64 InvalidLimits invalid base64 limits
   case baseInvalidLimits // = 105
+
+  /// rust-error: base64 LengthOverflow base64 length overflow
   case baseLengthOverflow // = 106
+
+  /// rust-error: base64 AllocationFailure base64 allocation failed
   case baseAllocationFailure // = 107
+
+  /// rust-error: base64 Invalid invalid base64
   case baseInvalidBase64 // = 110
+
+  /// rust-error: base64url Invalid invalid base64url
+  /// rust-failure: MultibaseError Base64Url invalid base64url
   case baseInvalidBase64URL // = 111
+
+  /// rust-error: hex InvalidCharacter invalid hex input
   case baseInvalidHex // = 120
+
+  /// rust-error: hex Uppercase uppercase hex input
   case baseNonCanonicalHex // = 121
 
   /// PEM armor.
+  /// rust-failure: PemError InvalidBoundary pem: invalid boundary
   case pemInvalidBoundary // = 200
+
+  /// rust-failure: PemError LabelMismatch pem: label mismatch
   case pemLabelMismatch // = 201
+
+  /// rust-failure: PemError UnsupportedLabel pem: unsupported label
   case pemUnsupportedLabel // = 202
+
+  /// rust-failure: PemError InvalidBody pem: invalid body
   case pemInvalidBody // = 203
+
+  /// rust-failure: PemError DerTooLarge pem: der body too large
   case pemDerTooLarge // = 204
+
+  /// rust-failure: PemError EmptyInput pem: empty input
   case pemEmptyInput // = 205
+
+  /// rust-failure: PemError EmptyDer pem: empty der body
   case pemEmptyDer // = 206
+
+  /// rust-failure: PemError InvalidOptions pem: invalid options
   case pemInvalidOptions // = 207
+
+  /// rust-failure: PemError MissingBegin pem: missing begin boundary
   case pemMissingBegin // = 208
+
+  /// rust-failure: PemError MissingEnd pem: missing end boundary
   case pemMissingEnd // = 209
+
+  /// rust-failure: PemError InvalidBase64 pem: invalid base64
   case pemInvalidBase64 // = 210
+
+  /// rust-failure: PemError ResourceLimitExceeded pem: resource limit exceeded
   case pemResourceLimitExceeded // = 211
 
   /// Multiformats and key envelopes.
+  /// rust-failure: MultibaseError TooShort invalid multibase string: too short
+  /// rust-failure: MultibaseError UnsupportedPrefix unsupported multibase prefix
   case multiformatInvalidMultibasePrefix // = 300
+
+  /// rust-failure: CodecPrefixError InvalidPrefix invalid multicodec prefix
+  /// rust-failure: CodecPrefixError NonPublicKeyMaterial multicodec does not identify public key material
+  /// rust-failure: CodecPrefixError InvalidLength invalid multicodec payload length
+  /// rust-failure: CodecPrefixError InvalidCompressedPoint invalid compressed public key point tag
+  /// rust-failure: CodecPrefixError KeyTooLarge public key payload exceeds size limit
+  /// rust-failure: MulticodecOperationError InvalidPrefix invalid multicodec prefix
   case multiformatInvalidMulticodecPrefix // = 301
+
+  /// rust-failure: MulticodecOperationError UnknownName unknown multicodec name
+  /// rust-failure: MultikeyError UnknownCodecPrefix multikey: unknown multicodec prefix
+  /// rust-failure: MultikeyError UnknownCodecName multikey: unknown codec name: {reason}
   case multiformatUnknownMulticodec // = 302
+
+  /// rust-failure: MultikeyError InvalidMultibase multikey: invalid multibase string
+  /// rust-failure: MultikeyError DecodedTooShort multikey: decoded key too short: length={0}
+  /// rust-failure: MultikeyError NonPublicKeyMaterial multikey: key material is not public
+  /// rust-failure: MultikeyError EmptyKey multikey: empty public key
+  /// rust-failure: MultikeyError InvalidCompressedPoint multikey: invalid compressed EC point tag
+  /// rust-failure: MultikeyError KeyLengthMismatch multikey: key length mismatch for {codec}: expected {expected}, got {actual}
+  /// rust-failure: MultikeyError KeyTooLarge multikey: key too large for {codec}: maximum {max}, got {actual}
+  /// rust-failure: MultikeyError EncodedPayloadTooLarge multikey: encoded payload too large
+  /// rust-failure: MultikeyError BindingTypeCodecMismatch multikey: binding type '{binding_type}' does not match codec '{codec}' (alg={algorithm})
+  /// rust-failure: MultikeyError BindingAlgorithmMismatch multikey: algorithm mismatch: binding.algorithm='{binding_alg}' but codec implies '{codec_algorithm}'
+  /// rust-failure: MultikeyError BindingAlgorithmMissing multikey: binding.algorithm missing but binding type '{binding_type}' requires an explicit algorithm
   case multiformatInvalidMultikey // = 303
 
   /// CBOR, DAG-CBOR, JCS, and JSON canonicalization.
+  /// rust-failure: CborError UnexpectedEnd CBOR: unexpected end of input
+  /// rust-failure: CborError IntegerOutOfRange CBOR: integer is outside supported i64 range
+  /// rust-failure: CborError TruncatedArgument CBOR: truncated numeric argument
+  /// rust-failure: CborError TruncatedBytes CBOR: truncated byte string
+  /// rust-failure: CborError InvalidUtf8 CBOR: invalid UTF-8 string
+  /// rust-failure: CborError MapKeyMustBeString CBOR: map key must be text string
+  /// rust-failure: CborError DisallowedSimpleValue CBOR: simple value not allowed in DAG-CBOR
+  /// rust-failure: CborError DisallowedMajorType CBOR: major type not allowed in DAG-CBOR
+  /// rust-failure: CborError UnsupportedAdditionalInfo CBOR: value too large or indefinite length not allowed
+  /// rust-failure: DeterministicCborProfileError NegativeIntegerMustBeNegative deterministic CBOR: negative integer must be less than zero
+  /// rust-failure: DeterministicCborError UnexpectedEnd deterministic CBOR: unexpected end of input
+  /// rust-failure: DeterministicCborError NegativeIntegerOutOfRange deterministic CBOR: negative integer outside supported range
+  /// rust-failure: DeterministicCborError NegativeIntegerMustBeNegative deterministic CBOR: negative integer must be less than zero
+  /// rust-failure: DeterministicCborError TruncatedArgument deterministic CBOR: truncated numeric argument
+  /// rust-failure: DeterministicCborError TruncatedBytes deterministic CBOR: truncated byte or text string
+  /// rust-failure: DeterministicCborError InvalidUtf8 deterministic CBOR: invalid UTF-8 string
+  /// rust-failure: DeterministicCborError UnsupportedMapKeyType deterministic CBOR: unsupported map key type
+  /// rust-failure: DeterministicCborError UnsupportedSimpleValue deterministic CBOR: unsupported simple value
+  /// rust-failure: DeterministicCborError UnsupportedMajorType deterministic CBOR: unsupported major type
+  /// rust-failure: DeterministicCborError UnsupportedAdditionalInfo deterministic CBOR: unsupported additional information
   case canonicalInvalidCbor // = 400
   case canonicalNonCanonicalCbor // = 401
+
+  /// rust-error: jcs InvalidJson invalid json text
+  /// rust-error: jcs NonFiniteNumber non-finite number
+  /// rust-error: jcs IntegerOutsideInteroperableRange integer outside interoperable range
+  /// rust-error: jcs DepthExceeded nesting depth exceeded
+  /// rust-error: jcs Noncharacter unicode noncharacter
   case canonicalInvalidJson // = 402
+
+  /// rust-error: jcs DuplicateProperty duplicate object member name
   case canonicalNonCanonicalJson // = 403
+
+  /// rust-error: jcs SerializationError serialization failure
   case canonicalInternal // = 404
+
+  /// rust-failure: CborError NonCanonicalInteger CBOR: non-canonical integer encoding
+  /// rust-failure: DeterministicCborError NonCanonicalInteger deterministic CBOR: non-canonical integer or length encoding
   case canonicalNonMinimalCborInteger // = 405
+
+  /// rust-failure: CborError DuplicateMapKey CBOR: duplicate map key
+  /// rust-failure: DeterministicCborError DuplicateMapKey deterministic CBOR: duplicate map key
   case canonicalDuplicateCborMapKey // = 406
+
+  /// rust-failure: CborError MapKeysOutOfOrder CBOR: map keys out of canonical order
+  /// rust-failure: DeterministicCborError MapKeysOutOfOrder deterministic CBOR: map keys out of deterministic order
   case canonicalCborMapKeysOutOfOrder // = 407
+
+  /// rust-failure: CborError TrailingBytes CBOR: trailing bytes after top-level value
+  /// rust-failure: DeterministicCborError TrailingBytes deterministic CBOR: trailing bytes after top-level value
   case canonicalCborTrailingBytes // = 408
   case canonicalUnsupportedIpldValue // = 409
   case canonicalInvalidDer // = 410
@@ -523,11 +971,34 @@ nonisolated public enum ReallyMeProtoCodecErrorReason: SwiftProtobuf.Enum, Swift
   case canonicalJsonInvalidValue // = 426
 
   /// Backend failures.
+  /// rust-failure: DeterministicCborError OffsetOverflow deterministic CBOR: offset arithmetic overflow
+  /// rust-failure: DeterministicCborError PreflightLengthMismatch deterministic CBOR: preflight length mismatch
+  /// rust-failure: DeterministicCborError AllocationFailure deterministic CBOR: bounded allocation failed
+  /// rust-failure: MulticodecOperationError RegistryInvariant multicodec registry invariant violation
+  /// rust-failure: MulticodecOperationError AllocationFailure multicodec result allocation failed
   case backendInternal // = 500
 
   /// Caller-controlled wire-boundary failures.
   case boundaryMalformedProtobuf // = 600
   case boundaryMalformedJson // = 601
+
+  /// rust-failure: CborError InputTooLarge CBOR: input too large
+  /// rust-failure: CborError OutputTooLarge CBOR: encoded output too large
+  /// rust-failure: CborError OffsetOverflow CBOR: offset arithmetic overflow
+  /// rust-failure: CborError LengthTooLarge CBOR: length does not fit in platform usize
+  /// rust-failure: CborError ContainerLengthExceedsInput CBOR: declared container length exceeds remaining input
+  /// rust-failure: CborError DepthExceeded CBOR: nesting depth limit exceeded
+  /// rust-failure: CborError NodeLimitExceeded CBOR: node limit exceeded
+  /// rust-failure: CborError ContainerEntriesExceeded CBOR: container entry limit exceeded
+  /// rust-failure: DeterministicCborError InputTooLarge deterministic CBOR: input too large
+  /// rust-failure: DeterministicCborError OutputTooLarge deterministic CBOR: encoded output too large
+  /// rust-failure: DeterministicCborError LengthTooLarge deterministic CBOR: length does not fit in platform usize
+  /// rust-failure: DeterministicCborError DepthExceeded deterministic CBOR: nesting depth limit exceeded
+  /// rust-failure: DeterministicCborError NodeLimitExceeded deterministic CBOR: node limit exceeded
+  /// rust-failure: DeterministicCborError ContainerEntriesExceeded deterministic CBOR: container entry limit exceeded
+  /// rust-failure: DeterministicCborError AggregateTextBytesExceeded deterministic CBOR: aggregate text byte limit exceeded
+  /// rust-failure: DeterministicCborError AggregateByteStringBytesExceeded deterministic CBOR: aggregate byte-string limit exceeded
+  /// rust-failure: DeterministicCborError ContainerLengthExceedsInput deterministic CBOR: declared container length exceeds remaining input
   case boundaryResourceLimitExceeded // = 602
   case boundaryMissingOperation // = 603
   case UNRECOGNIZED(Int)
@@ -733,6 +1204,102 @@ nonisolated public enum ReallyMeProtoCodecErrorReason: SwiftProtobuf.Enum, Swift
     .boundaryMalformedJson,
     .boundaryResourceLimitExceeded,
     .boundaryMissingOperation,
+  ]
+
+}
+
+nonisolated enum ReallyMeProtoCodecKeyBindingType: SwiftProtobuf.Enum, Swift.CaseIterable {
+  typealias RawValue = Int
+  case unspecified // = 0
+
+  /// binding: Multikey Multikey *
+  case multikey // = 1
+
+  /// binding: P256Key2024 P256Key2024 p256-pub
+  case p256Key2024 // = 2
+
+  /// binding: P384Key2024 P384Key2024 p384-pub
+  case p384Key2024 // = 3
+
+  /// binding: P521Key2024 P521Key2024 p521-pub
+  case p521Key2024 // = 4
+
+  /// binding: RsaVerificationKey2024 RsaVerificationKey2024 rsa-pub
+  case rsaVerificationKey2024 // = 5
+
+  /// binding: MlDsa44Key2024 ML_DSA_44Key2024 mldsa-44-pub
+  case mlDsa44Key2024 // = 6
+
+  /// binding: MlDsa65Key2024 ML_DSA_65Key2024 mldsa-65-pub
+  case mlDsa65Key2024 // = 7
+
+  /// binding: MlDsa87Key2024 ML_DSA_87Key2024 mldsa-87-pub
+  case mlDsa87Key2024 // = 8
+
+  /// binding: MlKem512Key2024 MLKEM512Key2024 mlkem-512-pub
+  case mlKem512Key2024 // = 9
+
+  /// binding: MlKem768Key2024 MLKEM768Key2024 mlkem-768-pub
+  case mlKem768Key2024 // = 10
+
+  /// binding: MlKem1024Key2024 MLKEM1024Key2024 mlkem-1024-pub
+  case mlKem1024Key2024 // = 11
+  case UNRECOGNIZED(Int)
+
+  init() {
+    self = .unspecified
+  }
+
+  init?(rawValue: Int) {
+    switch rawValue {
+    case 0: self = .unspecified
+    case 1: self = .multikey
+    case 2: self = .p256Key2024
+    case 3: self = .p384Key2024
+    case 4: self = .p521Key2024
+    case 5: self = .rsaVerificationKey2024
+    case 6: self = .mlDsa44Key2024
+    case 7: self = .mlDsa65Key2024
+    case 8: self = .mlDsa87Key2024
+    case 9: self = .mlKem512Key2024
+    case 10: self = .mlKem768Key2024
+    case 11: self = .mlKem1024Key2024
+    default: self = .UNRECOGNIZED(rawValue)
+    }
+  }
+
+  var rawValue: Int {
+    switch self {
+    case .unspecified: return 0
+    case .multikey: return 1
+    case .p256Key2024: return 2
+    case .p384Key2024: return 3
+    case .p521Key2024: return 4
+    case .rsaVerificationKey2024: return 5
+    case .mlDsa44Key2024: return 6
+    case .mlDsa65Key2024: return 7
+    case .mlDsa87Key2024: return 8
+    case .mlKem512Key2024: return 9
+    case .mlKem768Key2024: return 10
+    case .mlKem1024Key2024: return 11
+    case .UNRECOGNIZED(let i): return i
+    }
+  }
+
+  // The compiler won't synthesize support with the UNRECOGNIZED case.
+  static let allCases: [ReallyMeProtoCodecKeyBindingType] = [
+    .unspecified,
+    .multikey,
+    .p256Key2024,
+    .p384Key2024,
+    .p521Key2024,
+    .rsaVerificationKey2024,
+    .mlDsa44Key2024,
+    .mlDsa65Key2024,
+    .mlDsa87Key2024,
+    .mlKem512Key2024,
+    .mlKem768Key2024,
+    .mlKem1024Key2024,
   ]
 
 }
@@ -1819,195 +2386,9 @@ nonisolated enum ReallyMeProtoCodecTlvErrorReason: SwiftProtobuf.Enum, Swift.Cas
 
 }
 
-/// Legacy scalar selectors remain available only as compatibility adapters.
-/// New callers select operations through CodecApiOperationRequest instead.
-nonisolated enum ReallyMeProtoCodecLegacyScalarOperation: SwiftProtobuf.Enum, Swift.CaseIterable {
-  typealias RawValue = Int
-  case unspecified // = 0
-  case base64Encode // = 1
-  case base64Decode // = 2
-  case base64URLEncode // = 3
-  case base64URLDecode // = 4
-  case lowerHexEncode // = 5
-  case lowerHexDecode // = 6
-  case base58BtcEncode // = 7
-  case base58BtcDecode // = 8
-  case multibaseBase58BtcEncode // = 9
-  case multibaseBase64URLEncode // = 10
-  case multibaseDecode // = 11
-  case multicodecPrefixForName // = 12
-  case multicodecLookupPrefix // = 13
-  case multicodecStripPrefix // = 14
-  case multicodecTable // = 15
-  case multikeyEncode // = 16
-  case multikeyParse // = 17
-  case requireSupportedMulticodec // = 18
-  case dagCborComputeCid // = 21
-  case dagCborVerifyCid // = 22
-  case dagCborSha256ContentHash // = 23
-  case dagCborMultihash // = 24
-  case tryParseCid // = 25
-  case dagCborCodecCode // = 26
-  case canonicalizeJson // = 27
-  case pemDecode // = 28
-  case pemEncode // = 29
-  case validateKeyBinding // = 30
-  case validateKeyBindingNoAlgorithm // = 31
-  case UNRECOGNIZED(Int)
-
-  init() {
-    self = .unspecified
-  }
-
-  init?(rawValue: Int) {
-    switch rawValue {
-    case 0: self = .unspecified
-    case 1: self = .base64Encode
-    case 2: self = .base64Decode
-    case 3: self = .base64URLEncode
-    case 4: self = .base64URLDecode
-    case 5: self = .lowerHexEncode
-    case 6: self = .lowerHexDecode
-    case 7: self = .base58BtcEncode
-    case 8: self = .base58BtcDecode
-    case 9: self = .multibaseBase58BtcEncode
-    case 10: self = .multibaseBase64URLEncode
-    case 11: self = .multibaseDecode
-    case 12: self = .multicodecPrefixForName
-    case 13: self = .multicodecLookupPrefix
-    case 14: self = .multicodecStripPrefix
-    case 15: self = .multicodecTable
-    case 16: self = .multikeyEncode
-    case 17: self = .multikeyParse
-    case 18: self = .requireSupportedMulticodec
-    case 21: self = .dagCborComputeCid
-    case 22: self = .dagCborVerifyCid
-    case 23: self = .dagCborSha256ContentHash
-    case 24: self = .dagCborMultihash
-    case 25: self = .tryParseCid
-    case 26: self = .dagCborCodecCode
-    case 27: self = .canonicalizeJson
-    case 28: self = .pemDecode
-    case 29: self = .pemEncode
-    case 30: self = .validateKeyBinding
-    case 31: self = .validateKeyBindingNoAlgorithm
-    default: self = .UNRECOGNIZED(rawValue)
-    }
-  }
-
-  var rawValue: Int {
-    switch self {
-    case .unspecified: return 0
-    case .base64Encode: return 1
-    case .base64Decode: return 2
-    case .base64URLEncode: return 3
-    case .base64URLDecode: return 4
-    case .lowerHexEncode: return 5
-    case .lowerHexDecode: return 6
-    case .base58BtcEncode: return 7
-    case .base58BtcDecode: return 8
-    case .multibaseBase58BtcEncode: return 9
-    case .multibaseBase64URLEncode: return 10
-    case .multibaseDecode: return 11
-    case .multicodecPrefixForName: return 12
-    case .multicodecLookupPrefix: return 13
-    case .multicodecStripPrefix: return 14
-    case .multicodecTable: return 15
-    case .multikeyEncode: return 16
-    case .multikeyParse: return 17
-    case .requireSupportedMulticodec: return 18
-    case .dagCborComputeCid: return 21
-    case .dagCborVerifyCid: return 22
-    case .dagCborSha256ContentHash: return 23
-    case .dagCborMultihash: return 24
-    case .tryParseCid: return 25
-    case .dagCborCodecCode: return 26
-    case .canonicalizeJson: return 27
-    case .pemDecode: return 28
-    case .pemEncode: return 29
-    case .validateKeyBinding: return 30
-    case .validateKeyBindingNoAlgorithm: return 31
-    case .UNRECOGNIZED(let i): return i
-    }
-  }
-
-  // The compiler won't synthesize support with the UNRECOGNIZED case.
-  static let allCases: [ReallyMeProtoCodecLegacyScalarOperation] = [
-    .unspecified,
-    .base64Encode,
-    .base64Decode,
-    .base64URLEncode,
-    .base64URLDecode,
-    .lowerHexEncode,
-    .lowerHexDecode,
-    .base58BtcEncode,
-    .base58BtcDecode,
-    .multibaseBase58BtcEncode,
-    .multibaseBase64URLEncode,
-    .multibaseDecode,
-    .multicodecPrefixForName,
-    .multicodecLookupPrefix,
-    .multicodecStripPrefix,
-    .multicodecTable,
-    .multikeyEncode,
-    .multikeyParse,
-    .requireSupportedMulticodec,
-    .dagCborComputeCid,
-    .dagCborVerifyCid,
-    .dagCborSha256ContentHash,
-    .dagCborMultihash,
-    .tryParseCid,
-    .dagCborCodecCode,
-    .canonicalizeJson,
-    .pemDecode,
-    .pemEncode,
-    .validateKeyBinding,
-    .validateKeyBindingNoAlgorithm,
-  ]
-
-}
-
-nonisolated enum ReallyMeProtoCodecLegacyBoolOperation: SwiftProtobuf.Enum, Swift.CaseIterable {
-  typealias RawValue = Int
-  case unspecified // = 0
-  case bindingTypeMatchesCodec // = 1
-  case isValidCidString // = 2
-  case UNRECOGNIZED(Int)
-
-  init() {
-    self = .unspecified
-  }
-
-  init?(rawValue: Int) {
-    switch rawValue {
-    case 0: self = .unspecified
-    case 1: self = .bindingTypeMatchesCodec
-    case 2: self = .isValidCidString
-    default: self = .UNRECOGNIZED(rawValue)
-    }
-  }
-
-  var rawValue: Int {
-    switch self {
-    case .unspecified: return 0
-    case .bindingTypeMatchesCodec: return 1
-    case .isValidCidString: return 2
-    case .UNRECOGNIZED(let i): return i
-    }
-  }
-
-  // The compiler won't synthesize support with the UNRECOGNIZED case.
-  static let allCases: [ReallyMeProtoCodecLegacyBoolOperation] = [
-    .unspecified,
-    .bindingTypeMatchesCodec,
-    .isValidCidString,
-  ]
-
-}
-
-/// No error status (zero) is success in the legacy C ABI. Structured protobuf
-/// responses always use their explicit outcome oneof instead of this selector.
-nonisolated enum ReallyMeProtoCodecLegacyAbiStatus: SwiftProtobuf.Enum, Swift.CaseIterable {
+/// C transport status only. A zero status means the response was written.
+/// Operation errors are always carried in CodecApiOperationResponse.
+nonisolated enum ReallyMeProtoCodecAbiStatus: SwiftProtobuf.Enum, Swift.CaseIterable {
   typealias RawValue = Int
   case unspecified // = 0
   case invalidArgument // = -1
@@ -2040,88 +2421,13 @@ nonisolated enum ReallyMeProtoCodecLegacyAbiStatus: SwiftProtobuf.Enum, Swift.Ca
   }
 
   // The compiler won't synthesize support with the UNRECOGNIZED case.
-  static let allCases: [ReallyMeProtoCodecLegacyAbiStatus] = [
+  static let allCases: [ReallyMeProtoCodecAbiStatus] = [
     .unspecified,
     .invalidArgument,
     .bufferTooSmall,
     .internalError,
   ]
 
-}
-
-nonisolated struct ReallyMeProtoCodecError: Sendable {
-  // SwiftProtobuf.Message conformance is added in an extension below. See the
-  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-  // methods supported on all messages.
-
-  var error: ReallyMeProtoCodecError.OneOf_Error? = nil
-
-  var baseEncoding: ReallyMeProtoCodecBaseEncodingError {
-    get {
-      if case .baseEncoding(let v)? = error {return v}
-      return ReallyMeProtoCodecBaseEncodingError()
-    }
-    set {error = .baseEncoding(newValue)}
-  }
-
-  var pem: ReallyMeProtoCodecPemError {
-    get {
-      if case .pem(let v)? = error {return v}
-      return ReallyMeProtoCodecPemError()
-    }
-    set {error = .pem(newValue)}
-  }
-
-  var multiformat: ReallyMeProtoCodecMultiformatError {
-    get {
-      if case .multiformat(let v)? = error {return v}
-      return ReallyMeProtoCodecMultiformatError()
-    }
-    set {error = .multiformat(newValue)}
-  }
-
-  var canonicalization: ReallyMeProtoCodecCanonicalizationError {
-    get {
-      if case .canonicalization(let v)? = error {return v}
-      return ReallyMeProtoCodecCanonicalizationError()
-    }
-    set {error = .canonicalization(newValue)}
-  }
-
-  var backend: ReallyMeProtoCodecBackendError {
-    get {
-      if case .backend(let v)? = error {return v}
-      return ReallyMeProtoCodecBackendError()
-    }
-    set {error = .backend(newValue)}
-  }
-
-  var boundary: ReallyMeProtoCodecBoundaryError {
-    get {
-      if case .boundary(let v)? = error {return v}
-      return ReallyMeProtoCodecBoundaryError()
-    }
-    set {error = .boundary(newValue)}
-  }
-
-  /// Error origin is explicit so SDKs never infer caller-versus-provider
-  /// attribution from branch-specific numeric reason ranges. Missing, unknown,
-  /// or inconsistent origin values must fail closed as provider failures.
-  var origin: ReallyMeProtoCodecErrorOrigin = .unspecified
-
-  var unknownFields = SwiftProtobuf.UnknownStorage()
-
-  nonisolated enum OneOf_Error: Equatable, Sendable {
-    case baseEncoding(ReallyMeProtoCodecBaseEncodingError)
-    case pem(ReallyMeProtoCodecPemError)
-    case multiformat(ReallyMeProtoCodecMultiformatError)
-    case canonicalization(ReallyMeProtoCodecCanonicalizationError)
-    case backend(ReallyMeProtoCodecBackendError)
-    case boundary(ReallyMeProtoCodecBoundaryError)
-
-  }
-
-  init() {}
 }
 
 nonisolated struct ReallyMeProtoCodecMulticodecPrefixForNameRequest: Sendable {
@@ -3302,344 +3608,6 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborDecodeResult: Sendable, Cu
   fileprivate var _value: ReallyMeProtoCodecDeterministicCborValue? = nil
 }
 
-/// CodecOperationResult is the fully discriminated generated result contract for
-/// structured operations.
-nonisolated struct ReallyMeProtoCodecOperationResult: Sendable, CustomReflectable {
-  // Mirror for ReallyMeProtoCodecOperationResult must not expose sensitive fields.
-  var customMirror: Mirror { Mirror(self, children: []) }
-
-  // Security post-processing: protobuf fields can contain secrets or PII.
-  var debugDescription: String { "ReallyMeProtoCodecOperationResult(<redacted>)" }
-
-  func hash(into hasher: inout Hasher) {
-    hasher.combine("ReallyMeProtoCodecOperationResult(<redacted>)")
-  }
-
-  // Concrete calls use redacted text; SwiftProtobuf's generic Message
-  // extension still traverses fields, so generic text-format output is unsafe.
-  func textFormatString() -> String { "ReallyMeProtoCodecOperationResult(<redacted>)" }
-
-  func textFormatString(
-    options _: SwiftProtobuf.TextFormatEncodingOptions
-  ) -> String { "ReallyMeProtoCodecOperationResult(<redacted>)" }
-  // SwiftProtobuf.Message conformance is added in an extension below. See the
-  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-  // methods supported on all messages.
-
-  var result: ReallyMeProtoCodecOperationResult.OneOf_Result? = nil
-
-  var multicodecPrefixForName: ReallyMeProtoCodecMulticodecSpec {
-    get {
-      if case .multicodecPrefixForName(let v)? = result {return v}
-      return ReallyMeProtoCodecMulticodecSpec()
-    }
-    set {result = .multicodecPrefixForName(newValue)}
-  }
-
-  var multicodecLookupPrefix: ReallyMeProtoCodecMulticodecLookupResult {
-    get {
-      if case .multicodecLookupPrefix(let v)? = result {return v}
-      return ReallyMeProtoCodecMulticodecLookupResult()
-    }
-    set {result = .multicodecLookupPrefix(newValue)}
-  }
-
-  var multicodecTable: ReallyMeProtoCodecMulticodecTableResult {
-    get {
-      if case .multicodecTable(let v)? = result {return v}
-      return ReallyMeProtoCodecMulticodecTableResult()
-    }
-    set {result = .multicodecTable(newValue)}
-  }
-
-  var multikeyParse: ReallyMeProtoCodecMultikeyParseResult {
-    get {
-      if case .multikeyParse(let v)? = result {return v}
-      return ReallyMeProtoCodecMultikeyParseResult()
-    }
-    set {result = .multikeyParse(newValue)}
-  }
-
-  var dagCborVerifyCid: ReallyMeProtoCodecDagCborVerifyCidResult {
-    get {
-      if case .dagCborVerifyCid(let v)? = result {return v}
-      return ReallyMeProtoCodecDagCborVerifyCidResult()
-    }
-    set {result = .dagCborVerifyCid(newValue)}
-  }
-
-  var dagCborEncode: ReallyMeProtoCodecDagCborEncodeResult {
-    get {
-      if case .dagCborEncode(let v)? = result {return v}
-      return ReallyMeProtoCodecDagCborEncodeResult()
-    }
-    set {result = .dagCborEncode(newValue)}
-  }
-
-  var dagCborDecode: ReallyMeProtoCodecDagCborDecodeResult {
-    get {
-      if case .dagCborDecode(let v)? = result {return v}
-      return ReallyMeProtoCodecDagCborDecodeResult()
-    }
-    set {result = .dagCborDecode(newValue)}
-  }
-
-  var pemDecode: ReallyMeProtoCodecPemDecodeResult {
-    get {
-      if case .pemDecode(let v)? = result {return v}
-      return ReallyMeProtoCodecPemDecodeResult()
-    }
-    set {result = .pemDecode(newValue)}
-  }
-
-  var pemEncode: ReallyMeProtoCodecPemEncodeResult {
-    get {
-      if case .pemEncode(let v)? = result {return v}
-      return ReallyMeProtoCodecPemEncodeResult()
-    }
-    set {result = .pemEncode(newValue)}
-  }
-
-  var deterministicCborEncode: ReallyMeProtoCodecDeterministicCborEncodeResult {
-    get {
-      if case .deterministicCborEncode(let v)? = result {return v}
-      return ReallyMeProtoCodecDeterministicCborEncodeResult()
-    }
-    set {result = .deterministicCborEncode(newValue)}
-  }
-
-  var deterministicCborDecode: ReallyMeProtoCodecDeterministicCborDecodeResult {
-    get {
-      if case .deterministicCborDecode(let v)? = result {return v}
-      return ReallyMeProtoCodecDeterministicCborDecodeResult()
-    }
-    set {result = .deterministicCborDecode(newValue)}
-  }
-
-  var unknownFields = SwiftProtobuf.UnknownStorage()
-
-  nonisolated enum OneOf_Result: Equatable, Sendable {
-    case multicodecPrefixForName(ReallyMeProtoCodecMulticodecSpec)
-    case multicodecLookupPrefix(ReallyMeProtoCodecMulticodecLookupResult)
-    case multicodecTable(ReallyMeProtoCodecMulticodecTableResult)
-    case multikeyParse(ReallyMeProtoCodecMultikeyParseResult)
-    case dagCborVerifyCid(ReallyMeProtoCodecDagCborVerifyCidResult)
-    case dagCborEncode(ReallyMeProtoCodecDagCborEncodeResult)
-    case dagCborDecode(ReallyMeProtoCodecDagCborDecodeResult)
-    case pemDecode(ReallyMeProtoCodecPemDecodeResult)
-    case pemEncode(ReallyMeProtoCodecPemEncodeResult)
-    case deterministicCborEncode(ReallyMeProtoCodecDeterministicCborEncodeResult)
-    case deterministicCborDecode(ReallyMeProtoCodecDeterministicCborDecodeResult)
-
-  }
-
-  init() {}
-}
-
-/// CodecOperationResponse removes invalid status/payload combinations for new
-/// structured callers by making success and failure explicit generated variants.
-nonisolated struct ReallyMeProtoCodecOperationResponse: Sendable, CustomReflectable {
-  // Mirror for ReallyMeProtoCodecOperationResponse must not expose sensitive fields.
-  var customMirror: Mirror { Mirror(self, children: []) }
-
-  // Security post-processing: protobuf fields can contain secrets or PII.
-  var debugDescription: String { "ReallyMeProtoCodecOperationResponse(<redacted>)" }
-
-  func hash(into hasher: inout Hasher) {
-    hasher.combine("ReallyMeProtoCodecOperationResponse(<redacted>)")
-  }
-
-  // Concrete calls use redacted text; SwiftProtobuf's generic Message
-  // extension still traverses fields, so generic text-format output is unsafe.
-  func textFormatString() -> String { "ReallyMeProtoCodecOperationResponse(<redacted>)" }
-
-  func textFormatString(
-    options _: SwiftProtobuf.TextFormatEncodingOptions
-  ) -> String { "ReallyMeProtoCodecOperationResponse(<redacted>)" }
-  // SwiftProtobuf.Message conformance is added in an extension below. See the
-  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-  // methods supported on all messages.
-
-  var outcome: ReallyMeProtoCodecOperationResponse.OneOf_Outcome? = nil
-
-  var result: ReallyMeProtoCodecOperationResult {
-    get {
-      if case .result(let v)? = outcome {return v}
-      return ReallyMeProtoCodecOperationResult()
-    }
-    set {outcome = .result(newValue)}
-  }
-
-  var error: ReallyMeProtoCodecError {
-    get {
-      if case .error(let v)? = outcome {return v}
-      return ReallyMeProtoCodecError()
-    }
-    set {outcome = .error(newValue)}
-  }
-
-  var unknownFields = SwiftProtobuf.UnknownStorage()
-
-  nonisolated enum OneOf_Outcome: Equatable, Sendable {
-    case result(ReallyMeProtoCodecOperationResult)
-    case error(ReallyMeProtoCodecError)
-
-  }
-
-  init() {}
-}
-
-/// CodecOperationRequest is the single executable protobuf request. Native SDK
-/// callers continue to use typed methods; binary protobuf and generated
-/// ProtoJSON adapters select exactly one operation through this oneof. Sparse
-/// field bands keep related codec families together without creating a second
-/// out-of-band operation namespace.
-nonisolated struct ReallyMeProtoCodecOperationRequest: Sendable, CustomReflectable {
-  // Mirror for ReallyMeProtoCodecOperationRequest must not expose sensitive fields.
-  var customMirror: Mirror { Mirror(self, children: []) }
-
-  // Security post-processing: protobuf fields can contain secrets or PII.
-  var debugDescription: String { "ReallyMeProtoCodecOperationRequest(<redacted>)" }
-
-  func hash(into hasher: inout Hasher) {
-    hasher.combine("ReallyMeProtoCodecOperationRequest(<redacted>)")
-  }
-
-  // Concrete calls use redacted text; SwiftProtobuf's generic Message
-  // extension still traverses fields, so generic text-format output is unsafe.
-  func textFormatString() -> String { "ReallyMeProtoCodecOperationRequest(<redacted>)" }
-
-  func textFormatString(
-    options _: SwiftProtobuf.TextFormatEncodingOptions
-  ) -> String { "ReallyMeProtoCodecOperationRequest(<redacted>)" }
-  // SwiftProtobuf.Message conformance is added in an extension below. See the
-  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
-  // methods supported on all messages.
-
-  var operation: ReallyMeProtoCodecOperationRequest.OneOf_Operation? = nil
-
-  /// 1000-1999: multicodec table and prefix lookups. The upstream registry
-  /// is intentionally broad, so keep ample room for validation and lookup
-  /// operations without mixing them with adjacent codec families.
-  var multicodecPrefixForName: ReallyMeProtoCodecMulticodecPrefixForNameRequest {
-    get {
-      if case .multicodecPrefixForName(let v)? = operation {return v}
-      return ReallyMeProtoCodecMulticodecPrefixForNameRequest()
-    }
-    set {operation = .multicodecPrefixForName(newValue)}
-  }
-
-  var multicodecLookupPrefix: ReallyMeProtoCodecMulticodecLookupPrefixRequest {
-    get {
-      if case .multicodecLookupPrefix(let v)? = operation {return v}
-      return ReallyMeProtoCodecMulticodecLookupPrefixRequest()
-    }
-    set {operation = .multicodecLookupPrefix(newValue)}
-  }
-
-  var multicodecTable: ReallyMeProtoCodecMulticodecTableRequest {
-    get {
-      if case .multicodecTable(let v)? = operation {return v}
-      return ReallyMeProtoCodecMulticodecTableRequest()
-    }
-    set {operation = .multicodecTable(newValue)}
-  }
-
-  /// 2000-2999: multikey parsing and validation.
-  var multikeyParse: ReallyMeProtoCodecMultikeyParseRequest {
-    get {
-      if case .multikeyParse(let v)? = operation {return v}
-      return ReallyMeProtoCodecMultikeyParseRequest()
-    }
-    set {operation = .multikeyParse(newValue)}
-  }
-
-  /// 3000-3999: DAG-CBOR and content-addressed canonicalization helpers.
-  var dagCborVerifyCid: ReallyMeProtoCodecDagCborVerifyCidRequest {
-    get {
-      if case .dagCborVerifyCid(let v)? = operation {return v}
-      return ReallyMeProtoCodecDagCborVerifyCidRequest()
-    }
-    set {operation = .dagCborVerifyCid(newValue)}
-  }
-
-  var dagCborEncode: ReallyMeProtoCodecDagCborEncodeRequest {
-    get {
-      if case .dagCborEncode(let v)? = operation {return v}
-      return ReallyMeProtoCodecDagCborEncodeRequest()
-    }
-    set {operation = .dagCborEncode(newValue)}
-  }
-
-  var dagCborDecode: ReallyMeProtoCodecDagCborDecodeRequest {
-    get {
-      if case .dagCborDecode(let v)? = operation {return v}
-      return ReallyMeProtoCodecDagCborDecodeRequest()
-    }
-    set {operation = .dagCborDecode(newValue)}
-  }
-
-  /// 4000-4999: PEM armor and DER envelope helpers.
-  var pemDecode: ReallyMeProtoCodecPemDecodeRequest {
-    get {
-      if case .pemDecode(let v)? = operation {return v}
-      return ReallyMeProtoCodecPemDecodeRequest()
-    }
-    set {operation = .pemDecode(newValue)}
-  }
-
-  var pemEncode: ReallyMeProtoCodecPemEncodeRequest {
-    get {
-      if case .pemEncode(let v)? = operation {return v}
-      return ReallyMeProtoCodecPemEncodeRequest()
-    }
-    set {operation = .pemEncode(newValue)}
-  }
-
-  /// 5000-5999: deterministic generic-CBOR encode/decode.
-  var deterministicCborEncode: ReallyMeProtoCodecDeterministicCborEncodeRequest {
-    get {
-      if case .deterministicCborEncode(let v)? = operation {return v}
-      return ReallyMeProtoCodecDeterministicCborEncodeRequest()
-    }
-    set {operation = .deterministicCborEncode(newValue)}
-  }
-
-  var deterministicCborDecode: ReallyMeProtoCodecDeterministicCborDecodeRequest {
-    get {
-      if case .deterministicCborDecode(let v)? = operation {return v}
-      return ReallyMeProtoCodecDeterministicCborDecodeRequest()
-    }
-    set {operation = .deterministicCborDecode(newValue)}
-  }
-
-  var unknownFields = SwiftProtobuf.UnknownStorage()
-
-  nonisolated enum OneOf_Operation: Equatable, Sendable {
-    /// 1000-1999: multicodec table and prefix lookups. The upstream registry
-    /// is intentionally broad, so keep ample room for validation and lookup
-    /// operations without mixing them with adjacent codec families.
-    case multicodecPrefixForName(ReallyMeProtoCodecMulticodecPrefixForNameRequest)
-    case multicodecLookupPrefix(ReallyMeProtoCodecMulticodecLookupPrefixRequest)
-    case multicodecTable(ReallyMeProtoCodecMulticodecTableRequest)
-    /// 2000-2999: multikey parsing and validation.
-    case multikeyParse(ReallyMeProtoCodecMultikeyParseRequest)
-    /// 3000-3999: DAG-CBOR and content-addressed canonicalization helpers.
-    case dagCborVerifyCid(ReallyMeProtoCodecDagCborVerifyCidRequest)
-    case dagCborEncode(ReallyMeProtoCodecDagCborEncodeRequest)
-    case dagCborDecode(ReallyMeProtoCodecDagCborDecodeRequest)
-    /// 4000-4999: PEM armor and DER envelope helpers.
-    case pemDecode(ReallyMeProtoCodecPemDecodeRequest)
-    case pemEncode(ReallyMeProtoCodecPemEncodeRequest)
-    /// 5000-5999: deterministic generic-CBOR encode/decode.
-    case deterministicCborEncode(ReallyMeProtoCodecDeterministicCborEncodeRequest)
-    case deterministicCborDecode(ReallyMeProtoCodecDeterministicCborDecodeRequest)
-
-  }
-
-  init() {}
-}
-
 /// CodecMulticodecSpec is the protobuf form of a multicodec table entry.
 nonisolated struct ReallyMeProtoCodecMulticodecSpec: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
@@ -3662,7 +3630,7 @@ nonisolated struct ReallyMeProtoCodecMulticodecSpec: Sendable {
 
   var keyMaterialKind: ReallyMeProtoCodecKeyMaterialKind = .unspecified
 
-  /// Legacy length rule: nonzero/false is fixed, zero/true is variable, and
+  /// Length rule: nonzero/false is fixed, zero/true is variable, and
   /// zero/false is not applicable. Nonzero/true is invalid provider metadata.
   var fixedLength: UInt32 = 0
 
@@ -3745,7 +3713,7 @@ nonisolated struct ReallyMeProtoCodecMultikeyParseResult: Sendable, CustomReflec
   /// SENSITIVE: payload ownership requires redaction and zeroization.
   var publicKey: Data = Data()
 
-  /// Legacy length rule: nonzero/false is fixed and must match public_key's
+  /// Length rule: nonzero/false is fixed and must match public_key's
   /// byte length; zero/true is variable. The other combinations are invalid.
   var expectedPublicKeyLength: UInt32 = 0
 
@@ -6235,8 +6203,7 @@ nonisolated struct ReallyMeProtoCodecTlvError: Sendable {
 /// Guarded RFC 8259 decoding rejects duplicate decoded object names at every
 /// level, invalid Unicode scalar sequences, trailing data and numbers outside
 /// finite binary64 range unless they fit an exact i64/u64. Number text retains
-/// the original spelling; the native typed projection follows Serde JSON's
-/// integer/floating-point visitor conventions. Object member order is retained.
+/// the original spelling. Object member order is retained.
 /// Every native output allocation containing decoded text or scalar payloads is wiped
 /// on clear/drop, including partial results and escaped-string scratch.
 /// Caller-owned source bytes, SDK-decoded and exported copies remain the caller's
@@ -6640,6 +6607,60 @@ nonisolated struct ReallyMeProtoCodecProviderInfoRequest: Sendable {
   init() {}
 }
 
+/// Shared resource limits for the native provider and generated SDKs.
+/// limit: provider.abiVersion 7
+/// limit: provider.inputBytes 1048576
+/// limit: provider.outputBytes 67108864
+/// limit: deterministicCbor.inputBytes 1048576
+/// limit: deterministicCbor.outputBytes 1048576
+/// limit: deterministicCbor.nestingDepth 64
+/// limit: deterministicCbor.nodes 65536
+/// limit: deterministicCbor.containerEntries 16384
+/// limit: deterministicCbor.aggregateTextBytes 1048576
+/// limit: deterministicCbor.aggregateByteStringBytes 1048576
+/// limit: pem.inputBytes 1572864
+/// limit: pem.derBytes 1048576
+/// limit: pem.lineWidth 64
+/// limit: base58btc.inputBytes 5600
+/// limit: base58btc.decodedBytes 4098
+/// limit: multicodec.rsaDerBytes 4096
+/// limit: dagCbor.codec 113
+/// limit: dagCbor.cidStringBytes 1024
+/// limit: dagCbor.inputBytes 1048576
+/// limit: dagCbor.nestingDepth 64
+/// limit: dagCbor.nodes 65536
+/// limit: dagCbor.containerEntries 16384
+/// limit: generalCbor.defaultBytes 1048576
+/// limit: generalCbor.maxBytes 2097152
+/// limit: generalCbor.maxTextBytes 1048576
+/// limit: generalCbor.maxDepth 64
+/// limit: generalCbor.maxNodes 65536
+/// limit: generalCbor.maxEntries 65536
+/// limit: generalCbor.defaultEntries 4096
+/// limit: generalCbor.maxWork 67108864
+/// limit: generalCbor.defaultWork 16777216
+/// limit: der.inputLen 1048576
+/// limit: der.nestingDepth 32
+/// limit: der.elements 4096
+/// limit: der.integerLen 4096
+/// limit: tlv.maxIdentifierOctets 32
+/// limit: tlv.maxLengthOctets 8
+/// limit: tlv.defaultIdentifierOctets 4
+/// limit: tlv.defaultLengthOctets 4
+/// limit: tlv.defaultInputBytes 1048576
+/// limit: tlv.maximumInputBytes 16777216
+/// limit: protobuf.structuralBytesPerNode 128
+/// limit: protobuf.fixedOperationBytes 4096
+/// limit: protobuf.jsonTextEscapeExpansion 6
+/// limit: protobuf.jsonTokensPerNode 9
+/// limit: protobuf.jsonFixedOperationTokens 128
+/// limit: protobuf.elementMemoryBytesPerNode 224
+/// limit: protobuf.messageLayersPerMapDepth 3
+/// limit: protobuf.messageOuterLayers 5
+/// limit: protobuf.jsonContainersPerMapDepth 4
+/// limit: protobuf.jsonOuterContainers 8
+/// limit: protobuf.typescriptExtraRecursionLayers 1
+/// limit: protobuf.swiftExtraRecursionLayers 1
 nonisolated struct ReallyMeProtoCodecProviderInfo: Sendable {
   // SwiftProtobuf.Message conformance is added in an extension below. See the
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
@@ -7089,8 +7110,7 @@ nonisolated struct ReallyMeProtoCodecWasmReinstantiateRequest: Sendable, CustomR
   init() {}
 }
 
-/// Expanded operation envelope. Existing CodecOperation* messages retain their
-/// original branches and field numbers, preserving their wire bytes.
+/// The codec API uses the same operation tags for requests and results.
 nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflectable {
   // Mirror for ReallyMeProtoCodecApiOperationRequest must not expose sensitive fields.
   var customMirror: Mirror { Mirror(self, children: []) }
@@ -7219,6 +7239,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
   }
 
   /// Schema-defined scalar, borrowed-parser, and provider metadata operations.
+  /// wasm: multiformat multicodec_strip_prefix multicodecStripPrefix
   var multicodecStripPrefix: ReallyMeProtoCodecBytesRequest {
     get {
       if case .multicodecStripPrefix(let v)? = operation {return v}
@@ -7227,6 +7248,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .multicodecStripPrefix(newValue)}
   }
 
+  /// wasm: multiformat multikey_encode multikeyEncode
   var multikeyEncode: ReallyMeProtoCodecMultikeyEncodeRequest {
     get {
       if case .multikeyEncode(let v)? = operation {return v}
@@ -7235,6 +7257,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .multikeyEncode(newValue)}
   }
 
+  /// wasm: multiformat binding_type_matches_codec_wasm bindingTypeMatchesCodec
   var bindingTypeMatchesCodec: ReallyMeProtoCodecBindingTypeMatchesCodecRequest {
     get {
       if case .bindingTypeMatchesCodec(let v)? = operation {return v}
@@ -7243,6 +7266,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .bindingTypeMatchesCodec(newValue)}
   }
 
+  /// wasm: multiformat validate_key_binding_wasm validateKeyBinding
   var validateKeyBinding: ReallyMeProtoCodecValidateKeyBindingRequest {
     get {
       if case .validateKeyBinding(let v)? = operation {return v}
@@ -7251,6 +7275,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .validateKeyBinding(newValue)}
   }
 
+  /// wasm: multiformat require_supported_multicodec requireSupportedMulticodec
   var requireSupportedMulticodec: ReallyMeProtoCodecTextRequest {
     get {
       if case .requireSupportedMulticodec(let v)? = operation {return v}
@@ -7259,6 +7284,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .requireSupportedMulticodec(newValue)}
   }
 
+  /// wasm: cbor dag_cbor_compute_cid dagCborComputeCid
   var dagCborComputeCid: ReallyMeProtoCodecBytesRequest {
     get {
       if case .dagCborComputeCid(let v)? = operation {return v}
@@ -7267,6 +7293,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .dagCborComputeCid(newValue)}
   }
 
+  /// wasm: cbor dag_cbor_multihash_wasm dagCborMultihash
   var dagCborMultihash: ReallyMeProtoCodecBytesRequest {
     get {
       if case .dagCborMultihash(let v)? = operation {return v}
@@ -7275,6 +7302,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .dagCborMultihash(newValue)}
   }
 
+  /// wasm: cbor dag_cbor_sha256_content_hash dagCborSha256ContentHash
   var dagCborSha256ContentHash: ReallyMeProtoCodecBytesRequest {
     get {
       if case .dagCborSha256ContentHash(let v)? = operation {return v}
@@ -7283,6 +7311,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .dagCborSha256ContentHash(newValue)}
   }
 
+  /// wasm: cbor is_valid_cid_string_wasm isValidCidString
   var isValidCidString: ReallyMeProtoCodecTextRequest {
     get {
       if case .isValidCidString(let v)? = operation {return v}
@@ -7291,6 +7320,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .isValidCidString(newValue)}
   }
 
+  /// wasm: cbor try_parse_cid_wasm tryParseCid
   var tryParseCid: ReallyMeProtoCodecTextRequest {
     get {
       if case .tryParseCid(let v)? = operation {return v}
@@ -7299,6 +7329,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .tryParseCid(newValue)}
   }
 
+  /// wasm: cbor dag_cbor_codec_code dagCborCodecCode
   var dagCborCodecCode: ReallyMeProtoCodecEmptyRequest {
     get {
       if case .dagCborCodecCode(let v)? = operation {return v}
@@ -7403,6 +7434,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .derRead(newValue)}
   }
 
+  /// rust-api: base64 bytes_to_base64
+  /// wasm: base_encoding base64_encode base64Encode
   var base64Encode: ReallyMeProtoCodecBytesRequest {
     get {
       if case .base64Encode(let v)? = operation {return v}
@@ -7411,6 +7444,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base64Encode(newValue)}
   }
 
+  /// rust-api: base64 base64_to_bytes input=2097152 output=1572864
+  /// wasm: base_encoding base64_decode base64Decode
   var base64Decode: ReallyMeProtoCodecTextRequest {
     get {
       if case .base64Decode(let v)? = operation {return v}
@@ -7419,6 +7454,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base64Decode(newValue)}
   }
 
+  /// rust-api: base64 base64_to_bytes_with_limits
   var base64DecodeWithLimits: ReallyMeProtoCodecBase64DecodeRequest {
     get {
       if case .base64DecodeWithLimits(let v)? = operation {return v}
@@ -7427,6 +7463,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base64DecodeWithLimits(newValue)}
   }
 
+  /// rust-api: base64url bytes_to_base64url
+  /// wasm: base_encoding base64url_encode base64urlEncode
   var base64URLEncode: ReallyMeProtoCodecBytesRequest {
     get {
       if case .base64URLEncode(let v)? = operation {return v}
@@ -7435,6 +7473,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base64URLEncode(newValue)}
   }
 
+  /// rust-api: base64url base64url_to_bytes input=2097152
+  /// wasm: base_encoding base64url_decode base64urlDecode
   var base64URLDecode: ReallyMeProtoCodecTextRequest {
     get {
       if case .base64URLDecode(let v)? = operation {return v}
@@ -7443,6 +7483,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base64URLDecode(newValue)}
   }
 
+  /// rust-api: base64url base64url_bytes_to_bytes
+  /// wasm: base_encoding base64url_decode_bytes base64urlDecodeBytes
   var base64URLDecodeBytes: ReallyMeProtoCodecBytesRequest {
     get {
       if case .base64URLDecodeBytes(let v)? = operation {return v}
@@ -7451,6 +7493,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base64URLDecodeBytes(newValue)}
   }
 
+  /// rust-api: hex bytes_to_lower_hex append=write_lower_hex
+  /// wasm: base_encoding bytes_to_lower_hex_wasm bytesToLowerHex
   var lowerHexEncode: ReallyMeProtoCodecBytesRequest {
     get {
       if case .lowerHexEncode(let v)? = operation {return v}
@@ -7459,6 +7503,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .lowerHexEncode(newValue)}
   }
 
+  /// rust-api: hex lower_hex_to_bytes
+  /// wasm: base_encoding lower_hex_to_bytes_wasm lowerHexToBytes
   var lowerHexDecode: ReallyMeProtoCodecTextRequest {
     get {
       if case .lowerHexDecode(let v)? = operation {return v}
@@ -7467,6 +7513,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .lowerHexDecode(newValue)}
   }
 
+  /// wasm: multiformat base58btc_encode_wasm base58btcEncode
   var base58BtcEncode: ReallyMeProtoCodecBytesRequest {
     get {
       if case .base58BtcEncode(let v)? = operation {return v}
@@ -7475,6 +7522,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base58BtcEncode(newValue)}
   }
 
+  /// wasm: multiformat base58btc_decode_wasm base58btcDecode
   var base58BtcDecode: ReallyMeProtoCodecTextRequest {
     get {
       if case .base58BtcDecode(let v)? = operation {return v}
@@ -7483,6 +7531,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .base58BtcDecode(newValue)}
   }
 
+  /// wasm: multiformat multibase_base58btc_encode multibaseBase58btcEncode
   var multibaseBase58BtcEncode: ReallyMeProtoCodecBytesRequest {
     get {
       if case .multibaseBase58BtcEncode(let v)? = operation {return v}
@@ -7491,6 +7540,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .multibaseBase58BtcEncode(newValue)}
   }
 
+  /// wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
   var multibaseBase64URLEncode: ReallyMeProtoCodecBytesRequest {
     get {
       if case .multibaseBase64URLEncode(let v)? = operation {return v}
@@ -7499,6 +7549,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .multibaseBase64URLEncode(newValue)}
   }
 
+  /// wasm: multiformat multibase_decode multibaseDecode
   var multibaseDecode: ReallyMeProtoCodecTextRequest {
     get {
       if case .multibaseDecode(let v)? = operation {return v}
@@ -7507,6 +7558,8 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .multibaseDecode(newValue)}
   }
 
+  /// rust-api: jcs canonicalize_json_text depth=128
+  /// wasm: jcs canonicalize_json_wasm canonicalizeJson
   var canonicalizeJson: ReallyMeProtoCodecTextRequest {
     get {
       if case .canonicalizeJson(let v)? = operation {return v}
@@ -7612,16 +7665,27 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     case deterministicCborEncode(ReallyMeProtoCodecDeterministicCborEncodeRequest)
     case deterministicCborDecode(ReallyMeProtoCodecDeterministicCborDecodeRequest)
     /// Schema-defined scalar, borrowed-parser, and provider metadata operations.
+    /// wasm: multiformat multicodec_strip_prefix multicodecStripPrefix
     case multicodecStripPrefix(ReallyMeProtoCodecBytesRequest)
+    /// wasm: multiformat multikey_encode multikeyEncode
     case multikeyEncode(ReallyMeProtoCodecMultikeyEncodeRequest)
+    /// wasm: multiformat binding_type_matches_codec_wasm bindingTypeMatchesCodec
     case bindingTypeMatchesCodec(ReallyMeProtoCodecBindingTypeMatchesCodecRequest)
+    /// wasm: multiformat validate_key_binding_wasm validateKeyBinding
     case validateKeyBinding(ReallyMeProtoCodecValidateKeyBindingRequest)
+    /// wasm: multiformat require_supported_multicodec requireSupportedMulticodec
     case requireSupportedMulticodec(ReallyMeProtoCodecTextRequest)
+    /// wasm: cbor dag_cbor_compute_cid dagCborComputeCid
     case dagCborComputeCid(ReallyMeProtoCodecBytesRequest)
+    /// wasm: cbor dag_cbor_multihash_wasm dagCborMultihash
     case dagCborMultihash(ReallyMeProtoCodecBytesRequest)
+    /// wasm: cbor dag_cbor_sha256_content_hash dagCborSha256ContentHash
     case dagCborSha256ContentHash(ReallyMeProtoCodecBytesRequest)
+    /// wasm: cbor is_valid_cid_string_wasm isValidCidString
     case isValidCidString(ReallyMeProtoCodecTextRequest)
+    /// wasm: cbor try_parse_cid_wasm tryParseCid
     case tryParseCid(ReallyMeProtoCodecTextRequest)
+    /// wasm: cbor dag_cbor_codec_code dagCborCodecCode
     case dagCborCodecCode(ReallyMeProtoCodecEmptyRequest)
     case generalCborReadHeader(ReallyMeProtoCodecGeneralCborSourceRequest)
     case generalCborFrameExact(ReallyMeProtoCodecGeneralCborSourceRequest)
@@ -7635,19 +7699,41 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     case derDecode(ReallyMeProtoCodecDerDecodeRequest)
     case derDecodeUnsignedIntegerPair(ReallyMeProtoCodecDerPairRequest)
     case derRead(ReallyMeProtoCodecDerReadRequest)
+    /// rust-api: base64 bytes_to_base64
+    /// wasm: base_encoding base64_encode base64Encode
     case base64Encode(ReallyMeProtoCodecBytesRequest)
+    /// rust-api: base64 base64_to_bytes input=2097152 output=1572864
+    /// wasm: base_encoding base64_decode base64Decode
     case base64Decode(ReallyMeProtoCodecTextRequest)
+    /// rust-api: base64 base64_to_bytes_with_limits
     case base64DecodeWithLimits(ReallyMeProtoCodecBase64DecodeRequest)
+    /// rust-api: base64url bytes_to_base64url
+    /// wasm: base_encoding base64url_encode base64urlEncode
     case base64URLEncode(ReallyMeProtoCodecBytesRequest)
+    /// rust-api: base64url base64url_to_bytes input=2097152
+    /// wasm: base_encoding base64url_decode base64urlDecode
     case base64URLDecode(ReallyMeProtoCodecTextRequest)
+    /// rust-api: base64url base64url_bytes_to_bytes
+    /// wasm: base_encoding base64url_decode_bytes base64urlDecodeBytes
     case base64URLDecodeBytes(ReallyMeProtoCodecBytesRequest)
+    /// rust-api: hex bytes_to_lower_hex append=write_lower_hex
+    /// wasm: base_encoding bytes_to_lower_hex_wasm bytesToLowerHex
     case lowerHexEncode(ReallyMeProtoCodecBytesRequest)
+    /// rust-api: hex lower_hex_to_bytes
+    /// wasm: base_encoding lower_hex_to_bytes_wasm lowerHexToBytes
     case lowerHexDecode(ReallyMeProtoCodecTextRequest)
+    /// wasm: multiformat base58btc_encode_wasm base58btcEncode
     case base58BtcEncode(ReallyMeProtoCodecBytesRequest)
+    /// wasm: multiformat base58btc_decode_wasm base58btcDecode
     case base58BtcDecode(ReallyMeProtoCodecTextRequest)
+    /// wasm: multiformat multibase_base58btc_encode multibaseBase58btcEncode
     case multibaseBase58BtcEncode(ReallyMeProtoCodecBytesRequest)
+    /// wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
     case multibaseBase64URLEncode(ReallyMeProtoCodecBytesRequest)
+    /// wasm: multiformat multibase_decode multibaseDecode
     case multibaseDecode(ReallyMeProtoCodecTextRequest)
+    /// rust-api: jcs canonicalize_json_text depth=128
+    /// wasm: jcs canonicalize_json_wasm canonicalizeJson
     case canonicalizeJson(ReallyMeProtoCodecTextRequest)
     case providerInfo(ReallyMeProtoCodecProviderInfoRequest)
     case generalCborFloatProperties(ReallyMeProtoCodecGeneralCborFloatPropertiesRequest)
@@ -8412,8 +8498,20 @@ nonisolated extension ReallyMeProtoCodecTag: SwiftProtobuf._ProtoNameProviding {
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_TAG_UNSPECIFIED\0\u{1}CODEC_TAG_ENCRYPTION\0\u{1}CODEC_TAG_KEY\0\u{1}CODEC_TAG_HASH\0\u{1}CODEC_TAG_MULTIHASH\0\u{1}CODEC_TAG_MULTIKEY\0")
 }
 
+nonisolated extension ReallyMeProtoCodecMulticodecName: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_MULTICODEC_NAME_UNSPECIFIED\0\u{2}\u{12}CODEC_MULTICODEC_NAME_SHA2_256\0\u{1}CODEC_MULTICODEC_NAME_SHA2_512\0\u{1}CODEC_MULTICODEC_NAME_SHA3_512\0\u{1}CODEC_MULTICODEC_NAME_SHA3_384\0\u{1}CODEC_MULTICODEC_NAME_SHA3_256\0\u{1}CODEC_MULTICODEC_NAME_SHA3_224\0\u{2}\u{9}CODEC_MULTICODEC_NAME_SHA2_384\0\u{2}@\u{2}CODEC_MULTICODEC_NAME_AES_128\0\u{1}CODEC_MULTICODEC_NAME_AES_192\0\u{1}CODEC_MULTICODEC_NAME_AES_256\0\u{1}CODEC_MULTICODEC_NAME_CHACHA_128\0\u{1}CODEC_MULTICODEC_NAME_CHACHA_256\0\u{2}C\u{1}CODEC_MULTICODEC_NAME_SECP256K1_PUB\0\u{2}\u{5}CODEC_MULTICODEC_NAME_X25519_PUB\0\u{1}CODEC_MULTICODEC_NAME_ED25519_PUB\0\u{2}SD\u{1}CODEC_MULTICODEC_NAME_P256_PUB\0\u{1}CODEC_MULTICODEC_NAME_P384_PUB\0\u{1}CODEC_MULTICODEC_NAME_P521_PUB\0\u{1}CODEC_MULTICODEC_NAME_ED448_PUB\0\u{2}\u{2}CODEC_MULTICODEC_NAME_RSA_PUB\0\u{2}\u{6}CODEC_MULTICODEC_NAME_MLKEM_512_PUB\0\u{1}CODEC_MULTICODEC_NAME_MLKEM_768_PUB\0\u{1}CODEC_MULTICODEC_NAME_MLKEM_1024_PUB\0\u{2}\u{3}CODEC_MULTICODEC_NAME_MLDSA_44_PUB\0\u{1}CODEC_MULTICODEC_NAME_MLDSA_65_PUB\0\u{1}CODEC_MULTICODEC_NAME_MLDSA_87_PUB\0\u{2}n\u{3}CODEC_MULTICODEC_NAME_ED25519_PRIV\0\u{1}CODEC_MULTICODEC_NAME_SECP256K1_PRIV\0\u{1}CODEC_MULTICODEC_NAME_X25519_PRIV\0\u{2}\u{3}CODEC_MULTICODEC_NAME_RSA_PRIV\0\u{1}CODEC_MULTICODEC_NAME_P256_PRIV\0\u{1}CODEC_MULTICODEC_NAME_P384_PRIV\0\u{1}CODEC_MULTICODEC_NAME_P521_PRIV\0\u{2}\u{9}CODEC_MULTICODEC_NAME_ED448_PRIV\0\u{2}\u{2}CODEC_MULTICODEC_NAME_MLKEM_512_PRIV\0\u{1}CODEC_MULTICODEC_NAME_MLKEM_768_PRIV\0\u{1}CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV\0\u{2}k3CODEC_MULTICODEC_NAME_AES_GCM_256\0\u{2}@@\u{8}CODEC_MULTICODEC_NAME_CHACHA20_POLY1305\0")
+}
+
+nonisolated extension ReallyMeProtoCodecCidVerificationStatus: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED\0\u{1}CODEC_CID_VERIFICATION_STATUS_MATCH\0\u{1}CODEC_CID_VERIFICATION_STATUS_MISMATCH\0\u{1}CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL\0\u{1}CODEC_CID_VERIFICATION_STATUS_INVALID_CID\0")
+}
+
 nonisolated extension ReallyMeProtoCodecErrorReason: SwiftProtobuf._ProtoNameProviding {
   public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_ERROR_REASON_UNSPECIFIED\0\u{2}d\u{1}CODEC_ERROR_REASON_BASE_UNSUPPORTED_CODEC\0\u{1}CODEC_ERROR_REASON_BASE_INVALID_ENCODING\0\u{1}CODEC_ERROR_REASON_BASE_INVALID_LENGTH\0\u{1}CODEC_ERROR_REASON_BASE_INPUT_TOO_LARGE\0\u{1}CODEC_ERROR_REASON_BASE_OUTPUT_TOO_LARGE\0\u{1}CODEC_ERROR_REASON_BASE_INVALID_LIMITS\0\u{1}CODEC_ERROR_REASON_BASE_LENGTH_OVERFLOW\0\u{1}CODEC_ERROR_REASON_BASE_ALLOCATION_FAILURE\0\u{2}\u{3}CODEC_ERROR_REASON_BASE_INVALID_BASE64\0\u{1}CODEC_ERROR_REASON_BASE_INVALID_BASE64URL\0\u{2}\u{9}CODEC_ERROR_REASON_BASE_INVALID_HEX\0\u{1}CODEC_ERROR_REASON_BASE_NON_CANONICAL_HEX\0\u{2}O\u{1}CODEC_ERROR_REASON_PEM_INVALID_BOUNDARY\0\u{1}CODEC_ERROR_REASON_PEM_LABEL_MISMATCH\0\u{1}CODEC_ERROR_REASON_PEM_UNSUPPORTED_LABEL\0\u{1}CODEC_ERROR_REASON_PEM_INVALID_BODY\0\u{1}CODEC_ERROR_REASON_PEM_DER_TOO_LARGE\0\u{1}CODEC_ERROR_REASON_PEM_EMPTY_INPUT\0\u{1}CODEC_ERROR_REASON_PEM_EMPTY_DER\0\u{1}CODEC_ERROR_REASON_PEM_INVALID_OPTIONS\0\u{1}CODEC_ERROR_REASON_PEM_MISSING_BEGIN\0\u{1}CODEC_ERROR_REASON_PEM_MISSING_END\0\u{1}CODEC_ERROR_REASON_PEM_INVALID_BASE64\0\u{1}CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED\0\u{2}Y\u{1}CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTIBASE_PREFIX\0\u{1}CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTICODEC_PREFIX\0\u{1}CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC\0\u{1}CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTIKEY\0\u{2}a\u{1}CODEC_ERROR_REASON_CANONICAL_INVALID_CBOR\0\u{1}CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_CBOR\0\u{1}CODEC_ERROR_REASON_CANONICAL_INVALID_JSON\0\u{1}CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON\0\u{1}CODEC_ERROR_REASON_CANONICAL_INTERNAL\0\u{1}CODEC_ERROR_REASON_CANONICAL_NON_MINIMAL_CBOR_INTEGER\0\u{1}CODEC_ERROR_REASON_CANONICAL_DUPLICATE_CBOR_MAP_KEY\0\u{1}CODEC_ERROR_REASON_CANONICAL_CBOR_MAP_KEYS_OUT_OF_ORDER\0\u{1}CODEC_ERROR_REASON_CANONICAL_CBOR_TRAILING_BYTES\0\u{1}CODEC_ERROR_REASON_CANONICAL_UNSUPPORTED_IPLD_VALUE\0\u{1}CODEC_ERROR_REASON_CANONICAL_INVALID_DER\0\u{1}CODEC_ERROR_REASON_CANONICAL_INVALID_TLV\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_LIMITS\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_INPUT_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_DEPTH_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_ENTRY_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_NODE_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_STRING_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_TOTAL_STRING_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_WORK_LIMIT\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_DUPLICATE_PROPERTY\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_UNICODE\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_NUMBER_OUT_OF_RANGE\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_ALLOCATION_FAILURE\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_ARITHMETIC_OVERFLOW\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_TARGET\0\u{1}CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_VALUE\0\u{2}J\u{1}CODEC_ERROR_REASON_BACKEND_INTERNAL\0\u{2}d\u{1}CODEC_ERROR_REASON_BOUNDARY_MALFORMED_PROTOBUF\0\u{1}CODEC_ERROR_REASON_BOUNDARY_MALFORMED_JSON\0\u{1}CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED\0\u{1}CODEC_ERROR_REASON_BOUNDARY_MISSING_OPERATION\0")
+}
+
+nonisolated extension ReallyMeProtoCodecKeyBindingType: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_KEY_BINDING_TYPE_UNSPECIFIED\0\u{1}CODEC_KEY_BINDING_TYPE_MULTIKEY\0\u{1}CODEC_KEY_BINDING_TYPE_P256_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_P384_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_P521_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024\0\u{1}CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024\0")
 }
 
 nonisolated extension ReallyMeProtoCodecGeneralCborLengthPolicy: SwiftProtobuf._ProtoNameProviding {
@@ -8476,156 +8574,8 @@ nonisolated extension ReallyMeProtoCodecTlvErrorReason: SwiftProtobuf._ProtoName
   static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_TLV_ERROR_REASON_UNSPECIFIED\0\u{1}CODEC_TLV_ERROR_REASON_EMPTY_INPUT\0\u{1}CODEC_TLV_ERROR_REASON_INVALID_PROFILE\0\u{1}CODEC_TLV_ERROR_REASON_INVALID_LIMITS\0\u{1}CODEC_TLV_ERROR_REASON_INPUT_LIMIT\0\u{1}CODEC_TLV_ERROR_REASON_IDENTIFIER_LIMIT\0\u{1}CODEC_TLV_ERROR_REASON_LENGTH_LIMIT\0\u{1}CODEC_TLV_ERROR_REASON_TRUNCATED_IDENTIFIER\0\u{1}CODEC_TLV_ERROR_REASON_TRUNCATED_LENGTH\0\u{1}CODEC_TLV_ERROR_REASON_TRUNCATED_VALUE\0\u{1}CODEC_TLV_ERROR_REASON_UNSUPPORTED_INDEFINITE_LENGTH\0\u{1}CODEC_TLV_ERROR_REASON_NONCANONICAL_IDENTIFIER\0\u{1}CODEC_TLV_ERROR_REASON_NONCANONICAL_LENGTH\0\u{1}CODEC_TLV_ERROR_REASON_TRAILING_DATA\0\u{1}CODEC_TLV_ERROR_REASON_ARITHMETIC_OVERFLOW\0\u{1}CODEC_TLV_ERROR_REASON_INVALID_LENGTH\0\u{1}CODEC_TLV_ERROR_REASON_INVALID_IDENTIFIER\0")
 }
 
-nonisolated extension ReallyMeProtoCodecLegacyScalarOperation: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC\0\u{2}\u{3}CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING\0\u{1}CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM\0")
-}
-
-nonisolated extension ReallyMeProtoCodecLegacyBoolOperation: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}\0CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED\0\u{1}CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC\0\u{1}CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING\0")
-}
-
-nonisolated extension ReallyMeProtoCodecLegacyAbiStatus: SwiftProtobuf._ProtoNameProviding {
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}@~\u{7f}\u{7f}\u{7f}\u{3}CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR\0\u{2}{\u{1}CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL\0\u{2}\u{4}CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT\0\u{1}CODEC_LEGACY_ABI_STATUS_UNSPECIFIED\0")
-}
-
-nonisolated extension ReallyMeProtoCodecError: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".CodecError"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_encoding\0\u{1}pem\0\u{1}multiformat\0\u{1}canonicalization\0\u{1}backend\0\u{1}boundary\0\u{2}^\u{1}origin\0")
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try {
-        var v: ReallyMeProtoCodecBaseEncodingError?
-        var hadOneofValue = false
-        if let current = self.error {
-          hadOneofValue = true
-          if case .baseEncoding(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.error = .baseEncoding(v)
-        }
-      }()
-      case 2: try {
-        var v: ReallyMeProtoCodecPemError?
-        var hadOneofValue = false
-        if let current = self.error {
-          hadOneofValue = true
-          if case .pem(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.error = .pem(v)
-        }
-      }()
-      case 3: try {
-        var v: ReallyMeProtoCodecMultiformatError?
-        var hadOneofValue = false
-        if let current = self.error {
-          hadOneofValue = true
-          if case .multiformat(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.error = .multiformat(v)
-        }
-      }()
-      case 4: try {
-        var v: ReallyMeProtoCodecCanonicalizationError?
-        var hadOneofValue = false
-        if let current = self.error {
-          hadOneofValue = true
-          if case .canonicalization(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.error = .canonicalization(v)
-        }
-      }()
-      case 5: try {
-        var v: ReallyMeProtoCodecBackendError?
-        var hadOneofValue = false
-        if let current = self.error {
-          hadOneofValue = true
-          if case .backend(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.error = .backend(v)
-        }
-      }()
-      case 6: try {
-        var v: ReallyMeProtoCodecBoundaryError?
-        var hadOneofValue = false
-        if let current = self.error {
-          hadOneofValue = true
-          if case .boundary(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.error = .boundary(v)
-        }
-      }()
-      case 100: try { try decoder.decodeSingularEnumField(value: &self.origin) }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    switch self.error {
-    case .baseEncoding?: try {
-      guard case .baseEncoding(let v)? = self.error else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
-    }()
-    case .pem?: try {
-      guard case .pem(let v)? = self.error else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 2)
-    }()
-    case .multiformat?: try {
-      guard case .multiformat(let v)? = self.error else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3)
-    }()
-    case .canonicalization?: try {
-      guard case .canonicalization(let v)? = self.error else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 4)
-    }()
-    case .backend?: try {
-      guard case .backend(let v)? = self.error else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5)
-    }()
-    case .boundary?: try {
-      guard case .boundary(let v)? = self.error else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 6)
-    }()
-    case nil: break
-    }
-    if self.origin != .unspecified {
-      try visitor.visitSingularEnumField(value: self.origin, fieldNumber: 100)
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: ReallyMeProtoCodecError, rhs: ReallyMeProtoCodecError) -> Bool {
-    if lhs.error != rhs.error {return false}
-    if lhs.origin != rhs.origin {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
+nonisolated extension ReallyMeProtoCodecAbiStatus: SwiftProtobuf._ProtoNameProviding {
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{2}@~\u{7f}\u{7f}\u{7f}\u{3}CODEC_ABI_STATUS_INTERNAL_ERROR\0\u{2}{\u{1}CODEC_ABI_STATUS_BUFFER_TOO_SMALL\0\u{2}\u{4}CODEC_ABI_STATUS_INVALID_ARGUMENT\0\u{1}CODEC_ABI_STATUS_UNSPECIFIED\0")
 }
 
 nonisolated extension ReallyMeProtoCodecMulticodecPrefixForNameRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
@@ -9371,7 +9321,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborInteger: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .unsignedValue(let m) = current {v = m}
+          if case .unsignedValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9384,7 +9334,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborInteger: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .negativeValue(let m) = current {v = m}
+          if case .negativeValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9498,7 +9448,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborMapKey: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.key {
           hadOneofValue = true
-          if case .integerKey(let m) = current {v = m}
+          if case .integerKey(let m) = current {v = m; self.key = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9511,7 +9461,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborMapKey: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.key {
           hadOneofValue = true
-          if case .textKey(let m) = current {v = m}
+          if case .textKey(let m) = current {v = m; self.key = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9664,7 +9614,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .nullValue(let m) = current {v = m}
+          if case .nullValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9677,7 +9627,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .boolValue(let m) = current {v = m}
+          if case .boolValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9690,7 +9640,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .integerValue(let m) = current {v = m}
+          if case .integerValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9703,7 +9653,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .textValue(let m) = current {v = m}
+          if case .textValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9716,7 +9666,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .bytesValue(let m) = current {v = m}
+          if case .bytesValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9729,7 +9679,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .arrayValue(let m) = current {v = m}
+          if case .arrayValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9742,7 +9692,7 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborValue: SwiftProtobuf.Me
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .mapValue(let m) = current {v = m}
+          if case .mapValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -9924,513 +9874,6 @@ nonisolated extension ReallyMeProtoCodecDeterministicCborDecodeResult: SwiftProt
 
   static func ==(lhs: ReallyMeProtoCodecDeterministicCborDecodeResult, rhs: ReallyMeProtoCodecDeterministicCborDecodeResult) -> Bool {
     if lhs._value != rhs._value {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-nonisolated extension ReallyMeProtoCodecOperationResult: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".CodecOperationResult"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{4}h\u{f}multicodec_prefix_for_name\0\u{3}multicodec_lookup_prefix\0\u{3}multicodec_table\0\u{4}f\u{f}multikey_parse\0\u{4}h\u{f}dag_cbor_verify_cid\0\u{3}dag_cbor_encode\0\u{3}dag_cbor_decode\0\u{4}f\u{f}pem_decode\0\u{3}pem_encode\0\u{4}g\u{f}deterministic_cbor_encode\0\u{3}deterministic_cbor_decode\0\u{c}\u{1}g\u{f}")
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1000: try {
-        var v: ReallyMeProtoCodecMulticodecSpec?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .multicodecPrefixForName(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .multicodecPrefixForName(v)
-        }
-      }()
-      case 1001: try {
-        var v: ReallyMeProtoCodecMulticodecLookupResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .multicodecLookupPrefix(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .multicodecLookupPrefix(v)
-        }
-      }()
-      case 1002: try {
-        var v: ReallyMeProtoCodecMulticodecTableResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .multicodecTable(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .multicodecTable(v)
-        }
-      }()
-      case 2000: try {
-        var v: ReallyMeProtoCodecMultikeyParseResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .multikeyParse(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .multikeyParse(v)
-        }
-      }()
-      case 3000: try {
-        var v: ReallyMeProtoCodecDagCborVerifyCidResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .dagCborVerifyCid(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .dagCborVerifyCid(v)
-        }
-      }()
-      case 3001: try {
-        var v: ReallyMeProtoCodecDagCborEncodeResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .dagCborEncode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .dagCborEncode(v)
-        }
-      }()
-      case 3002: try {
-        var v: ReallyMeProtoCodecDagCborDecodeResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .dagCborDecode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .dagCborDecode(v)
-        }
-      }()
-      case 4000: try {
-        var v: ReallyMeProtoCodecPemDecodeResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .pemDecode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .pemDecode(v)
-        }
-      }()
-      case 4001: try {
-        var v: ReallyMeProtoCodecPemEncodeResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .pemEncode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .pemEncode(v)
-        }
-      }()
-      case 5000: try {
-        var v: ReallyMeProtoCodecDeterministicCborEncodeResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .deterministicCborEncode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .deterministicCborEncode(v)
-        }
-      }()
-      case 5001: try {
-        var v: ReallyMeProtoCodecDeterministicCborDecodeResult?
-        var hadOneofValue = false
-        if let current = self.result {
-          hadOneofValue = true
-          if case .deterministicCborDecode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.result = .deterministicCborDecode(v)
-        }
-      }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    switch self.result {
-    case .multicodecPrefixForName?: try {
-      guard case .multicodecPrefixForName(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1000)
-    }()
-    case .multicodecLookupPrefix?: try {
-      guard case .multicodecLookupPrefix(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1001)
-    }()
-    case .multicodecTable?: try {
-      guard case .multicodecTable(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1002)
-    }()
-    case .multikeyParse?: try {
-      guard case .multikeyParse(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 2000)
-    }()
-    case .dagCborVerifyCid?: try {
-      guard case .dagCborVerifyCid(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3000)
-    }()
-    case .dagCborEncode?: try {
-      guard case .dagCborEncode(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3001)
-    }()
-    case .dagCborDecode?: try {
-      guard case .dagCborDecode(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3002)
-    }()
-    case .pemDecode?: try {
-      guard case .pemDecode(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 4000)
-    }()
-    case .pemEncode?: try {
-      guard case .pemEncode(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 4001)
-    }()
-    case .deterministicCborEncode?: try {
-      guard case .deterministicCborEncode(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5000)
-    }()
-    case .deterministicCborDecode?: try {
-      guard case .deterministicCborDecode(let v)? = self.result else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5001)
-    }()
-    case nil: break
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: ReallyMeProtoCodecOperationResult, rhs: ReallyMeProtoCodecOperationResult) -> Bool {
-    if lhs.result != rhs.result {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-nonisolated extension ReallyMeProtoCodecOperationResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".CodecOperationResponse"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}result\0\u{1}error\0")
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1: try {
-        var v: ReallyMeProtoCodecOperationResult?
-        var hadOneofValue = false
-        if let current = self.outcome {
-          hadOneofValue = true
-          if case .result(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.outcome = .result(v)
-        }
-      }()
-      case 2: try {
-        var v: ReallyMeProtoCodecError?
-        var hadOneofValue = false
-        if let current = self.outcome {
-          hadOneofValue = true
-          if case .error(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.outcome = .error(v)
-        }
-      }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    switch self.outcome {
-    case .result?: try {
-      guard case .result(let v)? = self.outcome else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
-    }()
-    case .error?: try {
-      guard case .error(let v)? = self.outcome else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 2)
-    }()
-    case nil: break
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: ReallyMeProtoCodecOperationResponse, rhs: ReallyMeProtoCodecOperationResponse) -> Bool {
-    if lhs.outcome != rhs.outcome {return false}
-    if lhs.unknownFields != rhs.unknownFields {return false}
-    return true
-  }
-}
-
-nonisolated extension ReallyMeProtoCodecOperationRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
-  static let protoMessageName: String = _protobuf_package + ".CodecOperationRequest"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{4}h\u{f}multicodec_prefix_for_name\0\u{3}multicodec_lookup_prefix\0\u{3}multicodec_table\0\u{4}f\u{f}multikey_parse\0\u{4}h\u{f}dag_cbor_verify_cid\0\u{3}dag_cbor_encode\0\u{3}dag_cbor_decode\0\u{4}f\u{f}pem_decode\0\u{3}pem_encode\0\u{4}g\u{f}deterministic_cbor_encode\0\u{3}deterministic_cbor_decode\0\u{c}\u{1}g\u{f}")
-
-  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
-    while let fieldNumber = try decoder.nextFieldNumber() {
-      // The use of inline closures is to circumvent an issue where the compiler
-      // allocates stack space for every case branch when no optimizations are
-      // enabled. https://github.com/apple/swift-protobuf/issues/1034
-      switch fieldNumber {
-      case 1000: try {
-        var v: ReallyMeProtoCodecMulticodecPrefixForNameRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .multicodecPrefixForName(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .multicodecPrefixForName(v)
-        }
-      }()
-      case 1001: try {
-        var v: ReallyMeProtoCodecMulticodecLookupPrefixRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .multicodecLookupPrefix(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .multicodecLookupPrefix(v)
-        }
-      }()
-      case 1002: try {
-        var v: ReallyMeProtoCodecMulticodecTableRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .multicodecTable(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .multicodecTable(v)
-        }
-      }()
-      case 2000: try {
-        var v: ReallyMeProtoCodecMultikeyParseRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .multikeyParse(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .multikeyParse(v)
-        }
-      }()
-      case 3000: try {
-        var v: ReallyMeProtoCodecDagCborVerifyCidRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .dagCborVerifyCid(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .dagCborVerifyCid(v)
-        }
-      }()
-      case 3001: try {
-        var v: ReallyMeProtoCodecDagCborEncodeRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .dagCborEncode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .dagCborEncode(v)
-        }
-      }()
-      case 3002: try {
-        var v: ReallyMeProtoCodecDagCborDecodeRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .dagCborDecode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .dagCborDecode(v)
-        }
-      }()
-      case 4000: try {
-        var v: ReallyMeProtoCodecPemDecodeRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .pemDecode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .pemDecode(v)
-        }
-      }()
-      case 4001: try {
-        var v: ReallyMeProtoCodecPemEncodeRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .pemEncode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .pemEncode(v)
-        }
-      }()
-      case 5000: try {
-        var v: ReallyMeProtoCodecDeterministicCborEncodeRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .deterministicCborEncode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .deterministicCborEncode(v)
-        }
-      }()
-      case 5001: try {
-        var v: ReallyMeProtoCodecDeterministicCborDecodeRequest?
-        var hadOneofValue = false
-        if let current = self.operation {
-          hadOneofValue = true
-          if case .deterministicCborDecode(let m) = current {v = m}
-        }
-        try decoder.decodeSingularMessageField(value: &v)
-        if let v = v {
-          if hadOneofValue {try decoder.handleConflictingOneOf()}
-          self.operation = .deterministicCborDecode(v)
-        }
-      }()
-      default: break
-      }
-    }
-  }
-
-  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
-    // The use of inline closures is to circumvent an issue where the compiler
-    // allocates stack space for every if/case branch local when no optimizations
-    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
-    // https://github.com/apple/swift-protobuf/issues/1182
-    switch self.operation {
-    case .multicodecPrefixForName?: try {
-      guard case .multicodecPrefixForName(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1000)
-    }()
-    case .multicodecLookupPrefix?: try {
-      guard case .multicodecLookupPrefix(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1001)
-    }()
-    case .multicodecTable?: try {
-      guard case .multicodecTable(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 1002)
-    }()
-    case .multikeyParse?: try {
-      guard case .multikeyParse(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 2000)
-    }()
-    case .dagCborVerifyCid?: try {
-      guard case .dagCborVerifyCid(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3000)
-    }()
-    case .dagCborEncode?: try {
-      guard case .dagCborEncode(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3001)
-    }()
-    case .dagCborDecode?: try {
-      guard case .dagCborDecode(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 3002)
-    }()
-    case .pemDecode?: try {
-      guard case .pemDecode(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 4000)
-    }()
-    case .pemEncode?: try {
-      guard case .pemEncode(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 4001)
-    }()
-    case .deterministicCborEncode?: try {
-      guard case .deterministicCborEncode(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5000)
-    }()
-    case .deterministicCborDecode?: try {
-      guard case .deterministicCborDecode(let v)? = self.operation else { preconditionFailure() }
-      try visitor.visitSingularMessageField(value: v, fieldNumber: 5001)
-    }()
-    case nil: break
-    }
-    try unknownFields.traverse(visitor: &visitor)
-  }
-
-  static func ==(lhs: ReallyMeProtoCodecOperationRequest, rhs: ReallyMeProtoCodecOperationRequest) -> Bool {
-    if lhs.operation != rhs.operation {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
@@ -12044,7 +11487,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .bytesValue(let m) = current {v = m}
+          if case .bytesValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12057,7 +11500,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .textValue(let m) = current {v = m}
+          if case .textValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12070,7 +11513,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .integerValue(let m) = current {v = m}
+          if case .integerValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12083,7 +11526,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .floatValue(let m) = current {v = m}
+          if case .floatValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12096,7 +11539,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .simpleValue(let m) = current {v = m}
+          if case .simpleValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12109,7 +11552,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .boolValue(let m) = current {v = m}
+          if case .boolValue(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12122,7 +11565,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .chunks(let m) = current {v = m}
+          if case .chunks(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12135,7 +11578,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .children(let m) = current {v = m}
+          if case .children(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12148,7 +11591,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborInspectionResult: SwiftProtob
         var hadOneofValue = false
         if let current = self.value {
           hadOneofValue = true
-          if case .taggedBytes(let m) = current {v = m}
+          if case .taggedBytes(let m) = current {v = m; self.value = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -12521,7 +11964,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .unsignedValue(let m) = current {v = m}
+            if case .unsignedValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12534,7 +11977,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .negativeValue(let m) = current {v = m}
+            if case .negativeValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12547,7 +11990,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .bytesValue(let m) = current {v = m}
+            if case .bytesValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12560,7 +12003,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .textValue(let m) = current {v = m}
+            if case .textValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12573,7 +12016,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .arrayValue(let m) = current {v = m}
+            if case .arrayValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12586,7 +12029,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .mapValue(let m) = current {v = m}
+            if case .mapValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12599,7 +12042,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .tagValue(let m) = current {v = m}
+            if case .tagValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12612,7 +12055,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .floatValue(let m) = current {v = m}
+            if case .floatValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12625,7 +12068,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .boolValue(let m) = current {v = m}
+            if case .boolValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12638,7 +12081,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .nullValue(let m) = current {v = m}
+            if case .nullValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12651,7 +12094,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .undefinedValue(let m) = current {v = m}
+            if case .undefinedValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12664,7 +12107,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .simpleValue(let m) = current {v = m}
+            if case .simpleValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -12677,7 +12120,7 @@ nonisolated extension ReallyMeProtoCodecGeneralCborValue: SwiftProtobuf.Message,
           var hadOneofValue = false
           if let current = _storage._value {
             hadOneofValue = true
-            if case .receivedValue(let m) = current {v = m}
+            if case .receivedValue(let m) = current {v = m; _storage._value = nil}
           }
           try decoder.decodeSingularMessageField(value: &v)
           if let v = v {
@@ -13808,7 +13251,7 @@ nonisolated extension ReallyMeProtoCodecJsonValue: SwiftProtobuf.Message, SwiftP
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .nullValue(let m) = current {v = m}
+          if case .nullValue(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -13845,7 +13288,7 @@ nonisolated extension ReallyMeProtoCodecJsonValue: SwiftProtobuf.Message, SwiftP
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .arrayValue(let m) = current {v = m}
+          if case .arrayValue(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -13858,7 +13301,7 @@ nonisolated extension ReallyMeProtoCodecJsonValue: SwiftProtobuf.Message, SwiftP
         var hadOneofValue = false
         if let current = self.kind {
           hadOneofValue = true
-          if case .objectValue(let m) = current {v = m}
+          if case .objectValue(let m) = current {v = m; self.kind = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14110,7 +13553,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationRequest: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .info(let m) = current {v = m}
+          if case .info(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14123,7 +13566,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationRequest: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .verifyLibrary(let m) = current {v = m}
+          if case .verifyLibrary(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14136,7 +13579,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationRequest: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .loadLibrary(let m) = current {v = m}
+          if case .loadLibrary(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14149,7 +13592,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationRequest: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .initializeWasm(let m) = current {v = m}
+          if case .initializeWasm(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14162,7 +13605,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationRequest: SwiftProtobuf.
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .reinstantiateWasm(let m) = current {v = m}
+          if case .reinstantiateWasm(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14228,7 +13671,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationResult: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .info(let m) = current {v = m}
+          if case .info(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14241,7 +13684,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationResult: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .verifiedLibrary(let m) = current {v = m}
+          if case .verifiedLibrary(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14254,7 +13697,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationResult: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .loadedLibrary(let m) = current {v = m}
+          if case .loadedLibrary(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14267,7 +13710,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationResult: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .initializedWasm(let m) = current {v = m}
+          if case .initializedWasm(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14280,7 +13723,7 @@ nonisolated extension ReallyMeProtoCodecProviderOperationResult: SwiftProtobuf.M
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .reinstantiatedWasm(let m) = current {v = m}
+          if case .reinstantiatedWasm(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14586,7 +14029,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multicodecPrefixForName(let m) = current {v = m}
+          if case .multicodecPrefixForName(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14599,7 +14042,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multicodecLookupPrefix(let m) = current {v = m}
+          if case .multicodecLookupPrefix(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14612,7 +14055,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multicodecTable(let m) = current {v = m}
+          if case .multicodecTable(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14625,7 +14068,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multicodecStripPrefix(let m) = current {v = m}
+          if case .multicodecStripPrefix(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14638,7 +14081,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multikeyParse(let m) = current {v = m}
+          if case .multikeyParse(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14651,7 +14094,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multikeyEncode(let m) = current {v = m}
+          if case .multikeyEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14664,7 +14107,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .bindingTypeMatchesCodec(let m) = current {v = m}
+          if case .bindingTypeMatchesCodec(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14677,7 +14120,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .validateKeyBinding(let m) = current {v = m}
+          if case .validateKeyBinding(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14690,7 +14133,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .requireSupportedMulticodec(let m) = current {v = m}
+          if case .requireSupportedMulticodec(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14703,7 +14146,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborVerifyCid(let m) = current {v = m}
+          if case .dagCborVerifyCid(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14716,7 +14159,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborEncode(let m) = current {v = m}
+          if case .dagCborEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14729,7 +14172,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborDecode(let m) = current {v = m}
+          if case .dagCborDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14742,7 +14185,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborComputeCid(let m) = current {v = m}
+          if case .dagCborComputeCid(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14755,7 +14198,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborMultihash(let m) = current {v = m}
+          if case .dagCborMultihash(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14768,7 +14211,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborSha256ContentHash(let m) = current {v = m}
+          if case .dagCborSha256ContentHash(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14781,7 +14224,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .isValidCidString(let m) = current {v = m}
+          if case .isValidCidString(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14794,7 +14237,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .tryParseCid(let m) = current {v = m}
+          if case .tryParseCid(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14807,7 +14250,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .dagCborCodecCode(let m) = current {v = m}
+          if case .dagCborCodecCode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14820,7 +14263,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .pemDecode(let m) = current {v = m}
+          if case .pemDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14833,7 +14276,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .pemEncode(let m) = current {v = m}
+          if case .pemEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14846,7 +14289,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .pemBundleDecode(let m) = current {v = m}
+          if case .pemBundleDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14859,7 +14302,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .deterministicCborEncode(let m) = current {v = m}
+          if case .deterministicCborEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14872,7 +14315,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .deterministicCborDecode(let m) = current {v = m}
+          if case .deterministicCborDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14885,7 +14328,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborReadHeader(let m) = current {v = m}
+          if case .generalCborReadHeader(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14898,7 +14341,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborFrameExact(let m) = current {v = m}
+          if case .generalCborFrameExact(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14911,7 +14354,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborFramePrefix(let m) = current {v = m}
+          if case .generalCborFramePrefix(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14924,7 +14367,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborValidateExact(let m) = current {v = m}
+          if case .generalCborValidateExact(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14937,7 +14380,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborValidatePrefix(let m) = current {v = m}
+          if case .generalCborValidatePrefix(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14950,7 +14393,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborEncode(let m) = current {v = m}
+          if case .generalCborEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14963,7 +14406,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborInspect(let m) = current {v = m}
+          if case .generalCborInspect(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14976,7 +14419,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborCursor(let m) = current {v = m}
+          if case .generalCborCursor(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -14989,7 +14432,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborValidateEmbedded(let m) = current {v = m}
+          if case .generalCborValidateEmbedded(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15002,7 +14445,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborFloatProperties(let m) = current {v = m}
+          if case .generalCborFloatProperties(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15015,7 +14458,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .generalCborFloatEquivalent(let m) = current {v = m}
+          if case .generalCborFloatEquivalent(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15028,7 +14471,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .derDecode(let m) = current {v = m}
+          if case .derDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15041,7 +14484,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .derDecodeUnsignedIntegerPair(let m) = current {v = m}
+          if case .derDecodeUnsignedIntegerPair(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15054,7 +14497,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .derRead(let m) = current {v = m}
+          if case .derRead(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15067,7 +14510,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base64Encode(let m) = current {v = m}
+          if case .base64Encode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15080,7 +14523,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base64Decode(let m) = current {v = m}
+          if case .base64Decode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15093,7 +14536,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base64DecodeWithLimits(let m) = current {v = m}
+          if case .base64DecodeWithLimits(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15106,7 +14549,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base64URLEncode(let m) = current {v = m}
+          if case .base64URLEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15119,7 +14562,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base64URLDecode(let m) = current {v = m}
+          if case .base64URLDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15132,7 +14575,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base64URLDecodeBytes(let m) = current {v = m}
+          if case .base64URLDecodeBytes(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15145,7 +14588,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .lowerHexEncode(let m) = current {v = m}
+          if case .lowerHexEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15158,7 +14601,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .lowerHexDecode(let m) = current {v = m}
+          if case .lowerHexDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15171,7 +14614,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base58BtcEncode(let m) = current {v = m}
+          if case .base58BtcEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15184,7 +14627,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .base58BtcDecode(let m) = current {v = m}
+          if case .base58BtcDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15197,7 +14640,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multibaseBase58BtcEncode(let m) = current {v = m}
+          if case .multibaseBase58BtcEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15210,7 +14653,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multibaseBase64URLEncode(let m) = current {v = m}
+          if case .multibaseBase64URLEncode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15223,7 +14666,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .multibaseDecode(let m) = current {v = m}
+          if case .multibaseDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15236,7 +14679,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .canonicalizeJson(let m) = current {v = m}
+          if case .canonicalizeJson(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15249,7 +14692,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .providerInfo(let m) = current {v = m}
+          if case .providerInfo(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15262,7 +14705,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .tlvReadHeader(let m) = current {v = m}
+          if case .tlvReadHeader(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15275,7 +14718,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .tlvFramePrefix(let m) = current {v = m}
+          if case .tlvFramePrefix(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15288,7 +14731,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .tlvFrameExact(let m) = current {v = m}
+          if case .tlvFrameExact(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15301,7 +14744,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .tlvReadIdentifier(let m) = current {v = m}
+          if case .tlvReadIdentifier(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15314,7 +14757,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .tlvReadLength(let m) = current {v = m}
+          if case .tlvReadLength(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15327,7 +14770,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
         var hadOneofValue = false
         if let current = self.operation {
           hadOneofValue = true
-          if case .jsonDecode(let m) = current {v = m}
+          if case .jsonDecode(let m) = current {v = m; self.operation = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15605,7 +15048,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multicodecPrefixForName(let m) = current {v = m}
+          if case .multicodecPrefixForName(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15618,7 +15061,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multicodecLookupPrefix(let m) = current {v = m}
+          if case .multicodecLookupPrefix(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15631,7 +15074,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multicodecTable(let m) = current {v = m}
+          if case .multicodecTable(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15644,7 +15087,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multicodecStripPrefix(let m) = current {v = m}
+          if case .multicodecStripPrefix(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15657,7 +15100,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multikeyParse(let m) = current {v = m}
+          if case .multikeyParse(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15670,7 +15113,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multikeyEncode(let m) = current {v = m}
+          if case .multikeyEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15683,7 +15126,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .bindingTypeMatchesCodec(let m) = current {v = m}
+          if case .bindingTypeMatchesCodec(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15696,7 +15139,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .validateKeyBinding(let m) = current {v = m}
+          if case .validateKeyBinding(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15709,7 +15152,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .requireSupportedMulticodec(let m) = current {v = m}
+          if case .requireSupportedMulticodec(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15722,7 +15165,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborVerifyCid(let m) = current {v = m}
+          if case .dagCborVerifyCid(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15735,7 +15178,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborEncode(let m) = current {v = m}
+          if case .dagCborEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15748,7 +15191,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborDecode(let m) = current {v = m}
+          if case .dagCborDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15761,7 +15204,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborComputeCid(let m) = current {v = m}
+          if case .dagCborComputeCid(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15774,7 +15217,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborMultihash(let m) = current {v = m}
+          if case .dagCborMultihash(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15787,7 +15230,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborSha256ContentHash(let m) = current {v = m}
+          if case .dagCborSha256ContentHash(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15800,7 +15243,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .isValidCidString(let m) = current {v = m}
+          if case .isValidCidString(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15813,7 +15256,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .tryParseCid(let m) = current {v = m}
+          if case .tryParseCid(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15826,7 +15269,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .dagCborCodecCode(let m) = current {v = m}
+          if case .dagCborCodecCode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15839,7 +15282,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .pemDecode(let m) = current {v = m}
+          if case .pemDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15852,7 +15295,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .pemEncode(let m) = current {v = m}
+          if case .pemEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15865,7 +15308,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .pemBundleDecode(let m) = current {v = m}
+          if case .pemBundleDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15878,7 +15321,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .deterministicCborEncode(let m) = current {v = m}
+          if case .deterministicCborEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15891,7 +15334,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .deterministicCborDecode(let m) = current {v = m}
+          if case .deterministicCborDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15904,7 +15347,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborReadHeader(let m) = current {v = m}
+          if case .generalCborReadHeader(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15917,7 +15360,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborFrameExact(let m) = current {v = m}
+          if case .generalCborFrameExact(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15930,7 +15373,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborFramePrefix(let m) = current {v = m}
+          if case .generalCborFramePrefix(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15943,7 +15386,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborValidateExact(let m) = current {v = m}
+          if case .generalCborValidateExact(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15956,7 +15399,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborValidatePrefix(let m) = current {v = m}
+          if case .generalCborValidatePrefix(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15969,7 +15412,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborEncode(let m) = current {v = m}
+          if case .generalCborEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15982,7 +15425,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborInspect(let m) = current {v = m}
+          if case .generalCborInspect(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -15995,7 +15438,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborCursor(let m) = current {v = m}
+          if case .generalCborCursor(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16008,7 +15451,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborValidateEmbedded(let m) = current {v = m}
+          if case .generalCborValidateEmbedded(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16021,7 +15464,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborFloatProperties(let m) = current {v = m}
+          if case .generalCborFloatProperties(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16034,7 +15477,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .generalCborFloatEquivalent(let m) = current {v = m}
+          if case .generalCborFloatEquivalent(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16047,7 +15490,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .derDecode(let m) = current {v = m}
+          if case .derDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16060,7 +15503,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .derDecodeUnsignedIntegerPair(let m) = current {v = m}
+          if case .derDecodeUnsignedIntegerPair(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16073,7 +15516,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .derRead(let m) = current {v = m}
+          if case .derRead(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16086,7 +15529,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base64Encode(let m) = current {v = m}
+          if case .base64Encode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16099,7 +15542,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base64Decode(let m) = current {v = m}
+          if case .base64Decode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16112,7 +15555,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base64DecodeWithLimits(let m) = current {v = m}
+          if case .base64DecodeWithLimits(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16125,7 +15568,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base64URLEncode(let m) = current {v = m}
+          if case .base64URLEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16138,7 +15581,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base64URLDecode(let m) = current {v = m}
+          if case .base64URLDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16151,7 +15594,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base64URLDecodeBytes(let m) = current {v = m}
+          if case .base64URLDecodeBytes(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16164,7 +15607,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .lowerHexEncode(let m) = current {v = m}
+          if case .lowerHexEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16177,7 +15620,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .lowerHexDecode(let m) = current {v = m}
+          if case .lowerHexDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16190,7 +15633,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base58BtcEncode(let m) = current {v = m}
+          if case .base58BtcEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16203,7 +15646,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .base58BtcDecode(let m) = current {v = m}
+          if case .base58BtcDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16216,7 +15659,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multibaseBase58BtcEncode(let m) = current {v = m}
+          if case .multibaseBase58BtcEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16229,7 +15672,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multibaseBase64URLEncode(let m) = current {v = m}
+          if case .multibaseBase64URLEncode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16242,7 +15685,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .multibaseDecode(let m) = current {v = m}
+          if case .multibaseDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16255,7 +15698,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .canonicalizeJson(let m) = current {v = m}
+          if case .canonicalizeJson(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16268,7 +15711,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .providerInfo(let m) = current {v = m}
+          if case .providerInfo(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16281,7 +15724,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .tlvReadHeader(let m) = current {v = m}
+          if case .tlvReadHeader(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16294,7 +15737,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .tlvFramePrefix(let m) = current {v = m}
+          if case .tlvFramePrefix(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16307,7 +15750,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .tlvFrameExact(let m) = current {v = m}
+          if case .tlvFrameExact(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16320,7 +15763,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .tlvReadIdentifier(let m) = current {v = m}
+          if case .tlvReadIdentifier(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16333,7 +15776,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .tlvReadLength(let m) = current {v = m}
+          if case .tlvReadLength(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16346,7 +15789,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
         var hadOneofValue = false
         if let current = self.result {
           hadOneofValue = true
-          if case .jsonDecode(let m) = current {v = m}
+          if case .jsonDecode(let m) = current {v = m; self.result = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16624,7 +16067,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResponse: SwiftProtobuf.Mess
         var hadOneofValue = false
         if let current = self.outcome {
           hadOneofValue = true
-          if case .result(let m) = current {v = m}
+          if case .result(let m) = current {v = m; self.outcome = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16637,7 +16080,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationResponse: SwiftProtobuf.Mess
         var hadOneofValue = false
         if let current = self.outcome {
           hadOneofValue = true
-          if case .error(let m) = current {v = m}
+          if case .error(let m) = current {v = m; self.outcome = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16691,7 +16134,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .baseEncoding(let m) = current {v = m}
+          if case .baseEncoding(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16704,7 +16147,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .pem(let m) = current {v = m}
+          if case .pem(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16717,7 +16160,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .multiformat(let m) = current {v = m}
+          if case .multiformat(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16730,7 +16173,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .canonicalization(let m) = current {v = m}
+          if case .canonicalization(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16743,7 +16186,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .backend(let m) = current {v = m}
+          if case .backend(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16756,7 +16199,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .boundary(let m) = current {v = m}
+          if case .boundary(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16769,7 +16212,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .generalCbor(let m) = current {v = m}
+          if case .generalCbor(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16782,7 +16225,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .der(let m) = current {v = m}
+          if case .der(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {
@@ -16795,7 +16238,7 @@ nonisolated extension ReallyMeProtoCodecApiError: SwiftProtobuf.Message, SwiftPr
         var hadOneofValue = false
         if let current = self.error {
           hadOneofValue = true
-          if case .tlv(let m) = current {v = m}
+          if case .tlv(let m) = current {v = m; self.error = nil}
         }
         try decoder.decodeSingularMessageField(value: &v)
         if let v = v {

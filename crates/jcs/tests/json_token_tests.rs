@@ -5,7 +5,7 @@
 //! String token boundaries, Unicode admission, and independent number parity.
 #![allow(clippy::unwrap_used, reason = "assertions on bounded JSON fixtures")]
 
-use codec_jcs::{canonicalize_json_text, canonicalize_trusted_json_value, JcsError};
+use codec_jcs::{canonicalize_json_text, JcsError};
 
 #[test]
 fn escaped_and_borrowed_unicode_tokens_preserve_json_semantics() {
@@ -15,11 +15,8 @@ fn escaped_and_borrowed_unicode_tokens_preserve_json_semantics() {
         r#"["a\\","\ud800\udc00","\udbff\udffd"]"#,
         r#"{"a":"quote: \" slash: /"}"#,
     ] {
-        let value = serde_json::from_str(input).unwrap();
-        assert_eq!(
-            canonicalize_json_text(input),
-            canonicalize_trusted_json_value(&value)
-        );
+        let value: serde_json::Value = serde_json::from_str(input).unwrap();
+        assert_eq!(canonicalize_json_text(input), Ok(value.to_string()));
     }
     assert_eq!(
         canonicalize_json_text(r#"{"a":0,"\u0061":1}"#),
@@ -72,8 +69,11 @@ fn binary64_rounding_matches_independent_serde_number_parsing() {
         ] {
             for exponent in [-350, -324, -100, -1, 0, 1, 100, 308, 350] {
                 let input = format!("{sign}{digits}.123456789012345678901234567890e{exponent}");
-                let expected = match serde_json::from_str(&input) {
-                    Ok(value) => canonicalize_trusted_json_value(&value),
+                let expected = match serde_json::from_str::<f64>(&input) {
+                    Ok(value) if value.abs() > 9_007_199_254_740_991.0 => {
+                        Err(JcsError::IntegerOutsideInteroperableRange)
+                    }
+                    Ok(value) => Ok(ryu_js::Buffer::new().format_finite(value).to_owned()),
                     Err(_) => Err(JcsError::InvalidJson),
                 };
                 assert_eq!(canonicalize_json_text(&input), expected);

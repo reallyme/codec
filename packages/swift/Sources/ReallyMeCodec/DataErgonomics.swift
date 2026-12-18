@@ -4,98 +4,98 @@
 
 import Foundation
 
-public extension ReallyMeMulticodecMetadata {
-    var prefixData: Data {
+extension ReallyMeMulticodecMetadata {
+    public var prefixData: Data {
         Data(prefix)
     }
 }
 
-public extension ReallyMeParsedMultikey {
-    var publicKeyData: Data {
+extension ReallyMeParsedMultikey {
+    public var publicKeyData: Data {
         Data(publicKey)
     }
 }
 
-public extension ReallyMePemDocument {
-    var derData: Data {
+extension ReallyMePemDocument {
+    public var derData: Data {
         Data(der)
     }
 }
 
-public extension ReallyMeCodec {
-    func base64Encode(_ data: Data) throws(ReallyMeCodecError) -> String {
+extension ReallyMeCodec {
+    public func base64Encode(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try base64Encode(bytes)
         }
     }
 
-    func base64DecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
+    public func base64DecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
             try base64Decode(text)
         }
     }
 
-    func base64urlEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
+    public func base64urlEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try base64urlEncode(bytes)
         }
     }
 
-    func base64urlDecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
+    public func base64urlDecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
             try base64urlDecode(text)
         }
     }
 
-    func bytesToLowerHex(_ data: Data) throws(ReallyMeCodecError) -> String {
+    public func bytesToLowerHex(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try bytesToLowerHex(bytes)
         }
     }
 
-    func lowerHexToData(_ text: String) throws(ReallyMeCodecError) -> Data {
+    public func lowerHexToData(_ text: String) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
             try lowerHexToBytes(text)
         }
     }
 
-    func base58btcEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
+    public func base58btcEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try base58btcEncode(bytes)
         }
     }
 
-    func base58btcDecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
+    public func base58btcDecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
             try base58btcDecode(text)
         }
     }
 
-    func multibaseBase58btcEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
+    public func multibaseBase58btcEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try multibaseBase58btcEncode(bytes)
         }
     }
 
-    func multibaseBase64urlEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
+    public func multibaseBase64urlEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try multibaseBase64urlEncode(bytes)
         }
     }
 
-    func multibaseDecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
+    public func multibaseDecodeData(_ text: String) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
             try multibaseDecode(text)
         }
     }
 
-    func multicodecLookupPrefix(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeMulticodecLookupResult {
+    public func multicodecLookupPrefix(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeMulticodecLookupResult {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try multicodecLookupPrefix(bytes)
         }
     }
 
-    func multicodecStripPrefix(_ data: Data) throws(ReallyMeCodecError) -> Data {
+    public func multicodecStripPrefix(_ data: Data) throws(ReallyMeCodecError) -> Data {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try dataResult { () throws(ReallyMeCodecError) in
                 try multicodecStripPrefix(bytes)
@@ -103,31 +103,31 @@ public extension ReallyMeCodec {
         }
     }
 
-    func multikeyEncode(codecName: String, publicKey: Data) throws(ReallyMeCodecError) -> String {
+    public func multikeyEncode(codecName: String, publicKey: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(publicKey) { (bytes) throws(ReallyMeCodecError) in
             try multikeyEncode(codecName: codecName, publicKey: bytes)
         }
     }
 
-    func dagCborEncodeData(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> Data {
+    public func dagCborEncodeData(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
             try dagCborEncode(value)
         }
     }
 
-    func dagCborDecode(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
+    public func dagCborDecode(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try dagCborDecode(bytes)
         }
     }
 
-    func dagCborComputeCid(_ data: Data) throws(ReallyMeCodecError) -> String {
+    public func dagCborComputeCid(_ data: Data) throws(ReallyMeCodecError) -> String {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try dagCborComputeCid(bytes)
         }
     }
 
-    func dagCborVerifyCid(
+    public func dagCborVerifyCid(
         cid: String,
         data: Data
     ) throws(ReallyMeCodecError) -> ReallyMeDagCborCidVerification {
@@ -136,7 +136,7 @@ public extension ReallyMeCodec {
         }
     }
 
-    func dagCborSha256ContentHashData(_ data: Data) throws(ReallyMeCodecError) -> Data {
+    public func dagCborSha256ContentHashData(_ data: Data) throws(ReallyMeCodecError) -> Data {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try dataResult { () throws(ReallyMeCodecError) in
                 try dagCborSha256ContentHash(bytes)
@@ -144,7 +144,7 @@ public extension ReallyMeCodec {
         }
     }
 
-    func dagCborMultihashData(_ data: Data) throws(ReallyMeCodecError) -> Data {
+    public func dagCborMultihashData(_ data: Data) throws(ReallyMeCodecError) -> Data {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try dataResult { () throws(ReallyMeCodecError) in
                 try dagCborMultihash(bytes)
@@ -152,7 +152,7 @@ public extension ReallyMeCodec {
         }
     }
 
-    func deterministicCborEncodeData(
+    public func deterministicCborEncodeData(
         _ value: ReallyMeDeterministicCborValue
     ) throws(ReallyMeCodecError) -> Data {
         try dataResult { () throws(ReallyMeCodecError) in
@@ -160,13 +160,13 @@ public extension ReallyMeCodec {
         }
     }
 
-    func deterministicCborDecode(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
+    public func deterministicCborDecode(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try deterministicCborDecode(bytes)
         }
     }
 
-    func processOperation(_ request: Data) throws(ReallyMeCodecError) -> Data {
+    public func processOperation(_ request: Data) throws(ReallyMeCodecError) -> Data {
         try withReallyMeDataBytes(request) { (bytes) throws(ReallyMeCodecError) in
             try dataResult { () throws(ReallyMeCodecError) in
                 try processOperation(bytes)
@@ -174,7 +174,7 @@ public extension ReallyMeCodec {
         }
     }
 
-    func processOperationJson(_ requestJson: Data) throws(ReallyMeCodecError) -> Data {
+    public func processOperationJson(_ requestJson: Data) throws(ReallyMeCodecError) -> Data {
         try withReallyMeDataBytes(requestJson) { (bytes) throws(ReallyMeCodecError) in
             try dataResult { () throws(ReallyMeCodecError) in
                 try processOperationJson(bytes)
@@ -182,7 +182,7 @@ public extension ReallyMeCodec {
         }
     }
 
-    func decodePem(
+    public func decodePem(
         _ pem: Data,
         options: ReallyMePemDecodeOptions = ReallyMePemDecodeOptions()
     ) throws(ReallyMeCodecError) -> ReallyMePemDocument {
@@ -191,7 +191,7 @@ public extension ReallyMeCodec {
         }
     }
 
-    func encodePemData(
+    public func encodePemData(
         label: ReallyMePemLabel,
         der: Data,
         options: ReallyMePemEncodeOptions = ReallyMePemEncodeOptions()

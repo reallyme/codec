@@ -7,7 +7,23 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { create, fromBinary, toBinary } from "@bufbuild/protobuf";
-import fc from "fast-check";
+import {
+  array,
+  assert as assertProperty,
+  bigInt,
+  boolean,
+  constant,
+  constantFrom,
+  dictionary,
+  double,
+  letrec,
+  oneof,
+  option,
+  property,
+  record,
+  string,
+  uint8Array,
+} from "fast-check";
 import * as wasm from "../dist/wasm/reallyme_codec_wasm.js";
 import {
   REALLYME_CODEC_WASM_EXPORTS,
@@ -24,7 +40,6 @@ import {
   base64urlEncode,
   bindingTypeMatchesCodec,
   bytesToLowerHex,
-  canonicalizeJson,
   canonicalizeJsonText,
   dagCborCodecCode,
   dagCborComputeCid,
@@ -34,7 +49,6 @@ import {
   dagCborSha256ContentHash,
   dagCborVerifyCid,
   dagCborVerifyCidDetails,
-  dagCborCidMatches,
   deterministicCborDecode,
   deterministicCborEncode,
   decodePem,
@@ -66,8 +80,8 @@ import {
   CodecDeterministicCborValueSchema,
   CodecErrorReason,
   CodecMulticodecPrefixForNameRequestSchema,
-  CodecOperationRequestSchema,
-  CodecOperationResponseSchema,
+  CodecApiOperationRequestSchema,
+  CodecApiOperationResponseSchema,
 } from "../dist/proto.js";
 import {
   MAX_CODEC_FFI_INPUT_BYTES,
@@ -170,23 +184,22 @@ const hasOnlyUnicodeScalars = (value) => {
   return true;
 };
 
-const jsonStringArbitrary = fc
-  .string({ maxLength: 16 })
+const jsonStringArbitrary = string({ maxLength: 16 })
   .filter(hasOnlyUnicodeScalars);
 
-const jsonValueArbitrary = fc.letrec((tie) => ({
-  value: fc.oneof(
-    fc.constant(null),
-    fc.boolean(),
-    fc.double({
+const jsonValueArbitrary = letrec((tie) => ({
+  value: oneof(
+    constant(null),
+    boolean(),
+    double({
       min: -1_000_000,
       max: 1_000_000,
       noDefaultInfinity: true,
       noNaN: true,
     }),
     jsonStringArbitrary,
-    fc.array(tie("value"), { maxLength: 4 }),
-    fc.dictionary(jsonStringArbitrary, tie("value"), { maxKeys: 4 }),
+    array(tie("value"), { maxLength: 4 }),
+    dictionary(jsonStringArbitrary, tie("value"), { maxKeys: 4 }),
   ),
 })).value;
 
@@ -507,12 +520,10 @@ test("ReallyMeCodec object exposes every codec family", () => {
       "base64urlEncode",
       "bindingTypeMatchesCodec",
       "bytesToLowerHex",
-      "canonicalizeJson",
       "canonicalizeJsonText",
       "ReallyMeDagCbor",
       "ReallyMeDeterministicCbor",
       "dagCborCodecCode",
-      "dagCborCidMatches",
       "dagCborComputeCid",
       "dagCborDecode",
       "dagCborEncode",
@@ -688,10 +699,6 @@ test("shared codec vector suite covers TypeScript public methods", () => {
   );
 
   assert.equal(
-    canonicalizeJson(JSON.parse(codecVectors.jcsObjectInputJson)),
-    codecVectors.jcsObjectCanonicalJson,
-  );
-  assert.equal(
     canonicalizeJsonText(codecVectors.jcsObjectInputJson),
     codecVectors.jcsObjectCanonicalJson,
   );
@@ -720,7 +727,7 @@ test("shared codec vector suite covers TypeScript public methods", () => {
     utf8(codecVectors.pemWrappedPem),
   );
   const response = fromBinary(
-    CodecOperationResponseSchema,
+    CodecApiOperationResponseSchema,
     processOperation(bytesFromHex(codecVectors.protoMulticodecTableRequestHex)),
   );
   assert.equal(response.outcome.case, "result");
@@ -731,7 +738,7 @@ test("shared codec vector suite covers TypeScript public methods", () => {
     ),
   );
   const jsonResponse = fromBinary(
-    CodecOperationResponseSchema,
+    CodecApiOperationResponseSchema,
     processOperationJson(utf8(codecVectors.protoMulticodecTableRequestJson)),
   );
   assert.deepEqual(jsonResponse, response);
@@ -1052,9 +1059,9 @@ test("deterministic CBOR typed API snapshots, bounds, and uses generated protobu
     ],
   });
 
-  const protoResponse = fromBinary(CodecOperationResponseSchema, processOperation(toBinary(
-    CodecOperationRequestSchema,
-    create(CodecOperationRequestSchema, {
+  const protoResponse = fromBinary(CodecApiOperationResponseSchema, processOperation(toBinary(
+    CodecApiOperationRequestSchema,
+    create(CodecApiOperationRequestSchema, {
       operation: {
         case: "deterministicCborEncode",
         value: create(CodecDeterministicCborEncodeRequestSchema, {
@@ -1074,8 +1081,8 @@ test("deterministic CBOR typed API snapshots, bounds, and uses generated protobu
     hex(protoResponse.outcome.value.result.value.encoded),
     "420102",
   );
-  const protoDecodeResponse = fromBinary(CodecOperationResponseSchema, processOperation(
-    toBinary(CodecOperationRequestSchema, create(CodecOperationRequestSchema, {
+  const protoDecodeResponse = fromBinary(CodecApiOperationResponseSchema, processOperation(
+    toBinary(CodecApiOperationRequestSchema, create(CodecApiOperationRequestSchema, {
       operation: {
         case: "deterministicCborDecode",
         value: { encoded: bytes(0x42, 0x01, 0x02) },
@@ -1317,7 +1324,6 @@ test("DAG-CBOR encode/decode and CID helpers use the Rust codec", () => {
   assert.equal(isValidCidString(""), false);
   assert.equal(tryParseCid(""), undefined);
   assert.equal(tryParseCid(cid.padEnd(1_025, "a")), undefined);
-  assert.equal(dagCborCidMatches(cid, encoded), true);
   assert.equal(dagCborCodecCode(), 0x71);
   assert.equal(dagCborVerifyCid(cid, encoded), true);
   const alternateCid = multibaseBase58btcEncode(
@@ -1328,9 +1334,9 @@ test("DAG-CBOR encode/decode and CID helpers use the Rust codec", () => {
   assert.equal(alternateVerification.valid, false);
   assert.equal(alternateVerification.actualCid, cid);
   const invalidUpperPayloadCid = `${cid[0]}${cid.slice(1).toUpperCase()}`;
+  assert.equal(dagCborVerifyCid(invalidUpperPayloadCid, encoded), false);
   const invalidVerification = dagCborVerifyCidDetails(invalidUpperPayloadCid, encoded);
   assert.equal(invalidVerification.valid, false);
-  assert.equal(dagCborCidMatches(invalidUpperPayloadCid, encoded), false);
   assert.equal(invalidVerification.expectedCid, cid);
   assert.equal(invalidVerification.actualCid, cid);
   const emptyCidVerification = dagCborVerifyCidDetails("", encoded);
@@ -1406,7 +1412,6 @@ test("DAG-CBOR encode rejects hostile object graphs with typed errors", () => {
 });
 
 test("JCS canonicalization is stable for supported JSON values", () => {
-  assert.equal(canonicalizeJson({ b: 2, a: 1 }), "{\"a\":1,\"b\":2}");
   assert.equal(canonicalizeJsonText("{\"b\":2,\"a\":1}"), "{\"a\":1,\"b\":2}");
   assertCodecError(() => canonicalizeJsonText("{"), "invalid-input");
   assertCodecError(() => canonicalizeJsonText("{\"a\":1,\"a\":2}"), "non-canonical");
@@ -1441,12 +1446,13 @@ test("CID validation rejects paths and extra decoded bytes across WASM and proto
   }
 });
 
-test("JCS object boundary matches text boundary for bounded JSON values", () => {
-  fc.assert(
-    fc.property(jsonValueArbitrary, (value) => {
+test("JCS canonical text is idempotent for bounded JSON values", () => {
+  assertProperty(
+    property(jsonValueArbitrary, (value) => {
       const encoded = JSON.stringify(value);
       assert.equal(typeof encoded, "string");
-      assert.equal(canonicalizeJson(value), canonicalizeJsonText(encoded));
+      const canonical = canonicalizeJsonText(encoded);
+      assert.equal(canonicalizeJsonText(canonical), canonical);
     }),
     { numRuns: 64, seed: 0x526d_0200 },
   );
@@ -1454,43 +1460,26 @@ test("JCS object boundary matches text boundary for bounded JSON values", () => 
 
 test("JCS traversal guards do not reject byte-bounded documents accepted by Rust", () => {
   const values = Array.from({ length: 70_000 }, () => 0);
-  const canonical = canonicalizeJson(values);
+  const canonical = canonicalizeJsonText(JSON.stringify(values));
   assert.equal(canonical.length, 140_001);
 });
 
-test("array metadata is snapshotted once without invoking proxy getters", () => {
-  let lengthGets = 0;
-  let lengthDescriptors = 0;
+test("JCS rejects objects without inspecting their properties", () => {
   const proxied = new Proxy([0, 1, 2], {
-    get(target, property, receiver) {
-      if (property === "length") {
-        lengthGets += 1;
-      }
-      return Reflect.get(target, property, receiver);
-    },
-    getOwnPropertyDescriptor(target, property) {
-      if (property === "length") {
-        lengthDescriptors += 1;
-      }
-      return Reflect.getOwnPropertyDescriptor(target, property);
-    },
+    get() { assert.fail("the text boundary inspected a proxy"); },
+    getOwnPropertyDescriptor() { assert.fail("the text boundary inspected a descriptor"); },
   });
-  assert.equal(canonicalizeJson(proxied), "[0,1,2]");
-  assert.equal(lengthGets, 0);
-  assert.equal(lengthDescriptors, 1);
-});
-
-test("JCS canonicalization rejects non-JSON JavaScript values with typed errors", () => {
-  assertCodecError(() => canonicalizeJson(1n), "invalid-input");
-  assertCodecError(() => canonicalizeJson(Number.NaN), "invalid-input");
-  assertCodecError(() => canonicalizeJson(Number.POSITIVE_INFINITY), "invalid-input");
-  assertCodecError(() => canonicalizeJson(() => "hidden"), "invalid-input");
-  assertCodecError(() => canonicalizeJson({ omitted: undefined }), "invalid-input");
-  assertCodecError(() => canonicalizeJson(new Date("2026-01-01T00:00:00Z")), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(proxied), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(1n), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(Number.NaN), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(Number.POSITIVE_INFINITY), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(() => "hidden"), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText({ omitted: undefined }), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(new Date("2026-01-01T00:00:00Z")), "invalid-input");
 
   const cycle = { value: null };
   cycle.value = cycle;
-  assertCodecError(() => canonicalizeJson(cycle), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(cycle), "invalid-input");
 
   let getterInvoked = false;
   const accessor = Object.defineProperty({}, "secret", {
@@ -1500,7 +1489,7 @@ test("JCS canonicalization rejects non-JSON JavaScript values with typed errors"
       return "secret";
     },
   });
-  assertCodecError(() => canonicalizeJson(accessor), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(accessor), "invalid-input");
   assert.equal(getterInvoked, false);
 
   let arrayGetterInvoked = false;
@@ -1512,13 +1501,13 @@ test("JCS canonicalization rejects non-JSON JavaScript values with typed errors"
     },
   });
   Object.defineProperty(accessorArray, "length", { value: 1 });
-  assertCodecError(() => canonicalizeJson(accessorArray), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText(accessorArray), "invalid-input");
   assert.equal(arrayGetterInvoked, false);
 
   const exactJsonText = `"${"a".repeat(1_048_574)}"`;
   assert.equal(canonicalizeJsonText(exactJsonText), exactJsonText);
   const oversizedText = `"${"a".repeat(1_048_575)}"`;
-  assertCodecError(() => canonicalizeJson({ value: oversizedText }), "invalid-input");
+  assertCodecError(() => canonicalizeJsonText({ value: oversizedText }), "invalid-input");
   assertCodecError(() => canonicalizeJsonText(oversizedText), "invalid-input");
   assertCodecError(
     () => base64urlDecodeBytes(new Uint8Array(1_048_578).fill(0x41)),
@@ -1539,45 +1528,45 @@ test("exact request serialization matches protobuf-es for every request shape", 
       value: create(CodecDeterministicCborNegativeIntegerSchema, { value }),
     },
   });
-  const integerArbitrary = fc.oneof(
-    fc.constantFrom(0n, 1n, 127n, 128n, 16_383n, 16_384n, 0xffff_ffff_ffff_ffffn).map(unsigned),
-    fc.bigInt({ min: 0n, max: 0xffff_ffff_ffff_ffffn }).map(unsigned),
-    fc.constantFrom(-1n, -64n, -65n, -0x8000_0000_0000_0000n).map(negative),
-    fc.bigInt({ min: -0x8000_0000_0000_0000n, max: -1n }).map(negative),
+  const integerArbitrary = oneof(
+    constantFrom(0n, 1n, 127n, 128n, 16_383n, 16_384n, 0xffff_ffff_ffff_ffffn).map(unsigned),
+    bigInt({ min: 0n, max: 0xffff_ffff_ffff_ffffn }).map(unsigned),
+    constantFrom(-1n, -64n, -65n, -0x8000_0000_0000_0000n).map(negative),
+    bigInt({ min: -0x8000_0000_0000_0000n, max: -1n }).map(negative),
   );
-  const textArbitrary = fc.oneof(
-    fc.constant(""),
-    fc.string({ unit: "binary", maxLength: 40 }),
-    fc.string({ maxLength: 200 }),
+  const textArbitrary = oneof(
+    constant(""),
+    string({ unit: "binary", maxLength: 40 }),
+    string({ maxLength: 200 }),
   ).map((value) => create(CodecDeterministicCborTextSchema, { value }));
-  const { value: valueArbitrary } = fc.letrec((tie) => ({
-    value: fc.oneof(
+  const { value: valueArbitrary } = letrec((tie) => ({
+    value: oneof(
       { depthSize: "small", withCrossShrink: true },
-      fc.constant({ case: "nullValue", value: create(CodecDeterministicCborNullSchema) }),
-      fc.boolean().map((value) => ({
+      constant({ case: "nullValue", value: create(CodecDeterministicCborNullSchema) }),
+      boolean().map((value) => ({
         case: "boolValue",
         value: create(CodecDeterministicCborBoolSchema, { value }),
       })),
       integerArbitrary.map((value) => ({ case: "integerValue", value })),
       textArbitrary.map((value) => ({ case: "textValue", value })),
-      fc.uint8Array({ maxLength: 300 }).map((value) => ({
+      uint8Array({ maxLength: 300 }).map((value) => ({
         case: "bytesValue",
         value: create(CodecDeterministicCborBytesSchema, { value }),
       })),
-      fc.array(tie("node"), { maxLength: 4 }).map((values) => ({
+      array(tie("node"), { maxLength: 4 }).map((values) => ({
         case: "arrayValue",
         value: create(CodecDeterministicCborArraySchema, { values }),
       })),
-      fc.array(
-        fc.record({
-          key: fc.option(
-            fc.oneof(
+      array(
+        record({
+          key: option(
+            oneof(
               integerArbitrary.map((value) => ({ case: "integerKey", value })),
               textArbitrary.map((value) => ({ case: "textKey", value })),
             ).map((key) => create(CodecDeterministicCborMapKeySchema, { key })),
             { nil: undefined },
           ),
-          value: fc.option(tie("node"), { nil: undefined }),
+          value: option(tie("node"), { nil: undefined }),
         }).map((entry) => create(CodecDeterministicCborMapEntrySchema, entry)),
         { maxLength: 4 },
       ).map((entries) => ({
@@ -1588,11 +1577,11 @@ test("exact request serialization matches protobuf-es for every request shape", 
     node: tie("value"),
   }));
   const request = (operation, value) =>
-    create(CodecOperationRequestSchema, { operation: { case: operation, value } });
+    create(CodecApiOperationRequestSchema, { operation: { case: operation, value } });
   const assertParity = (message) => {
     assert.deepEqual(
-      serializeExactBinary(CodecOperationRequestSchema, message),
-      toBinary(CodecOperationRequestSchema, message),
+      serializeExactBinary(CodecApiOperationRequestSchema, message),
+      toBinary(CodecApiOperationRequestSchema, message),
     );
   };
   const encodeLanes = [
@@ -1603,8 +1592,8 @@ test("exact request serialization matches protobuf-es for every request shape", 
     assertParity(request(operation, create(schema)));
     assertParity(request(operation, create(schema, { value: create(CodecDeterministicCborValueSchema) })));
   }
-  fc.assert(
-    fc.property(valueArbitrary, (value) => {
+  assertProperty(
+    property(valueArbitrary, (value) => {
       for (const [operation, schema] of encodeLanes) {
         assertParity(request(operation, create(schema, { value })));
       }
@@ -1622,7 +1611,7 @@ test("exact request serialization matches protobuf-es for every request shape", 
 
   const document = Uint8Array.from({ length: 300 }, (_, index) => index % 251);
   const fixed = [
-    create(CodecOperationRequestSchema),
+    create(CodecApiOperationRequestSchema),
     request("dagCborDecode", create(CodecDagCborDecodeRequestSchema, { encoded: document })),
     request("dagCborDecode", create(CodecDagCborDecodeRequestSchema)),
     request("deterministicCborDecode", create(CodecDeterministicCborDecodeRequestSchema, { encoded: document })),
@@ -1664,7 +1653,7 @@ test("exact request serialization matches protobuf-es for every request shape", 
 
   assertCodecError(
     () => serializeExactBinary(
-      CodecOperationRequestSchema,
+      CodecApiOperationRequestSchema,
       request("dagCborDecode", create(CodecDagCborDecodeRequestSchema, {
         encoded: new Uint8Array(MAX_CODEC_PROTO_MESSAGE_BYTES),
       })),
@@ -1692,7 +1681,7 @@ const observeByteAllocations = (operation) => {
   }
 };
 
-const generatedArrayEncodeRequest = (values) => create(CodecOperationRequestSchema, {
+const generatedArrayEncodeRequest = (values) => create(CodecApiOperationRequestSchema, {
   operation: {
     case: "dagCborEncode",
     value: create(CodecDagCborEncodeRequestSchema, {
@@ -1716,7 +1705,7 @@ test("exact request serialization retains only the returned sensitive buffer", (
   });
   const request = generatedArrayEncodeRequest([leaf, leaf, leaf]);
   const { result, allocations } = observeByteAllocations(
-    () => serializeExactBinary(CodecOperationRequestSchema, request),
+    () => serializeExactBinary(CodecApiOperationRequestSchema, request),
   );
   try {
     assert.equal(allocations.includes(result), true);
@@ -1756,7 +1745,7 @@ test("exact request serialization wipes partial output on failure", () => {
   ]);
   try {
     const { allocations } = observeByteAllocations(() => assertCodecError(
-      () => serializeExactBinary(CodecOperationRequestSchema, request),
+      () => serializeExactBinary(CodecApiOperationRequestSchema, request),
       "provider-failure",
     ));
     assert.ok(allocations.length > 0);
@@ -1790,8 +1779,8 @@ test("UTF-8 request serialization matches the WHATWG encoder, including lone sur
   for (const sample of samples) {
     assert.deepEqual(encode(sample), encoder.encode(sample));
   }
-  fc.assert(
-    fc.property(fc.string({ unit: "binary", maxLength: 64 }), (sample) => {
+  assertProperty(
+    property(string({ unit: "binary", maxLength: 64 }), (sample) => {
       assert.deepEqual(encode(sample), encoder.encode(sample));
     }),
   );
@@ -1807,8 +1796,8 @@ test("DAG-CBOR string lengths beyond the input are invalid CBOR on the WASM lane
     "5affffffff",
   ]) {
     const request = toBinary(
-      CodecOperationRequestSchema,
-      create(CodecOperationRequestSchema, {
+      CodecApiOperationRequestSchema,
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "dagCborDecode",
           value: create(CodecDagCborDecodeRequestSchema, {
@@ -1817,7 +1806,7 @@ test("DAG-CBOR string lengths beyond the input are invalid CBOR on the WASM lane
         },
       }),
     );
-    const response = fromBinary(CodecOperationResponseSchema, processOperation(request));
+    const response = fromBinary(CodecApiOperationResponseSchema, processOperation(request));
     assert.equal(response.outcome.case, "error");
     assert.equal(response.outcome.value.error.case, "canonicalization");
     assert.equal(response.outcome.value.error.value.reason, 400);
@@ -1992,7 +1981,7 @@ test("PEM decode accepts its exact armor limit and honors lower policy limits", 
       decoded.der.fill(0);
     }
 
-    const request = create(CodecOperationRequestSchema, {
+    const request = create(CodecApiOperationRequestSchema, {
       operation: {
         case: "pemDecode",
         value: create(CodecPemDecodeRequestSchema, {
@@ -2052,7 +2041,7 @@ test("codec proto facade exports DAG-CBOR operation schemas", () => {
 });
 
 test("binary protobuf and generated ProtoJSON return equivalent responses", () => {
-  const request = create(CodecOperationRequestSchema, {
+  const request = create(CodecApiOperationRequestSchema, {
     operation: {
       case: "multicodecPrefixForName",
       value: create(CodecMulticodecPrefixForNameRequestSchema, {
@@ -2061,11 +2050,11 @@ test("binary protobuf and generated ProtoJSON return equivalent responses", () =
     },
   });
   const binaryResponse = fromBinary(
-    CodecOperationResponseSchema,
-    processOperation(toBinary(CodecOperationRequestSchema, request)),
+    CodecApiOperationResponseSchema,
+    processOperation(toBinary(CodecApiOperationRequestSchema, request)),
   );
   const jsonResponse = fromBinary(
-    CodecOperationResponseSchema,
+    CodecApiOperationResponseSchema,
     processOperationJson(
       new TextEncoder().encode(
         '{"multicodecPrefixForName":{"name":"ed25519-pub"}}',
@@ -2080,7 +2069,7 @@ test("binary protobuf and generated ProtoJSON return equivalent responses", () =
 
 test("malformed protobuf and ProtoJSON fail inside typed responses", () => {
   const malformedProtobuf = fromBinary(
-    CodecOperationResponseSchema,
+    CodecApiOperationResponseSchema,
     processOperation(bytes(0xff)),
   );
   assert.equal(malformedProtobuf.outcome.case, "error");
@@ -2092,7 +2081,7 @@ test("malformed protobuf and ProtoJSON fail inside typed responses", () => {
   );
 
   const malformedJson = fromBinary(
-    CodecOperationResponseSchema,
+    CodecApiOperationResponseSchema,
     processOperationJson(new TextEncoder().encode('{"unknownOperation":{}}')),
   );
   assert.equal(malformedJson.outcome.case, "error");
@@ -2154,7 +2143,7 @@ test("WASM operation boundaries enforce oversized operation inputs", () => {
     const binaryInput = new Uint8Array(MAX_CODEC_PROTO_MESSAGE_BYTES + excess);
     const binaryOutput = processOperation(binaryInput);
     assert.deepEqual(binaryOutput, wasm.processOperation(binaryInput));
-    const binary = fromBinary(CodecOperationResponseSchema, binaryOutput);
+    const binary = fromBinary(CodecApiOperationResponseSchema, binaryOutput);
     assert.equal(binary.outcome.case, "error");
     assert.equal(binary.outcome.value.error.case, "boundary");
     assert.equal(binary.outcome.value.error.value.reason, CodecErrorReason.BOUNDARY_RESOURCE_LIMIT_EXCEEDED);

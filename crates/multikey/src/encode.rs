@@ -8,6 +8,8 @@ use codec_multicodec::{validate_public_key_payload, KeyMaterialKind, MULTICODEC_
 use crate::error::{CodecNameReason, MultikeyError};
 use crate::map_public_key_error::map_public_key_error;
 
+include!("generated/encode.rs");
+
 /// Encodes a public key as a multibase (base58btc) multikey string.
 ///
 /// Fails closed on unknown codecs, incorrect lengths, invalid compressed EC

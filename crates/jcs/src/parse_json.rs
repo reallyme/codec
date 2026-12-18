@@ -4,17 +4,10 @@
 
 pub(crate) use crate::sensitive_json_value::{SensitiveJsonValue, SensitiveNumber};
 use crate::{read_json_string::read_json_string, JcsError};
-use serde::de::{Deserializer, Visitor};
-use std::{collections::BTreeMap, sync::OnceLock};
+use std::collections::BTreeMap;
 
 /// Parse one complete document without an unwiped string or number scratch.
 pub(crate) fn parse_json_text(input: &str) -> Result<SensitiveJsonValue, JcsError> {
-    static NUMBER_VISITOR_IS_SAFE: OnceLock<bool> = OnceLock::new();
-    // Retain the published fail-closed feature-unification policy. Serde sees
-    // only this public constant, never identifying text from the caller.
-    if !NUMBER_VISITOR_IS_SAFE.get_or_init(native_number_representation) {
-        return Err(JcsError::UnsupportedNumberRepresentation);
-    }
     let mut parser = Parser {
         input,
         offset: 0,
@@ -29,21 +22,6 @@ pub(crate) fn parse_json_text(input: &str) -> Result<SensitiveJsonValue, JcsErro
         return Err(JcsError::DuplicateProperty);
     }
     Ok(value)
-}
-
-fn native_number_representation() -> bool {
-    struct Probe;
-    impl<'de> Visitor<'de> for Probe {
-        type Value = bool;
-        fn expecting(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-            formatter.write_str("native binary64 number visitation")
-        }
-        fn visit_f64<E>(self, value: f64) -> Result<bool, E> {
-            Ok(value == 1.5)
-        }
-    }
-    let mut probe = serde_json::Deserializer::from_str("1.5");
-    matches!(probe.deserialize_any(Probe), Ok(true))
 }
 
 struct Parser<'a> {

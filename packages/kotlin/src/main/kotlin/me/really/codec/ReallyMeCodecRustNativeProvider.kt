@@ -23,10 +23,10 @@ import java.util.Locale
 public object ReallyMeCodecRustNativeProvider {
     private const val RESOURCE_ROOT: String = "/me/really/codec/native"
     private const val ANDROID_LIBRARY_NAME: String = "reallyme_codec_ffi"
-    private const val EXPECTED_CODEC_ABI_VERSION: Int = 6
+    private const val EXPECTED_CODEC_ABI_VERSION: Int = 7
     private const val EXPECTED_CODEC_PACKAGE_MAJOR: Int = 0
-    private const val EXPECTED_CODEC_PACKAGE_MINOR: Int = 4
-    private const val EXPECTED_CODEC_PACKAGE_PATCH: Int = 9
+    private const val EXPECTED_CODEC_PACKAGE_MINOR: Int = 5
+    private const val EXPECTED_CODEC_PACKAGE_PATCH: Int = 0
     private const val MAX_MANAGED_FFI_LIMIT_BYTES: Long = Int.MAX_VALUE.toLong()
     private const val ALLOW_UNVERIFIED_NATIVE_PROPERTY: String = "reallyme.codec.allowUnverifiedNative"
 

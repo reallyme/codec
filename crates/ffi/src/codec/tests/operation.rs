@@ -6,10 +6,10 @@ use super::super::{rm_codec_process_operation, rm_codec_process_operation_json};
 use super::assert_generated_error;
 use crate::status::{CODEC_BUFFER_TOO_SMALL, CODEC_INVALID_ARGUMENT, CODEC_OK};
 use codec_proto::generated::proto::reallyme::codec::v1::{
-    __buffa::oneof::codec_operation_request::Operation as CodecOperation, codec_operation_response,
-    codec_operation_result, CodecErrorOrigin, CodecErrorReason,
-    CodecMulticodecPrefixForNameRequest, CodecMultikeyParseRequest, CodecOperationRequest,
-    CodecOperationResponse,
+    __buffa::oneof::codec_api_operation_request::Operation as CodecApiOperation,
+    codec_api_operation_response, codec_api_operation_result, CodecApiOperationRequest,
+    CodecApiOperationResponse, CodecErrorOrigin, CodecErrorReason,
+    CodecMulticodecPrefixForNameRequest, CodecMultikeyParseRequest,
 };
 use codec_proto::{decode_protobuf, encode_protobuf, CodecWireErrorBranch};
 
@@ -120,8 +120,8 @@ fn operation_ffi_exports_return_resource_limit_responses_for_oversized_input() {
 #[test]
 #[allow(clippy::unwrap_used)]
 fn operation_error_is_carried_in_the_discriminated_response() {
-    let request = CodecOperationRequest {
-        operation: Some(CodecOperation::MultikeyParse(Box::new(
+    let request = CodecApiOperationRequest {
+        operation: Some(CodecApiOperation::MultikeyParse(Box::new(
             CodecMultikeyParseRequest {
                 multikey: "not-a-key".to_owned().into(),
             },
@@ -171,7 +171,7 @@ fn operation_error_is_carried_in_the_discriminated_response() {
 #[test]
 #[allow(clippy::unwrap_used)]
 fn operation_ffi_returns_a_fully_discriminated_generated_response() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecPrefixForNameRequest {
                 name: "ed25519-pub".to_owned().into(),
@@ -211,17 +211,20 @@ fn operation_ffi_returns_a_fully_discriminated_generated_response() {
     assert_eq!(status, CODEC_OK);
     output.truncate(produced_len);
 
-    let response = decode_protobuf::<CodecOperationResponse>(&output);
+    let response = decode_protobuf::<CodecApiOperationResponse>(&output);
     assert!(response.is_ok());
     let Some(response) = response.ok() else {
         return;
     };
-    let Some(codec_operation_response::Outcome::Result(result)) = response.outcome.as_ref() else {
+    let Some(codec_api_operation_response::Outcome::Result(result)) = response.outcome.as_ref()
+    else {
         return;
     };
     assert!(matches!(
         result.result.as_ref(),
-        Some(codec_operation_result::Result::MulticodecPrefixForName(_))
+        Some(codec_api_operation_result::Result::MulticodecPrefixForName(
+            _
+        ))
     ));
 }
 

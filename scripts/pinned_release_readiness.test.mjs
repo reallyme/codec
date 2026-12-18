@@ -243,6 +243,12 @@ for (const [extension, language] of [["rs", "rust"], ["ts", "typescript"], ["swi
 }
 
 for (const module of [
+  "scripts/protobuf-json.mjs",
+  "scripts/protobuf-typescript.mjs",
+  "scripts/protobuf-rust.mjs",
+  "scripts/protobuf-readers.mjs",
+  "scripts/protobuf-sdk.mjs",
+  "scripts/protobuf-source.mjs",
   "scripts/public-ci.mjs",
   "scripts/dependency-compatibility.mjs",
   "scripts/dependency-maintenance.mjs",

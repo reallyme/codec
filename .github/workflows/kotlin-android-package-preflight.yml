@@ -13,7 +13,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.4.9
+        default: 0.5.0
       source_sha:
         description: Full commit SHA on main used for this release
         required: true
@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
+          ref: 6ce2a3ba45430aea472d1fe349f86e0a30490ea3
           path: .release-readiness
           persist-credentials: false
 
@@ -81,7 +81,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install dependency maintenance tools
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-audit@0.23.0
           fallback: none
@@ -159,7 +159,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
+          ref: 6ce2a3ba45430aea472d1fe349f86e0a30490ea3
           path: .release-readiness
           persist-credentials: false
 
@@ -223,7 +223,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
+          ref: 6ce2a3ba45430aea472d1fe349f86e0a30490ea3
           path: .release-readiness
           persist-credentials: false
 
@@ -325,7 +325,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
+          ref: 6ce2a3ba45430aea472d1fe349f86e0a30490ea3
           path: .release-readiness
           persist-credentials: false
 

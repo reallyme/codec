@@ -5,10 +5,15 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { codecLimits } from "./read_codec_limits.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const limits = JSON.parse(readFileSync(resolve(root, "scripts/codec_limits.json"), "utf8"));
+const descriptor = JSON.parse(execFileSync("buf", ["build", "--as-file-descriptor-set", "-o", "-#format=json"], {
+  cwd: root, encoding: "utf8", maxBuffer: 4 * 1024 * 1024,
+}));
+const limits = codecLimits(descriptor.file.find((file) => file.name === "reallyme/codec/v1/codec.proto"));
 const write = process.argv.length === 3 && process.argv[2] === "--write";
 if (!write && !(process.argv.length === 3 && process.argv[2] === "--check")) {
   throw new Error("use --check or --write");
@@ -29,7 +34,6 @@ const add = (path, declaration, value, terminator = ";") => {
 };
 
 const deterministic = limits.deterministicCbor;
-const dag = limits.dagCbor;
 const protobuf = limits.protobuf;
 const tlv = limits.tlv;
 const payloadBytes = deterministic.aggregateTextBytes + deterministic.aggregateByteStringBytes;
@@ -41,10 +45,9 @@ const protoMessageBytes = Math.max(payloadBytes + structuralBytes, tlv.maximumIn
   + protobuf.fixedOperationBytes;
 const protoJsonBytes = Math.max(jsonTextBytes + jsonByteStringBytes + structuralBytes, tlvJsonBytes)
   + protobuf.fixedOperationBytes;
-add("crates/proto/src/limits.rs", "pub const MAX_CODEC_TLV_INPUT_BYTES: usize = ", tlv.maximumInputBytes);
-add("crates/codec/src/tlv/validate_options.rs", "pub const DEFAULT_INPUT_BYTES: usize = ", tlv.defaultInputBytes);
-add("packages/ts/src/boundary.ts", "const MAX_CODEC_TLV_INPUT_BYTES = ", tlv.maximumInputBytes);
-add("packages/ts/src/boundary.ts", "const MAX_CODEC_TLV_JSON_PAYLOAD_BYTES = ", tlvJsonBytes);
+add("crates/proto/src/limits.rs", "const TLV_INPUT_BYTES: usize = ", tlv.maximumInputBytes);
+add("packages/ts/src/proto/generated/limits.ts", "const MAX_CODEC_TLV_INPUT_BYTES = ", tlv.maximumInputBytes);
+add("packages/ts/src/proto/generated/limits.ts", "const MAX_CODEC_TLV_JSON_PAYLOAD_BYTES = ", tlvJsonBytes);
 add("packages/kotlin/src/main/kotlin/me/really/codec/CodecWireLimits.kt", "internal const val MAX_CODEC_PROTO_MESSAGE_BYTES: Int = ", protoMessageBytes, "");
 const messageDepth = deterministic.nestingDepth * protobuf.messageLayersPerMapDepth
   + protobuf.messageOuterLayers;
@@ -75,20 +78,11 @@ const swiftNames = new Map([
 ]);
 for (const [suffix, value, property] of shared) {
   const name = `MAX_DETERMINISTIC_CBOR_${suffix}`;
-  add("crates/cbor/src/deterministic/limits.rs", `pub const ${name}: usize = `, value);
-  add("packages/ts/src/deterministicCborBoundary.ts", `export const ${name} = `, value);
+  add("packages/ts/src/proto/generated/limits.ts", `export const ${name} = `, value);
   if (kotlinNames.has(property)) {
     add("packages/kotlin/src/main/kotlin/me/really/codec/CodecWireLimits.kt", `internal const val ${kotlinNames.get(property)}: Int = `, value, "");
     add("packages/swift/Sources/ReallyMeCodec/ValidateDeterministicCbor.swift", `let ${swiftNames.get(property)} = `, value, "");
   }
-}
-for (const [suffix, value] of [
-  ["MAX_NESTING_DEPTH", dag.nestingDepth],
-  ["MAX_DAG_CBOR_NODES", dag.nodes],
-  ["MAX_DAG_CBOR_CONTAINER_ENTRIES", dag.containerEntries],
-  ["MAX_DAG_CBOR_INPUT_LEN", dag.inputBytes],
-]) {
-  add("crates/cbor/src/limits.rs", `pub const ${suffix}: usize = `, value);
 }
 for (const [name, value] of [
   ["CODEC_PROTO_DETERMINISTIC_CBOR_TEXT_BYTES", deterministic.aggregateTextBytes],
@@ -113,16 +107,16 @@ for (const [name, value] of [
   ["MAX_CODEC_PROTO_STRUCTURAL_BYTES_PER_NODE", protobuf.structuralBytesPerNode],
   ["MAX_CODEC_PROTO_FIXED_OPERATION_BYTES", protobuf.fixedOperationBytes],
 ]) {
-  add("packages/ts/src/boundary.ts", `const ${name} = `, value);
+  add("packages/ts/src/proto/generated/limits.ts", `const ${name} = `, value);
 }
 for (const [name, value] of [
   ["MAX_CODEC_PROTO_SENSITIVE_PAYLOAD_BYTES", payloadBytes],
   ["MAX_CODEC_PROTO_JSON_TEXT_BYTES", jsonTextBytes],
   ["MAX_CODEC_PROTO_JSON_BYTE_STRING_BYTES", jsonByteStringBytes],
 ]) {
-  add("packages/ts/src/boundary.ts", `const ${name} = `, value);
+  add("packages/ts/src/proto/generated/limits.ts", `const ${name} = `, value);
 }
-add("packages/ts/src/deterministicCborBoundary.ts", "export const MAX_DETERMINISTIC_CBOR_PROTO_RECURSION_DEPTH = ", tsMessageDepth);
+add("packages/ts/src/proto/generated/limits.ts", "export const MAX_DETERMINISTIC_CBOR_PROTO_RECURSION_DEPTH = ", tsMessageDepth);
 add("packages/kotlin/src/main/kotlin/me/really/codec/CodecWireLimits.kt", "internal const val MAX_DETERMINISTIC_CBOR_PROTO_MESSAGE_DEPTH: Int = ", messageDepth, "");
 add("packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift", "private let maxProtoJsonRequestLength = ", protoJsonBytes, "");
 add("packages/swift/Sources/ReallyMeCodec/ValidateDeterministicCbor.swift", "private let maxCodecProtoStructuralBytesPerDeterministicCborNode = ", protobuf.structuralBytesPerNode, "");
@@ -148,6 +142,6 @@ for (const [path, entries] of edits) {
       writeFileSync(absolute, updated);
     }
   } else if (updated !== original) {
-    throw new Error(`${path}: codec limits differ from scripts/codec_limits.json`);
+    throw new Error(`${path}: codec limits differ from codec.proto`);
   }
 }

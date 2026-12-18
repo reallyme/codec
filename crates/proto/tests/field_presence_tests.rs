@@ -6,12 +6,12 @@
 #![cfg(feature = "generated")]
 #![allow(clippy::unwrap_used, reason = "bounded synthetic presence fixtures")]
 
-use buffa::Message;
 use reallyme_codec_proto::generated::proto::reallyme::codec::v1 as proto;
+use reallyme_codec_proto::CodecJsonMessage;
 use reallyme_codec_proto::{decode_json, decode_protobuf, encode_protobuf};
-use serde::{de::DeserializeOwned, Serialize};
+use serde::Serialize;
 
-fn roundtrip<M: Message + Serialize + DeserializeOwned>(value: &M, expected: &[u8]) -> M {
+fn roundtrip<M: CodecJsonMessage + Serialize>(value: &M, expected: &[u8]) -> M {
     let binary = encode_protobuf(value).unwrap();
     assert_eq!(binary.as_slice(), expected);
     let decoded: M = decode_protobuf(&binary).unwrap();

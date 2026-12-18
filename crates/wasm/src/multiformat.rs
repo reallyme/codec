@@ -12,7 +12,6 @@ use codec_core::multicodec::{
     strip_prefix as semantic_multicodec_strip_prefix, MulticodecOperationError,
 };
 use js_sys::{JsString, Uint8Array};
-use wasm_bindgen::prelude::wasm_bindgen;
 use wasm_bindgen::JsValue;
 use zeroize::Zeroizing;
 
@@ -52,61 +51,54 @@ fn map_multicodec_boundary_error(error: MulticodecOperationError) -> JsValue {
     }
 }
 
-#[wasm_bindgen(js_name = base58btcEncode)]
 /// Encode bytes using the base58btc alphabet without a multibase prefix.
-pub fn base58btc_encode_wasm(bytes: &Uint8Array) -> Result<JsString, JsValue> {
+pub(crate) fn base58btc_encode_wasm(bytes: &Uint8Array) -> Result<JsString, JsValue> {
     let input = zeroizing_bytes(bytes)?;
     encode_base58btc(input.as_slice())
         .map(js_string_from_owned)
         .map_err(|_| invalid_input())
 }
 
-#[wasm_bindgen(js_name = base58btcDecode)]
 /// Decode bytes using the base58btc alphabet without a multibase prefix.
-pub fn base58btc_decode_wasm(encoded: &JsString) -> Result<Uint8Array, JsValue> {
+pub(crate) fn base58btc_decode_wasm(encoded: &JsString) -> Result<Uint8Array, JsValue> {
     let encoded = zeroizing_string(encoded)?;
     let decoded = Zeroizing::new(decode_base58btc(&encoded).map_err(|_| invalid_input())?);
     Ok(Uint8Array::from(decoded.as_slice()))
 }
 
-#[wasm_bindgen(js_name = multibaseBase64urlEncode)]
 /// Encode bytes with the multibase base64url prefix.
-pub fn multibase_base64url_encode(bytes: &Uint8Array) -> Result<JsString, JsValue> {
+pub(crate) fn multibase_base64url_encode(bytes: &Uint8Array) -> Result<JsString, JsValue> {
     let input = zeroizing_bytes(bytes)?;
     encode_multibase_base64url(input.as_slice())
         .map(js_string_from_owned)
         .map_err(|_| invalid_input())
 }
 
-#[wasm_bindgen(js_name = multibaseBase58btcEncode)]
 /// Encode bytes with the multibase base58btc prefix.
-pub fn multibase_base58btc_encode(bytes: &Uint8Array) -> Result<JsString, JsValue> {
+pub(crate) fn multibase_base58btc_encode(bytes: &Uint8Array) -> Result<JsString, JsValue> {
     let input = zeroizing_bytes(bytes)?;
     encode_multibase_base58btc(input.as_slice())
         .map(js_string_from_owned)
         .map_err(|_| invalid_input())
 }
 
-#[wasm_bindgen(js_name = multibaseDecode)]
 /// Decode a supported multibase string.
-pub fn multibase_decode(encoded: &JsString) -> Result<Uint8Array, JsValue> {
+pub(crate) fn multibase_decode(encoded: &JsString) -> Result<Uint8Array, JsValue> {
     let encoded = zeroizing_string(encoded)?;
     let decoded = Zeroizing::new(decode_multibase(&encoded).map_err(|_| invalid_input())?);
     Ok(Uint8Array::from(decoded.as_slice()))
 }
 
-#[wasm_bindgen(js_name = multicodecStripPrefix)]
 /// Strip a known multicodec prefix, or return a typed error for an unknown prefix.
-pub fn multicodec_strip_prefix(bytes: &Uint8Array) -> Result<Uint8Array, JsValue> {
+pub(crate) fn multicodec_strip_prefix(bytes: &Uint8Array) -> Result<Uint8Array, JsValue> {
     let bytes = zeroizing_bytes(bytes)?;
     let stripped = semantic_multicodec_strip_prefix(bytes.as_slice())
         .map_err(map_multicodec_boundary_error)?;
     Ok(Uint8Array::from(stripped))
 }
 
-#[wasm_bindgen(js_name = multikeyEncode)]
 /// Encode a public key as a multibase base58btc multikey.
-pub fn multikey_encode(
+pub(crate) fn multikey_encode(
     codec_name: &JsString,
     public_key: &Uint8Array,
 ) -> Result<JsString, JsValue> {
@@ -119,9 +111,8 @@ pub fn multikey_encode(
         .map_err(map_multikey_boundary_error)
 }
 
-#[wasm_bindgen(js_name = bindingTypeMatchesCodec)]
 /// Return whether a multikey binding type is compatible with a codec name.
-pub fn binding_type_matches_codec_wasm(
+pub(crate) fn binding_type_matches_codec_wasm(
     binding_type: &JsString,
     codec_name: &JsString,
 ) -> Result<bool, JsValue> {
@@ -132,9 +123,8 @@ pub fn binding_type_matches_codec_wasm(
     Ok(binding_matches_codec(&binding_type, &codec_name))
 }
 
-#[wasm_bindgen(js_name = validateKeyBinding)]
 /// Validate a binding type and optional algorithm against a parsed multikey.
-pub fn validate_key_binding_wasm(
+pub(crate) fn validate_key_binding_wasm(
     binding_type: &JsString,
     algorithm: Option<JsString>,
     multikey: &JsString,
@@ -157,11 +147,10 @@ pub fn validate_key_binding_wasm(
     Ok(())
 }
 
-#[wasm_bindgen(js_name = requireSupportedMulticodec)]
 /// Fail closed when a codec name is not in the supported table.
-pub fn require_supported_multicodec(codec_name: &JsString) -> Result<(), JsValue> {
+pub(crate) fn require_supported_multicodec(codec_name: &JsString) -> Result<JsString, JsValue> {
     let codec_name = zeroizing_string(codec_name)?;
     semantic_multicodec_prefix_for_name(&codec_name)
-        .map(|_| ())
+        .map(|spec| JsString::from(spec.name()))
         .map_err(map_multicodec_boundary_error)
 }

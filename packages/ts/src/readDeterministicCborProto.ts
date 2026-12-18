@@ -18,7 +18,7 @@ import {
   MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
   MAX_DETERMINISTIC_CBOR_NESTING_DEPTH,
   MAX_DETERMINISTIC_CBOR_NODES,
-} from "./deterministicCborBoundary.js";
+} from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
 import type {
   CodecDeterministicCborInteger,

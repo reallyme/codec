@@ -4,6 +4,7 @@
 
 package me.really.codec
 
+import me.really.codec.v1.CodecApiOperationRequest
 import me.really.codec.v1.CodecDagCborDecodeRequest
 import me.really.codec.v1.CodecDagCborEncodeRequest
 import me.really.codec.v1.CodecDeterministicCborArray
@@ -20,10 +21,9 @@ import me.really.codec.v1.CodecDeterministicCborNull
 import me.really.codec.v1.CodecDeterministicCborText
 import me.really.codec.v1.CodecDeterministicCborUnsignedInteger
 import me.really.codec.v1.CodecDeterministicCborValue
-import me.really.codec.v1.CodecOperationRequest
 
-internal fun deterministicCborEncodeRequest(value: ReallyMeDeterministicCborValue): CodecOperationRequest =
-    CodecOperationRequest
+internal fun deterministicCborEncodeRequest(value: ReallyMeDeterministicCborValue): CodecApiOperationRequest =
+    CodecApiOperationRequest
         .newBuilder()
         .setDeterministicCborEncode(
             CodecDeterministicCborEncodeRequest
@@ -31,8 +31,8 @@ internal fun deterministicCborEncodeRequest(value: ReallyMeDeterministicCborValu
                 .setValue(protoValue(value)),
         ).build()
 
-internal fun dagCborEncodeRequest(value: ReallyMeDeterministicCborValue): CodecOperationRequest =
-    CodecOperationRequest
+internal fun dagCborEncodeRequest(value: ReallyMeDeterministicCborValue): CodecApiOperationRequest =
+    CodecApiOperationRequest
         .newBuilder()
         .setDagCborEncode(
             CodecDagCborEncodeRequest
@@ -40,9 +40,9 @@ internal fun dagCborEncodeRequest(value: ReallyMeDeterministicCborValue): CodecO
                 .setValue(protoValue(value)),
         ).build()
 
-internal fun deterministicCborDecodeRequest(bytes: ByteArray): CodecOperationRequest {
+internal fun deterministicCborDecodeRequest(bytes: ByteArray): CodecApiOperationRequest {
     requireBoundaryAggregate(bytes.size)
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setDeterministicCborDecode(
             CodecDeterministicCborDecodeRequest
@@ -51,9 +51,9 @@ internal fun deterministicCborDecodeRequest(bytes: ByteArray): CodecOperationReq
         ).build()
 }
 
-internal fun dagCborDecodeRequest(bytes: ByteArray): CodecOperationRequest {
+internal fun dagCborDecodeRequest(bytes: ByteArray): CodecApiOperationRequest {
     requireBoundaryAggregate(bytes.size)
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setDagCborDecode(
             CodecDagCborDecodeRequest

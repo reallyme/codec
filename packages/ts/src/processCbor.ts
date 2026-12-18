@@ -9,7 +9,7 @@ import type {
 } from "./cborValues.js";
 import { wipeDeterministicCborValueBytes, wipeProtoDeterministicCborValueBytes } from "./clearCbor.js";
 import { dagCborValueFromDeterministic, dagCborValueToProto } from "./convertDagCbor.js";
-import { MAX_DETERMINISTIC_CBOR_INPUT_LEN, MAX_DETERMINISTIC_CBOR_OUTPUT_LEN } from "./deterministicCborBoundary.js";
+import { MAX_DETERMINISTIC_CBOR_INPUT_LEN, MAX_DETERMINISTIC_CBOR_OUTPUT_LEN } from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
 import { clearGeneratedOperationResult, processGeneratedOperationRequest } from "./operationContract.js";
 import {
@@ -18,9 +18,9 @@ import {
   CodecDagCborVerifyCidRequestSchema,
   CodecDeterministicCborDecodeRequestSchema,
   CodecDeterministicCborEncodeRequestSchema,
-  CodecOperationRequestSchema,
+  CodecApiOperationRequestSchema,
 } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
-import type { CodecDeterministicCborValue, CodecOperationRequest } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+import type { CodecDeterministicCborValue, CodecApiOperationRequest } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import {
   deterministicCborValueFromProto,
   providerFailure,
@@ -64,7 +64,7 @@ export const dagCborEncode = (value: ReallyMeCborValue): Uint8Array => {
   try {
     protoValue = dagCborValueToProto(normalized);
     const operationResult = processGeneratedOperationRequest(
-      create(CodecOperationRequestSchema, {
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "dagCborEncode",
           value: create(CodecDagCborEncodeRequestSchema, {
@@ -109,7 +109,7 @@ export const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue => {
   const requestBytes = snapshotDeterministicCborBytes(bytes, maxDagCborInputLength);
   try {
     const operationResult = processGeneratedOperationRequest(
-      create(CodecOperationRequestSchema, {
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "dagCborDecode",
           value: create(CodecDagCborDecodeRequestSchema, {
@@ -152,7 +152,7 @@ export const deterministicCborEncode = (value: unknown): Uint8Array => {
   try {
     protoValue = deterministicCborValueToProto(normalized);
     const operationResult = processGeneratedOperationRequest(
-      create(CodecOperationRequestSchema, {
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "deterministicCborEncode",
           value: create(CodecDeterministicCborEncodeRequestSchema, {
@@ -197,7 +197,7 @@ export const deterministicCborDecode = (
   );
   try {
     const operationResult = processGeneratedOperationRequest(
-      create(CodecOperationRequestSchema, {
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "deterministicCborDecode",
           value: create(CodecDeterministicCborDecodeRequestSchema, {
@@ -268,12 +268,11 @@ export const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>
   dagCborVerifyCidDetails(cid, bytes).valid;
 
 /** Alias for callers that prefer an explicit comparison name. */
-export const dagCborCidMatches = dagCborVerifyCid;
 
 const dagCborVerifyCidRequest = (
   cid: string,
   bytes: Uint8Array,
-): CodecOperationRequest => create(CodecOperationRequestSchema, {
+): CodecApiOperationRequest => create(CodecApiOperationRequestSchema, {
   operation: {
     case: "dagCborVerifyCid",
     value: create(CodecDagCborVerifyCidRequestSchema, {

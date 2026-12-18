@@ -41,11 +41,13 @@ class NativeProviderSafetyTest {
 
     @Test
     fun nativeAbiVersionAndLimitValidationFailsClosed() {
-        assertTrue(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(6))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(5))
+        assertTrue(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(7))
+        assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(6))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(0))
 
-        assertTrue(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 9))
+        assertTrue(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 5, 0))
+        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 5, 1))
+        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 9))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 8))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 7))
         assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 6))

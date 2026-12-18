@@ -25,8 +25,8 @@ import {
   CodecDeterministicCborNullSchema,
   CodecDeterministicCborTextSchema,
   CodecDeterministicCborValueSchema,
-  CodecOperationResponseSchema,
-  CodecOperationResultSchema,
+  CodecApiOperationResponseSchema,
+  CodecApiOperationResultSchema,
 } from "../dist/proto.js";
 
 const MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES = 16_384;
@@ -41,14 +41,14 @@ wasm.setOperationHandler(() => {
       return currentRawOutput;
     }
     if (!currentHasOutcome) {
-      return toBinary(CodecOperationResponseSchema, create(CodecOperationResponseSchema));
+      return toBinary(CodecApiOperationResponseSchema, create(CodecApiOperationResponseSchema));
     }
     return toBinary(
-      CodecOperationResponseSchema,
-      create(CodecOperationResponseSchema, {
+      CodecApiOperationResponseSchema,
+      create(CodecApiOperationResponseSchema, {
         outcome: {
           case: "result",
-          value: create(CodecOperationResultSchema, {
+          value: create(CodecApiOperationResultSchema, {
             result: {
               case: "deterministicCborDecode",
               value: currentResult,

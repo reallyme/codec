@@ -27,7 +27,7 @@ const MT_MAP: u8 = 5;
 /// sorting and duplicate detection.
 pub fn encode_deterministic_cbor(
     value: &DeterministicCborValue,
-) -> Result<Zeroizing<Vec<u8>>, DeterministicCborError> {
+) -> Result<zeroize::Zeroizing<Vec<u8>>, DeterministicCborError> {
     let preflight = preflight_value(value, 0)?;
     if preflight.encoded_len > MAX_DETERMINISTIC_CBOR_OUTPUT_LEN {
         return Err(DeterministicCborError::OutputTooLarge);
@@ -219,7 +219,7 @@ fn collect_map_entries<'a>(
 fn encode_map_key(
     key: &DeterministicCborMapKey,
     write_key: impl FnOnce(&DeterministicCborMapKey, &mut Vec<u8>) -> Result<(), DeterministicCborError>,
-) -> Result<Zeroizing<Vec<u8>>, DeterministicCborError> {
+) -> Result<zeroize::Zeroizing<Vec<u8>>, DeterministicCborError> {
     // Pre-size the key buffer so a reallocation cannot leave earlier key
     // bytes in a freed block that the final owner cannot wipe.
     let key_stats = preflight_key(key)?;

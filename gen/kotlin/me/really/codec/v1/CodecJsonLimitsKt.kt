@@ -15,8 +15,7 @@ public inline fun codecJsonLimits(block: me.really.codec.v1.CodecJsonLimitsKt.Ds
  * Guarded RFC 8259 decoding rejects duplicate decoded object names at every
  * level, invalid Unicode scalar sequences, trailing data and numbers outside
  * finite binary64 range unless they fit an exact i64/u64. Number text retains
- * the original spelling; the native typed projection follows Serde JSON's
- * integer/floating-point visitor conventions. Object member order is retained.
+ * the original spelling. Object member order is retained.
  * Every native output allocation containing decoded text or scalar payloads is wiped
  * on clear/drop, including partial results and escaped-string scratch.
  * Caller-owned source bytes, SDK-decoded and exported copies remain the caller's

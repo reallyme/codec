@@ -2,41 +2,9 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+use crate::{Base58Error, MAX_BASE58BTC_DECODED_LEN, MAX_BASE58BTC_INPUT_LEN};
 use bs58::decode::Error as Bs58DecodeError;
-use thiserror::Error;
 use zeroize::Zeroizing;
-
-/// Maximum accepted base58btc input length.
-///
-/// The underlying base58 conversion is not linear in input size. This cap keeps
-/// untrusted byte and text inputs bounded while leaving headroom above the
-/// largest currently supported multikey encodings.
-pub const MAX_BASE58BTC_INPUT_LEN: usize = 5_600;
-
-/// Maximum decoded bytes whose worst-case base58btc spelling fits the text cap.
-/// Includes the two-byte multicodec prefix of a 4096-byte RSA public key.
-pub const MAX_BASE58BTC_DECODED_LEN: usize = 4_098;
-
-/// Error returned when base58btc decoding fails.
-#[derive(Debug, Error)]
-#[non_exhaustive]
-pub enum Base58Error {
-    /// The output buffer was too small to hold the decoded bytes.
-    #[error("base58btc output buffer too small")]
-    BufferTooSmall,
-    /// Decoding failed for a reason not covered by the other variants.
-    #[error("base58btc decode failed")]
-    DecodeFailed,
-    /// The input contained a character outside the base58btc alphabet.
-    #[error("invalid base58btc character")]
-    InvalidCharacter,
-    /// The input contained a non-ASCII character.
-    #[error("non-ascii base58btc character")]
-    NonAsciiCharacter,
-    /// The input exceeded the accepted base58btc text length.
-    #[error("base58btc input too large")]
-    InputTooLarge,
-}
 
 impl From<Bs58DecodeError> for Base58Error {
     fn from(value: Bs58DecodeError) -> Self {

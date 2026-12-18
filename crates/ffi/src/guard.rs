@@ -64,7 +64,7 @@ fn install_redacting_panic_hook() {
 /// host's existing hook everywhere except this thread's active native call,
 /// preventing dependency panic text or source paths from reaching stderr.
 /// Nested calls restore the prior thread-local state deterministically.
-pub fn with_redacted_panic_hook<F, T>(operation: F) -> T
+pub(crate) fn with_redacted_panic_hook<F, T>(operation: F) -> T
 where
     F: FnOnce() -> T,
 {
@@ -105,7 +105,7 @@ where
 ///
 /// [`AssertUnwindSafe`]: std::panic::AssertUnwindSafe
 #[inline]
-pub fn ffi_guard<F>(operation: F) -> CodecStatus
+pub(crate) fn ffi_guard<F>(operation: F) -> CodecStatus
 where
     F: FnOnce() -> CodecStatus,
 {

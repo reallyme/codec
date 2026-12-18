@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
+          ref: 6ce2a3ba45430aea472d1fe349f86e0a30490ea3
           path: .release-readiness
           persist-credentials: false
 
@@ -59,9 +59,9 @@ jobs:
 
       - name: Install ShellCheck
         if: matrix.os == 'ubuntu-24.04'
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
-          tool: shellcheck@0.11.0
+          tool: shellcheck@0.12.0
 
       - name: Install actionlint
         if: matrix.os == 'ubuntu-24.04'
@@ -103,15 +103,15 @@ jobs:
           cache-bin: false
 
       - name: Install nextest
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
-          tool: cargo-nextest@0.9.152
+          tool: cargo-nextest@0.9.154
 
       - name: Install cargo-deny
         run: cargo +1.100.1 install cargo-deny --version '=0.22.3' --locked
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-audit@0.23.0
 
@@ -140,7 +140,7 @@ jobs:
       - name: Check codec feature subsets
         run: |
           cargo test -p reallyme-codec --no-default-features --all-targets --locked
-          for feature in base64 base64url cbor der hex jcs multibase multicodec multikey pem operation-contract serde; do
+          for feature in base64 base64url cbor der hex jcs multibase multicodec multikey pem operation-contract json tlv; do
             cargo test -p reallyme-codec --no-default-features --features "$feature" --all-targets --locked
           done
 
@@ -294,7 +294,7 @@ jobs:
         run: python3 scripts/verify_gradle_checksum_provenance.py
 
       - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@9de80aa3c95575db3e2f0b073e31fbed0151b9b6 # v6.5.0
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Install Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0

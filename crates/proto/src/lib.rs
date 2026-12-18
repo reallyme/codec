@@ -11,6 +11,7 @@ pub mod guarded;
 /// Generated protobuf boundary.
 pub mod generated;
 
+#[path = "generated/provider_limits.rs"]
 mod provider_limits;
 pub use provider_limits::{
     CODEC_PROVIDER_ABI_VERSION, MAX_CODEC_PROVIDER_INPUT_BYTES, MAX_CODEC_PROVIDER_OUTPUT_BYTES,
@@ -25,8 +26,8 @@ mod wire;
 
 #[cfg(feature = "generated")]
 pub use error::{
-    codec_api_error, codec_error, CodecWireError, CodecWireErrorBranch,
-    CodecWireErrorConstructionError, CodecWireErrorOrigin, CodecWireResult,
+    codec_api_error, CodecWireError, CodecWireErrorBranch, CodecWireErrorConstructionError,
+    CodecWireErrorOrigin, CodecWireResult,
 };
 #[cfg(feature = "generated")]
 pub use limits::{
@@ -35,4 +36,4 @@ pub use limits::{
     MAX_CODEC_TLV_INPUT_BYTES,
 };
 #[cfg(feature = "generated")]
-pub use wire::{decode_json, decode_protobuf, encode_protobuf};
+pub use wire::{decode_json, decode_protobuf, encode_protobuf, CodecJsonMessage};

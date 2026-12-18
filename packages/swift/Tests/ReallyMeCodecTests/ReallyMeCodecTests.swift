@@ -414,7 +414,7 @@ final class ReallyMeCodecTests: XCTestCase {
             Array(vectors.protoMulticodecTableRequestJson.utf8)
         )
         XCTAssertEqual(binaryResponse, jsonResponse)
-        let decodedResponse = try ReallyMeProtoCodecOperationResponse(serializedBytes: binaryResponse)
+        let decodedResponse = try ReallyMeProtoCodecApiOperationResponse(serializedBytes: binaryResponse)
         guard case .result(let result)? = decodedResponse.outcome,
             case .multicodecTable(let decodedTable)? = result.result
         else {
@@ -424,7 +424,7 @@ final class ReallyMeCodecTests: XCTestCase {
         XCTAssertTrue(decodedTable.entries.contains { $0.name == vectors.multicodecTableRequiredName })
 
         Self.assertCodecError(.invalidInput, try codec.processGeneratedOperation(request: [0xff]))
-        let malformedJsonResponse = try ReallyMeProtoCodecOperationResponse(
+        let malformedJsonResponse = try ReallyMeProtoCodecApiOperationResponse(
             serializedBytes: try codec.processOperationJson(Array("{".utf8))
         )
         guard case .error(let malformedJsonError)? = malformedJsonResponse.outcome else {

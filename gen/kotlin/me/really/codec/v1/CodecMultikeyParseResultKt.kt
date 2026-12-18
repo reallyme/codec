@@ -94,7 +94,7 @@ public object CodecMultikeyParseResultKt {
 
     /**
      * ```
-     * Legacy length rule: nonzero/false is fixed and must match public_key's
+     * Length rule: nonzero/false is fixed and must match public_key's
      * byte length; zero/true is variable. The other combinations are invalid.
      * ```
      *
@@ -109,7 +109,7 @@ public object CodecMultikeyParseResultKt {
       }
     /**
      * ```
-     * Legacy length rule: nonzero/false is fixed and must match public_key's
+     * Length rule: nonzero/false is fixed and must match public_key's
      * byte length; zero/true is variable. The other combinations are invalid.
      * ```
      *

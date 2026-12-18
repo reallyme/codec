@@ -116,26 +116,26 @@ extension ReallyMeCodecTests {
     }
 
     func testAbiVersionMismatchFailsClosed() throws {
-        try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(6)
+        try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(7)
         Self.assertCodecError(
             .providerFailure,
             try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(0)
         )
         Self.assertCodecError(
             .providerFailure,
-            try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(5)
+            try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(6)
         )
     }
 
     func testPackageVersionMismatchFailsClosed() throws {
         try ReallyMeCodecRustCAbiProvider.requireCompatiblePackageVersion(
             major: 0,
-            minor: 4,
-            patch: 9
+            minor: 5,
+            patch: 0
         )
         let rejectedVersions: [(UInt32, UInt32, UInt32)] = [
             (0, 3, 0), (0, 4, 0), (0, 4, 1), (0, 4, 2), (0, 4, 3), (0, 4, 4), (0, 4, 5), (1, 4, 4),
-            (0, 3, 6), (0, 4, 6), (0, 4, 7), (0, 4, 8),
+            (0, 3, 6), (0, 4, 6), (0, 4, 7), (0, 4, 8), (0, 4, 9), (0, 5, 1),
         ]
         for version in rejectedVersions {
             Self.assertCodecError(
@@ -205,11 +205,11 @@ extension ReallyMeCodecTests {
 
     func testOversizedOperationRequestsReturnTheSameTypedEnvelope() throws {
         let codec = try Self.configuredCodec()
-        let exactBinary = try ReallyMeProtoCodecOperationResponse(
+        let exactBinary = try ReallyMeProtoCodecApiOperationResponse(
             serializedBytes: codec.processOperation([UInt8](repeating: 0, count: 16_781_312))
         )
         XCTAssertEqual(exactBinary.error.boundary.reason, .boundaryMalformedProtobuf)
-        let exactJson = try ReallyMeProtoCodecOperationResponse(
+        let exactJson = try ReallyMeProtoCodecApiOperationResponse(
             serializedBytes: codec.processOperationJson([UInt8](repeating: 0, count: 22_373_720))
         )
         XCTAssertEqual(exactJson.error.boundary.reason, .boundaryMalformedJson)
@@ -218,7 +218,7 @@ extension ReallyMeCodecTests {
             let binary = try codec.processOperation([UInt8](repeating: 0, count: 16_781_312 + excess))
             let json = try codec.processOperationJson([UInt8](repeating: 0, count: 22_373_720 + excess))
             for responseBytes in [binary, json] {
-                let response = try ReallyMeProtoCodecOperationResponse(serializedBytes: responseBytes)
+                let response = try ReallyMeProtoCodecApiOperationResponse(serializedBytes: responseBytes)
                 guard case .error(let error)? = response.outcome else {
                     XCTFail("expected boundary error envelope")
                     return
@@ -232,7 +232,7 @@ extension ReallyMeCodecTests {
     func testProviderErrorOriginsAreAttributedDeterministically() {
         var boundary = ReallyMeProtoCodecBoundaryError()
         boundary.reason = .boundaryMalformedProtobuf
-        var callerError = ReallyMeProtoCodecError()
+        var callerError = ReallyMeProtoCodecApiError()
         callerError.boundary = boundary
         callerError.origin = .caller
         XCTAssertEqual(
@@ -242,7 +242,7 @@ extension ReallyMeCodecTests {
 
         var backend = ReallyMeProtoCodecBackendError()
         backend.reason = .backendInternal
-        var providerError = ReallyMeProtoCodecError()
+        var providerError = ReallyMeProtoCodecApiError()
         providerError.backend = backend
         providerError.origin = .provider
         XCTAssertEqual(
@@ -259,7 +259,7 @@ extension ReallyMeCodecTests {
 
         var unrecognizedReason = ReallyMeProtoCodecBoundaryError()
         unrecognizedReason.reason = .UNRECOGNIZED(699)
-        var unknownError = ReallyMeProtoCodecError()
+        var unknownError = ReallyMeProtoCodecApiError()
         unknownError.boundary = unrecognizedReason
         unknownError.origin = .caller
         XCTAssertEqual(

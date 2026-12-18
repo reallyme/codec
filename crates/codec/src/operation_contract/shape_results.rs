@@ -78,11 +78,11 @@ fn multikey_parse_result_proto(
 #[doc(hidden)]
 #[must_use]
 fn dag_cbor_verify_cid_result_proto(
-    verification: DagCborCidVerification,
+    verification: codec_cbor::DagCborCidVerification,
 ) -> CodecDagCborVerifyCidResult {
-    let (valid, expected_cid, actual_cid) = verification.into_parts();
+    let (status, expected_cid, actual_cid) = verification.into_parts();
     CodecDagCborVerifyCidResult {
-        valid,
+        valid: status == codec_cbor::CidVerificationStatus::Match,
         expected_cid: expected_cid.into(),
         actual_cid: actual_cid.into(),
 
@@ -92,12 +92,12 @@ fn dag_cbor_verify_cid_result_proto(
 /// Convert a semantic PEM decode result into the generated result contract.
 #[doc(hidden)]
 fn pem_decode_result_proto(
-    decoded: DecodedPem,
+    mut decoded: codec_pem::PemDocument,
 ) -> Result<CodecPemDecodeResult, CodecWireError> {
     // Allocate the non-secret label before transferring DER. If allocation
     // fails, `decoded` remains the zeroizing owner and wipes the secret bytes.
-    let label = try_copy_result_string(decoded.label().as_str())?;
-    let der = decoded.into_der();
+    let label = try_copy_result_string(decoded.label.as_str())?;
+    let der = core::mem::take(&mut *decoded.der);
     Ok(CodecPemDecodeResult {
         label: label.into(),
         der: der.into(),

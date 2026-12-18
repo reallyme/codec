@@ -16,7 +16,7 @@ import java.util.zip.ZipFile
 
 plugins {
     kotlin("jvm") version "2.5.0"
-    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     `java-library`
     `maven-publish`
     signing
@@ -41,7 +41,7 @@ ktlint {
 }
 
 group = "me.really"
-version = "0.4.9"
+version = "0.5.0"
 
 // The JVM jar and Android AAR expose the same me.really.codec classes.
 // The shared capability makes Gradle reject a graph containing both.
@@ -280,10 +280,10 @@ val writeHostNativeDigest =
 
 dependencies {
     api("com.google.protobuf:protobuf-javalite") {
-        version { strictly("[4.36.2,5.0.0)") }
+        version { strictly("[4.37.0,5.0.0)") }
     }
     api("com.google.protobuf:protobuf-kotlin-lite") {
-        version { strictly("[4.36.2,5.0.0)") }
+        version { strictly("[4.37.0,5.0.0)") }
     }
     api("org.jetbrains.kotlin:kotlin-stdlib") {
         version {

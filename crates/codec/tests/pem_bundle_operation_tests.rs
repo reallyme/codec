@@ -2,8 +2,10 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+//! PEM bundle framing, limits and errors through the generated contract.
+
 #![cfg(feature = "operation-contract")]
-#![allow(clippy::unwrap_used, clippy::panic, missing_docs)]
+#![allow(clippy::unwrap_used, clippy::panic)]
 
 use codec_proto::generated::proto::reallyme::codec::v1 as proto;
 use codec_proto::{decode_protobuf, encode_protobuf};

@@ -22,9 +22,9 @@ let ffiArtifactChecksumPlaceholder =
     "0000000000000000000000000000000000000000000000000000000000000000"
 // Keep the binary dependency disabled until preflight binds the matching archive.
 let ffiArtifactChecksum = "0000000000000000000000000000000000000000000000000000000000000000"
-let ffiArtifactVersion = "0.4.9"
+let ffiArtifactVersion = "0.5.0"
 let ffiArtifactLocalPathOverride = ""
-let packageVersion = "0.4.9"
+let packageVersion = "0.5.0"
 let hasReleasedFfiArtifact =
     ffiArtifactChecksum != ffiArtifactChecksumPlaceholder && ffiArtifactVersion == packageVersion
 let useRuntimeFfiProvider =
@@ -115,7 +115,7 @@ let package = Package(
     dependencies: [
         .package(
             url: "https://github.com/apple/swift-protobuf.git",
-            from: "1.41.0"
+            from: "1.44.0"
         ),
     ],
     targets: packageTargets

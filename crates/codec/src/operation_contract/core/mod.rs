@@ -10,10 +10,9 @@ mod pem;
 
 pub(super) use dag_cbor::{
     decode_dag_cbor_value, decode_deterministic_cbor_value, encode_dag_cbor_value,
-    encode_deterministic_cbor_value, verify_dag_cbor_cid, DagCborCidVerification,
-    DagCborOperationError,
+    encode_deterministic_cbor_value, verify_dag_cbor_cid, DagCborOperationError,
 };
 pub(super) use multikey::{
     parse_multikey, MultikeyOperationError, ParsedMultikey as SemanticParsedMultikey,
 };
-pub(super) use pem::{decode_pem, encode_pem, DecodedPem, EncodedPem, PemOperationError};
+pub(super) use pem::{decode_pem, encode_pem, EncodedPem, PemOperationError};

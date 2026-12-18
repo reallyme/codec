@@ -33,7 +33,6 @@ pub mod __buffa {
     }
     /// Register this package's `Any` type entries and extension entries.
     pub fn register_types(reg: &mut ::buffa::type_registry::TypeRegistry) {
-        reg.register_json_any(super::__CODEC_ERROR_JSON_ANY);
         reg.register_json_any(
             super::__CODEC_MULTICODEC_PREFIX_FOR_NAME_REQUEST_JSON_ANY,
         );
@@ -74,9 +73,6 @@ pub mod __buffa {
         reg.register_json_any(super::__CODEC_DETERMINISTIC_CBOR_ENCODE_RESULT_JSON_ANY);
         reg.register_json_any(super::__CODEC_DETERMINISTIC_CBOR_DECODE_REQUEST_JSON_ANY);
         reg.register_json_any(super::__CODEC_DETERMINISTIC_CBOR_DECODE_RESULT_JSON_ANY);
-        reg.register_json_any(super::__CODEC_OPERATION_RESULT_JSON_ANY);
-        reg.register_json_any(super::__CODEC_OPERATION_RESPONSE_JSON_ANY);
-        reg.register_json_any(super::__CODEC_OPERATION_REQUEST_JSON_ANY);
         reg.register_json_any(super::__CODEC_MULTICODEC_SPEC_JSON_ANY);
         reg.register_json_any(super::__CODEC_MULTICODEC_LOOKUP_RESULT_JSON_ANY);
         reg.register_json_any(super::__CODEC_MULTICODEC_TABLE_RESULT_JSON_ANY);
@@ -177,8 +173,6 @@ pub mod __buffa {
     }
 }
 #[doc(inline)]
-pub use self::__buffa::view::CodecErrorView;
-#[doc(inline)]
 pub use self::__buffa::view::CodecMulticodecPrefixForNameRequestView;
 #[doc(inline)]
 pub use self::__buffa::view::CodecMulticodecLookupPrefixRequestView;
@@ -246,12 +240,6 @@ pub use self::__buffa::view::CodecDeterministicCborEncodeResultView;
 pub use self::__buffa::view::CodecDeterministicCborDecodeRequestView;
 #[doc(inline)]
 pub use self::__buffa::view::CodecDeterministicCborDecodeResultView;
-#[doc(inline)]
-pub use self::__buffa::view::CodecOperationResultView;
-#[doc(inline)]
-pub use self::__buffa::view::CodecOperationResponseView;
-#[doc(inline)]
-pub use self::__buffa::view::CodecOperationRequestView;
 #[doc(inline)]
 pub use self::__buffa::view::CodecMulticodecSpecView;
 #[doc(inline)]

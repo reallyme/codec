@@ -10,7 +10,7 @@
 
 use codec_pem::{
     decode_pem as decode_primitive_pem, encode_pem as encode_primitive_pem, PemDecodePolicy,
-    PemEncodeOptions, PemError, PemLabel,
+    PemDocument, PemEncodeOptions, PemError, PemLabel,
 };
 use zeroize::Zeroizing;
 
@@ -20,7 +20,7 @@ use zeroize::Zeroizing;
 /// text from untrusted input, or backend exception text.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
-pub enum PemOperationError {
+pub(in super::super) enum PemOperationError {
     /// A bounded block-count or allocation budget was exhausted.
     #[error("pem resource limit exceeded")]
     ResourceLimitExceeded,
@@ -65,14 +65,8 @@ pub enum PemOperationError {
     OperationInvariant,
 }
 
-/// Decoded PEM data for structured operation adapters.
-pub struct DecodedPem {
-    label: PemLabel,
-    der: Zeroizing<Vec<u8>>,
-}
-
 /// Encoded PEM armor owned by the semantic operation layer.
-pub struct EncodedPem {
+pub(in super::super) struct EncodedPem {
     pem: Zeroizing<String>,
 }
 
@@ -86,37 +80,16 @@ impl EncodedPem {
     }
 }
 
-impl DecodedPem {
-    /// Return the accepted PEM boundary label.
-    pub const fn label(&self) -> PemLabel {
-        self.label
-    }
-
-    /// Consume the semantic owner and transfer its DER allocation.
-    ///
-    /// The generated protobuf result becomes the next zeroizing owner. Moving
-    /// the allocation avoids an additional secret-bearing copy and guarantees
-    /// the semantic owner still wipes DER if result construction fails before
-    /// this transfer occurs.
-    pub(crate) fn into_der(mut self) -> Vec<u8> {
-        core::mem::take(&mut *self.der)
-    }
-}
-
 /// Decode PEM text armor according to an adapter-selected policy.
-pub fn decode_pem(
+pub(in super::super) fn decode_pem(
     input: &str,
     policy: PemDecodePolicy<'_>,
-) -> Result<DecodedPem, PemOperationError> {
-    let decoded = decode_primitive_pem(input, policy).map_err(pem_operation_error)?;
-    Ok(DecodedPem {
-        label: decoded.label,
-        der: decoded.der,
-    })
+) -> Result<PemDocument, PemOperationError> {
+    decode_primitive_pem(input, policy).map_err(pem_operation_error)
 }
 
 /// Encode DER bytes using the typed, documented PEM policy.
-pub fn encode_pem(
+pub(in super::super) fn encode_pem(
     label: PemLabel,
     der: &[u8],
     options: PemEncodeOptions,

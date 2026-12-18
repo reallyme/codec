@@ -7,13 +7,13 @@ import test from "node:test";
 import { create } from "@bufbuild/protobuf";
 import { ReallyMeCodecError, CodecErrorOrigin, CodecErrorReason } from "../dist/errors.js";
 import { errorForCodecErrorMessage } from "../dist/classifyOperationError.js";
-import { CodecErrorSchema } from "../dist/proto/generated/reallyme/codec/v1/codec_pb.js";
+import { CodecApiErrorSchema } from "../dist/proto/generated/reallyme/codec/v1/codec_pb.js";
 
-const wireError = (family, reason, origin) => create(CodecErrorSchema, {
+const wireError = (family, reason, origin) => create(CodecApiErrorSchema, {
   origin, error: { case: family, value: { reason } },
 });
 
-test("SDK errors retain the exact generated reason and origin in every legacy error family", () => {
+test("SDK errors retain the exact generated reason and origin in each supported error family", () => {
   for (const [family, reason, origin, code] of [
     ["baseEncoding", CodecErrorReason.BASE_INVALID_BASE64, CodecErrorOrigin.CALLER, "invalid-input"],
     ["baseEncoding", CodecErrorReason.BASE_ALLOCATION_FAILURE, CodecErrorOrigin.PROVIDER, "provider-failure"],
@@ -47,7 +47,9 @@ test("malformed error envelopes retain no untrusted protobuf context", () => {
     wireError("canonicalization", CodecErrorReason.CANONICAL_JSON_ALLOCATION_FAILURE, CodecErrorOrigin.CALLER),
     wireError("canonicalization", CodecErrorReason.CANONICAL_JSON_ARITHMETIC_OVERFLOW, CodecErrorOrigin.CALLER),
     wireError("boundary", CodecErrorReason.BOUNDARY_MALFORMED_JSON, 99),
-    create(CodecErrorSchema),
+    create(CodecApiErrorSchema),
+    ...["generalCbor", "der", "tlv"].map((family) =>
+      wireError(family, CodecErrorReason.BASE_INVALID_BASE64, CodecErrorOrigin.CALLER)),
   ]) {
     const mapped = errorForCodecErrorMessage(error);
     assert.equal(mapped.code, "provider-failure");

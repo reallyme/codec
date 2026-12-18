@@ -11,11 +11,11 @@ import {
   CodecMulticodecPrefixForNameRequestSchema,
   CodecMulticodecTableRequestSchema,
   CodecMultikeyParseRequestSchema,
-  CodecOperationRequestSchema,
+  CodecApiOperationRequestSchema,
   CodecKeyMaterialKind,
   CodecTag,
 } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
-import type { CodecOperationRequest } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+import type { CodecApiOperationRequest } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import {
   clearGeneratedOperationResult,
   processGeneratedOperationRequest,
@@ -34,34 +34,10 @@ import {
 import { requireReallyMeCodecWasmProvider } from "./wasmProvider.js";
 
 import { projectKeyMaterialKind, projectMulticodecTag } from "./proto/generated/sdkContract.js";
-import type { ReallyMeKeyMaterialKind, ReallyMeMulticodecTag } from "./proto/generated/sdkContract.js";
 export type { ReallyMeKeyMaterialKind, ReallyMeMulticodecTag } from "./proto/generated/sdkContract.js";
 
-export type ReallyMeMulticodecMetadata = Readonly<{
-  name: string;
-  alg: string;
-  tag: ReallyMeMulticodecTag;
-  keyMaterial: ReallyMeKeyMaterialKind;
-  prefix: Uint8Array;
-  expectedKeyLength?: number;
-}>;
-
-export type ReallyMeMulticodecLookupResult = Readonly<{
-  name: string;
-  prefixLength: number;
-  metadata: ReallyMeMulticodecMetadata;
-}>;
-
-export type ReallyMeMulticodecTable = Readonly<{
-  entries: ReadonlyArray<ReallyMeMulticodecMetadata>;
-}>;
-
-export type ReallyMeParsedMultikey = Readonly<{
-  codecName: string;
-  algorithmName: string;
-  publicKey: Uint8Array;
-  expectedPublicKeyLength?: number;
-}>;
+import type { ReallyMeMulticodecMetadata, ReallyMeMulticodecLookupResult, ReallyMeMulticodecTable, ReallyMeParsedMultikey } from "./proto/generated/sdkViews.js";
+export type { ReallyMeMulticodecMetadata, ReallyMeMulticodecLookupResult, ReallyMeMulticodecTable, ReallyMeParsedMultikey } from "./proto/generated/sdkViews.js";
 
 const MAX_MULTICODEC_TABLE_ENTRIES = 1_024;
 
@@ -167,7 +143,7 @@ export const multicodecPrefixForName = (
 
 const multicodecPrefixForNameRequest = (
   codecName: string,
-) => create(CodecOperationRequestSchema, {
+) => create(CodecApiOperationRequestSchema, {
     operation: {
       case: "multicodecPrefixForName",
       value: create(CodecMulticodecPrefixForNameRequestSchema, {
@@ -210,7 +186,7 @@ export const multicodecLookupPrefix = (
 
 const multicodecLookupPrefixRequest = (
   bytes: Uint8Array,
-): CodecOperationRequest => create(CodecOperationRequestSchema, {
+): CodecApiOperationRequest => create(CodecApiOperationRequestSchema, {
   operation: {
     case: "multicodecLookupPrefix",
     value: create(CodecMulticodecLookupPrefixRequestSchema, {
@@ -251,7 +227,7 @@ export const multicodecTable = (): ReallyMeMulticodecTable => {
   }
 };
 
-const multicodecTableRequest = () => create(CodecOperationRequestSchema, {
+const multicodecTableRequest = () => create(CodecApiOperationRequestSchema, {
     operation: {
       case: "multicodecTable",
       value: create(CodecMulticodecTableRequestSchema),
@@ -297,7 +273,7 @@ export const multikeyParse = (multikey: string): ReallyMeParsedMultikey => {
 
 const multikeyParseRequest = (
   multikey: string,
-) => create(CodecOperationRequestSchema, {
+) => create(CodecApiOperationRequestSchema, {
     operation: {
       case: "multikeyParse",
       value: create(CodecMultikeyParseRequestSchema, { multikey }),
@@ -330,11 +306,13 @@ export const validateKeyBinding = (
   );
 };
 
-export const requireSupportedMulticodec = (codecName: string): void => {
+export const requireSupportedMulticodec = (codecName: string): string => {
   ensureStringInput(codecName);
-  requireVoidProviderOutput(
-    requireReallyMeCodecWasmProvider().requireSupportedMulticodec(codecName),
-  );
+  const canonical = requireReallyMeCodecWasmProvider().requireSupportedMulticodec(codecName);
+  if (canonical !== codecName) {
+    throw new ReallyMeCodecError("provider-failure");
+  }
+  return codecName;
 };
 
 const requireVoidProviderOutput = (value: unknown): void => {

@@ -3,25 +3,16 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 #![allow(missing_docs)]
-use codec_jcs::{
-    canonicalize_json_text, canonicalize_trusted_json_value, JcsError, MAX_NESTING_DEPTH,
-};
+use codec_jcs::{canonicalize_json_text, JcsError, MAX_NESTING_DEPTH};
 
 #[test]
 fn private_number_token_never_collides_with_numeric_json() {
     let number = canonicalize_json_text(r#"{"a":1.5}"#);
     let literal = canonicalize_json_text(r#"{"a":{"$serde_json::private::Number":"1.5"}}"#);
-    let valid = match (&number, &literal) {
-        (Ok(number), Ok(literal)) => number != literal,
-        (
-            Err(JcsError::UnsupportedNumberRepresentation),
-            Err(JcsError::UnsupportedNumberRepresentation),
-        ) => true,
-        _ => false,
-    };
-    assert!(
-        valid,
-        "unexpected number representation: {number:?}, {literal:?}"
+    assert_eq!(number.as_deref(), Ok(r#"{"a":1.5}"#));
+    assert_eq!(
+        literal.as_deref(),
+        Ok(r#"{"a":{"$serde_json::private::Number":"1.5"}}"#)
     );
 }
 
@@ -38,7 +29,7 @@ fn rejects_ijson_noncharacters_in_names_and_values() {
 use serde_json::json;
 
 #[test]
-fn trusted_value_depth_accepts_exact_limit_and_rejects_one_more() {
+fn serialized_array_depth_accepts_exact_limit_and_rejects_one_more() {
     // This entry point accepts caller-built values, which do not pass through
     // the text parser's independent recursion guard.
     let mut exact = serde_json::Value::Null;
@@ -50,11 +41,11 @@ fn trusted_value_depth_accepts_exact_limit_and_rejects_one_more() {
         "[".repeat(MAX_NESTING_DEPTH),
         "]".repeat(MAX_NESTING_DEPTH)
     );
-    assert_eq!(canonicalize_trusted_json_value(&exact), Ok(expected));
+    assert_eq!(canonicalize_json_text(&exact.to_string()), Ok(expected));
 
     let over_limit = serde_json::Value::Array(vec![exact]);
     assert_eq!(
-        canonicalize_trusted_json_value(&over_limit),
+        canonicalize_json_text(&over_limit.to_string()),
         Err(JcsError::DepthExceeded)
     );
 }
@@ -101,34 +92,34 @@ fn json_text_depth_guard_accepts_limit_and_rejects_deeper_inputs() {
 
 #[test]
 fn canonicalizes_null() -> Result<(), JcsError> {
-    assert_eq!(canonicalize_trusted_json_value(&json!(null))?, "null");
+    assert_eq!(canonicalize_json_text(&json!(null).to_string())?, "null");
     Ok(())
 }
 
 #[test]
 fn canonicalizes_booleans() -> Result<(), JcsError> {
-    assert_eq!(canonicalize_trusted_json_value(&json!(true))?, "true");
-    assert_eq!(canonicalize_trusted_json_value(&json!(false))?, "false");
+    assert_eq!(canonicalize_json_text(&json!(true).to_string())?, "true");
+    assert_eq!(canonicalize_json_text(&json!(false).to_string())?, "false");
     Ok(())
 }
 
 #[test]
 fn canonicalizes_numbers() -> Result<(), JcsError> {
-    assert_eq!(canonicalize_trusted_json_value(&json!(0))?, "0");
-    assert_eq!(canonicalize_trusted_json_value(&json!(42))?, "42");
-    assert_eq!(canonicalize_trusted_json_value(&json!(-1))?, "-1");
+    assert_eq!(canonicalize_json_text(&json!(0).to_string())?, "0");
+    assert_eq!(canonicalize_json_text(&json!(42).to_string())?, "42");
+    assert_eq!(canonicalize_json_text(&json!(-1).to_string())?, "-1");
     Ok(())
 }
 
 #[test]
-fn both_jcs_entry_points_preserve_exact_integer_boundaries() -> Result<(), JcsError> {
+fn literal_and_serialized_inputs_preserve_exact_integer_boundaries() -> Result<(), JcsError> {
     for (text, value) in [
         ("0", json!(0_u64)),
         ("9007199254740991", json!(9_007_199_254_740_991_u64)),
         ("-9007199254740991", json!(-9_007_199_254_740_991_i64)),
     ] {
         assert_eq!(canonicalize_json_text(text)?, text);
-        assert_eq!(canonicalize_trusted_json_value(&value)?, text);
+        assert_eq!(canonicalize_json_text(&value.to_string())?, text);
     }
     for (text, value) in [
         ("9007199254740992", json!(9_007_199_254_740_992_u64)),
@@ -141,7 +132,7 @@ fn both_jcs_entry_points_preserve_exact_integer_boundaries() -> Result<(), JcsEr
             Err(JcsError::IntegerOutsideInteroperableRange)
         );
         assert_eq!(
-            canonicalize_trusted_json_value(&value),
+            canonicalize_json_text(&value.to_string()),
             Err(JcsError::IntegerOutsideInteroperableRange)
         );
     }
@@ -151,7 +142,7 @@ fn both_jcs_entry_points_preserve_exact_integer_boundaries() -> Result<(), JcsEr
 #[test]
 fn canonicalizes_strings() -> Result<(), JcsError> {
     assert_eq!(
-        canonicalize_trusted_json_value(&json!("hello"))?,
+        canonicalize_json_text(&json!("hello").to_string())?,
         "\"hello\""
     );
     Ok(())
@@ -174,14 +165,17 @@ fn canonical_output_uses_exact_capacity_for_escaped_sensitive_text() -> Result<(
 #[test]
 fn canonicalizes_arrays() -> Result<(), JcsError> {
     let v = json!([1, true, "x", null]);
-    assert_eq!(canonicalize_trusted_json_value(&v)?, "[1,true,\"x\",null]");
+    assert_eq!(
+        canonicalize_json_text(&v.to_string())?,
+        "[1,true,\"x\",null]"
+    );
     Ok(())
 }
 
 #[test]
 fn canonicalizes_objects_sorted_keys() -> Result<(), JcsError> {
     let v = json!({ "b": 2, "a": 1 });
-    assert_eq!(canonicalize_trusted_json_value(&v)?, "{\"a\":1,\"b\":2}");
+    assert_eq!(canonicalize_json_text(&v.to_string())?, "{\"a\":1,\"b\":2}");
     Ok(())
 }
 
@@ -193,7 +187,7 @@ fn canonicalizes_nested_objects() -> Result<(), JcsError> {
     });
 
     assert_eq!(
-        canonicalize_trusted_json_value(&v)?,
+        canonicalize_json_text(&v.to_string())?,
         "{\"a\":[1,2,{\"x\":true}],\"b\":null}"
     );
     Ok(())
@@ -203,7 +197,7 @@ fn canonicalizes_nested_objects() -> Result<(), JcsError> {
 fn integer_numbers_outside_interoperable_range_are_rejected() {
     let v = serde_json::json!(12345678901234567890u128);
     assert_eq!(
-        canonicalize_trusted_json_value(&v),
+        canonicalize_json_text(&v.to_string()),
         Err(JcsError::IntegerOutsideInteroperableRange)
     );
 }
@@ -224,13 +218,13 @@ fn integer_valued_binary64_numbers_outside_interoperable_range_are_rejected() {
     }
 
     assert_eq!(
-        canonicalize_trusted_json_value(&serde_json::json!(1e19)),
+        canonicalize_json_text(&serde_json::json!(1e19).to_string()),
         Err(JcsError::IntegerOutsideInteroperableRange)
     );
 }
 
 #[test]
-fn both_jcs_entry_points_admit_binary64_integer_endpoints_and_subnormals() {
+fn literal_and_serialized_inputs_admit_binary64_integer_endpoints_and_subnormals() {
     for (text, value, canonical) in [
         (
             "9007199254740991.0",
@@ -247,7 +241,7 @@ fn both_jcs_entry_points_admit_binary64_integer_endpoints_and_subnormals() {
     ] {
         assert_eq!(canonicalize_json_text(text).as_deref(), Ok(canonical));
         assert_eq!(
-            canonicalize_trusted_json_value(&serde_json::json!(value)).as_deref(),
+            canonicalize_json_text(&serde_json::json!(value).to_string()).as_deref(),
             Ok(canonical)
         );
     }

@@ -2,16 +2,20 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-#![cfg(feature = "json")]
-#![allow(clippy::unwrap_used, missing_docs)]
+//! Admission limits and rejection rules for JSON documents.
 
+#![cfg(feature = "json")]
+#![allow(clippy::unwrap_used)]
+
+use codec_proto::generated::proto::reallyme::codec::v1::codec_json_value::Kind;
 use std::collections::BTreeMap;
 
 use proptest::collection;
 use proptest::prelude::{any, Just, Strategy};
 use proptest::{prop_assert_eq, prop_oneof, proptest};
-use reallyme_codec::json::{decode, from_slice, ErrorReason as R, Limits};
-use serde::{Deserialize, Serialize};
+use reallyme_codec::json::{
+    decode, CodecErrorReason as R, CodecJsonLimits as Limits, CodecJsonValue as Value,
+};
 
 fn reason(input: &[u8], limits: &Limits) -> R {
     decode(input, Some(limits)).unwrap_err().reason()
@@ -28,7 +32,7 @@ fn strings_and_unicode_match_the_standard_parser() {
         r#""é/中/😀""#,
     ] {
         assert_eq!(
-            from_slice::<String>(text.as_bytes(), None).unwrap(),
+            scalar_text(text.as_bytes()),
             serde_json::from_str::<String>(text).unwrap()
         );
     }
@@ -238,46 +242,18 @@ fn common_prefix_keys_consume_the_validation_work_budget() {
     );
 }
 
-#[derive(Debug, Deserialize, PartialEq, Serialize)]
-enum Shape {
-    Unit,
-    New(u64),
-    Pair(String, bool),
-    Object { value: i64 },
-}
-
-#[derive(Debug, Deserialize, PartialEq, Serialize)]
-struct Record {
-    label: String,
-    optional: Option<String>,
-    variants: Vec<Shape>,
-    numbers: BTreeMap<u64, i64>,
+fn scalar_text(input: &[u8]) -> String {
+    let result = decode(input, None).unwrap();
+    let kind = result.value.as_option().unwrap().kind.as_ref().unwrap();
+    assert!(matches!(kind, Kind::StringValue(_) | Kind::NumberText(_)));
+    match kind {
+        Kind::StringValue(s) | Kind::NumberText(s) => s.as_str().to_owned(),
+        _ => String::new(),
+    }
 }
 
 #[test]
-fn typed_projection_preserves_serde_shapes_and_container_exhaustion() {
-    let value = Record {
-        label: "unicode 😀".into(),
-        optional: None,
-        variants: vec![
-            Shape::Unit,
-            Shape::New(42),
-            Shape::Pair("pair".into(), true),
-            Shape::Object { value: -1 },
-        ],
-        numbers: [(42, -2)].into_iter().collect(),
-    };
-    let json = serde_json::to_vec(&value).unwrap();
-    assert_eq!(from_slice::<Record>(&json, None).unwrap(), value);
-    assert!(from_slice::<(u8,)>(b"[1,2]", None).is_err());
-    assert!(from_slice::<(u8, u8)>(b"[1]", None).is_err());
-    assert!(from_slice::<BTreeMap<u64, u8>>(br#"{"01":1}"#, None).is_err());
-    assert!(from_slice::<BTreeMap<u64, u8>>(br#"{"+1":1}"#, None).is_err());
-    assert!(from_slice::<BTreeMap<u64, u8>>(br#"{"1 ":1}"#, None).is_err());
-}
-
-#[test]
-fn integer_and_float_boundaries_match_typed_serde() {
+fn numeric_boundaries_preserve_exact_spelling() {
     for text in [
         "0",
         "-0",
@@ -294,22 +270,37 @@ fn integer_and_float_boundaries_match_typed_serde() {
         "1e39",
         "1.000000059604644775390625",
     ] {
-        macro_rules! same {
-            ($type:ty) => {
-                assert_eq!(
-                    from_slice::<$type>(text.as_bytes(), None).ok(),
-                    serde_json::from_str::<$type>(text).ok(),
-                    "{} {text}",
-                    stringify!($type)
-                );
-            };
+        assert_eq!(scalar_text(text.as_bytes()), text);
+    }
+}
+
+// Compare every node with an independent parser. Never serialize a generated
+// document back through the same decoder to establish the expected result.
+fn matches_document(value: &Value, expected: &serde_json::Value) -> bool {
+    use serde_json::Value as Json;
+    match (value.kind.as_ref(), expected) {
+        (Some(Kind::NullValue(_)), Json::Null) => true,
+        (Some(Kind::BoolValue(v)), Json::Bool(b)) => v == b,
+        (Some(Kind::NumberText(n)), Json::Number(number)) => n.as_str() == number.to_string(),
+        (Some(Kind::StringValue(s)), Json::String(text)) => s.as_str() == text,
+        (Some(Kind::ArrayValue(a)), Json::Array(items)) => {
+            a.values.len() == items.len()
+                && a.values
+                    .iter()
+                    .zip(items)
+                    .all(|(node, item)| matches_document(node, item))
         }
-        same!(i64);
-        same!(u64);
-        same!(i128);
-        same!(u128);
-        same!(f64);
-        same!(f32);
+        (Some(Kind::ObjectValue(o)), Json::Object(items)) => {
+            o.members.len() == items.len()
+                && o.members.iter().zip(items).all(|(member, (key, item))| {
+                    member.name.as_str() == key
+                        && member
+                            .value
+                            .as_option()
+                            .is_some_and(|node| matches_document(node, item))
+                })
+        }
+        _ => false,
     }
 }
 
@@ -333,20 +324,20 @@ proptest! {
     #[test]
     fn document_projection_matches_serde(value in json_values()) {
         let encoded = serde_json::to_vec(&value).unwrap();
-        let decoded: serde_json::Value = from_slice(&encoded, None).unwrap();
-        prop_assert_eq!(decoded, value);
+        let decoded = decode(&encoded, None).unwrap();
+        prop_assert_eq!(matches_document(decoded.value.as_option().unwrap(), &value), true);
     }
     #[test]
     fn float_projection_matches_roundtrip_parser(value in any::<f64>().prop_filter("finite", |v| v.is_finite())) {
         let encoded = serde_json::to_vec(&value).unwrap();
-        let decoded: f64 = from_slice(&encoded, None).unwrap();
+        let decoded: f64 = scalar_text(&encoded).parse().unwrap();
         let standard: f64 = serde_json::from_slice(&encoded).unwrap();
         prop_assert_eq!(decoded.to_bits(), standard.to_bits());
     }
     #[test]
     fn float32_projection_matches_roundtrip_parser(value in any::<f32>().prop_filter("finite", |v| v.is_finite())) {
         let encoded = serde_json::to_vec(&value).unwrap();
-        let decoded: f32 = from_slice(&encoded, None).unwrap();
+        let decoded: f32 = scalar_text(&encoded).parse().unwrap();
         let standard: f32 = serde_json::from_slice(&encoded).unwrap();
         prop_assert_eq!(decoded.to_bits(), standard.to_bits());
     }

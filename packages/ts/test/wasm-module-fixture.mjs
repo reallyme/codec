@@ -7,7 +7,7 @@ import { ReallyMeCodecError } from "../dist/errors.js";
 
 let operationHandler;
 let jsonOperationHandler;
-let voidHandler = () => undefined;
+let codecNameHandler = (name) => name;
 let cidHandler = () => undefined;
 let initialized = true;
 let recoveries = 0;
@@ -41,11 +41,11 @@ export const setJsonOperationHandler = (handler) => {
   jsonOperationHandler = handler;
 };
 
-export const setVoidHandler = (handler) => {
-  voidHandler = handler;
+export const setCodecNameHandler = (handler) => {
+  codecNameHandler = handler;
 };
 
-export const requireSupportedMulticodec = (name) => voidHandler(name);
+export const requireSupportedMulticodec = (name) => codecNameHandler(name);
 
 export const setCidHandler = (handler) => {
   cidHandler = handler;

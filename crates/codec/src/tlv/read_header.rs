@@ -129,3 +129,5 @@ pub(super) fn measure_length(
     };
     Ok((length_end, declared))
 }
+
+include!("../generated/tlv_header.rs");

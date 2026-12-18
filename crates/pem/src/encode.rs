@@ -5,14 +5,14 @@
 use base64::{encoded_len, engine::general_purpose::STANDARD, Engine as _};
 use zeroize::Zeroizing;
 
-use crate::{PemEncodeOptions, PemError, PemLabel};
+use crate::{ArmoredPem, PemEncodeOptions, PemError, PemLabel};
 
 /// Encode DER bytes as PEM text armor.
 pub fn encode_pem(
     label: PemLabel,
     der: &[u8],
     options: PemEncodeOptions,
-) -> Result<Zeroizing<String>, PemError> {
+) -> Result<ArmoredPem, PemError> {
     let output_length = preflight_pem_encoded_length(label, der.len(), options)?;
     let encoded_length = encoded_len(der.len(), true).ok_or(PemError::InvalidOptions)?;
     let mut encoded = Zeroizing::new(vec![0_u8; encoded_length]);

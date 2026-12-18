@@ -10,7 +10,7 @@ import java.util.zip.ZipFile
 
 plugins {
     id("com.android.library") version "9.5.3"
-    id("org.jlleitschuh.gradle.ktlint") version "15.0.0"
+    id("org.jlleitschuh.gradle.ktlint") version "15.0.1"
     id("com.android.application") version "9.5.3" apply false
     `maven-publish`
     signing
@@ -35,7 +35,7 @@ ktlint {
 }
 
 group = "me.really"
-version = "0.4.9"
+version = "0.5.0"
 
 // AGP's publication component reads these generated configurations, rather
 // than releaseApiElements/releaseRuntimeElements. Keep the implicit identity
@@ -221,10 +221,10 @@ android {
 
 dependencies {
     api("com.google.protobuf:protobuf-javalite") {
-        version { strictly("[4.36.2,5.0.0)") }
+        version { strictly("[4.37.0,5.0.0)") }
     }
     api("com.google.protobuf:protobuf-kotlin-lite") {
-        version { strictly("[4.36.2,5.0.0)") }
+        version { strictly("[4.37.0,5.0.0)") }
     }
     api("org.jetbrains.kotlin:kotlin-stdlib") {
         version { strictly("[2.4.21,3.0.0)") }

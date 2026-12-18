@@ -35,7 +35,7 @@ fn call(process: Process, input: &[u8]) -> Zeroizing<Vec<u8>> {
     };
     assert_eq!(
         status,
-        proto::CodecLegacyAbiStatus::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL as i32
+        proto::CodecAbiStatus::CODEC_ABI_STATUS_BUFFER_TOO_SMALL as i32
     );
     let mut output = Zeroizing::new(vec![0; length]);
     // SAFETY: Input, output, and length storage are distinct live allocations;
@@ -51,7 +51,7 @@ fn call(process: Process, input: &[u8]) -> Zeroizing<Vec<u8>> {
     };
     assert_eq!(
         status,
-        proto::CodecLegacyAbiStatus::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED as i32
+        proto::CodecAbiStatus::CODEC_ABI_STATUS_UNSPECIFIED as i32
     );
     assert_eq!(length, output.len());
     output

@@ -8,8 +8,7 @@ use zeroize::{Zeroize, ZeroizeOnDrop};
 use super::error::{error, CborError, ErrorReason};
 use super::profile::FloatPolicy;
 
-/// Schema-generated IEEE representation width.
-pub use codec_proto::generated::proto::reallyme::codec::v1::CodecGeneralCborFloatWidth as FloatWidth;
+include!("../generated/general_float.rs");
 
 /// Owned floating-point bits, zeroized on drop without content-printing traits.
 ///

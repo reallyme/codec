@@ -8,7 +8,7 @@ import {
   MAX_DETERMINISTIC_CBOR_AGGREGATE_TEXT_BYTES,
   MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
   MAX_DETERMINISTIC_CBOR_NESTING_DEPTH,
-} from "./deterministicCborBoundary.js";
+} from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
 import { invalidCborInput, isRecord } from "./validateDagCbor.js";
 

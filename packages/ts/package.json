@@ -1,6 +1,6 @@
 {
   "name": "@reallyme/codec",
-  "version": "0.4.9",
+  "version": "0.5.0",
   "description": "TypeScript facade for the ReallyMe codec WASM package.",
   "license": "MIT OR Apache-2.0",
   "sideEffects": false,
@@ -45,8 +45,8 @@
   },
   "devDependencies": {
     "@bufbuild/protoc-gen-es": "2.17.0",
-    "fast-check": "4.11.0",
-    "typescript": "7.0.2"
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=20.19.0"

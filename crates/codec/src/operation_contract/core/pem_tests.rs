@@ -19,8 +19,8 @@ fn decode_pem_preserves_primitive_decode_semantics() {
     let primitive = decode_primitive_pem(&pem, policy).unwrap();
     let decoded = decode_pem(&pem, policy).unwrap();
 
-    assert_eq!(decoded.label(), primitive.label);
-    assert_eq!(decoded.der(), primitive.der.as_slice());
+    assert_eq!(decoded.label, primitive.label);
+    assert_eq!(decoded.der.as_slice(), primitive.der.as_slice());
 }
 
 #[test]
@@ -48,11 +48,4 @@ fn decode_pem_maps_unsupported_label_without_input_context() {
     };
 
     assert_eq!(error, PemOperationError::UnsupportedLabel);
-}
-
-impl super::DecodedPem {
-    /// Return the decoded DER payload.
-    pub fn der(&self) -> &[u8] {
-        self.der.as_slice()
-    }
 }

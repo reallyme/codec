@@ -12,17 +12,17 @@ import { resolve, sep } from "node:path";
 // Verify the immutable official package before executing its runner. Local
 // checker/module digests remain review tripwires; the package runner supplies
 // the core and enforces proof that every applicable source policy was invoked.
-const RELEASE_READINESS_COMMIT = "edded9c6625f9fca72dd523fa900989e261f8a5d";
+const RELEASE_READINESS_COMMIT = "6ce2a3ba45430aea472d1fe349f86e0a30490ea3";
 const RELEASE_READINESS_CORE_SHA256 =
-  "37109f53b6420bc5fc88319c165254bf85e88364485a6557a356e10c0c74aafc";
+  "d0c70bc15b087d1aec2e5db08602aee09ce27f98118dfe68ce75643b0467312b";
 const LOCAL_CHECKER_SHA256 =
-  "c24699e218c86801c32bd8e8b3163ad120be75bc124836cc0175cdffe8826f71";
+  "17bd8559001fbe7cfded3ad1b070f046f36aa66ea4203a7869fd7938750a681d";
 const RELEASE_READINESS_CORE_URL =
   `https://raw.githubusercontent.com/reallyme/release-readiness/${RELEASE_READINESS_COMMIT}/core.mjs`;
 const RELEASE_READINESS_RUNNER_SHA256 =
-  "30630ca4a65fc0467430f10a81ca47c811b5d3c27f3613d1c2b58cd5ce8ddee9";
+  "4c1fc4f5f1fda02c0c0b606673fe3844e24383410780f5c00f9d980f3bb8e652";
 const RELEASE_READINESS_PACKAGE_SHA256 =
-  "694fc10bd63bca46817fb069123b5c5fe88d93e02e6d0ce4b10dcb0e1b543eb9";
+  "45c9dc3492bbff7c63a148e8076899ad2df6239b422085f47c9403d042a5200d";
 const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/android-publication.mjs", "539660a91b7b9150a9d85cafff35c5bbefd97a57541d2343f55f1d1243e3be7b"],
   ["scripts/android-runtime.mjs", "5e80d5dee4a1ac225dfe155dd6d5477e1c52bc18be103f7b6fef181a0d4cb3c9"],
@@ -33,11 +33,17 @@ const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/dependency-updates.mjs", "d74bb53e0fca45cc99b657b9cf94e55f8845c3679281c2863ef73e2a455bbc23"],
   ["scripts/dependency-versions.mjs", "0bb5da80bf477b545030bc2b96483d46d90168fd77ae7ccf3933278a29f67db0"],
   ["scripts/documentation-policy.mjs", "4fa4bd08e01bca59e9ef3c80e331c371b56ab769195be84366f5a71a6c548859"],
+  ["scripts/protobuf-json.mjs", "bd1e9f54d73a5e68fdf385333d457e54d5367718f01bb1fe9e86577c9a9aa497"],
+  ["scripts/protobuf-typescript.mjs", "52307f47e12c9676b38d6efee533afc8695785cbee04fa93e4c92d692d9ce17e"],
+  ["scripts/protobuf-readers.mjs", "c48a67d564ea032a764e55489534f5469fd9a5fdc8a86ccaa5ab2c96517d3cbf"],
+  ["scripts/protobuf-sdk.mjs", "89cf198d85de732dc8c44c23c030688b0f987a0fd545c49b0e3dd06b39eb04b3"],
+  ["scripts/protobuf-rust.mjs", "35d273fc86547602387d31776466e1cc8de128ae8730411cd075325e14834910"],
+  ["scripts/protobuf-source.mjs", "a089935cfd9f86a03480da774ac7bc6c54491f816d7c3349eb296ea759cc2575"],
   ["scripts/public-ci.mjs", "1d22c142b996f83b5d711504ccc368be1bdfb5f2e10aaefca98005d1f0f6286c"],
   ["scripts/public-release.mjs", "fbd02f292b9cdbdf9eeeda1f04cb9f5a174267bcf7d4738c9768e7c53d75604e"],
   ["scripts/public-repo-policy.mjs", "6ab3e85f5bc49e4af13d14c3648ad60a8137dc76dc6095be1dd261e99c9891e5"],
   ["scripts/publication-paths.py", "34de1a347aae95feb873f978ccf1357e5c9ee0d668965c669f636163c6eabe18"],
-  ["scripts/repository-privacy.mjs", "38f8bd898c0e94f1bfa3019eb922f4cb0c934fec72c7b68639c918d22bd32096"],
+  ["scripts/repository-privacy.mjs", "e439055bfb8257307a99bf5f50a41d3ff0f20b66c7939ac5a9a851c96362473e"],
   ["scripts/secondary-dependencies.mjs", "726089831be71e1fb33ae68d2d120c9aa72f78f45af42e99de59c03d9c872495"],
   ["scripts/tooling-compatibility.mjs", "b7681ffb8cb08f446e8f65a1e36b7dc2897fc36758eba7cab46e3a206035e797"],
   ["templates/cla.yaml", "7330ffa42b9a514642b4c59755164fe8d612661d4c216590fc24d991f80c045b"],

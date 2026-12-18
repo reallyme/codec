@@ -4,29 +4,29 @@
 
 package me.really.codec
 
+import me.really.codec.v1.CodecApiOperationRequest
 import me.really.codec.v1.CodecDagCborVerifyCidRequest
 import me.really.codec.v1.CodecMulticodecLookupPrefixRequest
 import me.really.codec.v1.CodecMulticodecPrefixForNameRequest
 import me.really.codec.v1.CodecMulticodecTableRequest
 import me.really.codec.v1.CodecMultikeyParseRequest
-import me.really.codec.v1.CodecOperationRequest
 import me.really.codec.v1.CodecPemDecodeOptions
 import me.really.codec.v1.CodecPemDecodeRequest
 import me.really.codec.v1.CodecPemEncodeOptions
 import me.really.codec.v1.CodecPemEncodeRequest
 
-internal fun multicodecPrefixForNameRequest(name: String): CodecOperationRequest {
+internal fun multicodecPrefixForNameRequest(name: String): CodecApiOperationRequest {
     requireBoundaryAggregate(utf8Length(name))
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setMulticodecPrefixForName(
             CodecMulticodecPrefixForNameRequest.newBuilder().setName(name),
         ).build()
 }
 
-internal fun multicodecLookupPrefixRequest(bytes: ByteArray): CodecOperationRequest {
+internal fun multicodecLookupPrefixRequest(bytes: ByteArray): CodecApiOperationRequest {
     requireBoundaryAggregate(bytes.size)
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setMulticodecLookupPrefix(
             CodecMulticodecLookupPrefixRequest
@@ -35,23 +35,23 @@ internal fun multicodecLookupPrefixRequest(bytes: ByteArray): CodecOperationRequ
         ).build()
 }
 
-internal fun multicodecTableRequest(): CodecOperationRequest =
-    CodecOperationRequest
+internal fun multicodecTableRequest(): CodecApiOperationRequest =
+    CodecApiOperationRequest
         .newBuilder()
         .setMulticodecTable(CodecMulticodecTableRequest.getDefaultInstance())
         .build()
 
-internal fun multikeyParseRequest(multikey: String): CodecOperationRequest {
+internal fun multikeyParseRequest(multikey: String): CodecApiOperationRequest {
     requireBoundaryAggregate(utf8Length(multikey))
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setMultikeyParse(CodecMultikeyParseRequest.newBuilder().setMultikey(multikey))
         .build()
 }
 
-internal fun dagCborVerifyCidRequest(cid: String, bytes: ByteArray): CodecOperationRequest {
+internal fun dagCborVerifyCidRequest(cid: String, bytes: ByteArray): CodecApiOperationRequest {
     requireBoundaryAggregate(utf8Length(cid), bytes.size)
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setDagCborVerifyCid(
             CodecDagCborVerifyCidRequest
@@ -61,7 +61,7 @@ internal fun dagCborVerifyCidRequest(cid: String, bytes: ByteArray): CodecOperat
         ).build()
 }
 
-internal fun pemDecodeRequest(pem: ByteArray, options: ReallyMePemDecodeOptions): CodecOperationRequest {
+internal fun pemDecodeRequest(pem: ByteArray, options: ReallyMePemDecodeOptions): CodecApiOperationRequest {
     requireBoundaryAggregate(pem.size)
     val optionBuilder =
         CodecPemDecodeOptions
@@ -71,7 +71,7 @@ internal fun pemDecodeRequest(pem: ByteArray, options: ReallyMePemDecodeOptions)
     for (label in options.allowedLabels) {
         optionBuilder.addAllowedLabels(protoPemLabel(label))
     }
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setPemDecode(
             CodecPemDecodeRequest
@@ -85,7 +85,7 @@ internal fun pemEncodeRequest(
     label: ReallyMePemLabel,
     der: ByteArray,
     options: ReallyMePemEncodeOptions,
-): CodecOperationRequest {
+): CodecApiOperationRequest {
     requireBoundaryAggregate(der.size)
     val optionBuilder =
         CodecPemEncodeOptions
@@ -93,7 +93,7 @@ internal fun pemEncodeRequest(
             .setMaxDerLen(options.maxDerLen)
             .setLineWidth(options.lineWidth)
             .setLineEnding(protoPemLineEnding(options.lineEnding))
-    return CodecOperationRequest
+    return CodecApiOperationRequest
         .newBuilder()
         .setPemEncode(
             CodecPemEncodeRequest

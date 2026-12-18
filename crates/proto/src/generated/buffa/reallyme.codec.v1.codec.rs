@@ -2,7 +2,7 @@
 // Modified by ReallyMe Technologies Limited.
 // source: reallyme/codec/v1/codec.proto
 
-/// CodecError is the public, non-PII error envelope for codec boundary failures.
+/// CodecApiError is the public, non-PII error envelope for codec boundary failures.
 /// The oneof keeps base encoding, PEM, multiformat, and canonicalization
 /// failures distinct while the shared CodecErrorReason enum provides stable
 /// cross-language reason codes.
@@ -1073,6 +1073,769 @@ impl ::buffa::Enumeration for CodecTag {
         ]
     }
 }
+/// Registered wire codes and immutable validation metadata.
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[repr(i32)]
+pub enum CodecMulticodecName {
+    CODEC_MULTICODEC_NAME_UNSPECIFIED = 0i32,
+    /// registry: Multihash NotKey SHA2-256 32
+    CODEC_MULTICODEC_NAME_SHA2_256 = 18i32,
+    /// registry: Multihash NotKey SHA2-512 64
+    CODEC_MULTICODEC_NAME_SHA2_512 = 19i32,
+    /// registry: Multihash NotKey SHA3-512 64
+    CODEC_MULTICODEC_NAME_SHA3_512 = 20i32,
+    /// registry: Multihash NotKey SHA3-384 48
+    CODEC_MULTICODEC_NAME_SHA3_384 = 21i32,
+    /// registry: Multihash NotKey SHA3-256 32
+    CODEC_MULTICODEC_NAME_SHA3_256 = 22i32,
+    /// registry: Multihash NotKey SHA3-224 28
+    CODEC_MULTICODEC_NAME_SHA3_224 = 23i32,
+    /// registry: Multihash NotKey SHA2-384 48
+    CODEC_MULTICODEC_NAME_SHA2_384 = 32i32,
+    /// registry: Key SymmetricKey AES-128 16
+    CODEC_MULTICODEC_NAME_AES_128 = 160i32,
+    /// registry: Key SymmetricKey AES-192 24
+    CODEC_MULTICODEC_NAME_AES_192 = 161i32,
+    /// registry: Key SymmetricKey AES-256 32
+    CODEC_MULTICODEC_NAME_AES_256 = 162i32,
+    /// registry: Key SymmetricKey ChaCha-128 16
+    CODEC_MULTICODEC_NAME_CHACHA_128 = 163i32,
+    /// registry: Key SymmetricKey ChaCha-256 32
+    CODEC_MULTICODEC_NAME_CHACHA_256 = 164i32,
+    /// registry: Key PublicKey Ed25519 32
+    /// key: Ed25519
+    CODEC_MULTICODEC_NAME_ED25519_PUB = 237i32,
+    /// registry: Key PublicKey X25519 32
+    /// key: X25519
+    CODEC_MULTICODEC_NAME_X25519_PUB = 236i32,
+    /// registry: Key PublicKey P-256 33
+    /// key: P256
+    CODEC_MULTICODEC_NAME_P256_PUB = 4608i32,
+    /// registry: Key PublicKey P-384 49
+    /// key: P384
+    CODEC_MULTICODEC_NAME_P384_PUB = 4609i32,
+    /// registry: Key PublicKey P-521 67
+    /// key: P521
+    CODEC_MULTICODEC_NAME_P521_PUB = 4610i32,
+    /// registry: Key PublicKey Ed448 57
+    /// key: Ed448
+    CODEC_MULTICODEC_NAME_ED448_PUB = 4611i32,
+    /// registry: Key PublicKey RSA Variable
+    /// key: Rsa
+    CODEC_MULTICODEC_NAME_RSA_PUB = 4613i32,
+    /// registry: Key PublicKey secp256k1 33
+    /// key: Secp256k1
+    CODEC_MULTICODEC_NAME_SECP256K1_PUB = 231i32,
+    /// registry: Key PublicKey ML-DSA-44 1312
+    /// key: MlDsa44
+    CODEC_MULTICODEC_NAME_MLDSA_44_PUB = 4624i32,
+    /// registry: Key PublicKey ML-DSA-65 1952
+    /// key: MlDsa65
+    CODEC_MULTICODEC_NAME_MLDSA_65_PUB = 4625i32,
+    /// registry: Key PublicKey ML-DSA-87 2592
+    /// key: MlDsa87
+    CODEC_MULTICODEC_NAME_MLDSA_87_PUB = 4626i32,
+    /// registry: Key PublicKey ML-KEM-512 800
+    /// key: MlKem512
+    CODEC_MULTICODEC_NAME_MLKEM_512_PUB = 4619i32,
+    /// registry: Key PublicKey ML-KEM-768 1184
+    /// key: MlKem768
+    CODEC_MULTICODEC_NAME_MLKEM_768_PUB = 4620i32,
+    /// registry: Key PublicKey ML-KEM-1024 1568
+    /// key: MlKem1024
+    CODEC_MULTICODEC_NAME_MLKEM_1024_PUB = 4621i32,
+    /// registry: Key PrivateKey Ed25519 32
+    CODEC_MULTICODEC_NAME_ED25519_PRIV = 4864i32,
+    /// registry: Key PrivateKey secp256k1 32
+    CODEC_MULTICODEC_NAME_SECP256K1_PRIV = 4865i32,
+    /// registry: Key PrivateKey X25519 32
+    CODEC_MULTICODEC_NAME_X25519_PRIV = 4866i32,
+    /// registry: Key PrivateKey RSA Variable
+    CODEC_MULTICODEC_NAME_RSA_PRIV = 4869i32,
+    /// registry: Key PrivateKey P-256 32
+    CODEC_MULTICODEC_NAME_P256_PRIV = 4870i32,
+    /// registry: Key PrivateKey P-384 48
+    CODEC_MULTICODEC_NAME_P384_PRIV = 4871i32,
+    /// registry: Key PrivateKey P-521 66
+    CODEC_MULTICODEC_NAME_P521_PRIV = 4872i32,
+    /// registry: Key PrivateKey Ed448 57
+    CODEC_MULTICODEC_NAME_ED448_PRIV = 4881i32,
+    /// registry: Key PrivateKey ML-KEM-512 1632
+    CODEC_MULTICODEC_NAME_MLKEM_512_PRIV = 4883i32,
+    /// registry: Key PrivateKey ML-KEM-768 2400
+    CODEC_MULTICODEC_NAME_MLKEM_768_PRIV = 4884i32,
+    /// registry: Key PrivateKey ML-KEM-1024 3168
+    CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV = 4885i32,
+    /// registry: Encryption NotKey AES-256-GCM NotApplicable
+    CODEC_MULTICODEC_NAME_AES_GCM_256 = 8192i32,
+    /// registry: Multikey NotKey ChaCha20-Poly1305 NotApplicable
+    CODEC_MULTICODEC_NAME_CHACHA20_POLY1305 = 40960i32,
+}
+impl CodecMulticodecName {
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_UNSPECIFIED`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Unspecified: Self = Self::CODEC_MULTICODEC_NAME_UNSPECIFIED;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA2_256`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha2256: Self = Self::CODEC_MULTICODEC_NAME_SHA2_256;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA2_512`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha2512: Self = Self::CODEC_MULTICODEC_NAME_SHA2_512;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA3_512`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha3512: Self = Self::CODEC_MULTICODEC_NAME_SHA3_512;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA3_384`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha3384: Self = Self::CODEC_MULTICODEC_NAME_SHA3_384;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA3_256`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha3256: Self = Self::CODEC_MULTICODEC_NAME_SHA3_256;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA3_224`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha3224: Self = Self::CODEC_MULTICODEC_NAME_SHA3_224;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SHA2_384`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Sha2384: Self = Self::CODEC_MULTICODEC_NAME_SHA2_384;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_AES_128`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Aes128: Self = Self::CODEC_MULTICODEC_NAME_AES_128;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_AES_192`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Aes192: Self = Self::CODEC_MULTICODEC_NAME_AES_192;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_AES_256`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Aes256: Self = Self::CODEC_MULTICODEC_NAME_AES_256;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_CHACHA_128`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Chacha128: Self = Self::CODEC_MULTICODEC_NAME_CHACHA_128;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_CHACHA_256`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Chacha256: Self = Self::CODEC_MULTICODEC_NAME_CHACHA_256;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_ED25519_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Ed25519Pub: Self = Self::CODEC_MULTICODEC_NAME_ED25519_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_X25519_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const X25519Pub: Self = Self::CODEC_MULTICODEC_NAME_X25519_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_P256_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P256Pub: Self = Self::CODEC_MULTICODEC_NAME_P256_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_P384_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P384Pub: Self = Self::CODEC_MULTICODEC_NAME_P384_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_P521_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P521Pub: Self = Self::CODEC_MULTICODEC_NAME_P521_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_ED448_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Ed448Pub: Self = Self::CODEC_MULTICODEC_NAME_ED448_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_RSA_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const RsaPub: Self = Self::CODEC_MULTICODEC_NAME_RSA_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SECP256K1_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Secp256k1Pub: Self = Self::CODEC_MULTICODEC_NAME_SECP256K1_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLDSA_44_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mldsa44Pub: Self = Self::CODEC_MULTICODEC_NAME_MLDSA_44_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLDSA_65_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mldsa65Pub: Self = Self::CODEC_MULTICODEC_NAME_MLDSA_65_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLDSA_87_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mldsa87Pub: Self = Self::CODEC_MULTICODEC_NAME_MLDSA_87_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLKEM_512_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mlkem512Pub: Self = Self::CODEC_MULTICODEC_NAME_MLKEM_512_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLKEM_768_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mlkem768Pub: Self = Self::CODEC_MULTICODEC_NAME_MLKEM_768_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PUB`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mlkem1024Pub: Self = Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PUB;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_ED25519_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Ed25519Priv: Self = Self::CODEC_MULTICODEC_NAME_ED25519_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_SECP256K1_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Secp256k1Priv: Self = Self::CODEC_MULTICODEC_NAME_SECP256K1_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_X25519_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const X25519Priv: Self = Self::CODEC_MULTICODEC_NAME_X25519_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_RSA_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const RsaPriv: Self = Self::CODEC_MULTICODEC_NAME_RSA_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_P256_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P256Priv: Self = Self::CODEC_MULTICODEC_NAME_P256_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_P384_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P384Priv: Self = Self::CODEC_MULTICODEC_NAME_P384_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_P521_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P521Priv: Self = Self::CODEC_MULTICODEC_NAME_P521_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_ED448_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Ed448Priv: Self = Self::CODEC_MULTICODEC_NAME_ED448_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLKEM_512_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mlkem512Priv: Self = Self::CODEC_MULTICODEC_NAME_MLKEM_512_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLKEM_768_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mlkem768Priv: Self = Self::CODEC_MULTICODEC_NAME_MLKEM_768_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mlkem1024Priv: Self = Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_AES_GCM_256`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const AesGcm256: Self = Self::CODEC_MULTICODEC_NAME_AES_GCM_256;
+    ///Idiomatic alias for [`Self::CODEC_MULTICODEC_NAME_CHACHA20_POLY1305`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Chacha20Poly1305: Self = Self::CODEC_MULTICODEC_NAME_CHACHA20_POLY1305;
+}
+impl ::core::default::Default for CodecMulticodecName {
+    fn default() -> Self {
+        Self::CODEC_MULTICODEC_NAME_UNSPECIFIED
+    }
+}
+impl ::buffa::sensitive::Zeroize for CodecMulticodecName {
+    fn zeroize(&mut self) {
+        ::buffa::sensitive::reset_copy(self);
+    }
+}
+impl ::serde::Serialize for CodecMulticodecName {
+    fn serialize<__S: ::serde::Serializer>(
+        &self,
+        s: __S,
+    ) -> ::core::result::Result<__S::Ok, __S::Error> {
+        s.serialize_str(::buffa::Enumeration::proto_name(self))
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CodecMulticodecName {
+    fn deserialize<__D: ::serde::Deserializer<'de>>(
+        d: __D,
+    ) -> ::core::result::Result<Self, __D::Error> {
+        ::buffa::json_helpers::closed_enum::deserialize_strict(d)
+    }
+}
+impl ::buffa::json_helpers::ProtoElemJson for CodecMulticodecName {
+    fn serialize_proto_json<__S: ::serde::Serializer>(
+        v: &Self,
+        s: __S,
+    ) -> ::core::result::Result<__S::Ok, __S::Error> {
+        ::serde::Serialize::serialize(v, s)
+    }
+    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
+        d: __D,
+    ) -> ::core::result::Result<Self, __D::Error> {
+        <Self as ::serde::Deserialize>::deserialize(d)
+    }
+}
+impl ::buffa::Enumeration for CodecMulticodecName {
+    fn from_i32(value: i32) -> ::core::option::Option<Self> {
+        match value {
+            0i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_UNSPECIFIED),
+            18i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA2_256),
+            19i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA2_512),
+            20i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_512),
+            21i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_384),
+            22i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_256),
+            23i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_224),
+            32i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA2_384),
+            160i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_128),
+            161i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_192),
+            162i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_256),
+            163i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_CHACHA_128)
+            }
+            164i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_CHACHA_256)
+            }
+            237i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED25519_PUB)
+            }
+            236i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_X25519_PUB)
+            }
+            4608i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P256_PUB),
+            4609i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P384_PUB),
+            4610i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P521_PUB),
+            4611i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED448_PUB)
+            }
+            4613i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_RSA_PUB),
+            231i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SECP256K1_PUB)
+            }
+            4624i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLDSA_44_PUB)
+            }
+            4625i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLDSA_65_PUB)
+            }
+            4626i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLDSA_87_PUB)
+            }
+            4619i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_512_PUB)
+            }
+            4620i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_768_PUB)
+            }
+            4621i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PUB)
+            }
+            4864i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED25519_PRIV)
+            }
+            4865i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SECP256K1_PRIV)
+            }
+            4866i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_X25519_PRIV)
+            }
+            4869i32 => ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_RSA_PRIV),
+            4870i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P256_PRIV)
+            }
+            4871i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P384_PRIV)
+            }
+            4872i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P521_PRIV)
+            }
+            4881i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED448_PRIV)
+            }
+            4883i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_512_PRIV)
+            }
+            4884i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_768_PRIV)
+            }
+            4885i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV)
+            }
+            8192i32 => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_GCM_256)
+            }
+            40960i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_MULTICODEC_NAME_CHACHA20_POLY1305,
+                )
+            }
+            _ => ::core::option::Option::None,
+        }
+    }
+    fn to_i32(&self) -> i32 {
+        *self as i32
+    }
+    fn proto_name(&self) -> &'static str {
+        match self {
+            Self::CODEC_MULTICODEC_NAME_UNSPECIFIED => {
+                "CODEC_MULTICODEC_NAME_UNSPECIFIED"
+            }
+            Self::CODEC_MULTICODEC_NAME_SHA2_256 => "CODEC_MULTICODEC_NAME_SHA2_256",
+            Self::CODEC_MULTICODEC_NAME_SHA2_512 => "CODEC_MULTICODEC_NAME_SHA2_512",
+            Self::CODEC_MULTICODEC_NAME_SHA3_512 => "CODEC_MULTICODEC_NAME_SHA3_512",
+            Self::CODEC_MULTICODEC_NAME_SHA3_384 => "CODEC_MULTICODEC_NAME_SHA3_384",
+            Self::CODEC_MULTICODEC_NAME_SHA3_256 => "CODEC_MULTICODEC_NAME_SHA3_256",
+            Self::CODEC_MULTICODEC_NAME_SHA3_224 => "CODEC_MULTICODEC_NAME_SHA3_224",
+            Self::CODEC_MULTICODEC_NAME_SHA2_384 => "CODEC_MULTICODEC_NAME_SHA2_384",
+            Self::CODEC_MULTICODEC_NAME_AES_128 => "CODEC_MULTICODEC_NAME_AES_128",
+            Self::CODEC_MULTICODEC_NAME_AES_192 => "CODEC_MULTICODEC_NAME_AES_192",
+            Self::CODEC_MULTICODEC_NAME_AES_256 => "CODEC_MULTICODEC_NAME_AES_256",
+            Self::CODEC_MULTICODEC_NAME_CHACHA_128 => "CODEC_MULTICODEC_NAME_CHACHA_128",
+            Self::CODEC_MULTICODEC_NAME_CHACHA_256 => "CODEC_MULTICODEC_NAME_CHACHA_256",
+            Self::CODEC_MULTICODEC_NAME_ED25519_PUB => {
+                "CODEC_MULTICODEC_NAME_ED25519_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_X25519_PUB => "CODEC_MULTICODEC_NAME_X25519_PUB",
+            Self::CODEC_MULTICODEC_NAME_P256_PUB => "CODEC_MULTICODEC_NAME_P256_PUB",
+            Self::CODEC_MULTICODEC_NAME_P384_PUB => "CODEC_MULTICODEC_NAME_P384_PUB",
+            Self::CODEC_MULTICODEC_NAME_P521_PUB => "CODEC_MULTICODEC_NAME_P521_PUB",
+            Self::CODEC_MULTICODEC_NAME_ED448_PUB => "CODEC_MULTICODEC_NAME_ED448_PUB",
+            Self::CODEC_MULTICODEC_NAME_RSA_PUB => "CODEC_MULTICODEC_NAME_RSA_PUB",
+            Self::CODEC_MULTICODEC_NAME_SECP256K1_PUB => {
+                "CODEC_MULTICODEC_NAME_SECP256K1_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLDSA_44_PUB => {
+                "CODEC_MULTICODEC_NAME_MLDSA_44_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLDSA_65_PUB => {
+                "CODEC_MULTICODEC_NAME_MLDSA_65_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLDSA_87_PUB => {
+                "CODEC_MULTICODEC_NAME_MLDSA_87_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLKEM_512_PUB => {
+                "CODEC_MULTICODEC_NAME_MLKEM_512_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLKEM_768_PUB => {
+                "CODEC_MULTICODEC_NAME_MLKEM_768_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PUB => {
+                "CODEC_MULTICODEC_NAME_MLKEM_1024_PUB"
+            }
+            Self::CODEC_MULTICODEC_NAME_ED25519_PRIV => {
+                "CODEC_MULTICODEC_NAME_ED25519_PRIV"
+            }
+            Self::CODEC_MULTICODEC_NAME_SECP256K1_PRIV => {
+                "CODEC_MULTICODEC_NAME_SECP256K1_PRIV"
+            }
+            Self::CODEC_MULTICODEC_NAME_X25519_PRIV => {
+                "CODEC_MULTICODEC_NAME_X25519_PRIV"
+            }
+            Self::CODEC_MULTICODEC_NAME_RSA_PRIV => "CODEC_MULTICODEC_NAME_RSA_PRIV",
+            Self::CODEC_MULTICODEC_NAME_P256_PRIV => "CODEC_MULTICODEC_NAME_P256_PRIV",
+            Self::CODEC_MULTICODEC_NAME_P384_PRIV => "CODEC_MULTICODEC_NAME_P384_PRIV",
+            Self::CODEC_MULTICODEC_NAME_P521_PRIV => "CODEC_MULTICODEC_NAME_P521_PRIV",
+            Self::CODEC_MULTICODEC_NAME_ED448_PRIV => "CODEC_MULTICODEC_NAME_ED448_PRIV",
+            Self::CODEC_MULTICODEC_NAME_MLKEM_512_PRIV => {
+                "CODEC_MULTICODEC_NAME_MLKEM_512_PRIV"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLKEM_768_PRIV => {
+                "CODEC_MULTICODEC_NAME_MLKEM_768_PRIV"
+            }
+            Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV => {
+                "CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV"
+            }
+            Self::CODEC_MULTICODEC_NAME_AES_GCM_256 => {
+                "CODEC_MULTICODEC_NAME_AES_GCM_256"
+            }
+            Self::CODEC_MULTICODEC_NAME_CHACHA20_POLY1305 => {
+                "CODEC_MULTICODEC_NAME_CHACHA20_POLY1305"
+            }
+        }
+    }
+    fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
+        match name {
+            "CODEC_MULTICODEC_NAME_UNSPECIFIED" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_UNSPECIFIED)
+            }
+            "CODEC_MULTICODEC_NAME_SHA2_256" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA2_256)
+            }
+            "CODEC_MULTICODEC_NAME_SHA2_512" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA2_512)
+            }
+            "CODEC_MULTICODEC_NAME_SHA3_512" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_512)
+            }
+            "CODEC_MULTICODEC_NAME_SHA3_384" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_384)
+            }
+            "CODEC_MULTICODEC_NAME_SHA3_256" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_256)
+            }
+            "CODEC_MULTICODEC_NAME_SHA3_224" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA3_224)
+            }
+            "CODEC_MULTICODEC_NAME_SHA2_384" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SHA2_384)
+            }
+            "CODEC_MULTICODEC_NAME_AES_128" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_128)
+            }
+            "CODEC_MULTICODEC_NAME_AES_192" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_192)
+            }
+            "CODEC_MULTICODEC_NAME_AES_256" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_256)
+            }
+            "CODEC_MULTICODEC_NAME_CHACHA_128" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_CHACHA_128)
+            }
+            "CODEC_MULTICODEC_NAME_CHACHA_256" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_CHACHA_256)
+            }
+            "CODEC_MULTICODEC_NAME_ED25519_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED25519_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_X25519_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_X25519_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_P256_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P256_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_P384_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P384_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_P521_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P521_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_ED448_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED448_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_RSA_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_RSA_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_SECP256K1_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SECP256K1_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_MLDSA_44_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLDSA_44_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_MLDSA_65_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLDSA_65_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_MLDSA_87_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLDSA_87_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_MLKEM_512_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_512_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_MLKEM_768_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_768_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_MLKEM_1024_PUB" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PUB)
+            }
+            "CODEC_MULTICODEC_NAME_ED25519_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED25519_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_SECP256K1_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_SECP256K1_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_X25519_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_X25519_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_RSA_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_RSA_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_P256_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P256_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_P384_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P384_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_P521_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_P521_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_ED448_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_ED448_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_MLKEM_512_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_512_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_MLKEM_768_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_768_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV)
+            }
+            "CODEC_MULTICODEC_NAME_AES_GCM_256" => {
+                ::core::option::Option::Some(Self::CODEC_MULTICODEC_NAME_AES_GCM_256)
+            }
+            "CODEC_MULTICODEC_NAME_CHACHA20_POLY1305" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_MULTICODEC_NAME_CHACHA20_POLY1305,
+                )
+            }
+            _ => ::core::option::Option::None,
+        }
+    }
+    fn values() -> &'static [Self] {
+        &[
+            Self::CODEC_MULTICODEC_NAME_UNSPECIFIED,
+            Self::CODEC_MULTICODEC_NAME_SHA2_256,
+            Self::CODEC_MULTICODEC_NAME_SHA2_512,
+            Self::CODEC_MULTICODEC_NAME_SHA3_512,
+            Self::CODEC_MULTICODEC_NAME_SHA3_384,
+            Self::CODEC_MULTICODEC_NAME_SHA3_256,
+            Self::CODEC_MULTICODEC_NAME_SHA3_224,
+            Self::CODEC_MULTICODEC_NAME_SHA2_384,
+            Self::CODEC_MULTICODEC_NAME_AES_128,
+            Self::CODEC_MULTICODEC_NAME_AES_192,
+            Self::CODEC_MULTICODEC_NAME_AES_256,
+            Self::CODEC_MULTICODEC_NAME_CHACHA_128,
+            Self::CODEC_MULTICODEC_NAME_CHACHA_256,
+            Self::CODEC_MULTICODEC_NAME_ED25519_PUB,
+            Self::CODEC_MULTICODEC_NAME_X25519_PUB,
+            Self::CODEC_MULTICODEC_NAME_P256_PUB,
+            Self::CODEC_MULTICODEC_NAME_P384_PUB,
+            Self::CODEC_MULTICODEC_NAME_P521_PUB,
+            Self::CODEC_MULTICODEC_NAME_ED448_PUB,
+            Self::CODEC_MULTICODEC_NAME_RSA_PUB,
+            Self::CODEC_MULTICODEC_NAME_SECP256K1_PUB,
+            Self::CODEC_MULTICODEC_NAME_MLDSA_44_PUB,
+            Self::CODEC_MULTICODEC_NAME_MLDSA_65_PUB,
+            Self::CODEC_MULTICODEC_NAME_MLDSA_87_PUB,
+            Self::CODEC_MULTICODEC_NAME_MLKEM_512_PUB,
+            Self::CODEC_MULTICODEC_NAME_MLKEM_768_PUB,
+            Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PUB,
+            Self::CODEC_MULTICODEC_NAME_ED25519_PRIV,
+            Self::CODEC_MULTICODEC_NAME_SECP256K1_PRIV,
+            Self::CODEC_MULTICODEC_NAME_X25519_PRIV,
+            Self::CODEC_MULTICODEC_NAME_RSA_PRIV,
+            Self::CODEC_MULTICODEC_NAME_P256_PRIV,
+            Self::CODEC_MULTICODEC_NAME_P384_PRIV,
+            Self::CODEC_MULTICODEC_NAME_P521_PRIV,
+            Self::CODEC_MULTICODEC_NAME_ED448_PRIV,
+            Self::CODEC_MULTICODEC_NAME_MLKEM_512_PRIV,
+            Self::CODEC_MULTICODEC_NAME_MLKEM_768_PRIV,
+            Self::CODEC_MULTICODEC_NAME_MLKEM_1024_PRIV,
+            Self::CODEC_MULTICODEC_NAME_AES_GCM_256,
+            Self::CODEC_MULTICODEC_NAME_CHACHA20_POLY1305,
+        ]
+    }
+}
+/// Native verification detail. Only MATCH projects to valid on the wire.
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[repr(i32)]
+pub enum CodecCidVerificationStatus {
+    CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED = 0i32,
+    CODEC_CID_VERIFICATION_STATUS_MATCH = 1i32,
+    CODEC_CID_VERIFICATION_STATUS_MISMATCH = 2i32,
+    CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL = 3i32,
+    CODEC_CID_VERIFICATION_STATUS_INVALID_CID = 4i32,
+}
+impl CodecCidVerificationStatus {
+    ///Idiomatic alias for [`Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Unspecified: Self = Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED;
+    ///Idiomatic alias for [`Self::CODEC_CID_VERIFICATION_STATUS_MATCH`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Match: Self = Self::CODEC_CID_VERIFICATION_STATUS_MATCH;
+    ///Idiomatic alias for [`Self::CODEC_CID_VERIFICATION_STATUS_MISMATCH`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Mismatch: Self = Self::CODEC_CID_VERIFICATION_STATUS_MISMATCH;
+    ///Idiomatic alias for [`Self::CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const NonCanonical: Self = Self::CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL;
+    ///Idiomatic alias for [`Self::CODEC_CID_VERIFICATION_STATUS_INVALID_CID`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const InvalidCid: Self = Self::CODEC_CID_VERIFICATION_STATUS_INVALID_CID;
+}
+impl ::core::default::Default for CodecCidVerificationStatus {
+    fn default() -> Self {
+        Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED
+    }
+}
+impl ::buffa::sensitive::Zeroize for CodecCidVerificationStatus {
+    fn zeroize(&mut self) {
+        ::buffa::sensitive::reset_copy(self);
+    }
+}
+impl ::serde::Serialize for CodecCidVerificationStatus {
+    fn serialize<__S: ::serde::Serializer>(
+        &self,
+        s: __S,
+    ) -> ::core::result::Result<__S::Ok, __S::Error> {
+        s.serialize_str(::buffa::Enumeration::proto_name(self))
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CodecCidVerificationStatus {
+    fn deserialize<__D: ::serde::Deserializer<'de>>(
+        d: __D,
+    ) -> ::core::result::Result<Self, __D::Error> {
+        ::buffa::json_helpers::closed_enum::deserialize_strict(d)
+    }
+}
+impl ::buffa::json_helpers::ProtoElemJson for CodecCidVerificationStatus {
+    fn serialize_proto_json<__S: ::serde::Serializer>(
+        v: &Self,
+        s: __S,
+    ) -> ::core::result::Result<__S::Ok, __S::Error> {
+        ::serde::Serialize::serialize(v, s)
+    }
+    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
+        d: __D,
+    ) -> ::core::result::Result<Self, __D::Error> {
+        <Self as ::serde::Deserialize>::deserialize(d)
+    }
+}
+impl ::buffa::Enumeration for CodecCidVerificationStatus {
+    fn from_i32(value: i32) -> ::core::option::Option<Self> {
+        match value {
+            0i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED,
+                )
+            }
+            1i32 => {
+                ::core::option::Option::Some(Self::CODEC_CID_VERIFICATION_STATUS_MATCH)
+            }
+            2i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_MISMATCH,
+                )
+            }
+            3i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL,
+                )
+            }
+            4i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_INVALID_CID,
+                )
+            }
+            _ => ::core::option::Option::None,
+        }
+    }
+    fn to_i32(&self) -> i32 {
+        *self as i32
+    }
+    fn proto_name(&self) -> &'static str {
+        match self {
+            Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED => {
+                "CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED"
+            }
+            Self::CODEC_CID_VERIFICATION_STATUS_MATCH => {
+                "CODEC_CID_VERIFICATION_STATUS_MATCH"
+            }
+            Self::CODEC_CID_VERIFICATION_STATUS_MISMATCH => {
+                "CODEC_CID_VERIFICATION_STATUS_MISMATCH"
+            }
+            Self::CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL => {
+                "CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL"
+            }
+            Self::CODEC_CID_VERIFICATION_STATUS_INVALID_CID => {
+                "CODEC_CID_VERIFICATION_STATUS_INVALID_CID"
+            }
+        }
+    }
+    fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
+        match name {
+            "CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED,
+                )
+            }
+            "CODEC_CID_VERIFICATION_STATUS_MATCH" => {
+                ::core::option::Option::Some(Self::CODEC_CID_VERIFICATION_STATUS_MATCH)
+            }
+            "CODEC_CID_VERIFICATION_STATUS_MISMATCH" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_MISMATCH,
+                )
+            }
+            "CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL,
+                )
+            }
+            "CODEC_CID_VERIFICATION_STATUS_INVALID_CID" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_CID_VERIFICATION_STATUS_INVALID_CID,
+                )
+            }
+            _ => ::core::option::Option::None,
+        }
+    }
+    fn values() -> &'static [Self] {
+        &[
+            Self::CODEC_CID_VERIFICATION_STATUS_UNSPECIFIED,
+            Self::CODEC_CID_VERIFICATION_STATUS_MATCH,
+            Self::CODEC_CID_VERIFICATION_STATUS_MISMATCH,
+            Self::CODEC_CID_VERIFICATION_STATUS_NON_CANONICAL,
+            Self::CODEC_CID_VERIFICATION_STATUS_INVALID_CID,
+        ]
+    }
+}
 /// CodecErrorReason is the component-owned reason-code enum for reallyme/codec.
 /// Values are stable public boundary codes; local parser errors must map into
 /// one of these before crossing RPC, SDK, FFI, storage, audit, or telemetry
@@ -1090,44 +1853,134 @@ pub enum CodecErrorReason {
     CODEC_ERROR_REASON_UNSPECIFIED = 0i32,
     /// Base encodings and generic byte-envelope limits.
     CODEC_ERROR_REASON_BASE_UNSUPPORTED_CODEC = 100i32,
+    /// rust-failure: Base58Error DecodeFailed base58btc decode failed
+    /// rust-failure: Base58Error InvalidCharacter invalid base58btc character
+    /// rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
     CODEC_ERROR_REASON_BASE_INVALID_ENCODING = 101i32,
+    /// rust-error: hex OddLength odd-length hex input
     CODEC_ERROR_REASON_BASE_INVALID_LENGTH = 102i32,
+    /// rust-error: base64 InputTooLarge base64 input too large
+    /// rust-error: base64url InputTooLarge base64url input too large
+    /// rust-failure: Base58Error InputTooLarge base58btc input too large
+    /// rust-failure: MultibaseError InputTooLarge multibase input too large
+    /// rust-failure: PemError InputTooLarge pem: input too large
     CODEC_ERROR_REASON_BASE_INPUT_TOO_LARGE = 103i32,
+    /// rust-error: base64 OutputTooLarge base64 output too large
+    /// rust-error: hex OutputCapacityExceeded hex output capacity exceeded
+    /// rust-failure: Base58Error BufferTooSmall base58btc output buffer too small
+    /// rust-failure: MultibaseError LengthOverflow multibase encoded length overflow
     CODEC_ERROR_REASON_BASE_OUTPUT_TOO_LARGE = 104i32,
+    /// rust-error: base64 InvalidLimits invalid base64 limits
     CODEC_ERROR_REASON_BASE_INVALID_LIMITS = 105i32,
+    /// rust-error: base64 LengthOverflow base64 length overflow
     CODEC_ERROR_REASON_BASE_LENGTH_OVERFLOW = 106i32,
+    /// rust-error: base64 AllocationFailure base64 allocation failed
     CODEC_ERROR_REASON_BASE_ALLOCATION_FAILURE = 107i32,
+    /// rust-error: base64 Invalid invalid base64
     CODEC_ERROR_REASON_BASE_INVALID_BASE64 = 110i32,
+    /// rust-error: base64url Invalid invalid base64url
+    /// rust-failure: MultibaseError Base64Url invalid base64url
     CODEC_ERROR_REASON_BASE_INVALID_BASE64URL = 111i32,
+    /// rust-error: hex InvalidCharacter invalid hex input
     CODEC_ERROR_REASON_BASE_INVALID_HEX = 120i32,
+    /// rust-error: hex Uppercase uppercase hex input
     CODEC_ERROR_REASON_BASE_NON_CANONICAL_HEX = 121i32,
     /// PEM armor.
+    /// rust-failure: PemError InvalidBoundary pem: invalid boundary
     CODEC_ERROR_REASON_PEM_INVALID_BOUNDARY = 200i32,
+    /// rust-failure: PemError LabelMismatch pem: label mismatch
     CODEC_ERROR_REASON_PEM_LABEL_MISMATCH = 201i32,
+    /// rust-failure: PemError UnsupportedLabel pem: unsupported label
     CODEC_ERROR_REASON_PEM_UNSUPPORTED_LABEL = 202i32,
+    /// rust-failure: PemError InvalidBody pem: invalid body
     CODEC_ERROR_REASON_PEM_INVALID_BODY = 203i32,
+    /// rust-failure: PemError DerTooLarge pem: der body too large
     CODEC_ERROR_REASON_PEM_DER_TOO_LARGE = 204i32,
+    /// rust-failure: PemError EmptyInput pem: empty input
     CODEC_ERROR_REASON_PEM_EMPTY_INPUT = 205i32,
+    /// rust-failure: PemError EmptyDer pem: empty der body
     CODEC_ERROR_REASON_PEM_EMPTY_DER = 206i32,
+    /// rust-failure: PemError InvalidOptions pem: invalid options
     CODEC_ERROR_REASON_PEM_INVALID_OPTIONS = 207i32,
+    /// rust-failure: PemError MissingBegin pem: missing begin boundary
     CODEC_ERROR_REASON_PEM_MISSING_BEGIN = 208i32,
+    /// rust-failure: PemError MissingEnd pem: missing end boundary
     CODEC_ERROR_REASON_PEM_MISSING_END = 209i32,
+    /// rust-failure: PemError InvalidBase64 pem: invalid base64
     CODEC_ERROR_REASON_PEM_INVALID_BASE64 = 210i32,
+    /// rust-failure: PemError ResourceLimitExceeded pem: resource limit exceeded
     CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED = 211i32,
     /// Multiformats and key envelopes.
+    /// rust-failure: MultibaseError TooShort invalid multibase string: too short
+    /// rust-failure: MultibaseError UnsupportedPrefix unsupported multibase prefix
     CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTIBASE_PREFIX = 300i32,
+    /// rust-failure: CodecPrefixError InvalidPrefix invalid multicodec prefix
+    /// rust-failure: CodecPrefixError NonPublicKeyMaterial multicodec does not identify public key material
+    /// rust-failure: CodecPrefixError InvalidLength invalid multicodec payload length
+    /// rust-failure: CodecPrefixError InvalidCompressedPoint invalid compressed public key point tag
+    /// rust-failure: CodecPrefixError KeyTooLarge public key payload exceeds size limit
+    /// rust-failure: MulticodecOperationError InvalidPrefix invalid multicodec prefix
     CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTICODEC_PREFIX = 301i32,
+    /// rust-failure: MulticodecOperationError UnknownName unknown multicodec name
+    /// rust-failure: MultikeyError UnknownCodecPrefix multikey: unknown multicodec prefix
+    /// rust-failure: MultikeyError UnknownCodecName multikey: unknown codec name: {reason}
     CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC = 302i32,
+    /// rust-failure: MultikeyError InvalidMultibase multikey: invalid multibase string
+    /// rust-failure: MultikeyError DecodedTooShort multikey: decoded key too short: length={0}
+    /// rust-failure: MultikeyError NonPublicKeyMaterial multikey: key material is not public
+    /// rust-failure: MultikeyError EmptyKey multikey: empty public key
+    /// rust-failure: MultikeyError InvalidCompressedPoint multikey: invalid compressed EC point tag
+    /// rust-failure: MultikeyError KeyLengthMismatch multikey: key length mismatch for {codec}: expected {expected}, got {actual}
+    /// rust-failure: MultikeyError KeyTooLarge multikey: key too large for {codec}: maximum {max}, got {actual}
+    /// rust-failure: MultikeyError EncodedPayloadTooLarge multikey: encoded payload too large
+    /// rust-failure: MultikeyError BindingTypeCodecMismatch multikey: binding type '{binding_type}' does not match codec '{codec}' (alg={algorithm})
+    /// rust-failure: MultikeyError BindingAlgorithmMismatch multikey: algorithm mismatch: binding.algorithm='{binding_alg}' but codec implies '{codec_algorithm}'
+    /// rust-failure: MultikeyError BindingAlgorithmMissing multikey: binding.algorithm missing but binding type '{binding_type}' requires an explicit algorithm
     CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTIKEY = 303i32,
     /// CBOR, DAG-CBOR, JCS, and JSON canonicalization.
+    /// rust-failure: CborError UnexpectedEnd CBOR: unexpected end of input
+    /// rust-failure: CborError IntegerOutOfRange CBOR: integer is outside supported i64 range
+    /// rust-failure: CborError TruncatedArgument CBOR: truncated numeric argument
+    /// rust-failure: CborError TruncatedBytes CBOR: truncated byte string
+    /// rust-failure: CborError InvalidUtf8 CBOR: invalid UTF-8 string
+    /// rust-failure: CborError MapKeyMustBeString CBOR: map key must be text string
+    /// rust-failure: CborError DisallowedSimpleValue CBOR: simple value not allowed in DAG-CBOR
+    /// rust-failure: CborError DisallowedMajorType CBOR: major type not allowed in DAG-CBOR
+    /// rust-failure: CborError UnsupportedAdditionalInfo CBOR: value too large or indefinite length not allowed
+    /// rust-failure: DeterministicCborProfileError NegativeIntegerMustBeNegative deterministic CBOR: negative integer must be less than zero
+    /// rust-failure: DeterministicCborError UnexpectedEnd deterministic CBOR: unexpected end of input
+    /// rust-failure: DeterministicCborError NegativeIntegerOutOfRange deterministic CBOR: negative integer outside supported range
+    /// rust-failure: DeterministicCborError NegativeIntegerMustBeNegative deterministic CBOR: negative integer must be less than zero
+    /// rust-failure: DeterministicCborError TruncatedArgument deterministic CBOR: truncated numeric argument
+    /// rust-failure: DeterministicCborError TruncatedBytes deterministic CBOR: truncated byte or text string
+    /// rust-failure: DeterministicCborError InvalidUtf8 deterministic CBOR: invalid UTF-8 string
+    /// rust-failure: DeterministicCborError UnsupportedMapKeyType deterministic CBOR: unsupported map key type
+    /// rust-failure: DeterministicCborError UnsupportedSimpleValue deterministic CBOR: unsupported simple value
+    /// rust-failure: DeterministicCborError UnsupportedMajorType deterministic CBOR: unsupported major type
+    /// rust-failure: DeterministicCborError UnsupportedAdditionalInfo deterministic CBOR: unsupported additional information
     CODEC_ERROR_REASON_CANONICAL_INVALID_CBOR = 400i32,
     CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_CBOR = 401i32,
+    /// rust-error: jcs InvalidJson invalid json text
+    /// rust-error: jcs NonFiniteNumber non-finite number
+    /// rust-error: jcs IntegerOutsideInteroperableRange integer outside interoperable range
+    /// rust-error: jcs DepthExceeded nesting depth exceeded
+    /// rust-error: jcs Noncharacter unicode noncharacter
     CODEC_ERROR_REASON_CANONICAL_INVALID_JSON = 402i32,
+    /// rust-error: jcs DuplicateProperty duplicate object member name
     CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON = 403i32,
+    /// rust-error: jcs SerializationError serialization failure
     CODEC_ERROR_REASON_CANONICAL_INTERNAL = 404i32,
+    /// rust-failure: CborError NonCanonicalInteger CBOR: non-canonical integer encoding
+    /// rust-failure: DeterministicCborError NonCanonicalInteger deterministic CBOR: non-canonical integer or length encoding
     CODEC_ERROR_REASON_CANONICAL_NON_MINIMAL_CBOR_INTEGER = 405i32,
+    /// rust-failure: CborError DuplicateMapKey CBOR: duplicate map key
+    /// rust-failure: DeterministicCborError DuplicateMapKey deterministic CBOR: duplicate map key
     CODEC_ERROR_REASON_CANONICAL_DUPLICATE_CBOR_MAP_KEY = 406i32,
+    /// rust-failure: CborError MapKeysOutOfOrder CBOR: map keys out of canonical order
+    /// rust-failure: DeterministicCborError MapKeysOutOfOrder deterministic CBOR: map keys out of deterministic order
     CODEC_ERROR_REASON_CANONICAL_CBOR_MAP_KEYS_OUT_OF_ORDER = 407i32,
+    /// rust-failure: CborError TrailingBytes CBOR: trailing bytes after top-level value
+    /// rust-failure: DeterministicCborError TrailingBytes deterministic CBOR: trailing bytes after top-level value
     CODEC_ERROR_REASON_CANONICAL_CBOR_TRAILING_BYTES = 408i32,
     CODEC_ERROR_REASON_CANONICAL_UNSUPPORTED_IPLD_VALUE = 409i32,
     CODEC_ERROR_REASON_CANONICAL_INVALID_DER = 410i32,
@@ -1148,10 +2001,32 @@ pub enum CodecErrorReason {
     CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_TARGET = 425i32,
     CODEC_ERROR_REASON_CANONICAL_JSON_INVALID_VALUE = 426i32,
     /// Backend failures.
+    /// rust-failure: DeterministicCborError OffsetOverflow deterministic CBOR: offset arithmetic overflow
+    /// rust-failure: DeterministicCborError PreflightLengthMismatch deterministic CBOR: preflight length mismatch
+    /// rust-failure: DeterministicCborError AllocationFailure deterministic CBOR: bounded allocation failed
+    /// rust-failure: MulticodecOperationError RegistryInvariant multicodec registry invariant violation
+    /// rust-failure: MulticodecOperationError AllocationFailure multicodec result allocation failed
     CODEC_ERROR_REASON_BACKEND_INTERNAL = 500i32,
     /// Caller-controlled wire-boundary failures.
     CODEC_ERROR_REASON_BOUNDARY_MALFORMED_PROTOBUF = 600i32,
     CODEC_ERROR_REASON_BOUNDARY_MALFORMED_JSON = 601i32,
+    /// rust-failure: CborError InputTooLarge CBOR: input too large
+    /// rust-failure: CborError OutputTooLarge CBOR: encoded output too large
+    /// rust-failure: CborError OffsetOverflow CBOR: offset arithmetic overflow
+    /// rust-failure: CborError LengthTooLarge CBOR: length does not fit in platform usize
+    /// rust-failure: CborError ContainerLengthExceedsInput CBOR: declared container length exceeds remaining input
+    /// rust-failure: CborError DepthExceeded CBOR: nesting depth limit exceeded
+    /// rust-failure: CborError NodeLimitExceeded CBOR: node limit exceeded
+    /// rust-failure: CborError ContainerEntriesExceeded CBOR: container entry limit exceeded
+    /// rust-failure: DeterministicCborError InputTooLarge deterministic CBOR: input too large
+    /// rust-failure: DeterministicCborError OutputTooLarge deterministic CBOR: encoded output too large
+    /// rust-failure: DeterministicCborError LengthTooLarge deterministic CBOR: length does not fit in platform usize
+    /// rust-failure: DeterministicCborError DepthExceeded deterministic CBOR: nesting depth limit exceeded
+    /// rust-failure: DeterministicCborError NodeLimitExceeded deterministic CBOR: node limit exceeded
+    /// rust-failure: DeterministicCborError ContainerEntriesExceeded deterministic CBOR: container entry limit exceeded
+    /// rust-failure: DeterministicCborError AggregateTextBytesExceeded deterministic CBOR: aggregate text byte limit exceeded
+    /// rust-failure: DeterministicCborError AggregateByteStringBytesExceeded deterministic CBOR: aggregate byte-string limit exceeded
+    /// rust-failure: DeterministicCborError ContainerLengthExceedsInput deterministic CBOR: declared container length exceeds remaining input
     CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED = 602i32,
     CODEC_ERROR_REASON_BOUNDARY_MISSING_OPERATION = 603i32,
 }
@@ -2198,6 +3073,277 @@ impl ::buffa::Enumeration for CodecErrorReason {
             Self::CODEC_ERROR_REASON_BOUNDARY_MALFORMED_JSON,
             Self::CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED,
             Self::CODEC_ERROR_REASON_BOUNDARY_MISSING_OPERATION,
+        ]
+    }
+}
+#[allow(non_camel_case_types)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+#[repr(i32)]
+pub enum CodecKeyBindingType {
+    CODEC_KEY_BINDING_TYPE_UNSPECIFIED = 0i32,
+    /// binding: Multikey Multikey *
+    CODEC_KEY_BINDING_TYPE_MULTIKEY = 1i32,
+    /// binding: P256Key2024 P256Key2024 p256-pub
+    CODEC_KEY_BINDING_TYPE_P256_KEY2024 = 2i32,
+    /// binding: P384Key2024 P384Key2024 p384-pub
+    CODEC_KEY_BINDING_TYPE_P384_KEY2024 = 3i32,
+    /// binding: P521Key2024 P521Key2024 p521-pub
+    CODEC_KEY_BINDING_TYPE_P521_KEY2024 = 4i32,
+    /// binding: RsaVerificationKey2024 RsaVerificationKey2024 rsa-pub
+    CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024 = 5i32,
+    /// binding: MlDsa44Key2024 ML_DSA_44Key2024 mldsa-44-pub
+    CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024 = 6i32,
+    /// binding: MlDsa65Key2024 ML_DSA_65Key2024 mldsa-65-pub
+    CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024 = 7i32,
+    /// binding: MlDsa87Key2024 ML_DSA_87Key2024 mldsa-87-pub
+    CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024 = 8i32,
+    /// binding: MlKem512Key2024 MLKEM512Key2024 mlkem-512-pub
+    CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024 = 9i32,
+    /// binding: MlKem768Key2024 MLKEM768Key2024 mlkem-768-pub
+    CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024 = 10i32,
+    /// binding: MlKem1024Key2024 MLKEM1024Key2024 mlkem-1024-pub
+    CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024 = 11i32,
+}
+impl CodecKeyBindingType {
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Unspecified: Self = Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_MULTIKEY`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const Multikey: Self = Self::CODEC_KEY_BINDING_TYPE_MULTIKEY;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_P256_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P256Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_P256_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_P384_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P384Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_P384_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_P521_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const P521Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_P521_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const RsaVerificationKey2024: Self = Self::CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MlDsa44Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MlDsa65Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MlDsa87Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MlKem512Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MlKem768Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024;
+    ///Idiomatic alias for [`Self::CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024`]; `Debug` prints the variant name.
+    #[allow(non_upper_case_globals)]
+    pub const MlKem1024Key2024: Self = Self::CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024;
+}
+impl ::core::default::Default for CodecKeyBindingType {
+    fn default() -> Self {
+        Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED
+    }
+}
+impl ::buffa::sensitive::Zeroize for CodecKeyBindingType {
+    fn zeroize(&mut self) {
+        ::buffa::sensitive::reset_copy(self);
+    }
+}
+impl ::serde::Serialize for CodecKeyBindingType {
+    fn serialize<__S: ::serde::Serializer>(
+        &self,
+        s: __S,
+    ) -> ::core::result::Result<__S::Ok, __S::Error> {
+        s.serialize_str(::buffa::Enumeration::proto_name(self))
+    }
+}
+impl<'de> ::serde::Deserialize<'de> for CodecKeyBindingType {
+    fn deserialize<__D: ::serde::Deserializer<'de>>(
+        d: __D,
+    ) -> ::core::result::Result<Self, __D::Error> {
+        ::buffa::json_helpers::closed_enum::deserialize_strict(d)
+    }
+}
+impl ::buffa::json_helpers::ProtoElemJson for CodecKeyBindingType {
+    fn serialize_proto_json<__S: ::serde::Serializer>(
+        v: &Self,
+        s: __S,
+    ) -> ::core::result::Result<__S::Ok, __S::Error> {
+        ::serde::Serialize::serialize(v, s)
+    }
+    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
+        d: __D,
+    ) -> ::core::result::Result<Self, __D::Error> {
+        <Self as ::serde::Deserialize>::deserialize(d)
+    }
+}
+impl ::buffa::Enumeration for CodecKeyBindingType {
+    fn from_i32(value: i32) -> ::core::option::Option<Self> {
+        match value {
+            0i32 => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED)
+            }
+            1i32 => ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_MULTIKEY),
+            2i32 => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_P256_KEY2024)
+            }
+            3i32 => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_P384_KEY2024)
+            }
+            4i32 => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_P521_KEY2024)
+            }
+            5i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024,
+                )
+            }
+            6i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024,
+                )
+            }
+            7i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024,
+                )
+            }
+            8i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024,
+                )
+            }
+            9i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024,
+                )
+            }
+            10i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024,
+                )
+            }
+            11i32 => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024,
+                )
+            }
+            _ => ::core::option::Option::None,
+        }
+    }
+    fn to_i32(&self) -> i32 {
+        *self as i32
+    }
+    fn proto_name(&self) -> &'static str {
+        match self {
+            Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED => {
+                "CODEC_KEY_BINDING_TYPE_UNSPECIFIED"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_MULTIKEY => "CODEC_KEY_BINDING_TYPE_MULTIKEY",
+            Self::CODEC_KEY_BINDING_TYPE_P256_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_P256_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_P384_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_P384_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_P521_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_P521_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024"
+            }
+            Self::CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024 => {
+                "CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024"
+            }
+        }
+    }
+    fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
+        match name {
+            "CODEC_KEY_BINDING_TYPE_UNSPECIFIED" => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED)
+            }
+            "CODEC_KEY_BINDING_TYPE_MULTIKEY" => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_MULTIKEY)
+            }
+            "CODEC_KEY_BINDING_TYPE_P256_KEY2024" => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_P256_KEY2024)
+            }
+            "CODEC_KEY_BINDING_TYPE_P384_KEY2024" => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_P384_KEY2024)
+            }
+            "CODEC_KEY_BINDING_TYPE_P521_KEY2024" => {
+                ::core::option::Option::Some(Self::CODEC_KEY_BINDING_TYPE_P521_KEY2024)
+            }
+            "CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024,
+                )
+            }
+            "CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024,
+                )
+            }
+            "CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024,
+                )
+            }
+            "CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024,
+                )
+            }
+            "CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024,
+                )
+            }
+            "CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024,
+                )
+            }
+            "CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024" => {
+                ::core::option::Option::Some(
+                    Self::CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024,
+                )
+            }
+            _ => ::core::option::Option::None,
+        }
+    }
+    fn values() -> &'static [Self] {
+        &[
+            Self::CODEC_KEY_BINDING_TYPE_UNSPECIFIED,
+            Self::CODEC_KEY_BINDING_TYPE_MULTIKEY,
+            Self::CODEC_KEY_BINDING_TYPE_P256_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_P384_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_P521_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_RSA_VERIFICATION_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_ML_DSA44_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_ML_DSA65_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_ML_DSA87_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_ML_KEM512_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_ML_KEM768_KEY2024,
+            Self::CODEC_KEY_BINDING_TYPE_ML_KEM1024_KEY2024,
         ]
     }
 }
@@ -5508,146 +6654,42 @@ impl ::buffa::Enumeration for CodecTlvErrorReason {
         ]
     }
 }
-/// Legacy scalar selectors remain available only as compatibility adapters.
-/// New callers select operations through CodecApiOperationRequest instead.
+/// C transport status only. A zero status means the response was written.
+/// Operation errors are always carried in CodecApiOperationResponse.
 #[allow(non_camel_case_types)]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 #[repr(i32)]
-pub enum CodecLegacyScalarOperation {
-    CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED = 0i32,
-    CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE = 1i32,
-    CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE = 2i32,
-    CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE = 3i32,
-    CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE = 4i32,
-    CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE = 5i32,
-    CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE = 6i32,
-    CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE = 7i32,
-    CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE = 8i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE = 9i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE = 10i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE = 11i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME = 12i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX = 13i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX = 14i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE = 15i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE = 16i32,
-    CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE = 17i32,
-    CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC = 18i32,
-    CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID = 21i32,
-    CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID = 22i32,
-    CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH = 23i32,
-    CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH = 24i32,
-    CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID = 25i32,
-    CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE = 26i32,
-    CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON = 27i32,
-    CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE = 28i32,
-    CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE = 29i32,
-    CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING = 30i32,
-    CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM = 31i32,
+pub enum CodecAbiStatus {
+    CODEC_ABI_STATUS_UNSPECIFIED = 0i32,
+    CODEC_ABI_STATUS_INVALID_ARGUMENT = -1i32,
+    CODEC_ABI_STATUS_BUFFER_TOO_SMALL = -5i32,
+    CODEC_ABI_STATUS_INTERNAL_ERROR = -128i32,
 }
-impl CodecLegacyScalarOperation {
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED`]; `Debug` prints the variant name.
+impl CodecAbiStatus {
+    ///Idiomatic alias for [`Self::CODEC_ABI_STATUS_UNSPECIFIED`]; `Debug` prints the variant name.
     #[allow(non_upper_case_globals)]
-    pub const Unspecified: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE`]; `Debug` prints the variant name.
+    pub const Unspecified: Self = Self::CODEC_ABI_STATUS_UNSPECIFIED;
+    ///Idiomatic alias for [`Self::CODEC_ABI_STATUS_INVALID_ARGUMENT`]; `Debug` prints the variant name.
     #[allow(non_upper_case_globals)]
-    pub const Base64Encode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE`]; `Debug` prints the variant name.
+    pub const InvalidArgument: Self = Self::CODEC_ABI_STATUS_INVALID_ARGUMENT;
+    ///Idiomatic alias for [`Self::CODEC_ABI_STATUS_BUFFER_TOO_SMALL`]; `Debug` prints the variant name.
     #[allow(non_upper_case_globals)]
-    pub const Base64Decode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE`]; `Debug` prints the variant name.
+    pub const BufferTooSmall: Self = Self::CODEC_ABI_STATUS_BUFFER_TOO_SMALL;
+    ///Idiomatic alias for [`Self::CODEC_ABI_STATUS_INTERNAL_ERROR`]; `Debug` prints the variant name.
     #[allow(non_upper_case_globals)]
-    pub const Base64urlEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const Base64urlDecode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const LowerHexEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const LowerHexDecode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const Base58btcEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const Base58btcDecode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MultibaseBase58btcEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MultibaseBase64urlEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MultibaseDecode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MulticodecPrefixForName: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MulticodecLookupPrefix: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MulticodecStripPrefix: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MulticodecTable: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MultikeyEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const MultikeyParse: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const RequireSupportedMulticodec: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const DagCborComputeCid: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const DagCborVerifyCid: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const DagCborSha256ContentHash: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const DagCborMultihash: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const TryParseCid: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const DagCborCodecCode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const CanonicalizeJson: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const PemDecode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const PemEncode: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const ValidateKeyBinding: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const ValidateKeyBindingNoAlgorithm: Self = Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM;
+    pub const InternalError: Self = Self::CODEC_ABI_STATUS_INTERNAL_ERROR;
 }
-impl ::core::default::Default for CodecLegacyScalarOperation {
+impl ::core::default::Default for CodecAbiStatus {
     fn default() -> Self {
-        Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED
+        Self::CODEC_ABI_STATUS_UNSPECIFIED
     }
 }
-impl ::buffa::sensitive::Zeroize for CodecLegacyScalarOperation {
+impl ::buffa::sensitive::Zeroize for CodecAbiStatus {
     fn zeroize(&mut self) {
         ::buffa::sensitive::reset_copy(self);
     }
 }
-impl ::serde::Serialize for CodecLegacyScalarOperation {
+impl ::serde::Serialize for CodecAbiStatus {
     fn serialize<__S: ::serde::Serializer>(
         &self,
         s: __S,
@@ -5655,14 +6697,14 @@ impl ::serde::Serialize for CodecLegacyScalarOperation {
         s.serialize_str(::buffa::Enumeration::proto_name(self))
     }
 }
-impl<'de> ::serde::Deserialize<'de> for CodecLegacyScalarOperation {
+impl<'de> ::serde::Deserialize<'de> for CodecAbiStatus {
     fn deserialize<__D: ::serde::Deserializer<'de>>(
         d: __D,
     ) -> ::core::result::Result<Self, __D::Error> {
         ::buffa::json_helpers::closed_enum::deserialize_strict(d)
     }
 }
-impl ::buffa::json_helpers::ProtoElemJson for CodecLegacyScalarOperation {
+impl ::buffa::json_helpers::ProtoElemJson for CodecAbiStatus {
     fn serialize_proto_json<__S: ::serde::Serializer>(
         v: &Self,
         s: __S,
@@ -5675,654 +6717,18 @@ impl ::buffa::json_helpers::ProtoElemJson for CodecLegacyScalarOperation {
         <Self as ::serde::Deserialize>::deserialize(d)
     }
 }
-impl ::buffa::Enumeration for CodecLegacyScalarOperation {
+impl ::buffa::Enumeration for CodecAbiStatus {
     fn from_i32(value: i32) -> ::core::option::Option<Self> {
         match value {
-            0i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED,
-                )
-            }
-            1i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE,
-                )
-            }
-            2i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE,
-                )
-            }
-            3i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE,
-                )
-            }
-            4i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE,
-                )
-            }
-            5i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE,
-                )
-            }
-            6i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE,
-                )
-            }
-            7i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE,
-                )
-            }
-            8i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE,
-                )
-            }
-            9i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE,
-                )
-            }
-            10i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE,
-                )
-            }
-            11i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE,
-                )
-            }
-            12i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME,
-                )
-            }
-            13i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX,
-                )
-            }
-            14i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX,
-                )
-            }
-            15i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE,
-                )
-            }
-            16i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE,
-                )
-            }
-            17i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE,
-                )
-            }
-            18i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC,
-                )
-            }
-            21i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID,
-                )
-            }
-            22i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID,
-                )
-            }
-            23i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH,
-                )
-            }
-            24i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH,
-                )
-            }
-            25i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID,
-                )
-            }
-            26i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE,
-                )
-            }
-            27i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON,
-                )
-            }
-            28i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE,
-                )
-            }
-            29i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE,
-                )
-            }
-            30i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING,
-                )
-            }
-            31i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM,
-                )
-            }
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn to_i32(&self) -> i32 {
-        *self as i32
-    }
-    fn proto_name(&self) -> &'static str {
-        match self {
-            Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED => {
-                "CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC => {
-                "CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID => {
-                "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID => {
-                "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH => {
-                "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH => {
-                "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID => {
-                "CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON => {
-                "CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE => {
-                "CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING => {
-                "CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING"
-            }
-            Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM => {
-                "CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM"
-            }
-        }
-    }
-    fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
-        match name {
-            "CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING,
-                )
-            }
-            "CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM,
-                )
-            }
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn values() -> &'static [Self] {
-        &[
-            Self::CODEC_LEGACY_SCALAR_OPERATION_UNSPECIFIED,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64_DECODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE64URL_DECODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_LOWER_HEX_DECODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_BASE58BTC_DECODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE58BTC_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_BASE64URL_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIBASE_DECODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_PREFIX_FOR_NAME,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_LOOKUP_PREFIX,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_STRIP_PREFIX,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTICODEC_TABLE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_MULTIKEY_PARSE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_REQUIRE_SUPPORTED_MULTICODEC,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_COMPUTE_CID,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_VERIFY_CID,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_SHA256_CONTENT_HASH,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_MULTIHASH,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_TRY_PARSE_CID,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_DAG_CBOR_CODEC_CODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_CANONICALIZE_JSON,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_DECODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_PEM_ENCODE,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING,
-            Self::CODEC_LEGACY_SCALAR_OPERATION_VALIDATE_KEY_BINDING_NO_ALGORITHM,
-        ]
-    }
-}
-#[allow(non_camel_case_types)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-#[repr(i32)]
-pub enum CodecLegacyBoolOperation {
-    CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED = 0i32,
-    CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC = 1i32,
-    CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING = 2i32,
-}
-impl CodecLegacyBoolOperation {
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const Unspecified: Self = Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const BindingTypeMatchesCodec: Self = Self::CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const IsValidCidString: Self = Self::CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING;
-}
-impl ::core::default::Default for CodecLegacyBoolOperation {
-    fn default() -> Self {
-        Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED
-    }
-}
-impl ::buffa::sensitive::Zeroize for CodecLegacyBoolOperation {
-    fn zeroize(&mut self) {
-        ::buffa::sensitive::reset_copy(self);
-    }
-}
-impl ::serde::Serialize for CodecLegacyBoolOperation {
-    fn serialize<__S: ::serde::Serializer>(
-        &self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        s.serialize_str(::buffa::Enumeration::proto_name(self))
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CodecLegacyBoolOperation {
-    fn deserialize<__D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        ::buffa::json_helpers::closed_enum::deserialize_strict(d)
-    }
-}
-impl ::buffa::json_helpers::ProtoElemJson for CodecLegacyBoolOperation {
-    fn serialize_proto_json<__S: ::serde::Serializer>(
-        v: &Self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        ::serde::Serialize::serialize(v, s)
-    }
-    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        <Self as ::serde::Deserialize>::deserialize(d)
-    }
-}
-impl ::buffa::Enumeration for CodecLegacyBoolOperation {
-    fn from_i32(value: i32) -> ::core::option::Option<Self> {
-        match value {
-            0i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED,
-                )
-            }
-            1i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC,
-                )
-            }
-            2i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING,
-                )
-            }
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn to_i32(&self) -> i32 {
-        *self as i32
-    }
-    fn proto_name(&self) -> &'static str {
-        match self {
-            Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED => {
-                "CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED"
-            }
-            Self::CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC => {
-                "CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC"
-            }
-            Self::CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING => {
-                "CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING"
-            }
-        }
-    }
-    fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
-        match name {
-            "CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED,
-                )
-            }
-            "CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC,
-                )
-            }
-            "CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING,
-                )
-            }
-            _ => ::core::option::Option::None,
-        }
-    }
-    fn values() -> &'static [Self] {
-        &[
-            Self::CODEC_LEGACY_BOOL_OPERATION_UNSPECIFIED,
-            Self::CODEC_LEGACY_BOOL_OPERATION_BINDING_TYPE_MATCHES_CODEC,
-            Self::CODEC_LEGACY_BOOL_OPERATION_IS_VALID_CID_STRING,
-        ]
-    }
-}
-/// No error status (zero) is success in the legacy C ABI. Structured protobuf
-/// responses always use their explicit outcome oneof instead of this selector.
-#[allow(non_camel_case_types)]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-#[repr(i32)]
-pub enum CodecLegacyAbiStatus {
-    CODEC_LEGACY_ABI_STATUS_UNSPECIFIED = 0i32,
-    CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT = -1i32,
-    CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL = -5i32,
-    CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR = -128i32,
-}
-impl CodecLegacyAbiStatus {
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const Unspecified: Self = Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const InvalidArgument: Self = Self::CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const BufferTooSmall: Self = Self::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL;
-    ///Idiomatic alias for [`Self::CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR`]; `Debug` prints the variant name.
-    #[allow(non_upper_case_globals)]
-    pub const InternalError: Self = Self::CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR;
-}
-impl ::core::default::Default for CodecLegacyAbiStatus {
-    fn default() -> Self {
-        Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED
-    }
-}
-impl ::buffa::sensitive::Zeroize for CodecLegacyAbiStatus {
-    fn zeroize(&mut self) {
-        ::buffa::sensitive::reset_copy(self);
-    }
-}
-impl ::serde::Serialize for CodecLegacyAbiStatus {
-    fn serialize<__S: ::serde::Serializer>(
-        &self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        s.serialize_str(::buffa::Enumeration::proto_name(self))
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CodecLegacyAbiStatus {
-    fn deserialize<__D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        ::buffa::json_helpers::closed_enum::deserialize_strict(d)
-    }
-}
-impl ::buffa::json_helpers::ProtoElemJson for CodecLegacyAbiStatus {
-    fn serialize_proto_json<__S: ::serde::Serializer>(
-        v: &Self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        ::serde::Serialize::serialize(v, s)
-    }
-    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        <Self as ::serde::Deserialize>::deserialize(d)
-    }
-}
-impl ::buffa::Enumeration for CodecLegacyAbiStatus {
-    fn from_i32(value: i32) -> ::core::option::Option<Self> {
-        match value {
-            0i32 => {
-                ::core::option::Option::Some(Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED)
-            }
+            0i32 => ::core::option::Option::Some(Self::CODEC_ABI_STATUS_UNSPECIFIED),
             -1i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT,
-                )
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_INVALID_ARGUMENT)
             }
             -5i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL,
-                )
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_BUFFER_TOO_SMALL)
             }
             -128i32 => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR,
-                )
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_INTERNAL_ERROR)
             }
             _ => ::core::option::Option::None,
         }
@@ -6332,686 +6738,41 @@ impl ::buffa::Enumeration for CodecLegacyAbiStatus {
     }
     fn proto_name(&self) -> &'static str {
         match self {
-            Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED => {
-                "CODEC_LEGACY_ABI_STATUS_UNSPECIFIED"
+            Self::CODEC_ABI_STATUS_UNSPECIFIED => "CODEC_ABI_STATUS_UNSPECIFIED",
+            Self::CODEC_ABI_STATUS_INVALID_ARGUMENT => {
+                "CODEC_ABI_STATUS_INVALID_ARGUMENT"
             }
-            Self::CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT => {
-                "CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT"
+            Self::CODEC_ABI_STATUS_BUFFER_TOO_SMALL => {
+                "CODEC_ABI_STATUS_BUFFER_TOO_SMALL"
             }
-            Self::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL => {
-                "CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL"
-            }
-            Self::CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR => {
-                "CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR"
-            }
+            Self::CODEC_ABI_STATUS_INTERNAL_ERROR => "CODEC_ABI_STATUS_INTERNAL_ERROR",
         }
     }
     fn from_proto_name(name: &str) -> ::core::option::Option<Self> {
         match name {
-            "CODEC_LEGACY_ABI_STATUS_UNSPECIFIED" => {
-                ::core::option::Option::Some(Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED)
+            "CODEC_ABI_STATUS_UNSPECIFIED" => {
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_UNSPECIFIED)
             }
-            "CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT,
-                )
+            "CODEC_ABI_STATUS_INVALID_ARGUMENT" => {
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_INVALID_ARGUMENT)
             }
-            "CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL,
-                )
+            "CODEC_ABI_STATUS_BUFFER_TOO_SMALL" => {
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_BUFFER_TOO_SMALL)
             }
-            "CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR" => {
-                ::core::option::Option::Some(
-                    Self::CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR,
-                )
+            "CODEC_ABI_STATUS_INTERNAL_ERROR" => {
+                ::core::option::Option::Some(Self::CODEC_ABI_STATUS_INTERNAL_ERROR)
             }
             _ => ::core::option::Option::None,
         }
     }
     fn values() -> &'static [Self] {
         &[
-            Self::CODEC_LEGACY_ABI_STATUS_UNSPECIFIED,
-            Self::CODEC_LEGACY_ABI_STATUS_INVALID_ARGUMENT,
-            Self::CODEC_LEGACY_ABI_STATUS_BUFFER_TOO_SMALL,
-            Self::CODEC_LEGACY_ABI_STATUS_INTERNAL_ERROR,
+            Self::CODEC_ABI_STATUS_UNSPECIFIED,
+            Self::CODEC_ABI_STATUS_INVALID_ARGUMENT,
+            Self::CODEC_ABI_STATUS_BUFFER_TOO_SMALL,
+            Self::CODEC_ABI_STATUS_INTERNAL_ERROR,
         ]
     }
-}
-#[derive(Clone, PartialEq, Default)]
-#[derive(::serde::Serialize)]
-pub struct CodecError {
-    /// Error origin is explicit so SDKs never infer caller-versus-provider
-    /// attribution from branch-specific numeric reason ranges. Missing, unknown,
-    /// or inconsistent origin values must fail closed as provider failures.
-    ///
-    /// Field 100: `origin`
-    #[serde(
-        rename = "origin",
-        with = "::buffa::json_helpers::guarded_enum::open",
-        skip_serializing_if = "::buffa::json_helpers::skip_if::is_default_enum_value"
-    )]
-    #[serde(default)]
-    pub origin: ::buffa::EnumValue<CodecErrorOrigin>,
-    #[serde(flatten)]
-    pub error: ::core::option::Option<__buffa::oneof::codec_error::Error>,
-}
-impl ::core::fmt::Debug for CodecError {
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        f.debug_struct("CodecError")
-            .field("origin", &::core::format_args!("[REDACTED]"))
-            .field("error", &::core::format_args!("[REDACTED]"))
-            .finish()
-    }
-}
-impl CodecError {
-    /// Protobuf type URL for this message, for use with `Any::pack` and
-    /// `Any::unpack_if`.
-    ///
-    /// Format: `type.googleapis.com/<fully.qualified.TypeName>`
-    pub const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecError";
-}
-impl CodecError {
-    #[must_use = "with_* setters return `self` by value; assign or chain the result"]
-    #[inline]
-    ///Sets [`Self::origin`] to `value`, consuming and returning `self`.
-    pub fn with_origin(
-        mut self,
-        value: impl ::core::convert::Into<::buffa::EnumValue<CodecErrorOrigin>>,
-    ) -> Self {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.origin);
-        self.origin = value.into();
-        self
-    }
-    /// Sets this oneof, wiping an earlier value before replacement.
-    #[must_use]
-    pub fn with_error(mut self, value: __buffa::oneof::codec_error::Error) -> Self {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.error);
-        self.error = ::core::option::Option::Some(value);
-        self
-    }
-}
-const _: fn() = || {
-    fn __requires_wipe_owner<
-        T: ::buffa::sensitive::Zeroize + ::buffa::sensitive::ZeroizeOnDrop,
-    >() {}
-    __requires_wipe_owner::<CodecBaseEncodingError>();
-    __requires_wipe_owner::<CodecPemError>();
-    __requires_wipe_owner::<CodecMultiformatError>();
-    __requires_wipe_owner::<CodecCanonicalizationError>();
-    __requires_wipe_owner::<CodecBackendError>();
-    __requires_wipe_owner::<CodecBoundaryError>();
-};
-impl ::buffa::sensitive::Zeroize for CodecError {
-    fn zeroize(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.origin);
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.error);
-    }
-}
-impl ::buffa::sensitive::ZeroizeOnDrop for CodecError {}
-impl ::core::ops::Drop for CodecError {
-    fn drop(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-    }
-}
-::buffa::impl_default_instance!(CodecError);
-impl ::buffa::MessageName for CodecError {
-    const PACKAGE: &'static str = "reallyme.codec.v1";
-    const NAME: &'static str = "CodecError";
-    const FULL_NAME: &'static str = "reallyme.codec.v1.CodecError";
-    const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecError";
-}
-impl ::buffa::Message for CodecError {
-    /// Returns the total encoded size in bytes.
-    ///
-    /// Accumulates in `u64` (which cannot overflow for in-memory
-    /// data) and saturates to `u32` at return, so a message whose
-    /// encoded size exceeds the 2 GiB protobuf limit yields a value
-    /// above [`::buffa::MAX_MESSAGE_BYTES`] that the encode entry
-    /// points reject, never a silently wrapped size.
-    #[allow(clippy::let_and_return)]
-    fn compute_size(&self, __cache: &mut ::buffa::SizeCache) -> u32 {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        let mut size = 0u64;
-        if let ::core::option::Option::Some(ref v) = self.error {
-            match v {
-                __buffa::oneof::codec_error::Error::BaseEncoding(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_error::Error::Pem(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_error::Error::Multiformat(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_error::Error::Canonicalization(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_error::Error::Backend(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_error::Error::Boundary(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-            }
-        }
-        {
-            let val = self.origin.to_i32();
-            if val != 0 {
-                size += 2u64 + ::buffa::types::int32_encoded_len(val) as u64;
-            }
-        }
-        ::buffa::saturate_size(size)
-    }
-    fn write_to(
-        &self,
-        __cache: &mut ::buffa::SizeCache,
-        buf: &mut impl ::buffa::EncodeSink,
-    ) {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        if let ::core::option::Option::Some(ref v) = self.error {
-            match v {
-                __buffa::oneof::codec_error::Error::BaseEncoding(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_error::Error::Pem(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        2u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_error::Error::Multiformat(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_error::Error::Canonicalization(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        4u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_error::Error::Backend(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        5u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_error::Error::Boundary(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        6u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-            }
-        }
-        {
-            let val = self.origin.to_i32();
-            if val != 0 {
-                ::buffa::types::put_int32_field(100u32, val, buf);
-            }
-        }
-    }
-    fn merge_field(
-        &mut self,
-        tag: ::buffa::encoding::Tag,
-        buf: &mut impl ::buffa::bytes::Buf,
-        ctx: ::buffa::DecodeContext<'_>,
-    ) -> ::core::result::Result<(), ::buffa::DecodeError> {
-        #[allow(unused_imports)]
-        use ::buffa::bytes::Buf as _;
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        match tag.field_number() {
-            1u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_error::Error::BaseEncoding(ref mut existing),
-                ) = self.error
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.error = ::core::option::Option::Some(
-                        __buffa::oneof::codec_error::Error::BaseEncoding(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            2u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_error::Error::Pem(ref mut existing),
-                ) = self.error
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.error = ::core::option::Option::Some(
-                        __buffa::oneof::codec_error::Error::Pem(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_error::Error::Multiformat(ref mut existing),
-                ) = self.error
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.error = ::core::option::Option::Some(
-                        __buffa::oneof::codec_error::Error::Multiformat(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            4u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_error::Error::Canonicalization(
-                        ref mut existing,
-                    ),
-                ) = self.error
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.error = ::core::option::Option::Some(
-                        __buffa::oneof::codec_error::Error::Canonicalization(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            5u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_error::Error::Backend(ref mut existing),
-                ) = self.error
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.error = ::core::option::Option::Some(
-                        __buffa::oneof::codec_error::Error::Backend(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            6u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_error::Error::Boundary(ref mut existing),
-                ) = self.error
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.error = ::core::option::Option::Some(
-                        __buffa::oneof::codec_error::Error::Boundary(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            100u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::Varint,
-                )?;
-                self.origin = ::buffa::EnumValue::from(
-                    ::buffa::types::decode_int32(buf)?,
-                );
-            }
-            _ => {
-                ::buffa::encoding::skip_unknown_field(tag, buf, ctx)?;
-            }
-        }
-        ::core::result::Result::Ok(())
-    }
-    fn clear(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-        self.error = ::core::option::Option::None;
-        self.origin = ::buffa::EnumValue::from(0);
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CodecError {
-    fn deserialize<__D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        struct _V;
-        impl<'de> ::serde::de::Visitor<'de> for _V {
-            type Value = CodecError;
-            fn expecting(
-                &self,
-                f: &mut ::core::fmt::Formatter<'_>,
-            ) -> ::core::fmt::Result {
-                f.write_str("struct CodecError")
-            }
-            fn visit_none<__E: ::serde::de::Error>(
-                self,
-            ) -> ::core::result::Result<CodecError, __E> {
-                ::serde::de::Visitor::visit_map(
-                    self,
-                    ::serde::de::value::MapDeserializer::<
-                        _,
-                        __E,
-                    >::new(
-                        ::core::iter::empty::<
-                            (::core::primitive::u8, ::core::primitive::u8),
-                        >(),
-                    ),
-                )
-            }
-            fn visit_enum<__A: ::serde::de::EnumAccess<'de>>(
-                self,
-                tagged: __A,
-            ) -> ::core::result::Result<Self::Value, __A::Error> {
-                ::buffa::json_helpers::deserialize_tagged(self, tagged)
-            }
-            #[allow(clippy::field_reassign_with_default)]
-            fn visit_map<__A: ::serde::de::MapAccess<'de>>(
-                self,
-                mut map: __A,
-            ) -> ::core::result::Result<CodecError, __A::Error> {
-                #[allow(unused_mut)]
-                let mut __r = <CodecError as ::core::default::Default>::default();
-                #[allow(clippy::never_loop)]
-                while let ::core::option::Option::Some(key) = map
-                    .next_key::<::buffa::alloc::string::String>()?
-                {
-                    let key = ::buffa::sensitive::Zeroizing::new(key);
-                    if key.as_str() == ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY {
-                        return ::core::result::Result::Err(
-                            <__A::Error as ::serde::de::Error>::invalid_type(
-                                ::serde::de::Unexpected::Other("number"),
-                                &self,
-                            ),
-                        );
-                    }
-                    match key.as_str() {
-                        "origin" => {
-                            let value = {
-                                struct _S;
-                                impl<'de> ::serde::de::DeserializeSeed<'de> for _S {
-                                    type Value = ::buffa::EnumValue<CodecErrorOrigin>;
-                                    fn deserialize<__D: ::serde::Deserializer<'de>>(
-                                        self,
-                                        d: __D,
-                                    ) -> ::core::result::Result<
-                                        ::buffa::EnumValue<CodecErrorOrigin>,
-                                        __D::Error,
-                                    > {
-                                        ::buffa::json_helpers::guarded_enum::open::deserialize(d)
-                                    }
-                                }
-                                map.next_value_seed(_S)?
-                            };
-                            ::buffa::sensitive::Zeroize::zeroize(&mut __r.origin);
-                            __r.origin = value;
-                        }
-                        "baseEncoding" | "base_encoding" => {
-                            let v: ::core::option::Option<CodecBaseEncodingError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecBaseEncodingError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_error::Error::BaseEncoding(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.error.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'error'",
-                                        ),
-                                    );
-                                }
-                                __r.error = Some(__variant);
-                            }
-                        }
-                        "pem" => {
-                            let v: ::core::option::Option<CodecPemError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecPemError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_error::Error::Pem(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.error.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'error'",
-                                        ),
-                                    );
-                                }
-                                __r.error = Some(__variant);
-                            }
-                        }
-                        "multiformat" => {
-                            let v: ::core::option::Option<CodecMultiformatError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMultiformatError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_error::Error::Multiformat(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.error.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'error'",
-                                        ),
-                                    );
-                                }
-                                __r.error = Some(__variant);
-                            }
-                        }
-                        "canonicalization" => {
-                            let v: ::core::option::Option<CodecCanonicalizationError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecCanonicalizationError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_error::Error::Canonicalization(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.error.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'error'",
-                                        ),
-                                    );
-                                }
-                                __r.error = Some(__variant);
-                            }
-                        }
-                        "backend" => {
-                            let v: ::core::option::Option<CodecBackendError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecBackendError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_error::Error::Backend(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.error.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'error'",
-                                        ),
-                                    );
-                                }
-                                __r.error = Some(__variant);
-                            }
-                        }
-                        "boundary" => {
-                            let v: ::core::option::Option<CodecBoundaryError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecBoundaryError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_error::Error::Boundary(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.error.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'error'",
-                                        ),
-                                    );
-                                }
-                                __r.error = Some(__variant);
-                            }
-                        }
-                        __unknown => {
-                            return ::core::result::Result::Err(
-                                <__A::Error as ::serde::de::Error>::custom(
-                                    ::buffa::sensitive::JsonErrorReason::UnknownField,
-                                ),
-                            );
-                        }
-                    }
-                }
-                ::core::result::Result::Ok(__r)
-            }
-            ::buffa::json_helpers::reject_other_json_kinds!(
-                bool, i64, u64, i128, u128, f64, str, string, bytes, byte_buf, unit, seq
-            );
-        }
-        if d.is_human_readable() { d.deserialize_any(_V) } else { d.deserialize_map(_V) }
-    }
-}
-impl ::buffa::json_helpers::ProtoElemJson for CodecError {
-    fn serialize_proto_json<__S: ::serde::Serializer>(
-        v: &Self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        ::serde::Serialize::serialize(v, s)
-    }
-    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        <Self as ::serde::Deserialize>::deserialize(d)
-    }
-}
-#[doc(hidden)]
-pub const __CODEC_ERROR_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = ::buffa::type_registry::JsonAnyEntry {
-    type_url: "type.googleapis.com/reallyme.codec.v1.CodecError",
-    to_json: ::buffa::type_registry::any_to_json::<CodecError>,
-    from_json: ::buffa::type_registry::any_from_json::<CodecError>,
-    is_wkt: false,
-};
-pub mod codec_error {
-    #[allow(unused_imports)]
-    use super::*;
-    #[doc(inline)]
-    pub use super::__buffa::oneof::codec_error::Error;
-    #[doc(inline)]
-    pub use super::__buffa::view::oneof::codec_error::Error as ErrorView;
 }
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
@@ -16943,2188 +16704,6 @@ pub const __CODEC_DETERMINISTIC_CBOR_DECODE_RESULT_JSON_ANY: ::buffa::type_regis
     >,
     is_wkt: false,
 };
-/// CodecOperationResult is the fully discriminated generated result contract for
-/// structured operations.
-#[derive(Clone, PartialEq, Default)]
-#[derive(::serde::Serialize)]
-pub struct CodecOperationResult {
-    #[serde(flatten)]
-    pub result: ::core::option::Option<__buffa::oneof::codec_operation_result::Result>,
-}
-impl ::core::fmt::Debug for CodecOperationResult {
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        f.debug_struct("CodecOperationResult")
-            .field("result", &::core::format_args!("[REDACTED]"))
-            .finish()
-    }
-}
-impl CodecOperationResult {
-    /// Protobuf type URL for this message, for use with `Any::pack` and
-    /// `Any::unpack_if`.
-    ///
-    /// Format: `type.googleapis.com/<fully.qualified.TypeName>`
-    pub const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecOperationResult";
-}
-impl CodecOperationResult {
-    /// Sets this oneof, wiping an earlier value before replacement.
-    #[must_use]
-    pub fn with_result(
-        mut self,
-        value: __buffa::oneof::codec_operation_result::Result,
-    ) -> Self {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.result);
-        self.result = ::core::option::Option::Some(value);
-        self
-    }
-}
-const _: fn() = || {
-    fn __requires_wipe_owner<
-        T: ::buffa::sensitive::Zeroize + ::buffa::sensitive::ZeroizeOnDrop,
-    >() {}
-    __requires_wipe_owner::<CodecMulticodecSpec>();
-    __requires_wipe_owner::<CodecMulticodecLookupResult>();
-    __requires_wipe_owner::<CodecMulticodecTableResult>();
-    __requires_wipe_owner::<CodecMultikeyParseResult>();
-    __requires_wipe_owner::<CodecDagCborVerifyCidResult>();
-    __requires_wipe_owner::<CodecDagCborEncodeResult>();
-    __requires_wipe_owner::<CodecDagCborDecodeResult>();
-    __requires_wipe_owner::<CodecPemDecodeResult>();
-    __requires_wipe_owner::<CodecPemEncodeResult>();
-    __requires_wipe_owner::<CodecDeterministicCborEncodeResult>();
-    __requires_wipe_owner::<CodecDeterministicCborDecodeResult>();
-};
-impl ::buffa::sensitive::Zeroize for CodecOperationResult {
-    fn zeroize(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.result);
-    }
-}
-impl ::buffa::sensitive::ZeroizeOnDrop for CodecOperationResult {}
-impl ::core::ops::Drop for CodecOperationResult {
-    fn drop(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-    }
-}
-::buffa::impl_default_instance!(CodecOperationResult);
-impl ::buffa::MessageName for CodecOperationResult {
-    const PACKAGE: &'static str = "reallyme.codec.v1";
-    const NAME: &'static str = "CodecOperationResult";
-    const FULL_NAME: &'static str = "reallyme.codec.v1.CodecOperationResult";
-    const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecOperationResult";
-}
-impl ::buffa::Message for CodecOperationResult {
-    /// Returns the total encoded size in bytes.
-    ///
-    /// Accumulates in `u64` (which cannot overflow for in-memory
-    /// data) and saturates to `u32` at return, so a message whose
-    /// encoded size exceeds the 2 GiB protobuf limit yields a value
-    /// above [`::buffa::MAX_MESSAGE_BYTES`] that the encode entry
-    /// points reject, never a silently wrapped size.
-    #[allow(clippy::let_and_return)]
-    fn compute_size(&self, __cache: &mut ::buffa::SizeCache) -> u32 {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        let mut size = 0u64;
-        if let ::core::option::Option::Some(ref v) = self.result {
-            match v {
-                __buffa::oneof::codec_operation_result::Result::MulticodecPrefixForName(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::MulticodecLookupPrefix(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::MulticodecTable(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::MultikeyParse(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::DagCborVerifyCid(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::DagCborEncode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::DagCborDecode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::PemDecode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::PemEncode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::DeterministicCborEncode(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_result::Result::DeterministicCborDecode(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-            }
-        }
-        ::buffa::saturate_size(size)
-    }
-    fn write_to(
-        &self,
-        __cache: &mut ::buffa::SizeCache,
-        buf: &mut impl ::buffa::EncodeSink,
-    ) {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        if let ::core::option::Option::Some(ref v) = self.result {
-            match v {
-                __buffa::oneof::codec_operation_result::Result::MulticodecPrefixForName(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::MulticodecLookupPrefix(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::MulticodecTable(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1002u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::MultikeyParse(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        2000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::DagCborVerifyCid(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::DagCborEncode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::DagCborDecode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3002u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::PemDecode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        4000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::PemEncode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        4001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::DeterministicCborEncode(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        5000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_result::Result::DeterministicCborDecode(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        5001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-            }
-        }
-    }
-    fn merge_field(
-        &mut self,
-        tag: ::buffa::encoding::Tag,
-        buf: &mut impl ::buffa::bytes::Buf,
-        ctx: ::buffa::DecodeContext<'_>,
-    ) -> ::core::result::Result<(), ::buffa::DecodeError> {
-        #[allow(unused_imports)]
-        use ::buffa::bytes::Buf as _;
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        match tag.field_number() {
-            1000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::MulticodecPrefixForName(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::MulticodecPrefixForName(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            1001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::MulticodecLookupPrefix(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::MulticodecLookupPrefix(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            1002u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::MulticodecTable(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::MulticodecTable(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            2000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::MultikeyParse(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::MultikeyParse(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::DagCborVerifyCid(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::DagCborVerifyCid(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::DagCborEncode(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::DagCborEncode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3002u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::DagCborDecode(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::DagCborDecode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            4000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::PemDecode(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::PemDecode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            4001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::PemEncode(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::PemEncode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            5000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::DeterministicCborEncode(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::DeterministicCborEncode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            5001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_result::Result::DeterministicCborDecode(
-                        ref mut existing,
-                    ),
-                ) = self.result
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.result = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_result::Result::DeterministicCborDecode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            _ => {
-                ::buffa::encoding::skip_unknown_field(tag, buf, ctx)?;
-            }
-        }
-        ::core::result::Result::Ok(())
-    }
-    fn clear(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-        self.result = ::core::option::Option::None;
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CodecOperationResult {
-    fn deserialize<__D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        struct _V;
-        impl<'de> ::serde::de::Visitor<'de> for _V {
-            type Value = CodecOperationResult;
-            fn expecting(
-                &self,
-                f: &mut ::core::fmt::Formatter<'_>,
-            ) -> ::core::fmt::Result {
-                f.write_str("struct CodecOperationResult")
-            }
-            fn visit_none<__E: ::serde::de::Error>(
-                self,
-            ) -> ::core::result::Result<CodecOperationResult, __E> {
-                ::serde::de::Visitor::visit_map(
-                    self,
-                    ::serde::de::value::MapDeserializer::<
-                        _,
-                        __E,
-                    >::new(
-                        ::core::iter::empty::<
-                            (::core::primitive::u8, ::core::primitive::u8),
-                        >(),
-                    ),
-                )
-            }
-            fn visit_enum<__A: ::serde::de::EnumAccess<'de>>(
-                self,
-                tagged: __A,
-            ) -> ::core::result::Result<Self::Value, __A::Error> {
-                ::buffa::json_helpers::deserialize_tagged(self, tagged)
-            }
-            #[allow(clippy::field_reassign_with_default)]
-            fn visit_map<__A: ::serde::de::MapAccess<'de>>(
-                self,
-                mut map: __A,
-            ) -> ::core::result::Result<CodecOperationResult, __A::Error> {
-                #[allow(unused_mut)]
-                let mut __r = <CodecOperationResult as ::core::default::Default>::default();
-                #[allow(clippy::never_loop)]
-                while let ::core::option::Option::Some(key) = map
-                    .next_key::<::buffa::alloc::string::String>()?
-                {
-                    let key = ::buffa::sensitive::Zeroizing::new(key);
-                    if key.as_str() == ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY {
-                        return ::core::result::Result::Err(
-                            <__A::Error as ::serde::de::Error>::invalid_type(
-                                ::serde::de::Unexpected::Other("number"),
-                                &self,
-                            ),
-                        );
-                    }
-                    match key.as_str() {
-                        "multicodecPrefixForName" | "multicodec_prefix_for_name" => {
-                            let v: ::core::option::Option<CodecMulticodecSpec> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMulticodecSpec,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::MulticodecPrefixForName(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "multicodecLookupPrefix" | "multicodec_lookup_prefix" => {
-                            let v: ::core::option::Option<CodecMulticodecLookupResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMulticodecLookupResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::MulticodecLookupPrefix(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "multicodecTable" | "multicodec_table" => {
-                            let v: ::core::option::Option<CodecMulticodecTableResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMulticodecTableResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::MulticodecTable(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "multikeyParse" | "multikey_parse" => {
-                            let v: ::core::option::Option<CodecMultikeyParseResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMultikeyParseResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::MultikeyParse(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "dagCborVerifyCid" | "dag_cbor_verify_cid" => {
-                            let v: ::core::option::Option<CodecDagCborVerifyCidResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDagCborVerifyCidResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::DagCborVerifyCid(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "dagCborEncode" | "dag_cbor_encode" => {
-                            let v: ::core::option::Option<CodecDagCborEncodeResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDagCborEncodeResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::DagCborEncode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "dagCborDecode" | "dag_cbor_decode" => {
-                            let v: ::core::option::Option<CodecDagCborDecodeResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDagCborDecodeResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::DagCborDecode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "pemDecode" | "pem_decode" => {
-                            let v: ::core::option::Option<CodecPemDecodeResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecPemDecodeResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::PemDecode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "pemEncode" | "pem_encode" => {
-                            let v: ::core::option::Option<CodecPemEncodeResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecPemEncodeResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::PemEncode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "deterministicCborEncode" | "deterministic_cbor_encode" => {
-                            let v: ::core::option::Option<
-                                CodecDeterministicCborEncodeResult,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDeterministicCborEncodeResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::DeterministicCborEncode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        "deterministicCborDecode" | "deterministic_cbor_decode" => {
-                            let v: ::core::option::Option<
-                                CodecDeterministicCborDecodeResult,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDeterministicCborDecodeResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_result::Result::DeterministicCborDecode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.result.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'result'",
-                                        ),
-                                    );
-                                }
-                                __r.result = Some(__variant);
-                            }
-                        }
-                        __unknown => {
-                            return ::core::result::Result::Err(
-                                <__A::Error as ::serde::de::Error>::custom(
-                                    ::buffa::sensitive::JsonErrorReason::UnknownField,
-                                ),
-                            );
-                        }
-                    }
-                }
-                ::core::result::Result::Ok(__r)
-            }
-            ::buffa::json_helpers::reject_other_json_kinds!(
-                bool, i64, u64, i128, u128, f64, str, string, bytes, byte_buf, unit, seq
-            );
-        }
-        if d.is_human_readable() { d.deserialize_any(_V) } else { d.deserialize_map(_V) }
-    }
-}
-impl ::buffa::json_helpers::ProtoElemJson for CodecOperationResult {
-    fn serialize_proto_json<__S: ::serde::Serializer>(
-        v: &Self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        ::serde::Serialize::serialize(v, s)
-    }
-    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        <Self as ::serde::Deserialize>::deserialize(d)
-    }
-}
-#[doc(hidden)]
-pub const __CODEC_OPERATION_RESULT_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = ::buffa::type_registry::JsonAnyEntry {
-    type_url: "type.googleapis.com/reallyme.codec.v1.CodecOperationResult",
-    to_json: ::buffa::type_registry::any_to_json::<CodecOperationResult>,
-    from_json: ::buffa::type_registry::any_from_json::<CodecOperationResult>,
-    is_wkt: false,
-};
-pub mod codec_operation_result {
-    #[allow(unused_imports)]
-    use super::*;
-    #[doc(inline)]
-    pub use super::__buffa::oneof::codec_operation_result::Result;
-    #[doc(inline)]
-    pub use super::__buffa::view::oneof::codec_operation_result::Result as ResultView;
-}
-/// CodecOperationResponse removes invalid status/payload combinations for new
-/// structured callers by making success and failure explicit generated variants.
-#[derive(Clone, PartialEq, Default)]
-#[derive(::serde::Serialize)]
-pub struct CodecOperationResponse {
-    #[serde(flatten)]
-    pub outcome: ::core::option::Option<
-        __buffa::oneof::codec_operation_response::Outcome,
-    >,
-}
-impl ::core::fmt::Debug for CodecOperationResponse {
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        f.debug_struct("CodecOperationResponse")
-            .field("outcome", &::core::format_args!("[REDACTED]"))
-            .finish()
-    }
-}
-impl CodecOperationResponse {
-    /// Protobuf type URL for this message, for use with `Any::pack` and
-    /// `Any::unpack_if`.
-    ///
-    /// Format: `type.googleapis.com/<fully.qualified.TypeName>`
-    pub const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecOperationResponse";
-}
-impl CodecOperationResponse {
-    /// Sets this oneof, wiping an earlier value before replacement.
-    #[must_use]
-    pub fn with_outcome(
-        mut self,
-        value: __buffa::oneof::codec_operation_response::Outcome,
-    ) -> Self {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.outcome);
-        self.outcome = ::core::option::Option::Some(value);
-        self
-    }
-}
-const _: fn() = || {
-    fn __requires_wipe_owner<
-        T: ::buffa::sensitive::Zeroize + ::buffa::sensitive::ZeroizeOnDrop,
-    >() {}
-    __requires_wipe_owner::<CodecOperationResult>();
-    __requires_wipe_owner::<CodecError>();
-};
-impl ::buffa::sensitive::Zeroize for CodecOperationResponse {
-    fn zeroize(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.outcome);
-    }
-}
-impl ::buffa::sensitive::ZeroizeOnDrop for CodecOperationResponse {}
-impl ::core::ops::Drop for CodecOperationResponse {
-    fn drop(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-    }
-}
-::buffa::impl_default_instance!(CodecOperationResponse);
-impl ::buffa::MessageName for CodecOperationResponse {
-    const PACKAGE: &'static str = "reallyme.codec.v1";
-    const NAME: &'static str = "CodecOperationResponse";
-    const FULL_NAME: &'static str = "reallyme.codec.v1.CodecOperationResponse";
-    const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecOperationResponse";
-}
-impl ::buffa::Message for CodecOperationResponse {
-    /// Returns the total encoded size in bytes.
-    ///
-    /// Accumulates in `u64` (which cannot overflow for in-memory
-    /// data) and saturates to `u32` at return, so a message whose
-    /// encoded size exceeds the 2 GiB protobuf limit yields a value
-    /// above [`::buffa::MAX_MESSAGE_BYTES`] that the encode entry
-    /// points reject, never a silently wrapped size.
-    #[allow(clippy::let_and_return)]
-    fn compute_size(&self, __cache: &mut ::buffa::SizeCache) -> u32 {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        let mut size = 0u64;
-        if let ::core::option::Option::Some(ref v) = self.outcome {
-            match v {
-                __buffa::oneof::codec_operation_response::Outcome::Result(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_response::Outcome::Error(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 1u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-            }
-        }
-        ::buffa::saturate_size(size)
-    }
-    fn write_to(
-        &self,
-        __cache: &mut ::buffa::SizeCache,
-        buf: &mut impl ::buffa::EncodeSink,
-    ) {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        if let ::core::option::Option::Some(ref v) = self.outcome {
-            match v {
-                __buffa::oneof::codec_operation_response::Outcome::Result(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_response::Outcome::Error(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        2u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-            }
-        }
-    }
-    fn merge_field(
-        &mut self,
-        tag: ::buffa::encoding::Tag,
-        buf: &mut impl ::buffa::bytes::Buf,
-        ctx: ::buffa::DecodeContext<'_>,
-    ) -> ::core::result::Result<(), ::buffa::DecodeError> {
-        #[allow(unused_imports)]
-        use ::buffa::bytes::Buf as _;
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        match tag.field_number() {
-            1u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_response::Outcome::Result(
-                        ref mut existing,
-                    ),
-                ) = self.outcome
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.outcome = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_response::Outcome::Result(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            2u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_response::Outcome::Error(
-                        ref mut existing,
-                    ),
-                ) = self.outcome
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.outcome = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_response::Outcome::Error(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            _ => {
-                ::buffa::encoding::skip_unknown_field(tag, buf, ctx)?;
-            }
-        }
-        ::core::result::Result::Ok(())
-    }
-    fn clear(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-        self.outcome = ::core::option::Option::None;
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CodecOperationResponse {
-    fn deserialize<__D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        struct _V;
-        impl<'de> ::serde::de::Visitor<'de> for _V {
-            type Value = CodecOperationResponse;
-            fn expecting(
-                &self,
-                f: &mut ::core::fmt::Formatter<'_>,
-            ) -> ::core::fmt::Result {
-                f.write_str("struct CodecOperationResponse")
-            }
-            fn visit_none<__E: ::serde::de::Error>(
-                self,
-            ) -> ::core::result::Result<CodecOperationResponse, __E> {
-                ::serde::de::Visitor::visit_map(
-                    self,
-                    ::serde::de::value::MapDeserializer::<
-                        _,
-                        __E,
-                    >::new(
-                        ::core::iter::empty::<
-                            (::core::primitive::u8, ::core::primitive::u8),
-                        >(),
-                    ),
-                )
-            }
-            fn visit_enum<__A: ::serde::de::EnumAccess<'de>>(
-                self,
-                tagged: __A,
-            ) -> ::core::result::Result<Self::Value, __A::Error> {
-                ::buffa::json_helpers::deserialize_tagged(self, tagged)
-            }
-            #[allow(clippy::field_reassign_with_default)]
-            fn visit_map<__A: ::serde::de::MapAccess<'de>>(
-                self,
-                mut map: __A,
-            ) -> ::core::result::Result<CodecOperationResponse, __A::Error> {
-                #[allow(unused_mut)]
-                let mut __r = <CodecOperationResponse as ::core::default::Default>::default();
-                #[allow(clippy::never_loop)]
-                while let ::core::option::Option::Some(key) = map
-                    .next_key::<::buffa::alloc::string::String>()?
-                {
-                    let key = ::buffa::sensitive::Zeroizing::new(key);
-                    if key.as_str() == ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY {
-                        return ::core::result::Result::Err(
-                            <__A::Error as ::serde::de::Error>::invalid_type(
-                                ::serde::de::Unexpected::Other("number"),
-                                &self,
-                            ),
-                        );
-                    }
-                    match key.as_str() {
-                        "result" => {
-                            let v: ::core::option::Option<CodecOperationResult> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecOperationResult,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_response::Outcome::Result(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.outcome.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'outcome'",
-                                        ),
-                                    );
-                                }
-                                __r.outcome = Some(__variant);
-                            }
-                        }
-                        "error" => {
-                            let v: ::core::option::Option<CodecError> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecError,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_response::Outcome::Error(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.outcome.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'outcome'",
-                                        ),
-                                    );
-                                }
-                                __r.outcome = Some(__variant);
-                            }
-                        }
-                        __unknown => {
-                            return ::core::result::Result::Err(
-                                <__A::Error as ::serde::de::Error>::custom(
-                                    ::buffa::sensitive::JsonErrorReason::UnknownField,
-                                ),
-                            );
-                        }
-                    }
-                }
-                ::core::result::Result::Ok(__r)
-            }
-            ::buffa::json_helpers::reject_other_json_kinds!(
-                bool, i64, u64, i128, u128, f64, str, string, bytes, byte_buf, unit, seq
-            );
-        }
-        if d.is_human_readable() { d.deserialize_any(_V) } else { d.deserialize_map(_V) }
-    }
-}
-impl ::buffa::json_helpers::ProtoElemJson for CodecOperationResponse {
-    fn serialize_proto_json<__S: ::serde::Serializer>(
-        v: &Self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        ::serde::Serialize::serialize(v, s)
-    }
-    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        <Self as ::serde::Deserialize>::deserialize(d)
-    }
-}
-#[doc(hidden)]
-pub const __CODEC_OPERATION_RESPONSE_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = ::buffa::type_registry::JsonAnyEntry {
-    type_url: "type.googleapis.com/reallyme.codec.v1.CodecOperationResponse",
-    to_json: ::buffa::type_registry::any_to_json::<CodecOperationResponse>,
-    from_json: ::buffa::type_registry::any_from_json::<CodecOperationResponse>,
-    is_wkt: false,
-};
-pub mod codec_operation_response {
-    #[allow(unused_imports)]
-    use super::*;
-    #[doc(inline)]
-    pub use super::__buffa::oneof::codec_operation_response::Outcome;
-    #[doc(inline)]
-    pub use super::__buffa::view::oneof::codec_operation_response::Outcome as OutcomeView;
-}
-/// CodecOperationRequest is the single executable protobuf request. Native SDK
-/// callers continue to use typed methods; binary protobuf and generated
-/// ProtoJSON adapters select exactly one operation through this oneof. Sparse
-/// field bands keep related codec families together without creating a second
-/// out-of-band operation namespace.
-#[derive(Clone, PartialEq, Default)]
-#[derive(::serde::Serialize)]
-pub struct CodecOperationRequest {
-    #[serde(flatten)]
-    pub operation: ::core::option::Option<
-        __buffa::oneof::codec_operation_request::Operation,
-    >,
-}
-impl ::core::fmt::Debug for CodecOperationRequest {
-    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
-        f.debug_struct("CodecOperationRequest")
-            .field("operation", &::core::format_args!("[REDACTED]"))
-            .finish()
-    }
-}
-impl CodecOperationRequest {
-    /// Protobuf type URL for this message, for use with `Any::pack` and
-    /// `Any::unpack_if`.
-    ///
-    /// Format: `type.googleapis.com/<fully.qualified.TypeName>`
-    pub const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecOperationRequest";
-}
-impl CodecOperationRequest {
-    /// Sets this oneof, wiping an earlier value before replacement.
-    #[must_use]
-    pub fn with_operation(
-        mut self,
-        value: __buffa::oneof::codec_operation_request::Operation,
-    ) -> Self {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.operation);
-        self.operation = ::core::option::Option::Some(value);
-        self
-    }
-}
-const _: fn() = || {
-    fn __requires_wipe_owner<
-        T: ::buffa::sensitive::Zeroize + ::buffa::sensitive::ZeroizeOnDrop,
-    >() {}
-    __requires_wipe_owner::<CodecMulticodecPrefixForNameRequest>();
-    __requires_wipe_owner::<CodecMulticodecLookupPrefixRequest>();
-    __requires_wipe_owner::<CodecMulticodecTableRequest>();
-    __requires_wipe_owner::<CodecMultikeyParseRequest>();
-    __requires_wipe_owner::<CodecDagCborVerifyCidRequest>();
-    __requires_wipe_owner::<CodecDagCborEncodeRequest>();
-    __requires_wipe_owner::<CodecDagCborDecodeRequest>();
-    __requires_wipe_owner::<CodecPemDecodeRequest>();
-    __requires_wipe_owner::<CodecPemEncodeRequest>();
-    __requires_wipe_owner::<CodecDeterministicCborEncodeRequest>();
-    __requires_wipe_owner::<CodecDeterministicCborDecodeRequest>();
-};
-impl ::buffa::sensitive::Zeroize for CodecOperationRequest {
-    fn zeroize(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(&mut self.operation);
-    }
-}
-impl ::buffa::sensitive::ZeroizeOnDrop for CodecOperationRequest {}
-impl ::core::ops::Drop for CodecOperationRequest {
-    fn drop(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-    }
-}
-::buffa::impl_default_instance!(CodecOperationRequest);
-impl ::buffa::MessageName for CodecOperationRequest {
-    const PACKAGE: &'static str = "reallyme.codec.v1";
-    const NAME: &'static str = "CodecOperationRequest";
-    const FULL_NAME: &'static str = "reallyme.codec.v1.CodecOperationRequest";
-    const TYPE_URL: &'static str = "type.googleapis.com/reallyme.codec.v1.CodecOperationRequest";
-}
-impl ::buffa::Message for CodecOperationRequest {
-    /// Returns the total encoded size in bytes.
-    ///
-    /// Accumulates in `u64` (which cannot overflow for in-memory
-    /// data) and saturates to `u32` at return, so a message whose
-    /// encoded size exceeds the 2 GiB protobuf limit yields a value
-    /// above [`::buffa::MAX_MESSAGE_BYTES`] that the encode entry
-    /// points reject, never a silently wrapped size.
-    #[allow(clippy::let_and_return)]
-    fn compute_size(&self, __cache: &mut ::buffa::SizeCache) -> u32 {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        let mut size = 0u64;
-        if let ::core::option::Option::Some(ref v) = self.operation {
-            match v {
-                __buffa::oneof::codec_operation_request::Operation::MulticodecPrefixForName(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::MulticodecLookupPrefix(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::MulticodecTable(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::MultikeyParse(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 2u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::DagCborVerifyCid(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::DagCborEncode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::DagCborDecode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::PemDecode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::PemEncode(x) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::DeterministicCborEncode(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-                __buffa::oneof::codec_operation_request::Operation::DeterministicCborDecode(
-                    x,
-                ) => {
-                    let __slot = __cache.reserve();
-                    let inner = x.compute_size(__cache);
-                    __cache.set(__slot, inner);
-                    size
-                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
-                            + inner as u64;
-                }
-            }
-        }
-        ::buffa::saturate_size(size)
-    }
-    fn write_to(
-        &self,
-        __cache: &mut ::buffa::SizeCache,
-        buf: &mut impl ::buffa::EncodeSink,
-    ) {
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        if let ::core::option::Option::Some(ref v) = self.operation {
-            match v {
-                __buffa::oneof::codec_operation_request::Operation::MulticodecPrefixForName(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::MulticodecLookupPrefix(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::MulticodecTable(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        1002u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::MultikeyParse(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        2000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::DagCborVerifyCid(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::DagCborEncode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::DagCborDecode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        3002u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::PemDecode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        4000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::PemEncode(x) => {
-                    ::buffa::types::put_len_delimited_header(
-                        4001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::DeterministicCborEncode(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        5000u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-                __buffa::oneof::codec_operation_request::Operation::DeterministicCborDecode(
-                    x,
-                ) => {
-                    ::buffa::types::put_len_delimited_header(
-                        5001u32,
-                        u64::from(__cache.consume_next()),
-                        buf,
-                    );
-                    x.write_to(__cache, buf);
-                }
-            }
-        }
-    }
-    fn merge_field(
-        &mut self,
-        tag: ::buffa::encoding::Tag,
-        buf: &mut impl ::buffa::bytes::Buf,
-        ctx: ::buffa::DecodeContext<'_>,
-    ) -> ::core::result::Result<(), ::buffa::DecodeError> {
-        #[allow(unused_imports)]
-        use ::buffa::bytes::Buf as _;
-        #[allow(unused_imports)]
-        use ::buffa::Enumeration as _;
-        match tag.field_number() {
-            1000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::MulticodecPrefixForName(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::MulticodecPrefixForName(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            1001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::MulticodecLookupPrefix(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::MulticodecLookupPrefix(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            1002u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::MulticodecTable(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::MulticodecTable(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            2000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::MultikeyParse(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::MultikeyParse(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::DagCborVerifyCid(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::DagCborVerifyCid(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::DagCborEncode(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::DagCborEncode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            3002u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::DagCborDecode(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::DagCborDecode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            4000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::PemDecode(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::PemDecode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            4001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::PemEncode(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::PemEncode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            5000u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::DeterministicCborEncode(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::DeterministicCborEncode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            5001u32 => {
-                ::buffa::encoding::check_wire_type(
-                    tag,
-                    ::buffa::encoding::WireType::LengthDelimited,
-                )?;
-                if let ::core::option::Option::Some(
-                    __buffa::oneof::codec_operation_request::Operation::DeterministicCborDecode(
-                        ref mut existing,
-                    ),
-                ) = self.operation
-                {
-                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
-                } else {
-                    let mut val = ::core::default::Default::default();
-                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
-                    self.operation = ::core::option::Option::Some(
-                        __buffa::oneof::codec_operation_request::Operation::DeterministicCborDecode(
-                            ::buffa::alloc::boxed::Box::new(val),
-                        ),
-                    );
-                }
-            }
-            _ => {
-                ::buffa::encoding::skip_unknown_field(tag, buf, ctx)?;
-            }
-        }
-        ::core::result::Result::Ok(())
-    }
-    fn clear(&mut self) {
-        ::buffa::sensitive::Zeroize::zeroize(self);
-        self.operation = ::core::option::Option::None;
-    }
-}
-impl<'de> ::serde::Deserialize<'de> for CodecOperationRequest {
-    fn deserialize<__D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        struct _V;
-        impl<'de> ::serde::de::Visitor<'de> for _V {
-            type Value = CodecOperationRequest;
-            fn expecting(
-                &self,
-                f: &mut ::core::fmt::Formatter<'_>,
-            ) -> ::core::fmt::Result {
-                f.write_str("struct CodecOperationRequest")
-            }
-            fn visit_none<__E: ::serde::de::Error>(
-                self,
-            ) -> ::core::result::Result<CodecOperationRequest, __E> {
-                ::serde::de::Visitor::visit_map(
-                    self,
-                    ::serde::de::value::MapDeserializer::<
-                        _,
-                        __E,
-                    >::new(
-                        ::core::iter::empty::<
-                            (::core::primitive::u8, ::core::primitive::u8),
-                        >(),
-                    ),
-                )
-            }
-            fn visit_enum<__A: ::serde::de::EnumAccess<'de>>(
-                self,
-                tagged: __A,
-            ) -> ::core::result::Result<Self::Value, __A::Error> {
-                ::buffa::json_helpers::deserialize_tagged(self, tagged)
-            }
-            #[allow(clippy::field_reassign_with_default)]
-            fn visit_map<__A: ::serde::de::MapAccess<'de>>(
-                self,
-                mut map: __A,
-            ) -> ::core::result::Result<CodecOperationRequest, __A::Error> {
-                #[allow(unused_mut)]
-                let mut __r = <CodecOperationRequest as ::core::default::Default>::default();
-                #[allow(clippy::never_loop)]
-                while let ::core::option::Option::Some(key) = map
-                    .next_key::<::buffa::alloc::string::String>()?
-                {
-                    let key = ::buffa::sensitive::Zeroizing::new(key);
-                    if key.as_str() == ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY {
-                        return ::core::result::Result::Err(
-                            <__A::Error as ::serde::de::Error>::invalid_type(
-                                ::serde::de::Unexpected::Other("number"),
-                                &self,
-                            ),
-                        );
-                    }
-                    match key.as_str() {
-                        "multicodecPrefixForName" | "multicodec_prefix_for_name" => {
-                            let v: ::core::option::Option<
-                                CodecMulticodecPrefixForNameRequest,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMulticodecPrefixForNameRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::MulticodecPrefixForName(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "multicodecLookupPrefix" | "multicodec_lookup_prefix" => {
-                            let v: ::core::option::Option<
-                                CodecMulticodecLookupPrefixRequest,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMulticodecLookupPrefixRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::MulticodecLookupPrefix(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "multicodecTable" | "multicodec_table" => {
-                            let v: ::core::option::Option<CodecMulticodecTableRequest> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMulticodecTableRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::MulticodecTable(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "multikeyParse" | "multikey_parse" => {
-                            let v: ::core::option::Option<CodecMultikeyParseRequest> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecMultikeyParseRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::MultikeyParse(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "dagCborVerifyCid" | "dag_cbor_verify_cid" => {
-                            let v: ::core::option::Option<
-                                CodecDagCborVerifyCidRequest,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDagCborVerifyCidRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::DagCborVerifyCid(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "dagCborEncode" | "dag_cbor_encode" => {
-                            let v: ::core::option::Option<CodecDagCborEncodeRequest> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDagCborEncodeRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::DagCborEncode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "dagCborDecode" | "dag_cbor_decode" => {
-                            let v: ::core::option::Option<CodecDagCborDecodeRequest> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDagCborDecodeRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::DagCborDecode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "pemDecode" | "pem_decode" => {
-                            let v: ::core::option::Option<CodecPemDecodeRequest> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecPemDecodeRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::PemDecode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "pemEncode" | "pem_encode" => {
-                            let v: ::core::option::Option<CodecPemEncodeRequest> = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecPemEncodeRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::PemEncode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "deterministicCborEncode" | "deterministic_cbor_encode" => {
-                            let v: ::core::option::Option<
-                                CodecDeterministicCborEncodeRequest,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDeterministicCborEncodeRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::DeterministicCborEncode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        "deterministicCborDecode" | "deterministic_cbor_decode" => {
-                            let v: ::core::option::Option<
-                                CodecDeterministicCborDecodeRequest,
-                            > = map
-                                .next_value_seed(
-                                    ::buffa::json_helpers::NullableDeserializeSeed(
-                                        ::buffa::json_helpers::DefaultDeserializeSeed::<
-                                            CodecDeterministicCborDecodeRequest,
-                                        >::new(),
-                                    ),
-                                )?;
-                            if let Some(v) = v {
-                                let __variant = __buffa::oneof::codec_operation_request::Operation::DeterministicCborDecode(
-                                    ::buffa::alloc::boxed::Box::new(v),
-                                );
-                                if __r.operation.is_some() {
-                                    return Err(
-                                        ::serde::de::Error::custom(
-                                            "multiple oneof fields set for 'operation'",
-                                        ),
-                                    );
-                                }
-                                __r.operation = Some(__variant);
-                            }
-                        }
-                        __unknown => {
-                            return ::core::result::Result::Err(
-                                <__A::Error as ::serde::de::Error>::custom(
-                                    ::buffa::sensitive::JsonErrorReason::UnknownField,
-                                ),
-                            );
-                        }
-                    }
-                }
-                ::core::result::Result::Ok(__r)
-            }
-            ::buffa::json_helpers::reject_other_json_kinds!(
-                bool, i64, u64, i128, u128, f64, str, string, bytes, byte_buf, unit, seq
-            );
-        }
-        if d.is_human_readable() { d.deserialize_any(_V) } else { d.deserialize_map(_V) }
-    }
-}
-impl ::buffa::json_helpers::ProtoElemJson for CodecOperationRequest {
-    fn serialize_proto_json<__S: ::serde::Serializer>(
-        v: &Self,
-        s: __S,
-    ) -> ::core::result::Result<__S::Ok, __S::Error> {
-        ::serde::Serialize::serialize(v, s)
-    }
-    fn deserialize_proto_json<'de, __D: ::serde::Deserializer<'de>>(
-        d: __D,
-    ) -> ::core::result::Result<Self, __D::Error> {
-        <Self as ::serde::Deserialize>::deserialize(d)
-    }
-}
-#[doc(hidden)]
-pub const __CODEC_OPERATION_REQUEST_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = ::buffa::type_registry::JsonAnyEntry {
-    type_url: "type.googleapis.com/reallyme.codec.v1.CodecOperationRequest",
-    to_json: ::buffa::type_registry::any_to_json::<CodecOperationRequest>,
-    from_json: ::buffa::type_registry::any_from_json::<CodecOperationRequest>,
-    is_wkt: false,
-};
-pub mod codec_operation_request {
-    #[allow(unused_imports)]
-    use super::*;
-    #[doc(inline)]
-    pub use super::__buffa::oneof::codec_operation_request::Operation;
-    #[doc(inline)]
-    pub use super::__buffa::view::oneof::codec_operation_request::Operation as OperationView;
-}
 /// CodecMulticodecSpec is the protobuf form of a multicodec table entry.
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
@@ -19178,7 +16757,7 @@ pub struct CodecMulticodecSpec {
     )]
     #[serde(default)]
     pub key_material_kind: ::buffa::EnumValue<CodecKeyMaterialKind>,
-    /// Legacy length rule: nonzero/false is fixed, zero/true is variable, and
+    /// Length rule: nonzero/false is fixed, zero/true is variable, and
     /// zero/false is not applicable. Nonzero/true is invalid provider metadata.
     ///
     /// Field 6: `fixed_length`
@@ -20513,7 +18092,7 @@ pub struct CodecMultikeyParseResult {
     )]
     #[serde(default)]
     pub public_key: crate::guarded::SecretBytes,
-    /// Legacy length rule: nonzero/false is fixed and must match public_key's
+    /// Length rule: nonzero/false is fixed and must match public_key's
     /// byte length; zero/true is variable. The other combinations are invalid.
     ///
     /// Field 4: `expected_public_key_length`
@@ -43162,8 +40741,7 @@ pub const __CODEC_TLV_ERROR_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = ::b
 /// Guarded RFC 8259 decoding rejects duplicate decoded object names at every
 /// level, invalid Unicode scalar sequences, trailing data and numbers outside
 /// finite binary64 range unless they fit an exact i64/u64. Number text retains
-/// the original spelling; the native typed projection follows Serde JSON's
-/// integer/floating-point visitor conventions. Object member order is retained.
+/// the original spelling. Object member order is retained.
 /// Every native output allocation containing decoded text or scalar payloads is wiped
 /// on clear/drop, including partial results and escaped-string scratch.
 /// Caller-owned source bytes, SDK-decoded and exported copies remain the caller's
@@ -46045,6 +43623,60 @@ pub const __CODEC_PROVIDER_INFO_REQUEST_JSON_ANY: ::buffa::type_registry::JsonAn
     from_json: ::buffa::type_registry::any_from_json::<CodecProviderInfoRequest>,
     is_wkt: false,
 };
+/// Shared resource limits for the native provider and generated SDKs.
+/// limit: provider.abiVersion 7
+/// limit: provider.inputBytes 1048576
+/// limit: provider.outputBytes 67108864
+/// limit: deterministicCbor.inputBytes 1048576
+/// limit: deterministicCbor.outputBytes 1048576
+/// limit: deterministicCbor.nestingDepth 64
+/// limit: deterministicCbor.nodes 65536
+/// limit: deterministicCbor.containerEntries 16384
+/// limit: deterministicCbor.aggregateTextBytes 1048576
+/// limit: deterministicCbor.aggregateByteStringBytes 1048576
+/// limit: pem.inputBytes 1572864
+/// limit: pem.derBytes 1048576
+/// limit: pem.lineWidth 64
+/// limit: base58btc.inputBytes 5600
+/// limit: base58btc.decodedBytes 4098
+/// limit: multicodec.rsaDerBytes 4096
+/// limit: dagCbor.codec 113
+/// limit: dagCbor.cidStringBytes 1024
+/// limit: dagCbor.inputBytes 1048576
+/// limit: dagCbor.nestingDepth 64
+/// limit: dagCbor.nodes 65536
+/// limit: dagCbor.containerEntries 16384
+/// limit: generalCbor.defaultBytes 1048576
+/// limit: generalCbor.maxBytes 2097152
+/// limit: generalCbor.maxTextBytes 1048576
+/// limit: generalCbor.maxDepth 64
+/// limit: generalCbor.maxNodes 65536
+/// limit: generalCbor.maxEntries 65536
+/// limit: generalCbor.defaultEntries 4096
+/// limit: generalCbor.maxWork 67108864
+/// limit: generalCbor.defaultWork 16777216
+/// limit: der.inputLen 1048576
+/// limit: der.nestingDepth 32
+/// limit: der.elements 4096
+/// limit: der.integerLen 4096
+/// limit: tlv.maxIdentifierOctets 32
+/// limit: tlv.maxLengthOctets 8
+/// limit: tlv.defaultIdentifierOctets 4
+/// limit: tlv.defaultLengthOctets 4
+/// limit: tlv.defaultInputBytes 1048576
+/// limit: tlv.maximumInputBytes 16777216
+/// limit: protobuf.structuralBytesPerNode 128
+/// limit: protobuf.fixedOperationBytes 4096
+/// limit: protobuf.jsonTextEscapeExpansion 6
+/// limit: protobuf.jsonTokensPerNode 9
+/// limit: protobuf.jsonFixedOperationTokens 128
+/// limit: protobuf.elementMemoryBytesPerNode 224
+/// limit: protobuf.messageLayersPerMapDepth 3
+/// limit: protobuf.messageOuterLayers 5
+/// limit: protobuf.jsonContainersPerMapDepth 4
+/// limit: protobuf.jsonOuterContainers 8
+/// limit: protobuf.typescriptExtraRecursionLayers 1
+/// limit: protobuf.swiftExtraRecursionLayers 1
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecProviderInfo {
@@ -50313,8 +47945,7 @@ pub const __CODEC_WASM_REINSTANTIATE_REQUEST_JSON_ANY: ::buffa::type_registry::J
     from_json: ::buffa::type_registry::any_from_json::<CodecWasmReinstantiateRequest>,
     is_wkt: false,
 };
-/// Expanded operation envelope. Existing CodecOperation* messages retain their
-/// original branches and field numbers, preserving their wire bytes.
+/// The codec API uses the same operation tags for requests and results.
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecApiOperationRequest {

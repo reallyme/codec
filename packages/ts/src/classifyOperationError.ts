@@ -5,16 +5,21 @@
 import type { ReallyMeCodecErrorCode } from "./errors.js";
 import { ReallyMeCodecError } from "./errors.js";
 import { CodecErrorOrigin, CodecErrorReason } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
-import type { CodecError } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+import type { CodecApiError } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import { hasUnknownFields } from "./validateGeneratedCbor.js";
 
 export const errorForCodecErrorMessage = (
-  error: CodecError,
+  error: CodecApiError,
 ): ReallyMeCodecError => {
   if (
     hasUnknownFields(error) ||
     (error.error.value !== undefined && hasUnknownFields(error.error.value))
   ) {
+    return new ReallyMeCodecError("provider-failure");
+  }
+  // These branches carry independent reason enums. The structured SDK
+  // operations cannot return them, even when their numeric values coincide.
+  if (error.error.case === "generalCbor" || error.error.case === "der" || error.error.case === "tlv") {
     return new ReallyMeCodecError("provider-failure");
   }
   const reason = error.error.value?.reason;
@@ -89,5 +94,5 @@ export const errorForCodecErrorMessage = (
   }
 };
 
-export const errorCodeForCodecErrorMessage = (error: CodecError): ReallyMeCodecErrorCode =>
+export const errorCodeForCodecErrorMessage = (error: CodecApiError): ReallyMeCodecErrorCode =>
   errorForCodecErrorMessage(error).code;

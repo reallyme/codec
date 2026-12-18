@@ -24,7 +24,7 @@ mod decode_deterministic_cbor;
 mod deterministic;
 mod encode_dag_cbor;
 mod encode_deterministic_cbor;
-mod error;
+include!("generated/api.rs");
 mod value;
 
 #[cfg(kani)]
@@ -33,6 +33,7 @@ mod nested_map_proof_tests;
 /// Borrowed general CBOR with independently selected framing and validity policies.
 pub mod general;
 
+#[path = "generated/limits.rs"]
 mod limits;
 pub use limits::{
     MAX_DAG_CBOR_CONTAINER_ENTRIES, MAX_DAG_CBOR_INPUT_LEN, MAX_DAG_CBOR_NODES, MAX_NESTING_DEPTH,
@@ -43,8 +44,6 @@ pub use cid::{
     try_parse_cid, verify_dag_cbor_cid, CidVerificationStatus, ContentHash, DagCborCidVerification,
     DagCborMultihash, ParsedCid, DAG_CBOR_CODEC, MAX_CID_STRING_LEN,
 };
-pub use decode_dag_cbor::decode_dag_cbor;
-pub use decode_deterministic_cbor::decode_deterministic_cbor;
 pub use deterministic::{
     DeterministicCborError, DeterministicCborInteger, DeterministicCborMapEntry,
     DeterministicCborMapKey, DeterministicCborNegativeInteger, DeterministicCborProfileError,
@@ -54,7 +53,5 @@ pub use deterministic::{
     MAX_DETERMINISTIC_CBOR_INPUT_LEN, MAX_DETERMINISTIC_CBOR_NESTING_DEPTH,
     MAX_DETERMINISTIC_CBOR_NODES, MAX_DETERMINISTIC_CBOR_OUTPUT_LEN,
 };
-pub use encode_dag_cbor::encode_dag_cbor;
-pub use encode_deterministic_cbor::encode_deterministic_cbor;
-pub use error::CborError;
+
 pub use value::CborValue;

@@ -4,28 +4,7 @@
 
 use zeroize::{Zeroize, ZeroizeOnDrop};
 
-/// A decoded DAG-CBOR value.
-///
-/// Values wipe owned text and byte buffers on drop. Callers can also call
-/// [`Zeroize::zeroize`] to clear a value before its owner is dropped.
-#[derive(PartialEq)]
-#[non_exhaustive]
-pub enum CborValue {
-    /// CBOR null.
-    Null,
-    /// CBOR boolean.
-    Bool(bool),
-    /// A signed integer within the `i64` range.
-    Int(i64),
-    /// A UTF-8 text string.
-    String(String),
-    /// A byte string.
-    Bytes(Vec<u8>),
-    /// An array of values.
-    Array(Vec<CborValue>),
-    /// A map of text-string keys to values, in canonical key order.
-    Map(Vec<(String, CborValue)>),
-}
+include!("generated/value.rs");
 
 impl core::fmt::Debug for CborValue {
     fn fmt(&self, formatter: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {

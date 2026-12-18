@@ -6,28 +6,12 @@ package me.really.codec
 
 import com.google.protobuf.InvalidProtocolBufferException
 import com.google.protobuf.UnsafeByteOperations
-import me.really.codec.v1.CodecError
+import me.really.codec.v1.CodecApiError
+import me.really.codec.v1.CodecApiOperationRequest
+import me.really.codec.v1.CodecApiOperationResponse
+import me.really.codec.v1.CodecApiOperationResult
 import me.really.codec.v1.CodecErrorOrigin
 import me.really.codec.v1.CodecErrorReason
-import me.really.codec.v1.CodecOperationRequest
-import me.really.codec.v1.CodecOperationResponse
-import me.really.codec.v1.CodecOperationResult
-
-internal val emptyBytes: ByteArray = ByteArray(0)
-
-internal fun process(
-    operation: Int,
-    first: ByteArray,
-    second: ByteArray = emptyBytes,
-    third: ByteArray = emptyBytes,
-): ByteArray {
-    ReallyMeCodecRustNativeProvider.requireLoaded()
-    return try {
-        ReallyMeCodecNative.processNative(operation, first, second, third)
-    } catch (error: UnsatisfiedLinkError) {
-        throw ReallyMeCodecException.ProviderFailure()
-    }
-}
 
 /**
  * Executes one generated request through the fully discriminated response
@@ -37,7 +21,7 @@ internal fun process(
  * are wiped on every path. Each public method must still require its exact
  * generated result case before converting to an SDK domain value.
  */
-internal fun <T> processOperation(request: CodecOperationRequest, consume: (CodecOperationResult) -> T): T {
+internal fun <T> processOperation(request: CodecApiOperationRequest, consume: (CodecApiOperationResult) -> T): T {
     ReallyMeCodecRustNativeProvider.requireLoaded()
     val serializedSize = request.serializedSize
     if (serializedSize < 0) {
@@ -67,27 +51,27 @@ internal fun <T> processOperation(request: CodecOperationRequest, consume: (Code
         val input = UnsafeByteOperations.unsafeWrap(responseBytes).newCodedInput()
         input.enableAliasing(true)
         input.setRecursionLimit(MAX_DETERMINISTIC_CBOR_PROTO_MESSAGE_DEPTH)
-        val response = CodecOperationResponse.parseFrom(input)
+        val response = CodecApiOperationResponse.parseFrom(input)
         if (response.reallyMeHasUnknownFieldsForValidation()) {
             throw ReallyMeCodecException.ProviderFailure()
         }
         when (response.outcomeCase) {
-            CodecOperationResponse.OutcomeCase.RESULT -> {
+            CodecApiOperationResponse.OutcomeCase.RESULT -> {
                 val result = response.result
                 if (
                     result.reallyMeHasUnknownFieldsForValidation() ||
-                    result.resultCase == CodecOperationResult.ResultCase.RESULT_NOT_SET
+                    result.resultCase == CodecApiOperationResult.ResultCase.RESULT_NOT_SET
                 ) {
                     throw ReallyMeCodecException.ProviderFailure()
                 }
                 consume(result)
             }
 
-            CodecOperationResponse.OutcomeCase.ERROR -> {
+            CodecApiOperationResponse.OutcomeCase.ERROR -> {
                 throw exceptionForCodecError(response.error)
             }
 
-            CodecOperationResponse.OutcomeCase.OUTCOME_NOT_SET,
+            CodecApiOperationResponse.OutcomeCase.OUTCOME_NOT_SET,
             null,
             -> {
                 throw ReallyMeCodecException.ProviderFailure()
@@ -104,13 +88,13 @@ internal fun <T> processOperation(request: CodecOperationRequest, consume: (Code
     }
 }
 
-internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecException {
+internal fun exceptionForCodecError(codecError: CodecApiError): ReallyMeCodecException {
     if (codecError.reallyMeHasUnknownFieldsForValidation()) {
         return ReallyMeCodecException.ProviderFailure()
     }
     val expectedOrigin =
         when (codecError.errorCase) {
-            CodecError.ErrorCase.BASE_ENCODING -> {
+            CodecApiError.ErrorCase.BASE_ENCODING -> {
                 if (!knownProviderReason(
                         codecError.baseEncoding.reallyMeHasUnknownFieldsForValidation(),
                         codecError.baseEncoding.reason,
@@ -128,7 +112,7 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
                 }
             }
 
-            CodecError.ErrorCase.PEM -> {
+            CodecApiError.ErrorCase.PEM -> {
                 if (!knownProviderReason(
                         codecError.pem.reallyMeHasUnknownFieldsForValidation(),
                         codecError.pem.reason,
@@ -140,7 +124,7 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
                 CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER
             }
 
-            CodecError.ErrorCase.MULTIFORMAT -> {
+            CodecApiError.ErrorCase.MULTIFORMAT -> {
                 if (!knownProviderReason(
                         codecError.multiformat.reallyMeHasUnknownFieldsForValidation(),
                         codecError.multiformat.reason,
@@ -152,7 +136,7 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
                 CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER
             }
 
-            CodecError.ErrorCase.CANONICALIZATION -> {
+            CodecApiError.ErrorCase.CANONICALIZATION -> {
                 if (!knownProviderReason(
                         codecError.canonicalization.reallyMeHasUnknownFieldsForValidation(),
                         codecError.canonicalization.reason,
@@ -171,7 +155,7 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
                 }
             }
 
-            CodecError.ErrorCase.BACKEND -> {
+            CodecApiError.ErrorCase.BACKEND -> {
                 if (!knownProviderReason(
                         codecError.backend.reallyMeHasUnknownFieldsForValidation(),
                         codecError.backend.reason,
@@ -183,7 +167,7 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
                 CodecErrorOrigin.CODEC_ERROR_ORIGIN_PROVIDER
             }
 
-            CodecError.ErrorCase.BOUNDARY -> {
+            CodecApiError.ErrorCase.BOUNDARY -> {
                 if (!knownProviderReason(
                         codecError.boundary.reallyMeHasUnknownFieldsForValidation(),
                         codecError.boundary.reason,
@@ -195,7 +179,10 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
                 CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER
             }
 
-            CodecError.ErrorCase.ERROR_NOT_SET,
+            CodecApiError.ErrorCase.GENERAL_CBOR,
+            CodecApiError.ErrorCase.DER,
+            CodecApiError.ErrorCase.TLV,
+            CodecApiError.ErrorCase.ERROR_NOT_SET,
             null,
             -> {
                 return ReallyMeCodecException.ProviderFailure()
@@ -206,12 +193,12 @@ internal fun exceptionForCodecError(codecError: CodecError): ReallyMeCodecExcept
     }
     val reason =
         when (codecError.errorCase) {
-            CodecError.ErrorCase.BASE_ENCODING -> codecError.baseEncoding.reason
-            CodecError.ErrorCase.PEM -> codecError.pem.reason
-            CodecError.ErrorCase.CANONICALIZATION -> codecError.canonicalization.reason
-            CodecError.ErrorCase.MULTIFORMAT -> codecError.multiformat.reason
-            CodecError.ErrorCase.BACKEND -> codecError.backend.reason
-            CodecError.ErrorCase.BOUNDARY -> codecError.boundary.reason
+            CodecApiError.ErrorCase.BASE_ENCODING -> codecError.baseEncoding.reason
+            CodecApiError.ErrorCase.PEM -> codecError.pem.reason
+            CodecApiError.ErrorCase.CANONICALIZATION -> codecError.canonicalization.reason
+            CodecApiError.ErrorCase.MULTIFORMAT -> codecError.multiformat.reason
+            CodecApiError.ErrorCase.BACKEND -> codecError.backend.reason
+            CodecApiError.ErrorCase.BOUNDARY -> codecError.boundary.reason
             else -> return ReallyMeCodecException.ProviderFailure()
         }
     if (expectedOrigin != CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER) {
@@ -250,16 +237,3 @@ private fun knownProviderReason(
     !hasUnknownFields &&
         reason != CodecErrorReason.UNRECOGNIZED &&
         reason.number in expectedRange
-
-internal fun processBool(operation: Int, first: ByteArray, second: ByteArray): Boolean {
-    ReallyMeCodecRustNativeProvider.requireLoaded()
-    return try {
-        when (ReallyMeCodecNative.processBoolNative(operation, first, second)) {
-            0 -> false
-            1 -> true
-            else -> throw ReallyMeCodecException.ProviderFailure()
-        }
-    } catch (error: UnsatisfiedLinkError) {
-        throw ReallyMeCodecException.ProviderFailure()
-    }
-}

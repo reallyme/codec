@@ -5,130 +5,6 @@
 import Foundation
 import SwiftProtobuf
 
-public struct ReallyMeMulticodecMetadata:
-    Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
-{
-    public let name: String
-    public let algorithmName: String
-    public let tag: ReallyMeMulticodecTag
-    public let keyMaterialKind: ReallyMeKeyMaterialKind
-    public let prefix: [UInt8]
-    public let expectedKeyLength: UInt32?
-
-    public var description: String {
-        "ReallyMeMulticodecMetadata(<redacted>)"
-    }
-
-    public var debugDescription: String {
-        description
-    }
-
-    public var customMirror: Mirror { Mirror(self, children: []) }
-}
-
-public struct ReallyMeMulticodecLookupResult:
-    Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
-{
-    public let name: String
-    public let prefixLength: UInt32
-    public let metadata: ReallyMeMulticodecMetadata
-
-    public var description: String {
-        "ReallyMeMulticodecLookupResult(<redacted>)"
-    }
-
-    public var debugDescription: String {
-        description
-    }
-
-    public var customMirror: Mirror { Mirror(self, children: []) }
-}
-
-public struct ReallyMeMulticodecTable:
-    Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
-{
-    public let entries: [ReallyMeMulticodecMetadata]
-
-    public var description: String {
-        "ReallyMeMulticodecTable(<redacted>)"
-    }
-
-    public var debugDescription: String {
-        description
-    }
-
-    public var customMirror: Mirror { Mirror(self, children: []) }
-}
-
-public struct ReallyMeParsedMultikey:
-    Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
-{
-    public let codecName: String
-    public let algorithmName: String
-    public let publicKey: [UInt8]
-    public let expectedPublicKeyLength: UInt32?
-
-    public var description: String {
-        "ReallyMeParsedMultikey(<redacted>)"
-    }
-
-    public var debugDescription: String {
-        description
-    }
-
-    public var customMirror: Mirror { Mirror(self, children: []) }
-}
-
-public struct ReallyMeDagCborCidVerification:
-    Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
-{
-    public let valid: Bool
-    public let expectedCid: String
-    public let actualCid: String
-
-    public var description: String {
-        "ReallyMeDagCborCidVerification(<redacted>)"
-    }
-
-    public var debugDescription: String {
-        description
-    }
-
-    public var customMirror: Mirror { Mirror(self, children: []) }
-}
-
-public struct ReallyMePemDecodeOptions: Sendable {
-    public let allowedLabels: [ReallyMePemLabel]
-    public let maxInputLen: UInt32?
-    public let maxDerLen: UInt32?
-
-    public init(
-        allowedLabels: [ReallyMePemLabel] = [],
-        maxInputLen: UInt32? = nil,
-        maxDerLen: UInt32? = nil
-    ) {
-        self.allowedLabels = allowedLabels
-        self.maxInputLen = maxInputLen
-        self.maxDerLen = maxDerLen
-    }
-}
-
-public struct ReallyMePemEncodeOptions: Sendable {
-    public let maxDerLen: UInt32?
-    public let lineWidth: UInt32?
-    public let lineEnding: ReallyMePemLineEnding?
-
-    public init(
-        maxDerLen: UInt32? = nil,
-        lineWidth: UInt32? = nil,
-        lineEnding: ReallyMePemLineEnding? = nil
-    ) {
-        self.maxDerLen = maxDerLen
-        self.lineWidth = lineWidth
-        self.lineEnding = lineEnding
-    }
-}
-
 public final class ReallyMePemDocument:
     @unchecked Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
 {
@@ -139,9 +15,10 @@ public final class ReallyMePemDocument:
         derBytes
     }
 
-    fileprivate init(label: ReallyMePemLabel, der: [UInt8]) {
-        self.label = label
-        derBytes = der
+    init(from result: ReallyMeProtoCodecPemDecodeResult) throws(ReallyMeCodecError) {
+        try requireNoStructuredProviderUnknownFields(result.unknownFields)
+        label = try sdkPemLabel(from: result.label)
+        derBytes = Array(result.der)
     }
 
     deinit {
@@ -216,16 +93,6 @@ func sdkDagCborCidVerification(
         valid: result.valid,
         expectedCid: result.expectedCid,
         actualCid: result.actualCid
-    )
-}
-
-func sdkPemDocument(
-    from result: ReallyMeProtoCodecPemDecodeResult
-) throws(ReallyMeCodecError) -> ReallyMePemDocument {
-    try requireNoStructuredProviderUnknownFields(result.unknownFields)
-    return ReallyMePemDocument(
-        label: try sdkPemLabel(from: result.label),
-        der: Array(result.der)
     )
 }
 

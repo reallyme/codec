@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-import { API } from "typescript/unstable/sync";
-import { SyntaxKind } from "typescript/unstable/ast";
+import { API } from "typescript/sync";
+import { SyntaxKind } from "typescript/ast";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -35,13 +35,13 @@ function failure(node) {
 
 const compiler = new API({ cwd: packageRoot });
 try {
-  const snapshot = compiler.updateSnapshot({ openProjects: [config] });
-  const project = snapshot.getProject(config);
+  const snapshot = compiler.createSnapshot({ openProjects: [config] });
+  const project = snapshot.getConfiguredProject(config);
   if (project === undefined) {
     console.error("TypeScript source lint could not load the pinned project");
     process.exitCode = 1;
   } else {
-    for (const file of project.rootFiles) {
+    for (const file of project.program.getRootFileNames()) {
       const path = relative(sourceRoot, file);
       if (isAbsolute(path) || path === ".." || path.startsWith(`..${sep}`)) continue;
       if (path.split(sep).includes("generated")) continue;

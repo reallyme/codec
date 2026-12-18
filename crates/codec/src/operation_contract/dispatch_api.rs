@@ -25,44 +25,26 @@ pub(super) fn execute_api_request(
 ) -> Result<CodecApiOperationResult, CodecWireError> {
     let mut operation = require_operation(&mut request)?;
     let result = match &mut operation {
-        Operation::MulticodecPrefixForName(request) => {
-            return legacy_request(
-                proto::codec_operation_request::Operation::MulticodecPrefixForName(Box::new(
-                    core::mem::take(request.as_mut()),
-                )),
-            );
-        }
-        Operation::MulticodecLookupPrefix(request) => {
-            return legacy_request(
-                proto::codec_operation_request::Operation::MulticodecLookupPrefix(Box::new(
-                    core::mem::take(request.as_mut()),
-                )),
-            );
-        }
-        Operation::MulticodecTable(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::MulticodecTable(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
+        Operation::MulticodecPrefixForName(request) => ApiResult::MulticodecPrefixForName(
+            Box::new(super::process_multicodec_prefix_for_name(&request.name)?),
+        ),
+        Operation::MulticodecLookupPrefix(request) => ApiResult::MulticodecLookupPrefix(Box::new(
+            super::process_multicodec_lookup_prefix(&request.value)?,
+        )),
+        Operation::MulticodecTable(_) => {
+            ApiResult::MulticodecTable(Box::new(super::process_multicodec_table()?))
         }
         Operation::MultikeyParse(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::MultikeyParse(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
+            ApiResult::MultikeyParse(Box::new(super::process_multikey_parse(&request.multikey)?))
         }
-        Operation::DagCborVerifyCid(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::DagCborVerifyCid(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
-        }
+        Operation::DagCborVerifyCid(request) => ApiResult::DagCborVerifyCid(Box::new(
+            super::process_dag_cbor_verify_cid(&request.cid, &request.payload)?,
+        )),
         Operation::DagCborEncode(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::DagCborEncode(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
+            ApiResult::DagCborEncode(Box::new(super::process_dag_cbor_encode(&request.value)?))
         }
         Operation::DagCborDecode(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::DagCborDecode(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
+            ApiResult::DagCborDecode(Box::new(super::process_dag_cbor_decode(&request.encoded)?))
         }
         Operation::PemBundleDecode(request) => {
             let defaults = proto::CodecPemBundleDecodeOptions::default();
@@ -73,106 +55,69 @@ pub(super) fn execute_api_request(
                 })?;
             ApiResult::PemBundleDecode(Box::new(decoded))
         }
-        Operation::PemDecode(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::PemDecode(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
+        Operation::PemDecode(request) => ApiResult::PemDecode(Box::new(super::process_pem_decode(
+            &request.pem,
+            request.options.as_option(),
+        )?)),
+        Operation::PemEncode(request) => ApiResult::PemEncode(Box::new(super::process_pem_encode(
+            request.label,
+            &request.der,
+            request.options.as_option(),
+        )?)),
+        Operation::DeterministicCborEncode(request) => ApiResult::DeterministicCborEncode(
+            Box::new(super::process_deterministic_cbor_encode(&request.value)?),
+        ),
+        Operation::DeterministicCborDecode(request) => ApiResult::DeterministicCborDecode(
+            Box::new(super::process_deterministic_cbor_decode(&request.encoded)?),
+        ),
+        Operation::GeneralCborReadHeader(_)
+        | Operation::GeneralCborFrameExact(_)
+        | Operation::GeneralCborFramePrefix(_)
+        | Operation::GeneralCborValidateExact(_)
+        | Operation::GeneralCborValidatePrefix(_)
+        | Operation::GeneralCborEncode(_)
+        | Operation::GeneralCborInspect(_)
+        | Operation::GeneralCborCursor(_)
+        | Operation::GeneralCborValidateEmbedded(_)
+        | Operation::GeneralCborFloatProperties(_)
+        | Operation::GeneralCborFloatEquivalent(_) => {
+            execute_general_cbor::execute(&mut operation)?
         }
-        Operation::PemEncode(request) => {
-            return legacy_request(proto::codec_operation_request::Operation::PemEncode(
-                Box::new(core::mem::take(request.as_mut())),
-            ));
-        }
-        Operation::DeterministicCborEncode(request) => {
-            return legacy_request(
-                proto::codec_operation_request::Operation::DeterministicCborEncode(Box::new(
-                    core::mem::take(request.as_mut()),
-                )),
-            );
-        }
-        Operation::DeterministicCborDecode(request) => {
-            return legacy_request(
-                proto::codec_operation_request::Operation::DeterministicCborDecode(Box::new(
-                    core::mem::take(request.as_mut()),
-                )),
-            );
-        }
-        operation => match operation {
-            Operation::GeneralCborReadHeader(_)
-            | Operation::GeneralCborFrameExact(_)
-            | Operation::GeneralCborFramePrefix(_)
-            | Operation::GeneralCborValidateExact(_)
-            | Operation::GeneralCborValidatePrefix(_)
-            | Operation::GeneralCborEncode(_)
-            | Operation::GeneralCborInspect(_)
-            | Operation::GeneralCborCursor(_)
-            | Operation::GeneralCborValidateEmbedded(_)
-            | Operation::GeneralCborFloatProperties(_)
-            | Operation::GeneralCborFloatEquivalent(_) => execute_general_cbor::execute(operation)?,
-            Operation::DerDecode(_)
-            | Operation::DerRead(_)
-            | Operation::DerDecodeUnsignedIntegerPair(_) => execute_der::execute(operation)?,
-            Operation::JsonDecode(_) => execute_json::execute(operation)?,
-            Operation::TlvReadHeader(_)
-            | Operation::TlvFramePrefix(_)
-            | Operation::TlvFrameExact(_)
-            | Operation::TlvReadIdentifier(_)
-            | Operation::TlvReadLength(_) => execute_tlv::execute(operation)?,
-            operation => execute_scalars::execute(operation)?,
-        },
-    };
-    Ok(CodecApiOperationResult {
-        result: Some(result),
-    })
-}
-
-fn legacy_request(
-    operation: proto::codec_operation_request::Operation,
-) -> Result<CodecApiOperationResult, CodecWireError> {
-    let request = proto::CodecOperationRequest {
-        operation: Some(operation),
-    };
-    let mut result = super::process_operation_request(request)?;
-    // Move generated payload owners directly: compatibility never re-encodes or
-    // clones sensitive results merely to change the envelope's Rust type.
-    let result = match result
-        .result
-        .as_mut()
-        .ok_or_else(super::internal_wire_error)?
-    {
-        proto::codec_operation_result::Result::MulticodecPrefixForName(value) => {
-            ApiResult::MulticodecPrefixForName(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::MulticodecLookupPrefix(value) => {
-            ApiResult::MulticodecLookupPrefix(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::MulticodecTable(value) => {
-            ApiResult::MulticodecTable(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::MultikeyParse(value) => {
-            ApiResult::MultikeyParse(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::DagCborVerifyCid(value) => {
-            ApiResult::DagCborVerifyCid(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::DagCborEncode(value) => {
-            ApiResult::DagCborEncode(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::DagCborDecode(value) => {
-            ApiResult::DagCborDecode(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::PemDecode(value) => {
-            ApiResult::PemDecode(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::PemEncode(value) => {
-            ApiResult::PemEncode(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::DeterministicCborEncode(value) => {
-            ApiResult::DeterministicCborEncode(Box::new(core::mem::take(value.as_mut())))
-        }
-        proto::codec_operation_result::Result::DeterministicCborDecode(value) => {
-            ApiResult::DeterministicCborDecode(Box::new(core::mem::take(value.as_mut())))
-        }
+        Operation::DerDecode(_)
+        | Operation::DerRead(_)
+        | Operation::DerDecodeUnsignedIntegerPair(_) => execute_der::execute(&mut operation)?,
+        Operation::JsonDecode(_) => execute_json::execute(&mut operation)?,
+        Operation::TlvReadHeader(_)
+        | Operation::TlvFramePrefix(_)
+        | Operation::TlvFrameExact(_)
+        | Operation::TlvReadIdentifier(_)
+        | Operation::TlvReadLength(_) => execute_tlv::execute(&mut operation)?,
+        Operation::Base64Encode(_)
+        | Operation::Base64Decode(_)
+        | Operation::Base64DecodeWithLimits(_)
+        | Operation::Base64urlEncode(_)
+        | Operation::Base64urlDecode(_)
+        | Operation::Base64urlDecodeBytes(_)
+        | Operation::LowerHexEncode(_)
+        | Operation::LowerHexDecode(_)
+        | Operation::Base58btcEncode(_)
+        | Operation::Base58btcDecode(_)
+        | Operation::MultibaseBase58btcEncode(_)
+        | Operation::MultibaseBase64urlEncode(_)
+        | Operation::MultibaseDecode(_)
+        | Operation::CanonicalizeJson(_)
+        | Operation::DagCborComputeCid(_)
+        | Operation::DagCborMultihash(_)
+        | Operation::DagCborSha256ContentHash(_)
+        | Operation::MulticodecStripPrefix(_)
+        | Operation::IsValidCidString(_)
+        | Operation::TryParseCid(_)
+        | Operation::DagCborCodecCode(_)
+        | Operation::MultikeyEncode(_)
+        | Operation::BindingTypeMatchesCodec(_)
+        | Operation::ValidateKeyBinding(_)
+        | Operation::RequireSupportedMulticodec(_)
+        | Operation::ProviderInfo(_) => execute_scalars::execute(&mut operation)?,
     };
     Ok(CodecApiOperationResult {
         result: Some(result),

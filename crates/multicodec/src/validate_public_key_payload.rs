@@ -5,11 +5,8 @@
 use crate::lookup::CodecPrefixError;
 use crate::table::{KeyLength, KeyMaterialKind, MULTICODEC_TABLE};
 
-/// Maximum accepted opaque RSA public-key DER payload: 4 KiB.
-///
-/// A semantic ceiling prevents variable-length keys from amplifying encoding
-/// and FFI output. This codec layer does not establish DER or key validity.
-pub const MAX_RSA_PUBLIC_KEY_DER_LEN: usize = 4_096;
+include!("generated/validation.rs");
+
 const SEC1_COMPRESSED_EVEN_TAG: u8 = 0x02;
 const SEC1_COMPRESSED_ODD_TAG: u8 = 0x03;
 

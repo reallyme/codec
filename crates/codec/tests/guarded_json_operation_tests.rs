@@ -2,8 +2,10 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+//! Guarded document decoding through the generated operation contract.
+
 #![cfg(feature = "operation-contract")]
-#![allow(clippy::unwrap_used, missing_docs)]
+#![allow(clippy::unwrap_used)]
 
 use buffa::{Message, MessageField};
 use codec_proto::generated::proto::reallyme::codec::v1 as p;

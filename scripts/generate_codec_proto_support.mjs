@@ -19,10 +19,9 @@ function writeArtifact(path, source) {
   }
 }
 import { root, protoSource, fail, scrubProtoCommentsAndStrings,
-  messageFields, validateScalarFieldClassifications,
+  validateScalarFieldClassifications,
 } from "./codec_proto_schema.mjs";
 const rustContractErrorTraitsPath = join(root, "crates/proto/src/generated/contract_error_traits.rs");
-const rustWirePolicyPath = join(root, "crates/proto/src/generated/wire_policy.rs");
 function generateContractErrorTraits() {
   const names = [
     "CodecGeneralCborErrorReason", "CodecDerErrorReason", "CodecTlvErrorReason",
@@ -101,40 +100,6 @@ function formatGeneratedRust(source) {
   return result.stdout;
 }
 
-function generateWirePolicy() {
-  const operations = messageFields("CodecApiOperationRequest");
-  if (operations.length === 0 || operations.some((field) => !Number.isSafeInteger(field.number) || field.number <= 0)) {
-    fail("invalid generated operation preflight numbers");
-  }
-  const fieldNumber = (message, name) => {
-    const field = messageFields(message).find((candidate) => candidate.name === name);
-    if (field === undefined || !Number.isSafeInteger(field.number)) fail(`missing wire-policy field ${message}.${name}`);
-    return field.number;
-  };
-  const labels = /enum CodecPemLabel \{([\s\S]*?)\n\}/u.exec(protoSource)?.[1];
-  if (labels === undefined) fail("missing PEM label enum");
-  const labelCount = [...labels.matchAll(/^\s*CODEC_PEM_LABEL_\w+\s*=\s*([1-9][0-9]*)\s*;/gmu)].length;
-  if (labelCount === 0) fail("missing supported PEM label values");
-  writeArtifact(rustWirePolicyPath, formatGeneratedRust(`// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
-//
-// SPDX-License-Identifier: MIT OR Apache-2.0
-
-// Generated from codec.proto. Do not edit.
-
-/// All operation tags guarded before generated request allocation.
-pub const OPERATION_FIELD_NUMBERS: &[u64] = &[${operations.map((field) => field.number).sort((left, right) => left - right).join(", ")}];
-/// PEM decode operation tag.
-pub const PEM_DECODE_OPERATION_FIELD: u64 = ${fieldNumber("CodecApiOperationRequest", "pem_decode")};
-/// PEM decode options tag.
-pub const PEM_DECODE_OPTIONS_FIELD: u64 = ${fieldNumber("CodecPemDecodeRequest", "options")};
-/// PEM accepted-label list tag.
-pub const PEM_ALLOWED_LABELS_FIELD: u64 = ${fieldNumber("CodecPemDecodeOptions", "allowed_labels")};
-/// Number of nonzero PEM label values in the schema.
-pub const MAX_PEM_ALLOWED_LABELS: usize = ${labelCount};
-`));
-}
-
-
 function generateExports() {
   const schema = scrubProtoCommentsAndStrings(protoSource);
   const names = [...schema.matchAll(/^(?:message|enum)\s+(Codec\w+)\s*\{/gmu)].map((match) => match[1]);
@@ -162,5 +127,4 @@ pub mod __buffa { pub use super::super::super::super::super::raw_proto::reallyme
 }
 validateScalarFieldClassifications();
 generateContractErrorTraits();
-generateWirePolicy();
 generateExports();

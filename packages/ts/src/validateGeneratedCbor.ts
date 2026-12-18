@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 import { MAX_CODEC_FFI_INPUT_BYTES, strictUtf8ByteLength, utf8ByteLength } from "./boundary.js";
-import { DAG_CBOR_I64_MAX, DETERMINISTIC_CBOR_PROTO_NODE_OVERHEAD_BUDGET } from "./boundedOperationResponse.js";
+import { i64Max } from "./proto/generated/limits.js";
+const DETERMINISTIC_CBOR_PROTO_NODE_OVERHEAD_BUDGET = 16;
 import {
   DETERMINISTIC_CBOR_I64_MIN,
   DETERMINISTIC_CBOR_U64_MAX,
@@ -12,7 +13,7 @@ import {
   MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
   MAX_DETERMINISTIC_CBOR_NESTING_DEPTH,
   MAX_DETERMINISTIC_CBOR_NODES,
-} from "./deterministicCborBoundary.js";
+} from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
 import type {
   CodecDeterministicCborInteger,
@@ -301,7 +302,7 @@ const validateGeneratedDagCborInteger = (
   integer: CodecDeterministicCborInteger,
 ): bigint => {
   const value = validateGeneratedDeterministicCborInteger(integer);
-  if (value > DAG_CBOR_I64_MAX) {
+  if (value > i64Max) {
     throw new ReallyMeCodecError("invalid-input");
   }
   return value;

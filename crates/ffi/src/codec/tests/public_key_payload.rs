@@ -2,44 +2,73 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use super::super::{rm_codec_process, CODEC_MULTICODEC_STRIP_PREFIX};
-use crate::status::{CODEC_INVALID_MULTICODEC_PREFIX, CODEC_OK};
+#![allow(clippy::unwrap_used)]
+use super::super::rm_codec_process_operation;
+use super::assert_generated_error;
+use crate::status::{CODEC_BUFFER_TOO_SMALL, CODEC_OK};
+use codec_proto::generated::proto::reallyme::codec::v1 as proto;
+use codec_proto::{decode_protobuf, encode_protobuf, CodecWireErrorBranch};
 
 fn assert_strip_status(prefix: &[u8], payload: &[u8], accepted: bool) {
-    let mut input = prefix.to_vec();
-    input.extend_from_slice(payload);
-    let mut output = vec![0xa5; payload.len().max(1)];
-    let mut produced_len = usize::MAX;
-    // SAFETY: Input, output, and the aligned length slot are disjoint, live
-    // caller-owned storage. Each pointer covers its declared length. The other
-    // two inputs are absent null/zero pairs; no ownership crosses the boundary.
+    let request = proto::CodecApiOperationRequest {
+        operation: Some(
+            proto::codec_api_operation_request::Operation::MulticodecStripPrefix(Box::new(
+                proto::CodecBytesRequest {
+                    value: [prefix, payload].concat().into(),
+                },
+            )),
+        ),
+    };
+    let input = encode_protobuf(&request).unwrap();
+    let mut produced = 0;
+    let mut short = [0xa5];
+    // SAFETY: All buffers are live, disjoint, and owned by this frame. A short
+    // output must not expose a partial result, even for typed failures.
     let status = unsafe {
-        rm_codec_process(
-            CODEC_MULTICODEC_STRIP_PREFIX,
+        rm_codec_process_operation(
             input.as_ptr(),
             input.len(),
-            core::ptr::null(),
-            0,
-            core::ptr::null(),
-            0,
-            output.as_mut_ptr(),
-            output.len(),
-            &mut produced_len,
+            short.as_mut_ptr(),
+            short.len(),
+            &mut produced,
         )
     };
+    assert_eq!(status, CODEC_BUFFER_TOO_SMALL);
+    assert_eq!(short, [0xa5]);
+    assert!((2..=codec_proto::MAX_CODEC_PROTO_MESSAGE_BYTES).contains(&produced));
+    let mut output = vec![0; produced];
+    let mut copied = 0;
+    // SAFETY: Separate output and aligned length storage remain writable for the full call.
+    let status = unsafe {
+        rm_codec_process_operation(
+            input.as_ptr(),
+            input.len(),
+            output.as_mut_ptr(),
+            output.len(),
+            &mut copied,
+        )
+    };
+    assert_eq!(status, CODEC_OK);
+    assert_eq!(copied, produced);
     if accepted {
-        assert_eq!(status, CODEC_OK);
-        assert_eq!(produced_len, payload.len());
-        assert_eq!(output.get(..produced_len), Some(payload));
+        let response = decode_protobuf::<proto::CodecApiOperationResponse>(&output).unwrap();
+        assert!(matches!(response.outcome.as_ref(),
+            Some(proto::codec_api_operation_response::Outcome::Result(result))
+            if matches!(result.result.as_ref(),
+                Some(proto::codec_api_operation_result::Result::MulticodecStripPrefix(value))
+                if value.value.as_slice() == payload)));
     } else {
-        assert_eq!(status, CODEC_INVALID_MULTICODEC_PREFIX);
-        assert_eq!(produced_len, 0);
-        assert!(output.iter().all(|&byte| byte == 0xa5));
+        assert_generated_error(
+            &output,
+            CodecWireErrorBranch::Multiformat,
+            proto::CodecErrorReason::CODEC_ERROR_REASON_MULTIFORMAT_INVALID_MULTICODEC_PREFIX,
+            proto::CodecErrorOrigin::CODEC_ERROR_ORIGIN_CALLER,
+        );
     }
 }
 
 #[test]
-fn scalar_ffi_strip_rejects_bad_ec_tags_without_touching_output() {
+fn operation_ffi_strip_rejects_bad_ec_tags_without_partial_output() {
     for (prefix, length) in [
         ([0x80, 0x24], 33),
         ([0x81, 0x24], 49),
@@ -55,7 +84,7 @@ fn scalar_ffi_strip_rejects_bad_ec_tags_without_touching_output() {
 }
 
 #[test]
-fn scalar_ffi_strip_enforces_rsa_payload_cap_without_touching_output() {
+fn operation_ffi_strip_enforces_rsa_payload_cap_without_partial_output() {
     for length in [0, 1, 4_096, 4_097, 600_000] {
         assert_strip_status(
             &[0x85, 0x24],

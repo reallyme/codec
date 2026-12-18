@@ -2,115 +2,13 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-use buffa::{EnumValue, Enumeration};
-use thiserror::Error;
-
 use crate::generated::proto::reallyme::codec::v1::{
-    __buffa::oneof::codec_error::Error as CodecErrorBranchProto, CodecBackendError,
-    CodecBaseEncodingError, CodecBoundaryError, CodecCanonicalizationError, CodecDerErrorReason,
-    CodecError, CodecErrorOrigin as CodecErrorOriginProto, CodecErrorReason,
-    CodecGeneralCborErrorReason, CodecMultiformatError, CodecPemError, CodecTlvErrorReason,
+    CodecDerErrorReason, CodecErrorReason, CodecGeneralCborErrorReason, CodecTlvErrorReason,
 };
 
-/// Stable codec wire-error branch.
-#[derive(Debug, Clone, Copy, Eq, PartialEq)]
-#[non_exhaustive]
-pub enum CodecWireErrorBranch {
-    /// Base encodings such as base64, base64url, base58btc, and hex.
-    BaseEncoding,
-    /// PEM armor and DER envelope errors.
-    Pem,
-    /// Multibase, multicodec, and multikey errors.
-    Multiformat,
-    /// CBOR, DAG-CBOR, JCS, and JSON canonicalization errors.
-    Canonicalization,
-    /// Serialization, protobuf, dispatch, FFI, WASM, and internal failures.
-    Backend,
-    /// Malformed, oversized, or incomplete caller-controlled wire requests.
-    Boundary,
-}
-
-/// Stable attribution for a codec wire failure.
-#[derive(Debug, Clone, Copy, Eq, PartialEq)]
-#[non_exhaustive]
-pub enum CodecWireErrorOrigin {
-    /// The caller supplied an invalid, unsupported, or oversized request.
-    Caller,
-    /// The provider violated an invariant or failed internally.
-    Provider,
-}
-
-/// Validated public codec wire error.
-#[derive(Debug, Clone, Copy, Eq, Error, PartialEq)]
-#[error("codec wire boundary error")]
-pub struct CodecWireError {
-    branch: CodecWireErrorBranch,
-    reason: CodecErrorReason,
-    origin: CodecWireErrorOrigin,
-    detail: ErrorDetail,
-}
-
-#[derive(Debug, Clone, Copy, Eq, PartialEq)]
-enum ErrorDetail {
-    None,
-    GeneralCbor(CodecGeneralCborErrorReason),
-    Der(CodecDerErrorReason),
-    Tlv(CodecTlvErrorReason),
-}
-
-/// Error returned when constructing a codec wire error with an invalid reason.
-#[derive(Debug, Clone, Copy, Eq, Error, PartialEq)]
-#[non_exhaustive]
-pub enum CodecWireErrorConstructionError {
-    /// The reason is unspecified, unknown, or belongs to a different branch.
-    #[error("codec error reason does not belong to the selected branch")]
-    BranchReasonMismatch,
-}
-
-/// Result alias for codec protobuf boundary helpers.
-pub type CodecWireResult<T> = Result<T, CodecWireError>;
+include!("generated/errors.rs");
 
 impl CodecWireError {
-    /// Returns the stable error branch.
-    #[must_use]
-    pub const fn branch(self) -> CodecWireErrorBranch {
-        self.branch
-    }
-
-    /// Returns the stable branch-specific reason.
-    #[must_use]
-    pub const fn reason(self) -> CodecErrorReason {
-        self.reason
-    }
-
-    /// Returns whether the failure is attributable to the caller or provider.
-    #[must_use]
-    pub const fn origin(self) -> CodecWireErrorOrigin {
-        self.origin
-    }
-
-    /// Constructs a public wire error only when branch and reason agree.
-    ///
-    /// # Errors
-    ///
-    /// Returns [`CodecWireErrorConstructionError::BranchReasonMismatch`] when
-    /// the reason is unspecified, unknown, or owned by another branch.
-    pub fn try_new(
-        branch: CodecWireErrorBranch,
-        reason: CodecErrorReason,
-    ) -> Result<Self, CodecWireErrorConstructionError> {
-        if !reason_is_valid_for_branch(branch, reason) {
-            return Err(CodecWireErrorConstructionError::BranchReasonMismatch);
-        }
-        Ok(Self {
-            branch,
-            reason,
-            origin: error_origin(branch, reason),
-            detail: ErrorDetail::None,
-        })
-    }
-
-    /// Internal constructor for crate-owned known-good mappings.
     #[must_use]
     pub(crate) const fn known_good(branch: CodecWireErrorBranch, reason: CodecErrorReason) -> Self {
         Self {
@@ -121,27 +19,7 @@ impl CodecWireError {
         }
     }
 
-    /// Returns the deterministic malformed-protobuf boundary error.
-    #[must_use]
-    pub const fn malformed_protobuf() -> Self {
-        Self::known_good(
-            CodecWireErrorBranch::Boundary,
-            CodecErrorReason::CODEC_ERROR_REASON_BOUNDARY_MALFORMED_PROTOBUF,
-        )
-    }
-
-    /// Returns the deterministic provider-attributed internal error.
-    #[must_use]
-    pub const fn internal() -> Self {
-        Self::known_good(
-            CodecWireErrorBranch::Backend,
-            CodecErrorReason::CODEC_ERROR_REASON_BACKEND_INTERNAL,
-        )
-    }
-
-    /// Map a generated general-CBOR reason to its stable category and origin.
-    #[must_use]
-    pub fn from_general_cbor_reason(reason: CodecGeneralCborErrorReason) -> Self {
+    fn classify_general_cbor_reason(reason: CodecGeneralCborErrorReason) -> Self {
         use CodecGeneralCborErrorReason as Detail;
         let (branch, shared) = match reason {
             Detail::CODEC_GENERAL_CBOR_ERROR_REASON_UNSPECIFIED => return Self::internal(),
@@ -211,7 +89,7 @@ impl CodecWireError {
 
     /// Map a generated DER reason to its stable category and origin.
     #[must_use]
-    pub fn from_der_reason(reason: CodecDerErrorReason) -> Self {
+    fn classify_der_reason(reason: CodecDerErrorReason) -> Self {
         use CodecDerErrorReason as Detail;
         let (branch, shared) = match reason {
             Detail::CODEC_DER_ERROR_REASON_UNSPECIFIED => return Self::internal(),
@@ -252,7 +130,7 @@ impl CodecWireError {
 
     /// Map every schema-defined TLV reason to its category and explicit origin.
     #[must_use]
-    pub fn from_tlv_reason(reason: CodecTlvErrorReason) -> Self {
+    fn classify_tlv_reason(reason: CodecTlvErrorReason) -> Self {
         use CodecTlvErrorReason as Detail;
         let (branch, shared) = match reason {
             Detail::CODEC_TLV_ERROR_REASON_UNSPECIFIED => return Self::internal(),
@@ -285,101 +163,6 @@ impl CodecWireError {
         let mut error = Self::known_good(branch, shared);
         error.detail = ErrorDetail::Tlv(reason);
         error
-    }
-}
-
-/// Builds the structured `CodecError` protobuf message for a validated error.
-#[must_use]
-pub fn codec_error(error: CodecWireError) -> CodecError {
-    let reason = EnumValue::from(error.reason());
-    let branch = match error.branch() {
-        CodecWireErrorBranch::BaseEncoding => {
-            CodecErrorBranchProto::BaseEncoding(Box::new(CodecBaseEncodingError { reason }))
-        }
-        CodecWireErrorBranch::Pem => CodecErrorBranchProto::Pem(Box::new(CodecPemError { reason })),
-        CodecWireErrorBranch::Multiformat => {
-            CodecErrorBranchProto::Multiformat(Box::new(CodecMultiformatError { reason }))
-        }
-        CodecWireErrorBranch::Canonicalization => {
-            CodecErrorBranchProto::Canonicalization(Box::new(CodecCanonicalizationError { reason }))
-        }
-        CodecWireErrorBranch::Backend => {
-            CodecErrorBranchProto::Backend(Box::new(CodecBackendError { reason }))
-        }
-        CodecWireErrorBranch::Boundary => {
-            CodecErrorBranchProto::Boundary(Box::new(CodecBoundaryError { reason }))
-        }
-    };
-
-    CodecError {
-        error: Some(branch),
-        origin: EnumValue::from(match error.origin() {
-            CodecWireErrorOrigin::Caller => CodecErrorOriginProto::CODEC_ERROR_ORIGIN_CALLER,
-            CodecWireErrorOrigin::Provider => CodecErrorOriginProto::CODEC_ERROR_ORIGIN_PROVIDER,
-        }),
-    }
-}
-
-/// Builds the expanded error envelope without changing the legacy Rust oneof.
-#[must_use]
-pub fn codec_api_error(
-    error: CodecWireError,
-) -> crate::generated::proto::reallyme::codec::v1::CodecApiError {
-    use crate::generated::proto::reallyme::codec::v1 as proto;
-    use proto::codec_api_error::Error as ApiError;
-    let mut legacy = codec_error(error);
-    let branch = match error.detail {
-        ErrorDetail::GeneralCbor(detail) => {
-            ApiError::GeneralCbor(Box::new(proto::CodecGeneralCborError {
-                reason: error.reason.into(),
-                detail: detail.into(),
-            }))
-        }
-        ErrorDetail::Der(detail) => ApiError::Der(Box::new(proto::CodecDerError {
-            reason: error.reason.into(),
-            detail: detail.into(),
-        })),
-        ErrorDetail::Tlv(detail) => ApiError::Tlv(Box::new(proto::CodecTlvError {
-            reason: error.reason.into(),
-            detail: detail.into(),
-        })),
-        ErrorDetail::None => match legacy.error.as_mut() {
-            Some(CodecErrorBranchProto::BaseEncoding(value)) => {
-                ApiError::BaseEncoding(Box::new(core::mem::take(value.as_mut())))
-            }
-            Some(CodecErrorBranchProto::Pem(value)) => {
-                ApiError::Pem(Box::new(core::mem::take(value.as_mut())))
-            }
-            Some(CodecErrorBranchProto::Multiformat(value)) => {
-                ApiError::Multiformat(Box::new(core::mem::take(value.as_mut())))
-            }
-            Some(CodecErrorBranchProto::Canonicalization(value)) => {
-                ApiError::Canonicalization(Box::new(core::mem::take(value.as_mut())))
-            }
-            Some(CodecErrorBranchProto::Backend(value)) => {
-                ApiError::Backend(Box::new(core::mem::take(value.as_mut())))
-            }
-            Some(CodecErrorBranchProto::Boundary(value)) => {
-                ApiError::Boundary(Box::new(core::mem::take(value.as_mut())))
-            }
-            None => return codec_api_error(CodecWireError::internal()),
-        },
-    };
-    proto::CodecApiError {
-        error: Some(branch),
-        origin: legacy.origin,
-    }
-}
-
-fn reason_is_valid_for_branch(branch: CodecWireErrorBranch, reason: CodecErrorReason) -> bool {
-    let value = reason.to_i32();
-    match branch {
-        CodecWireErrorBranch::BaseEncoding => (100..=199).contains(&value),
-        CodecWireErrorBranch::Pem => (200..=299).contains(&value),
-        CodecWireErrorBranch::Multiformat => (300..=399).contains(&value),
-        CodecWireErrorBranch::Canonicalization => (400..=499).contains(&value),
-        CodecWireErrorBranch::Backend => (500..=599).contains(&value),
-        CodecWireErrorBranch::Boundary => (600..=699).contains(&value),
     }
 }
 

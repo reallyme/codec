@@ -44,3 +44,5 @@ pub fn decode_unsigned_integer_pair(
         })
     })
 }
+
+include!("../generated/der_decode.rs");

@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+//! CBOR receipts retain the caller’s framing options and limits.
+
 #![cfg(feature = "operation-contract")]
 #![allow(
-    missing_docs,
     clippy::unwrap_used,
     clippy::panic,
     reason = "bounded receipt fixtures"

@@ -12,10 +12,7 @@ const SIMPLE_EXTENDED_MINIMUM: u64 = 32;
 const ADDITIONAL_INFORMATION_MASK: u8 = 0x1f;
 const MAJOR_TYPE_SHIFT: u32 = 5;
 
-/// Schema-generated CBOR major type and received argument width.
-pub use codec_proto::generated::proto::reallyme::codec::v1::{
-    CodecGeneralCborArgumentWidth as ArgumentWidth, CodecGeneralCborMajorType as MajorType,
-};
+include!("../generated/general_header.rs");
 
 fn decode_major_type(code: u8) -> Result<MajorType, CborError> {
     match code {

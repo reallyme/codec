@@ -202,27 +202,6 @@ pub(crate) unsafe fn write_len(ptr: *mut usize, value: usize) -> CodecStatus {
     crate::status::CODEC_OK
 }
 
-/// Writes `value` through a `*mut i32` output pointer (used for the
-/// `valid_out` / `equal_out` result flags), returning
-/// [`CODEC_INVALID_ARGUMENT`] if the pointer is null.
-///
-/// # Safety
-///
-/// `ptr`, when non-null, must point to a writable, properly aligned `i32`
-/// valid for the duration of the call.
-pub(crate) unsafe fn write_i32(ptr: *mut i32, value: i32) -> CodecStatus {
-    if validate_output_ptr(ptr).is_err() {
-        return CODEC_INVALID_ARGUMENT;
-    }
-    // SAFETY: `validate_output_ptr` rejects null and misaligned pointers. The
-    // caller's safety contract supplies writable `i32` storage owned by the
-    // caller for the duration of this call.
-    unsafe {
-        *ptr = value;
-    }
-    crate::status::CODEC_OK
-}
-
 #[cfg(test)]
 #[path = "pointer_tests.rs"]
 mod tests;

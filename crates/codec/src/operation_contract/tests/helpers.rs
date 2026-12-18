@@ -8,74 +8,78 @@ fn encode_test_protobuf<M: buffa::Message>(message: &M) -> Zeroizing<Vec<u8>> {
 
 #[test]
 fn fixed_internal_error_response_matches_generated_wire_format() {
-    let response = operation_response_from_result(Err(internal_wire_error()));
+    let response = api_response_from_result(Err(internal_wire_error()));
     let encoded = encode_test_protobuf(&response);
     assert_eq!(encoded.as_slice(), INTERNAL_ERROR_OPERATION_RESPONSE);
 }
 
+#[expect(clippy::panic, reason = "An unrelated response branch must fail this test without exposing its payload.")]
 fn result_payload(response_bytes: &[u8]) -> TestOperationPayload {
-    let response = decode_protobuf::<CodecOperationResponse>(response_bytes).unwrap();
+    let response = decode_protobuf::<CodecApiOperationResponse>(response_bytes).unwrap();
     let outcome = response.outcome.as_ref();
     assert!(
-        matches!(outcome, Some(codec_operation_response::Outcome::Result(_))),
+        matches!(outcome, Some(codec_api_operation_response::Outcome::Result(_))),
         "expected generated operation result"
     );
-    let Some(codec_operation_response::Outcome::Result(result)) = outcome else {
+    let Some(codec_api_operation_response::Outcome::Result(result)) = outcome else {
         return TestOperationPayload {
             bytes: Zeroizing::new(Vec::new()),
         };
     };
     let bytes = match result.result.as_ref().unwrap() {
-        codec_operation_result::Result::MulticodecPrefixForName(value) => {
+        codec_api_operation_result::Result::MulticodecPrefixForName(value) => {
             encode_test_protobuf(value.as_ref())
         }
-        codec_operation_result::Result::MulticodecLookupPrefix(value) => {
+        codec_api_operation_result::Result::MulticodecLookupPrefix(value) => {
             encode_test_protobuf(value.as_ref())
         }
-        codec_operation_result::Result::MulticodecTable(value) => {
+        codec_api_operation_result::Result::MulticodecTable(value) => {
             encode_test_protobuf(value.as_ref())
         }
-        codec_operation_result::Result::MultikeyParse(value) => encode_test_protobuf(value.as_ref()),
-        codec_operation_result::Result::DagCborVerifyCid(value) => {
+        codec_api_operation_result::Result::MultikeyParse(value) => encode_test_protobuf(value.as_ref()),
+        codec_api_operation_result::Result::DagCborVerifyCid(value) => {
             encode_test_protobuf(value.as_ref())
         }
-        codec_operation_result::Result::DagCborEncode(value) => encode_test_protobuf(value.as_ref()),
-        codec_operation_result::Result::DagCborDecode(value) => encode_test_protobuf(value.as_ref()),
-        codec_operation_result::Result::PemDecode(value) => encode_test_protobuf(value.as_ref()),
-        codec_operation_result::Result::PemEncode(value) => encode_test_protobuf(value.as_ref()),
-        codec_operation_result::Result::DeterministicCborEncode(value) => {
+        codec_api_operation_result::Result::DagCborEncode(value) => encode_test_protobuf(value.as_ref()),
+        codec_api_operation_result::Result::DagCborDecode(value) => encode_test_protobuf(value.as_ref()),
+        codec_api_operation_result::Result::PemDecode(value) => encode_test_protobuf(value.as_ref()),
+        codec_api_operation_result::Result::PemEncode(value) => encode_test_protobuf(value.as_ref()),
+        codec_api_operation_result::Result::DeterministicCborEncode(value) => {
             encode_test_protobuf(value.as_ref())
         }
-        codec_operation_result::Result::DeterministicCborDecode(value) => {
+        codec_api_operation_result::Result::DeterministicCborDecode(value) => {
             encode_test_protobuf(value.as_ref())
         }
+        _ => panic!("unexpected codec operation result"),
     };
     TestOperationPayload { bytes }
 }
 
+#[expect(clippy::panic, reason = "An unrelated response branch must fail this test without exposing its payload.")]
 fn codec_error_payload(response_bytes: &[u8]) -> CodecWireError {
-    let response = decode_protobuf::<CodecOperationResponse>(response_bytes).unwrap();
+    let response = decode_protobuf::<CodecApiOperationResponse>(response_bytes).unwrap();
     let outcome = response.outcome.as_ref();
     assert!(
-        matches!(outcome, Some(codec_operation_response::Outcome::Error(_))),
+        matches!(outcome, Some(codec_api_operation_response::Outcome::Error(_))),
         "expected generated operation error"
     );
-    let Some(codec_operation_response::Outcome::Error(error)) = outcome else {
+    let Some(codec_api_operation_response::Outcome::Error(error)) = outcome else {
         return CodecWireError::malformed_protobuf();
     };
     let (branch, reason) = match error.error.as_ref().unwrap() {
-        codec_error::Error::BaseEncoding(value) => {
+        codec_api_error::Error::BaseEncoding(value) => {
             (CodecWireErrorBranch::BaseEncoding, value.reason)
         }
-        codec_error::Error::Pem(value) => (CodecWireErrorBranch::Pem, value.reason),
-        codec_error::Error::Multiformat(value) => {
+        codec_api_error::Error::Pem(value) => (CodecWireErrorBranch::Pem, value.reason),
+        codec_api_error::Error::Multiformat(value) => {
             (CodecWireErrorBranch::Multiformat, value.reason)
         }
-        codec_error::Error::Canonicalization(value) => {
+        codec_api_error::Error::Canonicalization(value) => {
             (CodecWireErrorBranch::Canonicalization, value.reason)
         }
-        codec_error::Error::Backend(value) => (CodecWireErrorBranch::Backend, value.reason),
-        codec_error::Error::Boundary(value) => (CodecWireErrorBranch::Boundary, value.reason),
+        codec_api_error::Error::Backend(value) => (CodecWireErrorBranch::Backend, value.reason),
+        codec_api_error::Error::Boundary(value) => (CodecWireErrorBranch::Boundary, value.reason),
+        _ => panic!("unexpected codec error family"),
     };
     let wire_error = CodecWireError::try_new(branch, reason.as_known().unwrap()).unwrap();
     let expected_origin = match wire_error.origin() {
@@ -90,7 +94,7 @@ fn codec_error_payload(response_bytes: &[u8]) -> CodecWireError {
     wire_error
 }
 
-fn process_binary_and_proto_json(request: &CodecOperationRequest) -> Zeroizing<Vec<u8>> {
+fn process_binary_and_proto_json(request: &CodecApiOperationRequest) -> Zeroizing<Vec<u8>> {
     let binary = process_operation_response(&request.encode_to_vec());
     let json = serde_json::to_vec(request).unwrap();
     let from_json = process_operation_response_json(&json);
@@ -98,8 +102,8 @@ fn process_binary_and_proto_json(request: &CodecOperationRequest) -> Zeroizing<V
     binary
 }
 
-fn multikey_parse_request(multikey: &str) -> CodecOperationRequest {
-    CodecOperationRequest {
+fn multikey_parse_request(multikey: &str) -> CodecApiOperationRequest {
+    CodecApiOperationRequest {
         operation: Some(
             CodecMultikeyParseRequest {
                 multikey: multikey.to_owned().into(),
@@ -111,8 +115,8 @@ fn multikey_parse_request(multikey: &str) -> CodecOperationRequest {
     }
 }
 
-fn dag_cbor_verify_cid_request(cid: &str, payload: &[u8]) -> CodecOperationRequest {
-    CodecOperationRequest {
+fn dag_cbor_verify_cid_request(cid: &str, payload: &[u8]) -> CodecApiOperationRequest {
+    CodecApiOperationRequest {
         operation: Some(
             CodecDagCborVerifyCidRequest {
                 cid: cid.to_owned().into(),
@@ -128,8 +132,8 @@ fn dag_cbor_verify_cid_request(cid: &str, payload: &[u8]) -> CodecOperationReque
 fn pem_decode_request(
     pem: &[u8],
     options: Option<CodecPemDecodeOptions>,
-) -> CodecOperationRequest {
-    CodecOperationRequest {
+) -> CodecApiOperationRequest {
+    CodecApiOperationRequest {
         operation: Some(
             CodecPemDecodeRequest {
                 pem: pem.to_vec().into(),

@@ -2,9 +2,10 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+//! CID inspection results and typed failures through the operation envelope.
+
 #![cfg(feature = "operation-contract")]
 #![allow(
-    missing_docs,
     clippy::unwrap_used,
     clippy::panic,
     reason = "fixed CID syntax fixtures"

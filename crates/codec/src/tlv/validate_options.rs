@@ -4,25 +4,7 @@
 
 use super::{ErrorReason, Options, Profile, TlvError};
 
-/// Hard ceiling on actual source bytes, including any unconsumed suffix.
-pub use codec_proto::MAX_CODEC_TLV_INPUT_BYTES as MAX_INPUT_BYTES;
-/// Default source limit; larger inputs require an explicit caller limit.
-pub const DEFAULT_INPUT_BYTES: usize = 1_048_576;
-/// Hard ceiling on a complete encoded identifier, without numeric reinterpretation.
-pub const MAX_IDENTIFIER_OCTETS: usize = 32;
-/// Hard ceiling on long-form length payload octets, representing a uint64.
-pub const MAX_LENGTH_OCTETS: usize = 8;
-/// Default identifier limit, including its initial octet.
-pub const DEFAULT_IDENTIFIER_OCTETS: usize = 4;
-/// Default long-form length payload limit, excluding its discriminator.
-pub const DEFAULT_LENGTH_OCTETS: usize = 4;
-
-pub(super) struct ValidatedOptions {
-    pub(super) der: bool,
-    input_bytes: usize,
-    pub(super) identifier_octets: usize,
-    pub(super) length_octets: usize,
-}
+include!("../generated/tlv_limits.rs");
 
 impl ValidatedOptions {
     pub(super) fn for_input(input: &[u8], options: &Options) -> Result<Self, TlvError> {

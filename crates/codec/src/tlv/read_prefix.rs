@@ -111,3 +111,5 @@ impl<'a> Length<'a> {
         self.receipt
     }
 }
+
+include!("../generated/tlv_prefix.rs");

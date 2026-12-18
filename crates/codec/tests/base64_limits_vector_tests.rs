@@ -2,8 +2,9 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+//! Bounded Base64 decoding against shared operation vectors.
+
 #![cfg(feature = "operation-contract")]
-#![allow(missing_docs)]
 #![allow(
     clippy::unwrap_used,
     clippy::panic,

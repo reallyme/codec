@@ -8,10 +8,7 @@ use super::{read_header, ErrorReason, Frame, Header, Options, TlvError};
 
 /// Require one complete outer value and return its exact unconsumed suffix.
 /// No length-driven allocation or recursive decoding is performed.
-pub fn frame_prefix<'a>(
-    input: &'a [u8],
-    options: &Options,
-) -> Result<(Frame<'a>, &'a [u8]), TlvError> {
+pub fn frame_prefix<'a>(input: &'a [u8], options: &Options) -> FramePrefix<'a> {
     let header = read_header(input, options)?;
     frame_from_header(input, header)
 }
@@ -27,10 +24,7 @@ pub(super) fn value_end(start: usize, available: usize, declared: u64) -> Result
     start.checked_add(length).ok_or_else(overflow)
 }
 
-pub(super) fn frame_from_header<'a>(
-    input: &'a [u8],
-    header: Header<'a>,
-) -> Result<(Frame<'a>, &'a [u8]), TlvError> {
+pub(super) fn frame_from_header<'a>(input: &'a [u8], header: Header<'a>) -> FramePrefix<'a> {
     let start = header.consumed_bytes();
     let end = value_end(
         start,
@@ -66,3 +60,7 @@ pub(super) fn require_exact_frame<'a>(
     }
     Ok(frame)
 }
+
+type FramePrefix<'a> = Result<(Frame<'a>, &'a [u8]), TlvError>;
+
+include!("../generated/tlv_frame.rs");

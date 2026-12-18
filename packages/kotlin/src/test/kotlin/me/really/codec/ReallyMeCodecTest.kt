@@ -5,6 +5,7 @@
 package me.really.codec
 
 import com.google.protobuf.ByteString
+import me.really.codec.v1.CodecApiOperationResponse
 import me.really.codec.v1.CodecDeterministicCborArray
 import me.really.codec.v1.CodecDeterministicCborInteger
 import me.really.codec.v1.CodecDeterministicCborMap
@@ -15,7 +16,6 @@ import me.really.codec.v1.CodecDeterministicCborText
 import me.really.codec.v1.CodecDeterministicCborUnsignedInteger
 import me.really.codec.v1.CodecDeterministicCborValue
 import me.really.codec.v1.CodecErrorReason
-import me.really.codec.v1.CodecOperationResponse
 import me.really.codec.v1.CodecPemDecodeResult
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
@@ -265,10 +265,10 @@ class ReallyMeCodecTest {
                 vectors.string("protoMulticodecTableRequestJson").toByteArray(Charsets.UTF_8),
             )
         assertContentEquals(binaryResponse, jsonResponse)
-        val decodedResponse = CodecOperationResponse.parseFrom(binaryResponse)
-        assertEquals(CodecOperationResponse.OutcomeCase.RESULT, decodedResponse.outcomeCase)
+        val decodedResponse = CodecApiOperationResponse.parseFrom(binaryResponse)
+        assertEquals(CodecApiOperationResponse.OutcomeCase.RESULT, decodedResponse.outcomeCase)
         assertEquals(
-            me.really.codec.v1.CodecOperationResult.ResultCase.MULTICODEC_TABLE,
+            me.really.codec.v1.CodecApiOperationResult.ResultCase.MULTICODEC_TABLE,
             decodedResponse.result.resultCase,
         )
         assertTrue(
@@ -282,8 +282,8 @@ class ReallyMeCodecTest {
                 codec.processOperation(ByteArray(MAX_PROTOBUF_REQUEST_BYTES + excess)),
                 codec.processOperationJson(ByteArray(MAX_PROTO_JSON_REQUEST_BYTES + excess)),
             )) {
-                val response = CodecOperationResponse.parseFrom(oversizedResponse)
-                assertEquals(CodecOperationResponse.OutcomeCase.ERROR, response.outcomeCase)
+                val response = CodecApiOperationResponse.parseFrom(oversizedResponse)
+                assertEquals(CodecApiOperationResponse.OutcomeCase.ERROR, response.outcomeCase)
                 assertEquals(
                     CodecErrorReason.CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED,
                     response.error.boundary.reason,
@@ -292,7 +292,7 @@ class ReallyMeCodecTest {
         }
 
         val exactBinaryCap =
-            CodecOperationResponse.parseFrom(
+            CodecApiOperationResponse.parseFrom(
                 codec.processOperation(ByteArray(MAX_PROTOBUF_REQUEST_BYTES)),
             )
         assertEquals(
@@ -300,7 +300,7 @@ class ReallyMeCodecTest {
             exactBinaryCap.error.boundary.reason,
         )
         val exactJsonCap =
-            CodecOperationResponse.parseFrom(
+            CodecApiOperationResponse.parseFrom(
                 codec.processOperationJson(ByteArray(MAX_PROTO_JSON_REQUEST_BYTES)),
             )
         assertEquals(
@@ -605,7 +605,7 @@ class ReallyMeCodecTest {
                 ).build()
 
         assertFailsWith<ReallyMeCodecException.ProviderFailure> {
-            ReallyMeCodec.validateProviderDeterministicCborValue(oversizedValue)
+            validateProviderCborTree(oversizedValue)
         }
 
         val unknownFieldValue =
@@ -614,7 +614,7 @@ class ReallyMeCodecTest {
             )
         assertTrue(unknownFieldValue.reallyMeHasUnknownFieldsForValidation())
         assertFailsWith<ReallyMeCodecException.ProviderFailure> {
-            ReallyMeCodec.validateProviderDeterministicCborValue(unknownFieldValue)
+            validateProviderCborTree(unknownFieldValue)
         }
 
         fun textKey(value: String): CodecDeterministicCborMapKey =
@@ -653,7 +653,7 @@ class ReallyMeCodecTest {
                         .addEntries(entry(textKey("a"))),
                 ).build()
         assertFailsWith<ReallyMeCodecException.ProviderFailure> {
-            ReallyMeCodec.validateProviderDeterministicCborValue(duplicateMap)
+            validateProviderCborTree(duplicateMap)
         }
 
         val duplicateUnsignedMap =
@@ -666,7 +666,7 @@ class ReallyMeCodecTest {
                         .addEntries(entry(unsignedKey(ULong.MAX_VALUE))),
                 ).build()
         assertFailsWith<ReallyMeCodecException.ProviderFailure> {
-            ReallyMeCodec.validateProviderDeterministicCborValue(duplicateUnsignedMap)
+            validateProviderCborTree(duplicateUnsignedMap)
         }
 
         val exactUtf8Map =
@@ -678,7 +678,7 @@ class ReallyMeCodecTest {
                         .addEntries(entry(textKey("\u00e9")))
                         .addEntries(entry(textKey("e\u0301"))),
                 ).build()
-        ReallyMeCodec.validateProviderDeterministicCborValue(exactUtf8Map)
+        validateProviderCborTree(exactUtf8Map)
     }
 
     @Test

@@ -7,12 +7,12 @@
 use codec_multibase::{Base58Error, MultibaseError, MAX_BASE58BTC_INPUT_LEN};
 use reallyme_codec_adapter::scalar_ops::{
     compute_dag_cbor_cid, dag_cbor_content_hash, dag_cbor_multihash_value, decode_base58btc,
-    decode_multibase, ScalarOperationError, MAX_DAG_CBOR_INPUT_BYTES,
+    decode_multibase, ScalarOperationError, MAX_DAG_CBOR_INPUT_LEN,
 };
 
 #[test]
 fn dag_cbor_hash_operations_accept_exact_input_cap_and_reject_one_more() {
-    let mut input = vec![0_u8; MAX_DAG_CBOR_INPUT_BYTES];
+    let mut input = vec![0_u8; MAX_DAG_CBOR_INPUT_LEN];
     assert!(compute_dag_cbor_cid(&input).is_ok());
     assert!(dag_cbor_content_hash(&input).is_ok());
     assert!(dag_cbor_multihash_value(&input).is_ok());

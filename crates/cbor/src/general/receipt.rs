@@ -13,34 +13,11 @@ use super::profile::{LengthPolicy, Profile};
 use super::read_header::{read_header_prefix, ArgumentWidth, Header, MajorType};
 use super::scan::{add, scan, tail};
 
-/// Complete integer domain: unsigned values or the negative argument `n`
-/// representing `-1-n`, including -18446744073709551616.
-pub struct Integer {
-    negative: bool,
-    argument: u64,
-}
+include!("../generated/general_receipt.rs");
 
-impl Integer {
-    /// Whether this is a major-type-one integer.
-    #[must_use]
-    pub const fn is_negative(&self) -> bool {
-        self.negative
-    }
-    /// Extract the complete unsigned argument. The caller owns this scalar copy.
-    #[must_use]
-    pub const fn argument(&self) -> u64 {
-        self.argument
-    }
-    /// Convert exactly to a signed type that covers the entire CBOR domain.
-    #[must_use]
-    pub fn to_i128(&self) -> i128 {
-        if self.negative {
-            -1 - i128::from(self.argument)
-        } else {
-            i128::from(self.argument)
-        }
-    }
-}
+/// A parsed prefix and the unconsumed suffix of the same input.
+type FramePrefix<'a> = Result<(Frame<'a>, &'a [u8]), CborError>;
+type ItemPrefix<'a> = Result<(Item<'a>, &'a [u8]), CborError>;
 
 impl Drop for Integer {
     fn drop(&mut self) {
@@ -319,11 +296,7 @@ pub(super) fn check_input(input: &[u8], limits: Limits) -> Result<(), CborError>
 }
 
 /// Frame one item and return the exact unconsumed suffix separately.
-pub fn frame_prefix(
-    input: &[u8],
-    limits: Limits,
-    lengths: LengthPolicy,
-) -> Result<(Frame<'_>, &[u8]), CborError> {
+pub fn frame_prefix(input: &[u8], limits: Limits, lengths: LengthPolicy) -> FramePrefix<'_> {
     check_input(input, limits)?;
     let frame = scan(input, &mut Budget::new(limits), 0, None, true, lengths)?;
     let rest = tail(input, frame.encoded.len())?;
@@ -344,11 +317,7 @@ pub fn frame_exact(
 }
 
 /// Validate one item under the selected basic-model and serialization profile.
-pub fn validate_prefix(
-    input: &[u8],
-    profile: Profile,
-    limits: Limits,
-) -> Result<(Item<'_>, &[u8]), CborError> {
+pub fn validate_prefix(input: &[u8], profile: Profile, limits: Limits) -> ItemPrefix<'_> {
     profile.ensure_supported()?;
     check_input(input, limits)?;
     let frame = scan(

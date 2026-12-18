@@ -14,11 +14,11 @@ export function assertSdkSourcePolicies(context) {
   delete kotlinEnv.REALLYME_CODEC_FFI_LIBRARY_PATH;
   context.assertTypeScriptSourcePolicy({
     generatedPrefixes: ["gen/es", "packages/ts/src/proto/generated"],
-    facadeFiles: ["packages/ts/src/cbor.ts"],
+    facadeFiles: ["packages/ts/src/index.ts"],
     tsconfigPaths: ["packages/ts/tsconfig.json"],
     staticAnalysis: { files: [{
       path: "packages/ts/scripts/lint-typescript.mjs",
-      required: ["typescript/unstable/sync", "node.forEachChild(inspect)",
+      required: ["typescript/sync", "node.forEachChild(inspect)",
         "SyntaxKind.AnyKeyword", "SyntaxKind.NonNullExpression", "SyntaxKind.AsExpression"],
     }] },
     verification: [
@@ -43,7 +43,7 @@ export function assertSdkSourcePolicies(context) {
       },
       {
         path: "packages/swift/Sources/ReallyMeCodec/StructuredResults.swift",
-        digest: "062f35803af65430f981911568de13ea839dbae354455ec9e2cd5a6b16431e4a",
+        digest: "e9787da6a217984b91dd3c95b0d58aa54af9d7d0c641ff920a5286cf45146edc",
         reason: "The DER array is immutable after construction until its final reference is released; deinit wipes the owner without concurrent access.",
         tokens: ["@unchecked Sendable"],
       },

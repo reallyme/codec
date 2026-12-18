@@ -5,47 +5,9 @@
 use crate::table::{CodecTag, KeyLength, KeyMaterialKind, MULTICODEC_TABLE};
 use crate::validate_public_key_payload::validate_public_key_payload;
 
-/// Failure to strip a public-key multicodec prefix.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
-pub enum CodecPrefixError {
-    /// No supported prefix was found.
-    #[error("invalid multicodec prefix")]
-    InvalidPrefix,
-    /// The prefix identifies private, symmetric, or non-key material.
-    #[error("multicodec does not identify public key material")]
-    NonPublicKeyMaterial,
-    /// A recognized public-key prefix carries an invalid payload length.
-    #[error("invalid multicodec payload length")]
-    InvalidLength,
-    /// A compressed EC payload lacks a compressed SEC1 point tag.
-    #[error("invalid compressed public key point tag")]
-    InvalidCompressedPoint,
-    /// A variable-length public-key payload exceeds its semantic size ceiling.
-    #[error("public key payload exceeds size limit")]
-    KeyTooLarge {
-        /// Maximum accepted payload size.
-        max: usize,
-        /// Received payload size.
-        actual: usize,
-    },
-}
+include!("generated/prefix.rs");
 
-/// Codec metadata resolved from a multicodec prefix.
-#[derive(Debug, Clone)]
-pub struct CodecLookupResult {
-    /// Canonical multicodec name (e.g. `ed25519-pub`).
-    pub name: &'static str,
-    /// Multicodec table tag.
-    pub tag: CodecTag,
-    /// Key-material class for `key` codecs.
-    pub key_material: KeyMaterialKind,
-    /// Human-readable algorithm name (e.g. `Ed25519`).
-    pub alg: &'static str,
-    /// The multicodec varint prefix bytes.
-    pub codec: &'static [u8],
-    /// Expected raw public key length after the prefix.
-    pub key_length: KeyLength,
-}
+include!("generated/lookup.rs");
 
 /// Lookup multicodec prefix → codec metadata
 pub fn lookup_codec_prefix(bytes: &[u8]) -> Option<CodecLookupResult> {

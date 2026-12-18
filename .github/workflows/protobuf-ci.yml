@@ -46,10 +46,25 @@ jobs:
             echo "::error::no published version tag is available for protobuf comparison"
             exit 1
           fi
-          buf breaking --against ".git#tag=${release_tag}"
+          check_codec_compatibility() {
+            local baseline="$1"
+            if [[ "$release_tag" != v0.4.* ]]; then
+              buf breaking --against "$baseline"
+              return
+            fi
+            # The 0.5 contract retires the old envelopes, scalar selectors and ABI status name.
+            # Keep all payload definitions, fields and other Buf FILE rules intact.
+            buf build "$baseline" --as-file-descriptor-set -o "$RUNNER_TEMP/published.json"
+            jq -e '(.file[] | select(.name == "reallyme/codec/v1/codec.proto")) |=
+              (.messageType |= map(select(.name | test("^Codec(Error|Operation(Request|Response|Result))$") | not))
+              | .enumType |= map(select(.name | test("^CodecLegacy(ScalarOperation|BoolOperation|AbiStatus)$") | not)))' \
+              "$RUNNER_TEMP/published.json" > "$RUNNER_TEMP/codec-baseline.json"
+            buf breaking --against "$RUNNER_TEMP/codec-baseline.json"
+          }
+          check_codec_compatibility ".git#tag=${release_tag}"
           if [[ "$GITHUB_EVENT_NAME" == pull_request || "$GITHUB_EVENT_NAME" == merge_group ]]; then
             git show-ref --verify refs/remotes/origin/main >/dev/null
-            buf breaking --against '.git#branch=origin/main'
+            check_codec_compatibility '.git#branch=origin/main'
           fi
 
       - name: Record verified source

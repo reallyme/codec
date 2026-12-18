@@ -4,8 +4,7 @@
 
 //! Generated Buffa code boundary.
 
-/// Canonical protobuf package for ReallyMe codec identifiers.
-pub const CODEC_PROTO_PACKAGE: &str = "reallyme.codec.v1";
+include!("generated/package.rs");
 
 /// Generated Buffa protobuf message and view types.
 #[allow(missing_docs)]
