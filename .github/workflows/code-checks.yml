@@ -71,6 +71,19 @@ jobs:
         if: matrix.os == 'ubuntu-24.04'
         run: actionlint
 
+      # Generator tests load the protobuf runtime and build descriptor sets
+      # from the schema on both policy hosts.
+      - name: Install locked protobuf dependencies
+        run: npm ci --prefix packages/ts --ignore-scripts
+
+      - name: Install Buf for descriptor tests
+        uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
+        with:
+          version: 1.76.0
+          checksum: ${{ runner.os == 'Linux' && 'a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8' || '53ebb24b13a1d9073c1b0880d4becf506409188d5a7292c1b093c5fc51e2c4a6' }}
+          github_token: ${{ github.token }}
+          setup_only: true
+
       # Globs include new regression suites without a second hand-maintained list.
       - name: Test repository scripts and browser tooling
         run: node --test --test-concurrency=4 "scripts/**/*.test.mjs" "packages/ts/scripts/*.test.mjs"
