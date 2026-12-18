@@ -5,7 +5,7 @@ PEM, DER and definite TLV framing.
 
 ```toml
 [dependencies]
-reallyme-codec = "0.4.7"
+reallyme-codec = "0.5.0"
 ```
 
 ```rust
@@ -18,11 +18,10 @@ fn round_trip() -> Result<Vec<u8>, reallyme_codec::base64url::Base64UrlError> {
 
 Base encodings, CBOR/JCS, multiformats and PEM are enabled by default.
 Select fewer families with `default-features = false`. Optional features are
-`der`, `tlv`, `json`, `serde` and `operation-contract`; `serde` supplies
-base64url field adapters, while `operation-contract` enables serialized calls.
+`der`, `tlv`, `json` and `operation-contract`. Enable `operation-contract` for serialized calls.
 
-`json::decode` returns a bounded JSON document; `json::from_slice` projects it
-into an owned Serde target. Duplicate names, invalid Unicode, trailing data and
+`json::decode` returns a bounded `CodecJsonDecodeResult` protobuf document.
+Duplicate names, invalid Unicode, trailing data and
 exceeded limits return typed errors. Callers own input storage and copies made
 by target deserializers.
 

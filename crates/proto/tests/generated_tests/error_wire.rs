@@ -4,13 +4,13 @@
 
 use buffa::{EnumValue, Message};
 use reallyme_codec_proto::generated::proto::reallyme::codec::v1::{
-    __buffa::oneof::codec_error, CodecBackendError, CodecBaseEncodingError,
-    CodecCanonicalizationError, CodecDagCborVerifyCidResult, CodecError, CodecErrorOrigin,
-    CodecErrorReason, CodecKeyMaterialKind, CodecMulticodecSpec, CodecMultiformatError,
-    CodecMultikeyParseResult, CodecPemDecodeResult, CodecPemError, CodecTag,
+    __buffa::oneof::codec_api_error, CodecApiError, CodecBackendError, CodecBaseEncodingError,
+    CodecCanonicalizationError, CodecDagCborVerifyCidResult, CodecErrorOrigin, CodecErrorReason,
+    CodecKeyMaterialKind, CodecMulticodecSpec, CodecMultiformatError, CodecMultikeyParseResult,
+    CodecPemDecodeResult, CodecPemError, CodecTag,
 };
 use reallyme_codec_proto::{
-    codec_error, decode_json, decode_protobuf, CodecWireError, CodecWireErrorBranch,
+    codec_api_error, decode_json, decode_protobuf, CodecWireError, CodecWireErrorBranch,
     CodecWireErrorConstructionError, MAX_CODEC_PROTO_JSON_BYTES, MAX_CODEC_PROTO_MESSAGE_BYTES,
 };
 
@@ -18,8 +18,8 @@ use reallyme_codec_proto::{
 fn codec_error_oneof_wire_bytes_are_stable() {
     let cases = [
         (
-            CodecError {
-                error: Some(codec_error::Error::BaseEncoding(Box::new(
+            CodecApiError {
+                error: Some(codec_api_error::Error::BaseEncoding(Box::new(
                     CodecBaseEncodingError {
                         reason: EnumValue::from(
                             CodecErrorReason::CODEC_ERROR_REASON_BASE_INVALID_HEX,
@@ -31,8 +31,8 @@ fn codec_error_oneof_wire_bytes_are_stable() {
             &[0x0a, 0x02, 0x08, 0x78, 0xa0, 0x06, 0x01][..],
         ),
         (
-            CodecError {
-                error: Some(codec_error::Error::Pem(Box::new(CodecPemError {
+            CodecApiError {
+                error: Some(codec_api_error::Error::Pem(Box::new(CodecPemError {
                     reason: EnumValue::from(
                         CodecErrorReason::CODEC_ERROR_REASON_PEM_UNSUPPORTED_LABEL,
                     ),
@@ -42,8 +42,8 @@ fn codec_error_oneof_wire_bytes_are_stable() {
             &[0x12, 0x03, 0x08, 0xca, 0x01, 0xa0, 0x06, 0x01][..],
         ),
         (
-            CodecError {
-                error: Some(codec_error::Error::Multiformat(Box::new(
+            CodecApiError {
+                error: Some(codec_api_error::Error::Multiformat(Box::new(
                     CodecMultiformatError {
                         reason: EnumValue::from(
                             CodecErrorReason::CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC,
@@ -55,8 +55,8 @@ fn codec_error_oneof_wire_bytes_are_stable() {
             &[0x1a, 0x03, 0x08, 0xae, 0x02, 0xa0, 0x06, 0x01][..],
         ),
         (
-            CodecError {
-                error: Some(codec_error::Error::Canonicalization(Box::new(
+            CodecApiError {
+                error: Some(codec_api_error::Error::Canonicalization(Box::new(
                     CodecCanonicalizationError {
                         reason: EnumValue::from(
                             CodecErrorReason::CODEC_ERROR_REASON_CANONICAL_INTERNAL,
@@ -68,10 +68,14 @@ fn codec_error_oneof_wire_bytes_are_stable() {
             &[0x22, 0x03, 0x08, 0x94, 0x03, 0xa0, 0x06, 0x02][..],
         ),
         (
-            CodecError {
-                error: Some(codec_error::Error::Backend(Box::new(CodecBackendError {
-                    reason: EnumValue::from(CodecErrorReason::CODEC_ERROR_REASON_BACKEND_INTERNAL),
-                }))),
+            CodecApiError {
+                error: Some(codec_api_error::Error::Backend(Box::new(
+                    CodecBackendError {
+                        reason: EnumValue::from(
+                            CodecErrorReason::CODEC_ERROR_REASON_BACKEND_INTERNAL,
+                        ),
+                    },
+                ))),
                 origin: EnumValue::from(CodecErrorOrigin::CODEC_ERROR_ORIGIN_PROVIDER),
             },
             &[0x2a, 0x03, 0x08, 0xf4, 0x03, 0xa0, 0x06, 0x02][..],
@@ -131,7 +135,7 @@ fn generated_codec_errors_carry_explicit_validated_origin() {
             CodecErrorOrigin::CODEC_ERROR_ORIGIN_PROVIDER,
         ),
     ] {
-        let generated = codec_error(wire_error);
+        let generated = codec_api_error(wire_error);
         assert_eq!(generated.origin.as_known(), Some(expected_origin));
         assert!(generated.error.is_some());
     }

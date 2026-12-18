@@ -12,20 +12,20 @@ use reallyme_codec_proto::{decode_json, decode_protobuf, encode_protobuf};
 #[test]
 fn lifecycle_requests_and_results_keep_matching_field_numbers() {
     for (request, result, tag) in [
-        (r#"{"info":{}}"#, r#"{"info":{"abiVersion":6}}"#, 0x0a),
+        (r#"{"info":{}}"#, r#"{"info":{"abiVersion":7}}"#, 0x0a),
         (
             r#"{"verifyLibrary":{"absolutePath":"/tmp/codec.dylib","expectedSha256":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="}}"#,
-            r#"{"verifiedLibrary":{"provider":{"abiVersion":6}}}"#,
+            r#"{"verifiedLibrary":{"provider":{"abiVersion":7}}}"#,
             0x12,
         ),
         (
             r#"{"loadLibrary":{"absolutePath":"/tmp/codec.dylib"}}"#,
-            r#"{"loadedLibrary":{"provider":{"abiVersion":6}}}"#,
+            r#"{"loadedLibrary":{"provider":{"abiVersion":7}}}"#,
             0x1a,
         ),
         (
             r#"{"initializeWasm":{"moduleBytes":"AGFzbQ=="}}"#,
-            r#"{"initializedWasm":{"abiVersion":6}}"#,
+            r#"{"initializedWasm":{"abiVersion":7}}"#,
             0x22,
         ),
         (

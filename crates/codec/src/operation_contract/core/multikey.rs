@@ -18,7 +18,7 @@ use codec_multikey::{parse_multikey as parse_primitive_multikey, MultikeyError};
 /// adapters map these reasons into their public typed error contracts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
-pub enum MultikeyOperationError {
+pub(in super::super) enum MultikeyOperationError {
     /// The multikey payload used a multicodec prefix outside the supported set.
     #[error("unknown multikey codec")]
     UnknownCodec,
@@ -35,7 +35,7 @@ pub enum MultikeyOperationError {
 /// The public key bytes are caller-provided public material, not secret key
 /// material. The type still avoids derived `Debug` so future key families do
 /// not accidentally expose bytes through formatting if sensitivity changes.
-pub struct ParsedMultikey {
+pub(in super::super) struct ParsedMultikey {
     codec_name: &'static str,
     algorithm_name: &'static str,
     public_key: Vec<u8>,
@@ -44,33 +44,35 @@ pub struct ParsedMultikey {
 
 impl ParsedMultikey {
     /// Return the canonical multicodec name for the parsed public key.
-    pub const fn codec_name(&self) -> &'static str {
+    pub(in super::super) const fn codec_name(&self) -> &'static str {
         self.codec_name
     }
 
     /// Return the public algorithm name implied by the multicodec.
-    pub const fn algorithm_name(&self) -> &'static str {
+    pub(in super::super) const fn algorithm_name(&self) -> &'static str {
         self.algorithm_name
     }
 
     /// Consume the parsed value and return the public key material.
-    pub fn into_public_key(self) -> Vec<u8> {
+    pub(in super::super) fn into_public_key(self) -> Vec<u8> {
         self.public_key
     }
 
     /// Return the fixed public-key length, or `None` for variable-length keys.
-    pub const fn expected_public_key_length(&self) -> Option<usize> {
+    pub(in super::super) const fn expected_public_key_length(&self) -> Option<usize> {
         self.expected_public_key_length
     }
 
     /// Return whether the key family accepts variable-length public material.
-    pub const fn variable_public_key_length(&self) -> bool {
+    pub(in super::super) const fn variable_public_key_length(&self) -> bool {
         self.expected_public_key_length.is_none()
     }
 }
 
 /// Parse a canonical multibase multikey into structured semantic data.
-pub fn parse_multikey(multikey: &str) -> Result<ParsedMultikey, MultikeyOperationError> {
+pub(in super::super) fn parse_multikey(
+    multikey: &str,
+) -> Result<ParsedMultikey, MultikeyOperationError> {
     let parsed = parse_primitive_multikey(multikey).map_err(multikey_operation_error)?;
     let expected_public_key_length = match parsed.key_length() {
         KeyLength::Fixed(length) => Some(length),

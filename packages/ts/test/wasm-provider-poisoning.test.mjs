@@ -56,14 +56,14 @@ test("a RangeError escaping a WASM call replaces the instance", () => {
   assert.equal(wasm.recoveryCount(), recoveriesBefore + 1);
 });
 
-test("void provider responses reject unexpected values without poisoning", () => {
-  wasm.setVoidHandler(() => "unexpected");
+test("codec name responses reject unexpected values without poisoning", () => {
+  wasm.setCodecNameHandler(() => "unexpected");
   assert.throws(
     () => requireSupportedMulticodec("dag-cbor"),
     (error) => error instanceof ReallyMeCodecError && error.code === "provider-failure",
   );
-  wasm.setVoidHandler(() => undefined);
-  assert.equal(requireSupportedMulticodec("dag-cbor"), undefined);
+  wasm.setCodecNameHandler((name) => name);
+  assert.equal(requireSupportedMulticodec("dag-cbor"), "dag-cbor");
 });
 
 test("CID parsing returns undefined only for an invalid input error", () => {

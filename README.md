@@ -75,7 +75,7 @@ lockstep ReallyMe Codec release line.
 | PEM | armor encoding, single-block and bundle decoding, explicit labels and limits; decoding permits public keys by default |
 | DER | strict schema-directed ASN.1 DER decoding |
 | TLV | borrowed framing for definite BER and DER identifiers, lengths and values |
-| JSON | bounded parsing and projection into owned Serde types |
+| JSON | bounded parsing into generated protobuf documents |
 | Protobuf | `reallyme.codec.v1` generated operation requests, generated ProtoJSON, and codec error envelopes |
 
 ## Install
@@ -92,15 +92,14 @@ strict DER reader or the borrowed `tlv` framing surface separately and select
 only the families they use:
 
 ```toml
-reallyme-codec = { version = "0.4.7", default-features = false, features = [
+reallyme-codec = { version = "0.5.0", default-features = false, features = [
   "base64url",
   "multikey",
 ] }
 ```
 
-The generated operation boundary is opt-in for Rust consumers: enable
-`operation-contract` to use `reallyme_codec::operation_contract`. The `serde`
-feature enables the base64url field adapters.
+Enable `operation-contract` to use `reallyme_codec::operation_contract`.
+Use the generated base64url operations for encoded fields.
 
 The `tlv` feature reads identifiers, definite lengths, or complete headers
 with BER/ISO 7816 or canonical DER rules. It frames prefix or exact values
@@ -117,7 +116,7 @@ Swift 6.3 or newer is required.
 ```swift
 .package(
     url: "https://github.com/reallyme/codec",
-    from: "0.4.7"
+    from: "0.5.0"
 )
 ```
 
@@ -129,7 +128,7 @@ Swift 6.3 or newer is required.
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec:0.4.7")
+    implementation("me.really:codec:0.5.0")
 }
 ```
 
@@ -137,7 +136,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec-android:0.4.7")
+    implementation("me.really:codec-android:0.5.0")
 }
 ```
 
@@ -160,9 +159,9 @@ breaking changes increment the minor version, such as `0.2.x` to `0.3.x`, and
 compatible fixes increment the patch version, such as `0.4.0` to `0.4.1`.
 
 For Rust consumers, pin to the minor line you have reviewed, for example
-`reallyme-codec = "0.4"`. A full version written by `cargo add`, such as
-`reallyme-codec = "0.4.7"`, uses Cargo caret semantics and remains on the same
-`0.4.x` compatibility line. For npm, Maven, SwiftPM, and release artifacts used
+`reallyme-codec = "0.5"`. A full version written by `cargo add`, such as
+`reallyme-codec = "0.5.0"`, uses Cargo caret semantics and remains on the same
+`0.5.x` compatibility line. For npm, Maven, SwiftPM, and release artifacts used
 in production, prefer exact versions or locked dependency files so every
 language lane runs the same reviewed codec release.
 
@@ -370,8 +369,8 @@ The generated proto surfaces are available through:
 
 ## Guarded decoding
 
-With the `json` feature, `json::decode` returns a bounded document and
-`json::from_slice` projects it into an owned Serde target. Object order and
+With the `json` feature, `json::decode` returns a bounded
+`CodecJsonDecodeResult` protobuf document. Object order and
 number spelling are preserved; duplicate decoded names and exceeded limits
 return typed errors.
 

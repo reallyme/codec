@@ -13,8 +13,7 @@ Encode one `CodecApiOperationRequest` and decode the returned
 or a typed error with a reason and caller/provider origin. ProtoJSON requests
 use the same operations and return binary protobuf responses.
 
-Existing `CodecOperation*` envelopes remain supported. Consult the schema for
-field presence, supported enum values and each operation's defaults.
+Consult the schema for field presence, supported enum values and each operation's defaults.
 
 ## Definite TLV framing
 

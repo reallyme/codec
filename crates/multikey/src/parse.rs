@@ -11,60 +11,7 @@ use crate::error::MultikeyError;
 use crate::map_public_key_error::map_public_key_error;
 use zeroize::Zeroizing;
 
-/// A multikey decoded into its codec metadata and raw public key bytes.
-///
-/// Its metadata cannot be replaced after parsing: binding validation relies
-/// on the codec and algorithm being the ones established by the parser.
-///
-/// ```compile_fail
-/// use codec_multikey::parse_multikey;
-///
-/// if let Ok(mut parsed) = parse_multikey("invalid") {
-///     parsed.alg = "Ed25519";
-/// }
-/// ```
-pub struct ParsedMultikey {
-    /// Canonical multicodec name of the key type (e.g. `ed25519-pub`).
-    codec_name: &'static str,
-    /// Human-readable algorithm name implied by the codec (e.g. `Ed25519`).
-    alg: &'static str,
-    /// Raw public key bytes with the multicodec prefix stripped.
-    public_key: Vec<u8>,
-    /// Expected public key length for the codec.
-    key_length: KeyLength,
-}
-
-impl ParsedMultikey {
-    /// Returns the canonical multicodec name established by parsing.
-    #[must_use]
-    pub const fn codec_name(&self) -> &'static str {
-        self.codec_name
-    }
-
-    /// Returns the algorithm name associated with the parsed codec.
-    #[must_use]
-    pub const fn algorithm_name(&self) -> &'static str {
-        self.alg
-    }
-
-    /// Borrows the validated public key bytes.
-    #[must_use]
-    pub fn public_key(&self) -> &[u8] {
-        &self.public_key
-    }
-
-    /// Returns the length policy associated with the parsed codec.
-    #[must_use]
-    pub const fn key_length(&self) -> KeyLength {
-        self.key_length
-    }
-
-    /// Transfers ownership of the validated public key bytes.
-    #[must_use]
-    pub fn into_public_key(self) -> Vec<u8> {
-        self.public_key
-    }
-}
+include!("generated/parse.rs");
 
 /// Parses a multibase-encoded multikey string into its codec and key bytes.
 ///
@@ -108,7 +55,7 @@ pub fn parse_multikey(multibase_key: &str) -> Result<ParsedMultikey, MultikeyErr
     Ok(ParsedMultikey {
         codec_name: found.name,
         alg: found.alg,
-        public_key: public_key.to_vec(),
+        public_key: Zeroizing::new(public_key.to_vec()),
         key_length: found.key_length,
     })
 }

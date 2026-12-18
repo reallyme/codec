@@ -78,6 +78,11 @@ fn compatibility_matches_established_pem_admission_and_exact_der() {
 
 #[test]
 fn compatibility_preserves_partial_marker_admission() {
+    let overlapping = b"-----B-----BEGIN A-----\nAQID\n-----END A-----\n";
+    let decoded = decode_pem_bundle(overlapping, &compatible()).unwrap();
+    assert_eq!(decoded.blocks.len(), 1);
+    assert_eq!(decoded.blocks[0].der.as_ref(), &[1, 2, 3]);
+    assert!(decode_pem_bundle(overlapping, &CodecPemBundleDecodeOptions::default()).is_err());
     for extra in 0..16 {
         let hyphens = "-".repeat(extra);
         for begin in ["-----BEGIN ", "-----BEGIN A-----"] {

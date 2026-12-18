@@ -19,23 +19,6 @@ pub(super) enum Container {
     SetOf,
 }
 
-/// Schema-directed, nonallocating DER reader with a sticky failure state.
-///
-/// Construct through [`super::decode_der`]. Reader state and borrowed payloads
-/// deliberately have no Debug, Clone, or serialization implementation. Shared
-/// element accounting is propagated through every nested container.
-pub struct DerReader<'a> {
-    input: &'a [u8],
-    inner: SliceReader<'a>,
-    limits: DerLimits,
-    container: Container,
-    depth: usize,
-    elements: usize,
-    values: usize,
-    previous: Option<&'a [u8]>,
-    failed: Option<DerErrorReason>,
-}
-
 impl<'a> DerReader<'a> {
     #[cfg(feature = "operation-contract")]
     pub(super) fn contract_element_limit(&self) -> usize {
@@ -81,11 +64,7 @@ impl<'a> DerReader<'a> {
         })
     }
 
-    /// Read one canonical nonnegative INTEGER as a minimal big-endian magnitude.
-    ///
-    /// A necessary DER sign octet is removed; zero is the nonempty slice `[0]`.
-    /// This operation performs no curve-specific validation or normalization.
-    pub fn read_unsigned_integer(&mut self) -> Result<&'a [u8], DerError> {
+    fn implement_read_unsigned_integer(&mut self) -> Result<&'a [u8], DerError> {
         let Some(contents_limit) = self.limits.integer_len.checked_add(1) else {
             return self.fail(DerErrorReason::ArithmeticOverflow);
         };
@@ -97,28 +76,22 @@ impl<'a> DerReader<'a> {
         Ok(bytes)
     }
 
-    /// Read one canonical signed INTEGER, preserving its two's-complement bytes.
-    pub fn read_integer(&mut self) -> Result<DerIntegerRef<'a>, DerError> {
+    fn implement_read_integer(&mut self) -> Result<DerIntegerRef<'a>, DerError> {
         let value = self.decode::<IntRef<'a>>(Some(self.limits.integer_len))?;
         Ok(DerIntegerRef {
             bytes: value.as_bytes(),
         })
     }
 
-    /// Read a canonical BOOLEAN: only `00` and `ff` are accepted value octets.
-    pub fn read_boolean(&mut self) -> Result<bool, DerError> {
+    fn implement_read_boolean(&mut self) -> Result<bool, DerError> {
         self.decode::<bool>(None)
     }
 
-    /// Read one primitive OCTET STRING without interpreting or copying its bytes.
-    pub fn read_octet_string(&mut self) -> Result<&'a [u8], DerError> {
+    fn implement_read_octet_string(&mut self) -> Result<&'a [u8], DerError> {
         Ok(self.decode::<&'a OctetStringRef>(None)?.as_bytes())
     }
 
-    /// Read a primitive BIT STRING, validating its count and unused padding bits.
-    ///
-    /// Named-bit schemas must additionally enforce DER trailing-zero removal.
-    pub fn read_bit_string(&mut self) -> Result<DerBitStringRef<'a>, DerError> {
+    fn implement_read_bit_string(&mut self) -> Result<DerBitStringRef<'a>, DerError> {
         let value = self.decode_bounded::<BitStringRef<'a>>(BIT_STRING_MIN_CONTENTS_LEN, None)?;
         if let Some(last) = value.raw_bytes().last() {
             if let Err(error) = validate_bit_string_padding(*last, value.unused_bits()) {
@@ -131,13 +104,11 @@ impl<'a> DerReader<'a> {
         })
     }
 
-    /// Read NULL; its content length must be zero.
-    pub fn read_null(&mut self) -> Result<(), DerError> {
+    fn implement_read_null(&mut self) -> Result<(), DerError> {
         self.decode::<Null>(None).map(|_| ())
     }
 
-    /// Read canonical OBJECT IDENTIFIER contents without interpreting its arcs.
-    pub fn read_object_identifier(&mut self) -> Result<DerOidRef<'a>, DerError> {
+    fn implement_read_object_identifier(&mut self) -> Result<DerOidRef<'a>, DerError> {
         let start = self.begin(Tag::ObjectIdentifier, None)?;
         let value = match self.inner.decode::<AnyRef<'a>>() {
             Ok(value) => value,
@@ -152,38 +123,29 @@ impl<'a> DerReader<'a> {
         })
     }
 
-    /// Read canonical UTF8String contents as a borrowed UTF-8 string.
-    pub fn read_utf8_string(&mut self) -> Result<&'a str, DerError> {
+    fn implement_read_utf8_string(&mut self) -> Result<&'a str, DerError> {
         Ok(self.decode::<Utf8StringRef<'a>>(None)?.as_str())
     }
 
-    /// Decode exactly the contents of one SEQUENCE using its expected schema.
-    pub fn read_sequence<T>(
+    fn implement_read_sequence<T>(
         &mut self,
         decode: impl FnOnce(&mut Self) -> Result<T, DerError>,
     ) -> Result<T, DerError> {
         self.read_container(Tag::Sequence, Container::Sequence, decode)
     }
 
-    /// Decode SET OF contents, requiring lexicographically ordered DER elements.
-    ///
-    /// Equal encodings are permitted; the caller selects the repeated element's
-    /// schema. This method does not implement ASN.1 SET component tag ordering.
-    pub fn read_set_of<T>(
+    fn implement_read_set_of<T>(
         &mut self,
         decode: impl FnOnce(&mut Self) -> Result<T, DerError>,
     ) -> Result<T, DerError> {
         self.read_container(Tag::Set, Container::SetOf, decode)
     }
 
-    /// Return true only when this container is exhausted and has not failed.
-    #[must_use]
-    pub fn is_finished(&self) -> bool {
+    fn implement_is_finished(&self) -> bool {
         self.failed.is_none() && self.inner.is_finished()
     }
 
-    /// Require exact consumption; an ignored earlier error remains an error.
-    pub fn finish(&mut self) -> Result<(), DerError> {
+    fn implement_finish(&mut self) -> Result<(), DerError> {
         if let Some(reason) = self.failed {
             return Err(DerError::new(reason));
         }
@@ -334,3 +296,5 @@ impl<'a> DerReader<'a> {
         Err(DerError::new(first))
     }
 }
+
+include!("../generated/der_reader.rs");

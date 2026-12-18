@@ -181,18 +181,6 @@ size_t rm_codec_max_operation_response_bytes(void);
 size_t rm_codec_max_ffi_input_bytes(void);
 size_t rm_codec_max_ffi_output_bytes(void);
 
-rm_codec_status_t rm_codec_process(
-    uint32_t operation,
-    const uint8_t *first_ptr,
-    size_t first_len,
-    const uint8_t *second_ptr,
-    size_t second_len,
-    const uint8_t *third_ptr,
-    size_t third_len,
-    uint8_t *out_ptr,
-    size_t out_capacity,
-    size_t *len_out);
-
 rm_codec_status_t rm_codec_process_operation(
     const uint8_t *request_ptr,
     size_t request_len,
@@ -206,14 +194,6 @@ rm_codec_status_t rm_codec_process_operation_json(
     uint8_t *out_ptr,
     size_t out_capacity,
     size_t *len_out);
-
-rm_codec_status_t rm_codec_process_bool(
-    uint32_t operation,
-    const uint8_t *first_ptr,
-    size_t first_len,
-    const uint8_t *second_ptr,
-    size_t second_len,
-    int32_t *result_out);
 
 #endif
 HEADER

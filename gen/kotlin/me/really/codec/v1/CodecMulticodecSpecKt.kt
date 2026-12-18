@@ -158,7 +158,7 @@ public object CodecMulticodecSpecKt {
 
     /**
      * ```
-     * Legacy length rule: nonzero/false is fixed, zero/true is variable, and
+     * Length rule: nonzero/false is fixed, zero/true is variable, and
      * zero/false is not applicable. Nonzero/true is invalid provider metadata.
      * ```
      *
@@ -173,7 +173,7 @@ public object CodecMulticodecSpecKt {
       }
     /**
      * ```
-     * Legacy length rule: nonzero/false is fixed, zero/true is variable, and
+     * Length rule: nonzero/false is fixed, zero/true is variable, and
      * zero/false is not applicable. Nonzero/true is invalid provider metadata.
      * ```
      *

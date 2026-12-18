@@ -4,7 +4,7 @@
 
 #[test]
 fn deterministic_cbor_encode_request_returns_canonical_bytes() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborEncodeRequest {
                 value: buffa::MessageField::some(deterministic_cbor_map_fixture()),
@@ -32,7 +32,7 @@ fn deterministic_cbor_encode_request_returns_canonical_bytes() {
 
 #[test]
 fn deterministic_cbor_decode_request_returns_generated_value() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborDecodeRequest {
                 encoded: vec![0x1b, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff].into(),
@@ -46,7 +46,7 @@ fn deterministic_cbor_decode_request_returns_generated_value() {
     let result = result_payload(&process_operation_response(&request.encode_to_vec()));
     let mut decoded =
         decode_protobuf::<CodecDeterministicCborDecodeResult>(result.bytes()).unwrap();
-    let reencoded_request = CodecOperationRequest {
+    let reencoded_request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborEncodeRequest {
                 value: core::mem::take(&mut decoded.value),
@@ -84,7 +84,7 @@ fn deterministic_cbor_semantic_maximum_is_reachable_through_protobuf_lanes() {
         ),
 
     };
-    let encode_request = CodecOperationRequest {
+    let encode_request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborEncodeRequest {
                 value: buffa::MessageField::some(value),
@@ -110,7 +110,7 @@ fn deterministic_cbor_semantic_maximum_is_reachable_through_protobuf_lanes() {
         process_operation_response_json(&json_request).as_slice()
     );
 
-    let decode_request = CodecOperationRequest {
+    let decode_request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborDecodeRequest {
                 // The generated encode result zeroizes its owned bytes on drop, so Rust
@@ -175,7 +175,7 @@ fn deterministic_cbor_canonical_errors_keep_distinct_wire_reasons() {
 
 #[test]
 fn deterministic_cbor_maximum_depth_matches_binary_and_proto_json_lanes() {
-    let encode_request = CodecOperationRequest {
+    let encode_request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborEncodeRequest {
                 value: buffa::MessageField::some(deterministic_cbor_nested_map_fixture(
@@ -202,7 +202,7 @@ fn deterministic_cbor_maximum_depth_matches_binary_and_proto_json_lanes() {
     let encoded_result = result_payload(&binary);
     let mut encoded =
         decode_protobuf::<CodecDeterministicCborEncodeResult>(encoded_result.bytes()).unwrap();
-    let decode_request = CodecOperationRequest {
+    let decode_request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborDecodeRequest {
                 encoded: core::mem::take(&mut encoded.encoded),
@@ -225,7 +225,7 @@ fn deterministic_cbor_maximum_depth_matches_binary_and_proto_json_lanes() {
 
 #[test]
 fn deterministic_cbor_rejects_malformed_generated_value() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborEncodeRequest {
                 value: buffa::MessageField::some(CodecDeterministicCborValue {
@@ -281,7 +281,7 @@ impl TestOperationPayload {
 
 #[test]
 fn proto_json_sensitive_bytes_reject_nonzero_base64_trailing_bits() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborDecodeRequest {
                 encoded: vec![0x00].into(),

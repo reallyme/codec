@@ -35,7 +35,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: edded9c6625f9fca72dd523fa900989e261f8a5d
+          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
           path: .release-readiness
           persist-credentials: false
 
@@ -59,9 +59,9 @@ jobs:
 
       - name: Install ShellCheck
         if: matrix.os == 'ubuntu-24.04'
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
-          tool: shellcheck@0.11.0
+          tool: shellcheck@0.12.0
 
       - name: Install actionlint
         if: matrix.os == 'ubuntu-24.04'
@@ -70,6 +70,19 @@ jobs:
       - name: Lint workflows
         if: matrix.os == 'ubuntu-24.04'
         run: actionlint
+
+      # Generator tests load the protobuf runtime and build descriptor sets
+      # from the schema on both policy hosts.
+      - name: Install locked protobuf dependencies
+        run: npm ci --prefix packages/ts --ignore-scripts
+
+      - name: Install Buf for descriptor tests
+        uses: bufbuild/buf-action@37ac33d8960807670a6e9719080e885197b09cc6 # v1.7.0
+        with:
+          version: 1.76.0
+          checksum: ${{ runner.os == 'Linux' && 'a5207dc47826c273d84ce310b803e802c44d5de7d00e999ab3f240905696a0b8' || '53ebb24b13a1d9073c1b0880d4becf506409188d5a7292c1b093c5fc51e2c4a6' }}
+          github_token: ${{ github.token }}
+          setup_only: true
 
       # Globs include new regression suites without a second hand-maintained list.
       - name: Test repository scripts and browser tooling
@@ -103,15 +116,15 @@ jobs:
           cache-bin: false
 
       - name: Install nextest
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
-          tool: cargo-nextest@0.9.152
+          tool: cargo-nextest@0.9.154
 
       - name: Install cargo-deny
         run: cargo +1.100.1 install cargo-deny --version '=0.22.3' --locked
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-audit@0.23.0
 
@@ -140,7 +153,7 @@ jobs:
       - name: Check codec feature subsets
         run: |
           cargo test -p reallyme-codec --no-default-features --all-targets --locked
-          for feature in base64 base64url cbor der hex jcs multibase multicodec multikey pem operation-contract serde; do
+          for feature in base64 base64url cbor der hex jcs multibase multicodec multikey pem operation-contract json tlv; do
             cargo test -p reallyme-codec --no-default-features --features "$feature" --all-targets --locked
           done
 
@@ -294,7 +307,7 @@ jobs:
         run: python3 scripts/verify_gradle_checksum_provenance.py
 
       - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@5b381b84ae67cfd6bc638ca6a296a6683f72d9b1 # v6.5.0
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       - name: Install Java
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0

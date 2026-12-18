@@ -8,10 +8,10 @@ import {
   MAX_CODEC_PROTO_MESSAGE_BYTES,
   requireBoundaryAggregate,
 } from "./boundary.js";
-import { PROTO_REQUEST_OVERHEAD_BUDGET } from "./boundedOperationResponse.js";
-import { MAX_DETERMINISTIC_CBOR_INPUT_LEN } from "./deterministicCborBoundary.js";
+const PROTO_REQUEST_OVERHEAD_BUDGET = 64;
+import { MAX_DETERMINISTIC_CBOR_INPUT_LEN } from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
-import type { CodecOperationRequest } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+import type { CodecApiOperationRequest } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import {
   protoUtf8Length,
   requireNoGeneratedUnknownFields,
@@ -21,7 +21,7 @@ import {
 } from "./validateGeneratedCbor.js";
 
 export const validateGeneratedOperationRequest = (
-  request: CodecOperationRequest,
+  request: CodecApiOperationRequest,
 ): boolean => {
   requireNoGeneratedUnknownFields(request);
   const lengths: number[] = [PROTO_REQUEST_OVERHEAD_BUDGET];

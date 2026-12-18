@@ -2,8 +2,9 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+//! Shared JSON document vectors for the generated operation contract.
+
 #![cfg(feature = "operation-contract")]
-#![allow(missing_docs)]
 #![allow(
     clippy::unwrap_used,
     clippy::panic,

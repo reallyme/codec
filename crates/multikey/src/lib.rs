@@ -15,7 +15,6 @@ mod error;
 mod map_public_key_error;
 mod parse;
 
-#[allow(deprecated)]
 pub use binding::{
     binding_type_matches_codec, validate_key_binding, validate_multikey_binding, KeyBindingInput,
 };

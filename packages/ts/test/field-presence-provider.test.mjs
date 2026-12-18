@@ -19,7 +19,7 @@ const {
   CodecDerValueSchema,
   CodecGeneralCborOptionsSchema,
   CodecKeyMaterialKind,
-  CodecOperationResponseSchema,
+  CodecApiOperationResponseSchema,
   CodecTag,
   CodecValidateKeyBindingRequestSchema,
 } = await import("../dist/proto.js");
@@ -27,7 +27,7 @@ const {
 let result;
 let providerOutput;
 wasm.setOperationHandler(() => {
-  providerOutput = toBinary(CodecOperationResponseSchema, create(CodecOperationResponseSchema, {
+  providerOutput = toBinary(CodecApiOperationResponseSchema, create(CodecApiOperationResponseSchema, {
     outcome: { case: "result", value: { result } },
   }));
   return providerOutput;

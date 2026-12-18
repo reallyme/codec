@@ -14,7 +14,7 @@ import {
   DETERMINISTIC_CBOR_U64_MAX,
   MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES,
   MAX_DETERMINISTIC_CBOR_NODES,
-} from "./deterministicCborBoundary.js";
+} from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
 import {
   consumeDeterministicCborBudget,

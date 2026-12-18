@@ -8,7 +8,7 @@ import type {
   ReallyMeDeterministicCborValue,
 } from "./cborValues.js";
 import { wipeProtoDeterministicCborValueBytes } from "./clearCbor.js";
-import { MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES } from "./deterministicCborBoundary.js";
+import { MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES } from "./proto/generated/limits.js";
 import {
   CodecDeterministicCborArraySchema,
   CodecDeterministicCborBoolSchema,

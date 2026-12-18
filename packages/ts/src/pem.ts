@@ -2,13 +2,14 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { create } from "@bufbuild/protobuf";
 import type { Message } from "@bufbuild/protobuf";
 
 import { MAX_CODEC_PEM_INPUT_BYTES } from "./boundary.js";
 import { ReallyMeCodecError } from "./errors.js";
 import {
-  CodecOperationRequestSchema,
+  CodecApiOperationRequestSchema,
   CodecPemDecodeOptionsSchema,
   CodecPemDecodeRequestSchema,
   CodecPemEncodeOptionsSchema,
@@ -17,7 +18,7 @@ import {
   CodecPemLineEnding,
 } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import type {
-  CodecOperationResult,
+  CodecApiOperationResult,
   CodecPemDecodeOptions,
   CodecPemDecodeResult,
   CodecPemEncodeOptions,
@@ -35,35 +36,11 @@ import { isPemLabel, isPemLineEnding, labelToProto, lineEndingToProto } from "./
 import type { ReallyMePemLabel, ReallyMePemLineEnding } from "./proto/generated/sdkContract.js";
 export type { ReallyMePemLabel, ReallyMePemLineEnding } from "./proto/generated/sdkContract.js";
 
-export type ReallyMePemDecodePolicy = Readonly<{
-  allowedLabels?: ReadonlyArray<ReallyMePemLabel>;
-  maxInputLen?: number;
-  maxDerLen?: number;
-}>;
-
-export type ReallyMePemEncodeOptions = Readonly<{
-  maxDerLen?: number;
-  lineWidth?: number;
-  lineEnding?: ReallyMePemLineEnding;
-}>;
-
-export type ReallyMePemDocument = Readonly<{
-  label: ReallyMePemLabel;
-  der: Uint8Array;
-}>;
+import type { ReallyMePemDecodePolicy, ReallyMePemEncodeOptions, ReallyMePemDocument } from "./proto/generated/sdkViews.js";
+import { pemDecodePolicyFields, pemEncodeOptionFields } from "./proto/generated/sdkViews.js";
+export type { ReallyMePemDecodePolicy, ReallyMePemEncodeOptions, ReallyMePemDocument } from "./proto/generated/sdkViews.js";
 
 const MAX_PEM_ALLOWED_LABELS = 1_024;
-const pemDecodePolicyFields: ReadonlySet<string> = new Set([
-  "allowedLabels",
-  "maxInputLen",
-  "maxDerLen",
-]);
-const pemEncodeOptionFields: ReadonlySet<string> = new Set([
-  "maxDerLen",
-  "lineWidth",
-  "lineEnding",
-]);
-
 const requirePemLabel = (label: string): ReallyMePemLabel => {
   if (!isPemLabel(label)) throw new ReallyMeCodecError("invalid-input");
   return label;
@@ -271,19 +248,19 @@ const pemEncodeOptions = (options?: ReallyMePemEncodeOptions): CodecPemEncodeOpt
   });
 };
 
-export const decodePem = (
+const decodePem = (
   input: Uint8Array,
   policy?: ReallyMePemDecodePolicy,
 ): ReallyMePemDocument => {
   ensureBytesInput(input);
   const options = pemDecodeOptions(policy);
   const pemSnapshot = snapshotBoundedBytesInput(input, MAX_CODEC_PEM_INPUT_BYTES);
-  let operationResult: CodecOperationResult;
+  let operationResult: CodecApiOperationResult;
   try {
     // Serialized from the generated descriptor into one wiped buffer, so PEM
     // text that may hold a private key leaves no serializer copy behind.
     operationResult = processGeneratedOperationRequest(
-      create(CodecOperationRequestSchema, {
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "pemDecode",
           value: create(CodecPemDecodeRequestSchema, { pem: pemSnapshot, options }),
@@ -300,7 +277,7 @@ export const decodePem = (
   return readPemDocument(operationResult.result.value);
 };
 
-export const encodePem = (
+const encodePem = (
   label: ReallyMePemLabel,
   der: Uint8Array,
   options?: ReallyMePemEncodeOptions,
@@ -309,12 +286,12 @@ export const encodePem = (
   ensureBytesInput(der);
   const encodeOptions = pemEncodeOptions(options);
   const derSnapshot = snapshotBoundedBytesInput(der);
-  let operationResult: CodecOperationResult;
+  let operationResult: CodecApiOperationResult;
   try {
     // Serialized from the generated descriptor into one wiped buffer, so DER
     // that may hold a private key leaves no serializer copy behind.
     operationResult = processGeneratedOperationRequest(
-      create(CodecOperationRequestSchema, {
+      create(CodecApiOperationRequestSchema, {
         operation: {
           case: "pemEncode",
           value: create(CodecPemEncodeRequestSchema, {
@@ -340,3 +317,8 @@ export const encodePem = (
     result.pem.fill(0);
   }
 };
+
+bindings.pem.bind({
+  decodePem,
+  encodePem,
+});

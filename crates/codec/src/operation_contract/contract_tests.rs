@@ -6,8 +6,8 @@
 
 use super::contract_core::{decode_pem, encode_dag_cbor_value, verify_dag_cbor_cid};
 use super::{
-    dag_cbor_verify_cid_result_proto, deterministic_cbor_wire_error, internal_wire_error,
-    multicodec_boundary_error, multicodec_table_result_proto, operation_response_from_result,
+    api_response_from_result, dag_cbor_verify_cid_result_proto, deterministic_cbor_wire_error,
+    internal_wire_error, multicodec_boundary_error, multicodec_table_result_proto,
     pem_decode_result_proto, preflight_binary_request, process_operation_response,
     process_operation_response_json, INTERNAL_ERROR_OPERATION_RESPONSE,
 };
@@ -18,7 +18,8 @@ use buffa::EnumValue;
 use codec_cbor::{CborValue, DeterministicCborError, MAX_DETERMINISTIC_CBOR_NESTING_DEPTH};
 use codec_pem::{PemDecodePolicy, PemLabel};
 use codec_proto::generated::proto::reallyme::codec::v1::{
-    __buffa::oneof::codec_operation_request::Operation as CodecOperation, CodecDagCborDecodeResult,
+    __buffa::oneof::codec_api_operation_request::Operation as CodecApiOperation,
+    CodecApiOperationRequest, CodecApiOperationResponse, CodecDagCborDecodeResult,
     CodecDagCborEncodeResult, CodecDagCborVerifyCidResult, CodecDeterministicCborBytes,
     CodecDeterministicCborDecodeResult, CodecDeterministicCborEncodeResult,
     CodecDeterministicCborInteger, CodecDeterministicCborMap, CodecDeterministicCborMapEntry,
@@ -26,8 +27,8 @@ use codec_proto::generated::proto::reallyme::codec::v1::{
     CodecDeterministicCborNull, CodecDeterministicCborText, CodecDeterministicCborUnsignedInteger,
     CodecDeterministicCborValue, CodecErrorReason, CodecKeyMaterialKind,
     CodecMulticodecLookupResult, CodecMulticodecSpec, CodecMultikeyParseResult,
-    CodecOperationRequest, CodecOperationResponse, CodecPemDecodeOptions, CodecPemDecodeResult,
-    CodecPemEncodeOptions, CodecPemLabel, CodecPemLineEnding, CodecTag as ProtoCodecTag,
+    CodecPemDecodeOptions, CodecPemDecodeResult, CodecPemEncodeOptions, CodecPemLabel,
+    CodecPemLineEnding, CodecTag as ProtoCodecTag,
 };
 use codec_proto::{decode_protobuf, encode_protobuf, CodecWireError, CodecWireErrorBranch};
 use zeroize::Zeroizing;

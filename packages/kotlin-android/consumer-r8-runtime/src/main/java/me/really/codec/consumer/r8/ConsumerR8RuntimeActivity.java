@@ -26,9 +26,9 @@ import me.really.codec.ReallyMePemDocument;
  * minified Android application.
  */
 public final class ConsumerR8RuntimeActivity extends Activity {
-    public static final String RESULT_TAG = "ReallyMeCodecR8Gate";
-    public static final String RESULT_PASS = "PASS";
-    public static final String RESULT_FAIL = "FAIL";
+    private static final String RESULT_TAG = "ReallyMeCodecR8Gate";
+    private static final String RESULT_PASS = "PASS";
+    private static final String RESULT_FAIL = "FAIL";
 
     private static final byte[] ED25519_PREFIX = new byte[] {
         (byte) 0xed,

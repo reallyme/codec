@@ -12,10 +12,7 @@ const SIMPLE_EXTENDED_MINIMUM: u64 = 32;
 const ADDITIONAL_INFORMATION_MASK: u8 = 0x1f;
 const MAJOR_TYPE_SHIFT: u32 = 5;
 
-/// Schema-generated CBOR major type and received argument width.
-pub use codec_proto::generated::proto::reallyme::codec::v1::{
-    CodecGeneralCborArgumentWidth as ArgumentWidth, CodecGeneralCborMajorType as MajorType,
-};
+include!("../generated/general_header.rs");
 
 fn decode_major_type(code: u8) -> Result<MajorType, CborError> {
     match code {
@@ -65,65 +62,29 @@ pub(super) fn preferred_width(value: u64) -> ArgumentWidth {
     }
 }
 
-/// Borrowed received header. Successful header decoding makes no payload claim.
-///
-/// Numeric argument copies are wiped on drop. The received bytes remain owned
-/// by the caller, which must provide a zeroizing owner for sensitive input.
-pub struct Header<'a> {
-    encoded: &'a [u8],
-    major: MajorType,
-    width: ArgumentWidth,
-    argument: Option<u64>,
-}
-
 impl<'a> Header<'a> {
-    /// Exact received header bytes, including any non-preferred width.
-    #[must_use]
-    pub const fn received_bytes(&self) -> &'a [u8] {
-        self.encoded
-    }
-    /// Inspect the major type.
-    #[must_use]
-    pub const fn major_type(&self) -> MajorType {
-        self.major
-    }
-    /// Inspect the received argument or float-payload width.
-    #[must_use]
-    pub const fn argument_width(&self) -> ArgumentWidth {
-        self.width
-    }
-    /// Return an integer argument; floats, indefinite lengths, and breaks have none.
-    #[must_use]
-    pub fn argument(&self) -> Option<u64> {
+    fn implement_argument(&self) -> Option<u64> {
         if self.is_float() {
             None
         } else {
             self.argument
         }
     }
-    /// Observe shortest argument encoding independently of payload validation.
-    /// Floats, indefinite lengths, and breaks return `None`.
-    #[must_use]
-    pub fn has_preferred_argument(&self) -> Option<bool> {
+    fn implement_has_preferred_argument(&self) -> Option<bool> {
         self.argument()
             .map(|value| preferred_width(value) == self.width)
     }
-    /// Observe whether a float uses the shortest width that holds its value
-    /// exactly, including NaN significands. Non-float headers return `None`.
-    pub fn has_preferred_float(&self) -> Result<Option<bool>, CborError> {
+    fn implement_has_preferred_float(&self) -> Result<Option<bool>, CborError> {
         Ok(self.float()?.map(|value| value.width() == value.shortest()))
     }
-    /// Inspect whether this header carries IEEE floating-point bits.
-    #[must_use]
-    pub const fn is_float(&self) -> bool {
+    const fn implement_is_float(&self) -> bool {
         matches!(self.major, MajorType::Simple)
             && matches!(
                 self.width,
                 ArgumentWidth::Two | ArgumentWidth::Four | ArgumentWidth::Eight
             )
     }
-    /// Extract owned protected floating-point bits, if present.
-    pub fn float(&self) -> Result<Option<Float>, CborError> {
+    fn implement_float(&self) -> Result<Option<Float>, CborError> {
         if !self.is_float() {
             return Ok(None);
         }
@@ -139,8 +100,7 @@ impl<'a> Header<'a> {
             _ => Err(error(ErrorReason::WrongType)),
         }
     }
-    /// Extract a simple-value code; floats and breaks return `None`.
-    pub fn simple_value(&self) -> Result<Option<u8>, CborError> {
+    fn implement_simple_value(&self) -> Result<Option<u8>, CborError> {
         if self.major != MajorType::Simple || self.is_float() || self.width == ArgumentWidth::Break
         {
             return Ok(None);
@@ -221,3 +181,5 @@ pub fn read_header_prefix(input: &[u8]) -> Result<Header<'_>, CborError> {
         argument,
     })
 }
+
+include!("../generated/general_metadata.rs");

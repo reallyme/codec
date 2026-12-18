@@ -10,7 +10,7 @@ use proto::CodecErrorReason as Reason;
 
 use super::{internal_wire_error, malformed_request_wire_error, scalar_ops as scalar, wire_error};
 
-// Scalar transport requests use the same aggregate budget as the legacy ABI.
+// Scalar transport requests use the same aggregate budget as other provider operations.
 const MAX_SCALAR_INPUT_BYTES: usize = codec_proto::MAX_CODEC_PROVIDER_INPUT_BYTES;
 
 pub(super) fn execute(operation: &mut Operation) -> Result<OperationResult, CodecWireError> {
@@ -35,7 +35,7 @@ pub(super) fn execute(operation: &mut Operation) -> Result<OperationResult, Code
         }
         Operation::Base64DecodeWithLimits(request) => {
             // This structured operation uses its explicit schema budgets and
-            // the outer protobuf cap, rather than the legacy scalar ABI cap.
+            // the outer protobuf cap, rather than the scalar input limit.
             let defaults = proto::CodecBase64DecodeLimits::default();
             let mut decoded = crate::base64::base64_to_bytes_with_limits(
                 &request.value,
@@ -394,10 +394,7 @@ fn jcs_error(error: codec_jcs::JcsError) -> CodecWireError {
         codec_jcs::JcsError::DuplicateProperty => {
             Reason::CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON
         }
-        codec_jcs::JcsError::SerializationError
-        | codec_jcs::JcsError::UnsupportedNumberRepresentation => {
-            Reason::CODEC_ERROR_REASON_CANONICAL_INTERNAL
-        }
+        codec_jcs::JcsError::SerializationError => Reason::CODEC_ERROR_REASON_CANONICAL_INTERNAL,
         _ => Reason::CODEC_ERROR_REASON_CANONICAL_INVALID_JSON,
     };
     wire_error(CodecWireErrorBranch::Canonicalization, reason)

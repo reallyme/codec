@@ -45,21 +45,50 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 // is itself pinned by the runner, so changing any policy module requires
 // updating this table, which in turn trips the checker pin for review.
 const POLICY_MODULE_SHA256 = new Map([
-  ["packages/ts/scripts/lint-typescript.mjs", "ac3fbad064d2655773cc5c8476eda63e5e1cff0e53cceb6d9cf0faca923df89d"],
+  ["scripts/generate_typescript_operations.mjs", "812cfa75b3bd6dcf7ed563b10f231a8001cc01b28647dd25c102ffb8b39df80d"],
+  ["scripts/generate_swift_facade.mjs", "80405359766069090a31e622e06cb4a35dcd486e486a9516176b6c3696d5d46d"],
+  ["scripts/generate_mobile_providers.mjs", "0bfcdd9d897f0502e00e807da6d8664da9ec39bde7729adf6d07f8f21d24df65"],
+  ["scripts/generate_cbor_factories.mjs", "b6a10e3a83b50ed5d3e6f6b11a5c7bedf1adf44ad63d46c2349cc48bb0cc64f2"],
+  ["scripts/generate_tlv_views.mjs", "5440ce3b1aac62da84a2118b6e07772e23176d4e1df689f181d2ef7b2f29151a"],
+  ["scripts/generate_reader_views.mjs", "3bdf89b93d93763887eb8a18790b6da10a25877dc181e9db17198aec63207e3b"],
+  ["scripts/generate_general_views.mjs", "42a8786adf0d82d98a43770bb857180419549576b47c881544058abb3485d41a"],
+  ["scripts/generate_parser_views.mjs", "def7e94d9cbf94a95ea073363552b364131d10d2e5683f0f264c71c3495b05c0"],
+  ["scripts/generate_multikey_api.mjs", "b7dc1913caaadaaff6b01b7dcd8cacf035184226e34f210084a0d3ef68fe144e"],
+  ["scripts/generate_pem_api.mjs", "daa6c2d1ee4371bd735406d043f6e0c2b4da7d5ccea9879921546ff3bbbbe76b"],
+  ["scripts/generate_multiformat.mjs", "351daedea37ec3b845ccfe3e447b0316f8eb73b1ba5793e4189a3cbd57d1a9fa"],
+  ["scripts/generate_native_failures.mjs", "5a895d1091eebe8d8103619a6456f2c0605852e4f923d22d154b3dbfd0420a06"],
+  ["scripts/generate_wire_errors.mjs", "da782e4def28722919c042d8b24332204a8a9dcf6c35439b8a24161c22f4e58a"],
+  ["scripts/generate_rust_bindings.mjs", "60d68081c3b326a69cc53fa0b99631fbab8fd61cf7e0265d78e82e65145dd6a9"],
+  ["scripts/generate_cbor_api.mjs", "c09ce6322029daa7f4adf6aeb856bf2e44d827d6cc2b14761b0fa25749ee3c9f"],
+  ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
+  ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
+  ["scripts/generate_swift_scalars.mjs", "aee8b5a4c867947d2ec85b63476c384e2e47e6837944c4676966802c14de08f1"],
+  ["scripts/generate_kotlin_api.mjs", "b911c6e7a3c9243b142f2765b07f9af249b0017aebc4c1314200ff76b46f0c77"],
+  ["scripts/generate_result_owners.mjs", "6fadc8dbce09c9e238a914f3b66b6285709ff5dad6372de406fcc265adf488ca"],
+  ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
+  ["scripts/generate_jni_views.mjs", "994149039eff3880bc4aa29fc63d10b1bd85c6180641f3acdd68b0152522b100"],
+  ["scripts/generate_c_api.mjs", "48819339899b32bda2b2ead10591f30d9e240039269507102881946bbe2822a4"],
+  ["scripts/generate_wire_views.mjs", "47d369d04d96b13998bb6ce2fc9a02260392314e6521a86f6f56e71cabd7ae57"],
+  ["scripts/generate_encoding_views.mjs", "603537b0a128d140214f2e4a91fc0884764effc3181a3d29ba68a8b44a3b040e"],
+  ["scripts/generate_cbor_views.mjs", "47d6bd57efda5e5419324190646b25c360c89f474900f1c5091222add8286640"],
+  ["scripts/read_codec_descriptors.mjs", "1abeb476a1555e88069d73efa88fd5f02f0557c49c6dc6315bc9a93e17f3eaa2"],
+  ["scripts/generate_sdk_views.mjs", "03a98e0cbb9ddee6f72d2d5c4c24936bf84bfba3d7e075621feb535ae653cc74"],
+  ["scripts/generate_native_views.mjs", "dc4320d335a05f04fd244015344f28b92183e5fb3e25773eacb83a41107aeefe"],
+  ["packages/ts/scripts/lint-typescript.mjs", "86448da30797288801cb68b4b74b4785e3503c8330a188c9b3c600023711bc41"],
   ["scripts/check_swift_source_style.mjs", "24a53cb703ea5763ace64a7c6e43a96ec721235cfe6efec6b0bec134b43d0455"],
-  ["scripts/release-readiness/sdk-source-policy.mjs", "530de2fdfc0994a9a2a6eea32978c352d459b0a85da4fbd7c9b4b13944a66c75"],
-  ["scripts/generate_codec_sdk_contract.mjs", "1512ecb968019c0516d326540947981edafd10a328782fbff483586e0300ee12"],
+  ["scripts/release-readiness/sdk-source-policy.mjs", "119e198986d03cbde6ab3e71fdb03442e8df9fc3d3eec84063e55b2ef5561f71"],
+  ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
   ["scripts/codec_proto_schema.mjs", "4ee81a8a3c896d70a871bfb4a0724c007d709891a88580c3eed777bb80ddcbc9"],
   ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
-  ["scripts/check_local_proto_tools.mjs", "048b2bbb41eb3417a416b59534a7d1d6ae22fbb322fbe8358a0afc3ff105a3e5"],
+  ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
   ["scripts/generate_codec_proto.mjs", "07979a127107e964eb5c1cf1727e1d7f117fe17dd15e97afd101d683d03cf11b"],
-  ["scripts/generate_codec_proto_support.mjs", "e42a90a8e01125a318850c53320e7ef03289e2b6a263ba20687a13360a26ef69"],
+  ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
   ["scripts/harden_codec_sdk_proto.mjs", "4bf1c51dcb1f1a29f0d31d9d7dc4c8c01fd61208ead65cc26a997858c60d3255"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
   ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
-  ["scripts/codec_proto_sensitivity.mjs", "ebdfba18a6c14d5390d6016b7a414ac076eedd1f1a78a7ba0a0974bf68686c36"],
+  ["scripts/codec_proto_sensitivity.mjs", "c2f14b6f472c8c148ce3058135707afa342b4d2a0751b1534569d9ad519dca76"],
   ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
-  ["scripts/generate_codec_limits.mjs", "9f566d26749206dffcabf2795b4ce5cd7f20d51ce6d863e0527b91b64d143256"],
+  ["scripts/generate_codec_limits.mjs", "756ef83dade25c562063b88b1a03d1e00fcb33c78bf313168188c0718831c7f3"],
 ]);
 for (const [path, expected] of POLICY_MODULE_SHA256) {
   let actual;
@@ -324,7 +353,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.18" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.22" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -376,10 +405,8 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.4.9";
-const codecProtoPackageVersion = "0.4.9";
-// Installation examples must use the version available on crates.io.
-const publishedRustPackageVersion = "0.4.7";
+const codecPackageVersion = "0.5.0";
+const codecProtoPackageVersion = "0.5.0";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -468,28 +495,28 @@ assertContains(
   "crates/codec/Cargo.toml",
   'include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/NOTICE"]',
 );
-assertContains("crates/codec/README.md", `reallyme-codec = "${publishedRustPackageVersion}"`);
+assertContains("crates/codec/README.md", `reallyme-codec = "${codecPackageVersion}"`);
 
 assertContains("crates/ffi/Cargo.toml", 'name = "reallyme-codec-ffi"');
 assertContains("Cargo.toml", "publish = false");
 assertContains("crates/ffi/Cargo.toml", "publish.workspace = true");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_process_operation");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_process_operation_json");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_abi_version");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_max_operation_response_bytes");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_max_ffi_input_bytes");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_max_ffi_output_bytes");
-assertContains("crates/ffi/src/codec.rs", "CODEC_ABI_VERSION");
-assertContains("crates/ffi/src/codec.rs", "CODEC_ABI_VERSION: u32 = codec_proto::CODEC_PROVIDER_ABI_VERSION");
-assertContains("crates/proto/src/provider_limits.rs", "CODEC_PROVIDER_ABI_VERSION: u32 = 6");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_process_operation");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_process_operation_json");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_abi_version");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_max_operation_response_bytes");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_max_ffi_input_bytes");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_max_ffi_output_bytes");
+assertContains("crates/ffi/src/generated/api.rs", "CODEC_ABI_VERSION");
+assertContains("crates/ffi/src/generated/api.rs", "CODEC_ABI_VERSION: u32 = codec_proto::CODEC_PROVIDER_ABI_VERSION");
+assertContains("crates/proto/src/generated/provider_limits.rs", "CODEC_PROVIDER_ABI_VERSION: u32 = 7");
 assertContains("crates/codec/src/operation_contract/run_contract.rs", "include!(\"dispatch.rs\")");
 assertContains("crates/codec/src/operation_contract/dispatch.rs", "pub fn process_operation_response");
 assertContains(
   "crates/codec/src/operation_contract/tests/dispatch_multiformat.rs",
   "binary_and_proto_json_dispatch_match",
 );
-assertContains("crates/wasm/src/proto_output.rs", "js_name = processOperation");
-assertContains("crates/ffi/src/kotlin_codec.rs", "processOperationNative");
+assertContains("crates/wasm/src/generated/exports.rs", "js_name = processOperation");
+assertContains("crates/ffi/src/generated/jni.rs", "processOperationNative");
 assertContains("crates/ffi/src/codec.rs", "MAX_CODEC_FFI_INPUT_BYTES");
 assertNotContains("crates/ffi/src/codec.rs", "struct FixedJsonWriter");
 assertNotContains("crates/ffi/src/codec.rs", "fn json_bytes");
@@ -544,10 +571,10 @@ for (const typedDagCborNeedle of [
   assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", typedDagCborNeedle);
 }
 for (const rustTypedDagCborNeedle of [
-  "CodecOperation::DagCborEncode(request)",
-  "CodecOperation::DagCborDecode(request)",
+  "Operation::DagCborEncode(request)",
+  "Operation::DagCborDecode(request)",
 ]) {
-  assertContains("crates/codec/src/operation_contract/dispatch.rs", rustTypedDagCborNeedle);
+  assertContains("crates/codec/src/operation_contract/dispatch_api.rs", rustTypedDagCborNeedle);
 }
 for (const rustTypedDagCborNeedle of [
   "encode_dag_cbor_value(&value)",
@@ -557,7 +584,7 @@ for (const rustTypedDagCborNeedle of [
 }
 assertTypescriptExport({
   path: "packages/ts/src/processCbor.ts",
-  exportNeedle: "export const dagCborEncode = (value: ReallyMeCborValue): Uint8Array =>",
+  exportNeedle: "const dagCborEncode = (value: ReallyMeCborValue): Uint8Array =>",
   requiredNeedles: [
     "processGeneratedOperationRequest(",
     'case: "dagCborEncode"',
@@ -576,7 +603,7 @@ assertTypescriptExport({
 });
 assertTypescriptExport({
   path: "packages/ts/src/processCbor.ts",
-  exportNeedle: "export const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue =>",
+  exportNeedle: "const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue =>",
   requiredNeedles: [
     "processGeneratedOperationRequest(",
     'case: "dagCborDecode"',
@@ -592,7 +619,7 @@ assertTypescriptExport({
     "base64urlEncode(value.value)",
   ],
 });
-assertContains("packages/ts/src/cborValues.ts", 'Readonly<{ type: "bytes"; value: Uint8Array }>');
+assertContains("packages/ts/src/proto/generated/cborViews.ts", 'Readonly<{ type: "bytes"; value: Uint8Array }>');
 assertContains("packages/ts/src/convertDagCbor.ts", "value: snapshotProviderBytes(");
 assertContains("packages/ts/src/convertDagCbor.ts", "const entries: CodecDeterministicCborMapEntry[] = []");
 assertContains("packages/ts/src/convertDagCbor.ts", "const values: ReallyMeCborValue[] = []");
@@ -607,7 +634,7 @@ for (const removedTsDagCborJsonNeedle of [
   "requireReallyMeCodecWasmProvider().dagCborEncode",
   "requireReallyMeCodecWasmProvider().dagCborDecode",
 ]) {
-  for (const module of ["cbor", "processCbor", "convertDagCbor", "validateDagCbor"]) {
+  for (const module of ["proto/generated/operations", "processCbor", "convertDagCbor", "validateDagCbor"]) {
     assertNotContains(`packages/ts/src/${module}.ts`, removedTsDagCborJsonNeedle);
   }
 }
@@ -616,36 +643,36 @@ assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", ".dagCb
 assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "processGeneratedOperation(request: request)");
 assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "case .dagCborEncode(var result)?");
 assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "case .dagCborDecode(var result)?");
-assertNotContains("packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift", "deterministicCborPayload(request:");
+assertNotContains("packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift", "deterministicCborPayload(request:");
 assertNotContains("packages/swift/Sources/ReallyMeCodec/StructuredResults.swift", "serializedBytes: resultBytes");
 assertNotContains("packages/swift/Sources/ReallyMeCodec/StructuredResults.swift", "from resultBytes");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ConvertCborProto.kt", ".setDagCborEncode(");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ConvertCborProto.kt", ".setDagCborDecode(");
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "processOperation(dagCborEncodeRequest(value))");
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "CodecOperationResult.ResultCase.DAG_CBOR_ENCODE");
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "CodecOperationResult.ResultCase.DAG_CBOR_DECODE");
-assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "processProtoPayload(dagCborEncodeRequest");
-assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "processProtoPayload(dagCborDecodeRequest");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredOperations.kt", "processOperation(dagCborEncodeRequest(value))");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredOperations.kt", "CodecApiOperationResult.ResultCase.DAG_CBOR_ENCODE");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredOperations.kt", "CodecApiOperationResult.ResultCase.DAG_CBOR_DECODE");
+assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredOperations.kt", "processProtoPayload(dagCborEncodeRequest");
+assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredOperations.kt", "processProtoPayload(dagCborDecodeRequest");
 assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredResults.kt", "resultBytes: ByteArray");
 assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/StructuredResults.kt", "parseFrom(resultBytes)");
-assertContains("crates/ffi/src/codec/tests.rs", "retired_scalar_structured_json_ids_fail_closed");
-assertContains("crates/ffi/src/codec.rs", "CODEC_PEM_ENCODE");
+assertNotContains("crates/ffi/src/generated/api.rs", "fn rm_codec_process(");
+assertContains("crates/codec/src/operation_contract/dispatch_api.rs", "Operation::PemEncode(request) => ApiResult::PemEncode(");
 assertNotContains("crates/ffi/src/codec.rs", "fn typed_dag_cbor_scalar_payload");
 assertNotContains("crates/ffi/src/codec.rs", "CodecDagCborEncodeRequest");
 assertNotContains("crates/ffi/src/codec.rs", "CodecDagCborDecodeRequest");
-assertContains("crates/ffi/src/codec.rs", "CODEC_ABI_VERSION: u32 = codec_proto::CODEC_PROVIDER_ABI_VERSION");
-assertContains("crates/proto/src/provider_limits.rs", "CODEC_PROVIDER_ABI_VERSION: u32 = 6");
+assertContains("crates/ffi/src/generated/api.rs", "CODEC_ABI_VERSION: u32 = codec_proto::CODEC_PROVIDER_ABI_VERSION");
+assertContains("crates/proto/src/generated/provider_limits.rs", "CODEC_PROVIDER_ABI_VERSION: u32 = 7");
 assertNotContains("packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift", "dagCborEncode(taggedJson");
-assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "dagCborEncode(taggedJson");
-assertNotContains("packages/ts/src/cbor.ts", "bytesBase64url");
-assertNotContains("packages/ts/src/cbor.ts", "string(value: string)");
+assertNotContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt", "dagCborEncode(taggedJson");
+assertNotContains("packages/ts/src/processCbor.ts", "bytesBase64url");
+assertNotContains("packages/ts/src/processCbor.ts", "string(value: string)");
 assertContains("crates/jcs/src/canonicalize.rs", "canonicalize_json_text");
 assertContains("crates/jcs/src/parse_json.rs", "read_json_string(self.input, &mut self.offset)");
 assertNotContains("crates/jcs/src/parse_json.rs", "serde_json::Deserializer::from_str(input)");
 assertContains("crates/jcs/src/read_json_string.rs", "Zeroizing::new(String::new())");
 assertContains("crates/jcs/tests/parse_cleanup_tests.rs", "escaped_keys_and_values_are_wiped_on_success_and_all_failure_paths");
-assertContains("crates/ffi/src/codec.rs", "initialize_output_length(output_ptr");
-assertContains("crates/ffi/src/codec.rs", "write_i32(result_out, 0)");
+assertContains("crates/ffi/src/codec/operation.rs", "initialize_output_length(output_ptr");
+assertContains("crates/ffi/src/codec.rs", "write_len(len_out, 0)");
 assertNotContains("crates/ffi/src/codec.rs", "serde_json::to_vec(&cbor_to_tagged");
 assertContains("crates/ffi/src/lib.rs", '#[cfg(not(panic = "unwind"))]');
 assertContains("crates/ffi/src/lib.rs", "compile_error!");
@@ -656,7 +683,7 @@ assertContains("crates/pem/src/encode.rs", "String::with_capacity(output_length)
 assertContains("crates/pem/src/decode.rs", "String::with_capacity(body_capacity)");
 assertNotContains("crates/pem/src/decode.rs", '.replace("\\r\\n"');
 assertContains("crates/codec/src/jcs.rs", "canonicalize_json_text");
-assertContains("crates/codec/src/jcs.rs", "canonicalize_trusted_json_value");
+assertNotContains("crates/codec/src/jcs.rs", "canonicalize_trusted_json_value");
 assertNotContains("crates/codec/src/jcs.rs", "canonicalize_json, JcsError");
 assertNotContains("crates/jcs/src/lib.rs", "canonicalize_json;");
 assertNotContains("crates/jcs/src/canonicalize.rs", "pub fn canonicalize_json(");
@@ -669,25 +696,20 @@ assertContains(
 );
 assertContains("crates/jcs/tests/jcs_tests.rs", '"1e19"');
 assertContains("crates/jcs/tests/jcs_tests.rs", '"9007199254740992.0"');
-assertContains("crates/ffi/src/codec.rs", "validate_boundary_input_lengths");
+assertContains("crates/ffi/src/codec/operation.rs", "validate_input_scalar_output(request_ptr, request_len, len_out)");
+assertContains("crates/ffi/src/codec/operation.rs", "if request_len > max_request_len {");
 assertContains(
   "crates/ffi/src/codec/operation.rs",
   "resource_limit_operation_response()",
 );
-assertContains(
-  "crates/ffi/src/kotlin_codec.rs",
-  "validate_managed_input_lengths",
-);
 assertRustFunction({
-  path: "crates/ffi/src/kotlin_codec/map_error.rs",
-  functionNeedle: "fn validate_managed_input_lengths<",
-  requiredNeedles: ["input.len(env)", "checked_input_total(aggregate, length, maximum)"],
+  path: "crates/ffi/src/kotlin_codec.rs",
+  functionNeedle: "fn process_operation_output<",
+  requiredNeedles: ["request.len(env)? > max_request_len", "resource_limit_operation_response()", "snapshot_proto_request_bytes(env, request)?"],
 });
-assertRustFunction({
-  path: "crates/ffi/src/jni_capacity.rs",
-  functionNeedle: "fn checked_input_total(",
-  requiredNeedles: ["used.checked_add(length)?", "total <= maximum"],
-});
+for (const limit of ["MAX_CODEC_PROTO_MESSAGE_BYTES", "MAX_CODEC_PROTO_JSON_BYTES"]) {
+  assertContains("crates/ffi/src/generated/jni.rs", limit);
+}
 assertContains("crates/wasm/Cargo.toml", 'name = "reallyme-codec-wasm"');
 assertContains("crates/wasm/src/boundary.rs", "MAX_WASM_INPUT_BYTES");
 assertContains("crates/wasm/src/boundary.rs", "checked_add");
@@ -705,6 +727,7 @@ for (const wasmSourcePath of [
   "crates/wasm/src/jcs.rs",
   "crates/wasm/src/multiformat.rs",
   "crates/wasm/src/proto_output.rs",
+  "crates/wasm/src/generated/exports.rs",
 ]) {
   const wasmSource = readText(wasmSourcePath);
   if (wasmSource.includes(".to_vec()")) {
@@ -765,7 +788,7 @@ for (const staleWasmProtoExport of [
   );
 }
 assertNotContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
   "PemDecodeOptionsJsonParser",
 );
 assertNotContains(
@@ -773,27 +796,27 @@ assertNotContains(
   "private func pemDecodeOptions(",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CodecFacade.swift",
   "public func processOperation(_ request: [UInt8])",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CodecFacade.swift",
   "public func processOperationJson(_ requestJson: [UInt8])",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
   "public fun processOperation(request: ByteArray)",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
   "public fun processOperationJson(requestJson: ByteArray)",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
   "public fun decodePem(",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodecNative.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodecNative.kt",
   "processOperationNative",
 );
 assertContains(
@@ -817,8 +840,8 @@ for (const resultCase of [
   "PEM_DECODE",
 ]) {
   assertContains(
-    "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
-    `CodecOperationResult.ResultCase.${resultCase}`,
+    "packages/kotlin/src/main/kotlin/me/really/codec/StructuredOperations.kt",
+    `CodecApiOperationResult.ResultCase.${resultCase}`,
   );
 }
 assertContains(
@@ -826,16 +849,16 @@ assertContains(
   "responseBytes.fill(0)",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CodecFacade.swift",
   "public func decodePem(",
 );
-assertNotContains("crates/multikey/src/error.rs", "&'static str");
+assertNotContains("crates/multikey/src/generated/errors.rs", "&'static str");
 assertContains(
   "scripts/build_swift_xcframework.sh",
   "rm_codec_process_operation_json",
 );
 assertContains("scripts/build_swift_xcframework.sh", "rm_codec_process_operation");
-assertContains(".github/workflows/code-checks.yml", "cargo-nextest@0.9.152");
+assertContains(".github/workflows/code-checks.yml", "cargo-nextest@0.9.154");
 assertContains(".github/workflows/code-checks.yml", "cargo-audit@0.23.0");
 assertContains(".github/workflows/code-checks.yml", "scripts/audit_committed_lockfiles.sh");
 assertContains(
@@ -876,7 +899,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "edded9c6625f9fca72dd523fa900989e261f8a5d"',
+  'const RELEASE_READINESS_COMMIT = "2344e518ce662c371cb030d64c1d7615d47c873b"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
@@ -928,7 +951,7 @@ assertContains(
 );
 assertContains(
   "crates/proto/README.md",
-  `reallyme-codec-proto = { version = "${publishedRustPackageVersion}", features = ["generated"] }`,
+  `reallyme-codec-proto = { version = "${codecPackageVersion}", features = ["generated"] }`,
 );
 assertProtoContract("crates/proto/proto/reallyme/codec/v1/codec.proto");
 if (findManualProtoPresenceFields(readText("crates/proto/proto/reallyme/codec/v1/codec.proto")).length !== 0) {
@@ -936,8 +959,10 @@ if (findManualProtoPresenceFields(readText("crates/proto/proto/reallyme/codec/v1
 }
 assertReallyMeOperationBoundaryContract({
   protoPath: "crates/proto/proto/reallyme/codec/v1/codec.proto",
-  operationRequest: "CodecOperationRequest",
-  operationResponse: "CodecOperationResponse",
+  operationRequest: "CodecApiOperationRequest",
+  operationResult: "CodecApiOperationResult",
+  errorMessage: "CodecApiError",
+  operationResponse: "CodecApiOperationResponse",
   protoReadme: "crates/proto/README.md",
   protoCargo: "crates/proto/Cargo.toml",
   wirePath: "crates/codec/src/operation_contract/dispatch.rs",
@@ -947,8 +972,8 @@ assertReallyMeOperationBoundaryContract({
   sdkAdapters: [
     {
       path: "crates/wasm/src/proto_output.rs",
-      processOperationNeedle: "pub fn process_operation(",
-      processOperationJsonNeedle: "pub fn process_operation_json(",
+      processOperationNeedle: "pub(crate) fn process_operation(",
+      processOperationJsonNeedle: "pub(crate) fn process_operation_json(",
       binaryResponseNeedle: "process_operation_response_request(request.as_slice())",
       requiredNeedles: [
         "process_operation_response_request(request.as_slice())",
@@ -957,14 +982,14 @@ assertReallyMeOperationBoundaryContract({
     },
     {
       path: "packages/ts/src/operationContract.ts",
-      processOperationNeedle: "export const processOperation =",
-      processOperationJsonNeedle: "export const processOperationJson =",
+      processOperationNeedle: "const processOperation =",
+      processOperationJsonNeedle: "const processOperationJson =",
     },
     {
       path: "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
-      processOperationNeedle: "public func processOperation(_ request: [UInt8])",
+      processOperationNeedle: "func performProcessOperation(_ request: [UInt8])",
       processOperationJsonNeedle:
-        "public func processOperationJson(_ requestJson: [UInt8])",
+        "func performProcessOperationJson(_ requestJson: [UInt8])",
     },
     {
       path: "packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift",
@@ -993,7 +1018,7 @@ assertReallyMeOperationBoundaryContract({
       ],
     },
     {
-      path: "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+      path: "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
       processOperationNeedle: "public fun processOperation(request: ByteArray)",
       processOperationJsonNeedle:
         "public fun processOperationJson(requestJson: ByteArray)",
@@ -1001,14 +1026,14 @@ assertReallyMeOperationBoundaryContract({
     },
   ],
 });
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/CallCodec.kt", "CodecOperationResponse.parseFrom(input)");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/CallCodec.kt", "CodecApiOperationResponse.parseFrom(input)");
 assertContains(
   "packages/swift/Tests/ReallyMeCodecTests/ProviderSafetyTests.swift",
   "UInt(Int.max) + 1",
 );
 
 const codecProtoSchemaPath = "crates/proto/proto/reallyme/codec/v1/codec.proto";
-const codecContractDispatchPath = "crates/codec/src/operation_contract/dispatch.rs";
+const codecContractDispatchPath = "crates/codec/src/operation_contract/dispatch_api.rs";
 const codecContractExecuteMultiformatPath = "crates/codec/src/operation_contract/execute_multiformat.rs";
 const codecContractExecuteDocumentsPath = "crates/codec/src/operation_contract/execute_documents.rs";
 const codecContractDecodeDocumentsPath = "crates/codec/src/operation_contract/decode_documents.rs";
@@ -1021,8 +1046,8 @@ const codecWasmProviderPath = "packages/ts/src/wasmProvider.ts";
 const codecOperationResultSchemaBlock = blockFromNeedle({
   path: codecProtoSchemaPath,
   source: readText(codecProtoSchemaPath),
-  startNeedle: "message CodecOperationResult {",
-  nextNeedle: "\nmessage CodecOperationResponse {",
+  startNeedle: "message CodecApiOperationResult {",
+  nextNeedle: "\nmessage CodecApiOperationResponse {",
   label: "fully discriminated operation result schema",
 });
 assertBlockContains({
@@ -1039,7 +1064,7 @@ const generatedStructuredOperations = [
       "CodecMulticodecPrefixForNameRequest multicodec_prefix_for_name = 1000;",
     protoRequestMessage: "message CodecMulticodecPrefixForNameRequest",
     protoResultMessage: "message CodecMulticodecSpec",
-    protoVariant: "CodecOperation::MulticodecPrefixForName(request) => {",
+    protoVariant: "Operation::MulticodecPrefixForName(request) => ",
     rustPath: codecContractExecuteMultiformatPath,
     contractFunction: "fn process_multicodec_prefix_for_name(",
     contractNeedles: [
@@ -1047,7 +1072,7 @@ const generatedStructuredOperations = [
       "codec_spec_proto(&spec)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multicodecPrefixForName = (",
+    tsExport: "const multicodecPrefixForName = (",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'result.result.case !== "multicodecPrefixForName"',
@@ -1061,7 +1086,7 @@ const generatedStructuredOperations = [
       "CodecMulticodecLookupPrefixRequest multicodec_lookup_prefix = 1001;",
     protoRequestMessage: "message CodecMulticodecLookupPrefixRequest",
     protoResultMessage: "message CodecMulticodecLookupResult",
-    protoVariant: "CodecOperation::MulticodecLookupPrefix(request) => {",
+    protoVariant: "Operation::MulticodecLookupPrefix(request) => ",
     rustPath: codecContractExecuteMultiformatPath,
     contractFunction: "fn process_multicodec_lookup_prefix(",
     contractNeedles: [
@@ -1069,7 +1094,7 @@ const generatedStructuredOperations = [
       "multicodec_lookup_result_proto(&found)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multicodecLookupPrefix = (",
+    tsExport: "const multicodecLookupPrefix = (",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       "bytesSnapshot.fill(0)",
@@ -1083,7 +1108,7 @@ const generatedStructuredOperations = [
     protoOperationField: "CodecMulticodecTableRequest multicodec_table = 1002;",
     protoRequestMessage: "message CodecMulticodecTableRequest",
     protoResultMessage: "message CodecMulticodecTableResult",
-    protoVariant: "CodecOperation::MulticodecTable(_) => {",
+    protoVariant: "Operation::MulticodecTable(_) => ",
     rustPath: codecContractExecuteMultiformatPath,
     contractFunction: "fn process_multicodec_table(",
     contractNeedles: [
@@ -1091,7 +1116,7 @@ const generatedStructuredOperations = [
       "multicodec_table_result_proto(&table)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multicodecTable = (): ReallyMeMulticodecTable => {",
+    tsExport: "const multicodecTable = (): ReallyMeMulticodecTable => {",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'operationResult.result.case !== "multicodecTable"',
@@ -1103,7 +1128,7 @@ const generatedStructuredOperations = [
     protoOperationField: "CodecMultikeyParseRequest multikey_parse = 2000;",
     protoRequestMessage: "message CodecMultikeyParseRequest",
     protoResultMessage: "message CodecMultikeyParseResult",
-    protoVariant: "CodecOperation::MultikeyParse(request) => {",
+    protoVariant: "Operation::MultikeyParse(request) => ",
     rustPath: codecContractExecuteMultiformatPath,
     contractFunction: "fn process_multikey_parse(",
     contractNeedles: [
@@ -1111,7 +1136,7 @@ const generatedStructuredOperations = [
       "multikey_parse_result_proto(parsed)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multikeyParse = (multikey: string): ReallyMeParsedMultikey =>",
+    tsExport: "const multikeyParse = (multikey: string): ReallyMeParsedMultikey =>",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'operationResult.result.case !== "multikeyParse"',
@@ -1125,7 +1150,7 @@ const generatedStructuredOperations = [
       "CodecDagCborVerifyCidRequest dag_cbor_verify_cid = 3000;",
     protoRequestMessage: "message CodecDagCborVerifyCidRequest",
     protoResultMessage: "message CodecDagCborVerifyCidResult",
-    protoVariant: "CodecOperation::DagCborVerifyCid(request) => {",
+    protoVariant: "Operation::DagCborVerifyCid(request) => ",
     rustPath: codecContractExecuteMultiformatPath,
     contractFunction: "fn process_dag_cbor_verify_cid(",
     contractNeedles: [
@@ -1134,7 +1159,7 @@ const generatedStructuredOperations = [
     ],
     tsPath: "packages/ts/src/processCbor.ts",
     tsExport:
-      "export const dagCborVerifyCidDetails = (\n  cid: string,\n  bytes: Uint8Array,",
+      "const dagCborVerifyCidDetails = (\n  cid: string,\n  bytes: Uint8Array,",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       "payloadSnapshot.fill(0)",
@@ -1147,7 +1172,7 @@ const generatedStructuredOperations = [
     protoOperationField: "CodecPemDecodeRequest pem_decode = 4000;",
     protoRequestMessage: "message CodecPemDecodeRequest",
     protoResultMessage: "message CodecPemDecodeResult",
-    protoVariant: "CodecOperation::PemDecode(request) => {",
+    protoVariant: "Operation::PemDecode(request) => ",
     rustPath: codecContractExecuteDocumentsPath,
     contractFunction: "fn process_pem_decode(",
     contractNeedles: [
@@ -1157,7 +1182,7 @@ const generatedStructuredOperations = [
       "pem_decode_result_proto(decoded)",
     ],
     tsPath: "packages/ts/src/pem.ts",
-    tsExport: "export const decodePem = (",
+    tsExport: "const decodePem = (",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'case: "pemDecode"',
@@ -1173,7 +1198,7 @@ const generatedStructuredOperations = [
       "CodecDeterministicCborEncodeRequest deterministic_cbor_encode = 5000;",
     protoRequestMessage: "message CodecDeterministicCborEncodeRequest",
     protoResultMessage: "message CodecDeterministicCborEncodeResult",
-    protoVariant: "CodecOperation::DeterministicCborEncode(request) => {",
+    protoVariant: "Operation::DeterministicCborEncode(request) => ",
     rustPath: codecContractExecuteDocumentsPath,
     contractFunction: "fn process_deterministic_cbor_encode(",
     contractFunctionDeclaration:
@@ -1183,7 +1208,7 @@ const generatedStructuredOperations = [
       "encode_deterministic_cbor_value(&value).map_err(deterministic_cbor_wire_error)?",
     ],
     tsPath: "packages/ts/src/processCbor.ts",
-    tsExport: "export const deterministicCborEncode = (value: unknown): Uint8Array =>",
+    tsExport: "const deterministicCborEncode = (value: unknown): Uint8Array =>",
     tsNeedles: [
       "case: \"deterministicCborEncode\"",
       "processGeneratedOperationRequest(",
@@ -1198,7 +1223,7 @@ const generatedStructuredOperations = [
       "CodecDeterministicCborDecodeRequest deterministic_cbor_decode = 5001;",
     protoRequestMessage: "message CodecDeterministicCborDecodeRequest",
     protoResultMessage: "message CodecDeterministicCborDecodeResult",
-    protoVariant: "CodecOperation::DeterministicCborDecode(request) => {",
+    protoVariant: "Operation::DeterministicCborDecode(request) => ",
     rustPath: codecContractDecodeDocumentsPath,
     contractFunction: "fn process_deterministic_cbor_decode(",
     contractNeedles: [
@@ -1207,7 +1232,7 @@ const generatedStructuredOperations = [
     ],
     tsPath: "packages/ts/src/processCbor.ts",
     tsExport:
-      "export const deterministicCborDecode = (\n  bytes: Uint8Array,",
+      "const deterministicCborDecode = (\n  bytes: Uint8Array,",
     tsNeedles: [
       "case: \"deterministicCborDecode\"",
       "processGeneratedOperationRequest(",
@@ -1218,7 +1243,7 @@ const generatedStructuredOperations = [
   },
 ];
 
-// The legacy envelope stays source-compatible. Every expanded operation must
+// Every codec operation must
 // have a generated result at the same wire tag and exactly one concrete handler.
 const expandedSchema = readText(codecProtoSchemaPath);
 const operationFields = (name) => {
@@ -1240,7 +1265,7 @@ const expandedHandlers = ["dispatch_api", "execute_scalars", "execute_general_cb
     const source = stripSourceComments(readText(`crates/codec/src/operation_contract/${name}.rs`));
     // Routing patterns delegate ownership; only the leaf arm implements an
     // operation. Empty-request leaves still count as their own implementation.
-    return name === "dispatch_api" ? source.replace(/\bOperation::\w+\(_\)/gu, "") : source;
+    return name === "dispatch_api" ? source.replace(/\bOperation::\w+\(_\)(?=\s*(?:\||=>\s*\{?\s*execute_\w+::execute\())/gu, "") : source;
   }).join("\n");
 const declaredHandlers = [...expandedHandlers.matchAll(/\bOperation::(\w+)\((?:request|_)\)(?=\s*(?:=>|\|))/gu)].map((match) => match[1]);
 const declaredResults = [...expandedHandlers.matchAll(/\b(?:OperationResult|ApiResult)::(\w+)\(/gu)].map((match) => match[1]);
@@ -1252,23 +1277,16 @@ for (const field of expandedRequests) {
     fail(`expanded operation ${field.name} must have one semantic handler and its generated result`);
   }
 }
-for (const field of operationFields("CodecOperationRequest")) {
-  if (!expandedRequests.some((candidate) => candidate.name === field.name && candidate.tag === field.tag && candidate.type === field.type)) {
-    fail(`expanded envelope changed legacy operation ${field.name}`);
-  }
-}
-for (const field of operationFields("CodecOperationResult")) {
-  if (!expandedResults.some((candidate) => candidate.name === field.name && candidate.tag === field.tag && candidate.type === field.type)) {
-    fail(`expanded envelope changed legacy result ${field.name}`);
-  }
+if (/\bmessage\s+Codec(?:Error|Operation(?:Request|Response|Result))\b/u.test(expandedSchema)) {
+  fail("retired codec envelopes must not be reintroduced");
 }
 for (const [path, needle] of [
-  ["crates/codec/src/operation_contract/dispatch.rs", "decode_protobuf::<ApiRequest>(request_bytes)"],
-  ["crates/codec/src/operation_contract/dispatch.rs", "decode_json::<ApiRequest>(request_json)"],
-  ["crates/codec/src/operation_contract/dispatch_api.rs", "super::process_operation_request(request)?"],
-  ["crates/cbor/src/general/error.rs", "CodecGeneralCborErrorReason as ErrorReason"],
-  ["crates/codec/src/der/error.rs", "CodecDerErrorReason as DerErrorReason"],
-  ["crates/codec/src/operation_contract/execute_scalar_native.rs", "CodecBytesRequestView"],
+  ["crates/codec/src/operation_contract/dispatch.rs", "decode_protobuf::<CodecApiOperationRequest>(request_bytes)"],
+  ["crates/codec/src/operation_contract/dispatch.rs", "decode_json::<CodecApiOperationRequest>(request_json)"],
+  ["crates/codec/src/operation_contract/dispatch_api.rs", "let mut operation = require_operation(&mut request)?;"],
+  ["crates/cbor/src/generated/general_error.rs", "CodecGeneralCborErrorReason as ErrorReason"],
+  ["crates/codec/src/generated/der_error.rs", "CodecDerErrorReason as DerErrorReason"],
+  ["crates/codec/src/operation_contract/execute_scalar_native.rs", 'include!("../generated/scalars.rs");'],
   ["crates/adapter/src/scalar_ops.rs", "pub use codec_runtime::operation_contract::scalar_ops::{"],
   ["crates/codec/src/operation_contract/execute_scalars.rs", "scalar_ops as scalar"],
   ["packages/ts/scripts/build-wasm.mjs", "The generated WASM initializer declaration layout changed."],
@@ -1302,14 +1320,14 @@ assertContains("crates/codec/src/operation_contract/execute_tlv.rs", "tlv::frame
 assertContains("crates/codec/src/operation_contract/execute_tlv.rs", "tlv::frame_exact");
 assertContains("crates/codec/src/operation_contract/execute_tlv.rs", "tlv::read_identifier");
 assertContains("crates/codec/src/operation_contract/execute_tlv.rs", "tlv::read_length");
-assertContains("crates/codec/src/tlv/error.rs", "CodecTlvErrorReason as ErrorReason");
-assertContains("crates/proto/src/error.rs", "pub fn from_tlv_reason");
+assertContains("crates/codec/src/generated/tlv_error.rs", "CodecTlvErrorReason as ErrorReason");
+assertContains("crates/proto/src/generated/errors.rs", "pub fn from_tlv_reason");
 const remainingStructuredSemanticOperations = [
   {
     moduleName: "multikey",
     path: "crates/codec/src/operation_contract/core/multikey.rs",
-    functionNeedle: "pub fn parse_multikey(",
-    fileNeedles: ["pub struct ParsedMultikey", "pub enum MultikeyOperationError"],
+    functionNeedle: "pub(in super::super) fn parse_multikey(",
+    fileNeedles: ["pub(in super::super) struct ParsedMultikey", "pub(in super::super) enum MultikeyOperationError"],
     requiredNeedles: [
       "parse_primitive_multikey(multikey).map_err(multikey_operation_error)?",
       "MultikeyOperationError",
@@ -1318,10 +1336,10 @@ const remainingStructuredSemanticOperations = [
   {
     moduleName: "dag_cbor",
     path: "crates/codec/src/operation_contract/core/dag_cbor.rs",
-    functionNeedle: "pub fn verify_dag_cbor_cid(",
+    functionNeedle: "pub(in super::super) fn verify_dag_cbor_cid(",
     fileNeedles: [
-      "pub struct DagCborCidVerification",
-      "pub enum DagCborOperationError",
+      "Result<DagCborCidVerification, DagCborOperationError>",
+      "pub(in super::super) enum DagCborOperationError",
     ],
     requiredNeedles: [
       "if payload.len() > MAX_DAG_CBOR_INPUT_LEN",
@@ -1331,10 +1349,10 @@ const remainingStructuredSemanticOperations = [
   {
     moduleName: "pem",
     path: "crates/codec/src/operation_contract/core/pem.rs",
-    functionNeedle: "pub fn decode_pem(",
-    fileNeedles: ["pub struct DecodedPem", "der: Zeroizing<Vec<u8>>"],
+    functionNeedle: "pub(in super::super) fn decode_pem(",
+    fileNeedles: ["Result<PemDocument, PemOperationError>"],
     requiredNeedles: [
-      "decode_primitive_pem(input, policy).map_err(pem_operation_error)?",
+      "decode_primitive_pem(input, policy).map_err(pem_operation_error)",
     ],
   },
 ];
@@ -1365,15 +1383,12 @@ for (const operation of remainingStructuredSemanticOperations) {
   });
 }
 
-for (const ffiRegressionTest of [
-  "retired_scalar_structured_json_ids_fail_closed",
-]) {
-  assertContains("crates/ffi/src/codec/tests.rs", ffiRegressionTest);
-}
+assertNotContains("crates/ffi/src/generated/api.rs", "fn rm_codec_process_bool(");
+assertContains("crates/ffi/src/codec/tests/operation.rs", "operation_ffi_rejects_request_aliasing_produced_length");
 
 for (const ownershipNeedle of [
   "verification.into_parts()",
-  "decoded.into_der()",
+  "core::mem::take(&mut *decoded.der)",
   "try_copy_result_bytes",
   "try_copy_result_string",
 ]) {
@@ -1398,8 +1413,8 @@ assertRustFunction({
   path: codecContractShapePath,
   functionNeedle: "fn pem_decode_result_proto(",
   requiredNeedles: [
-    "try_copy_result_string(decoded.label().as_str())?",
-    "decoded.into_der()",
+    "try_copy_result_string(decoded.label.as_str())?",
+    "core::mem::take(&mut *decoded.der)",
   ],
   forbiddenNeedles: ["decoded.der().to_vec()", "decoded.der().to_owned()"],
 });
@@ -1459,7 +1474,7 @@ for (const operation of generatedStructuredOperations) {
     path: codecContractDispatchPath,
     source: contractDispatchSource,
     startNeedle: operation.protoVariant,
-    nextNeedle: "\n        CodecOperation::",
+    nextNeedle: "\n        Operation::",
     label: `${operation.name} operation variant`,
   });
   assertBlockContains({
@@ -1500,7 +1515,7 @@ for (const operation of generatedStructuredOperations) {
 
 for (const sdkPath of [
   "packages/ts/src/multiformat.ts",
-  "packages/ts/src/cbor.ts",
+  "packages/ts/src/processCbor.ts",
   "packages/ts/src/pem.ts",
 ]) {
   assertNotContains(sdkPath, "errorCodeForCodecError(");
@@ -1508,8 +1523,8 @@ for (const sdkPath of [
   assertNotContains(sdkPath, "reason <=");
 }
 assertContains("packages/ts/src/classifyOperationError.ts", "const errorCodeForCodecErrorMessage =");
-assertContains("packages/ts/src/errors.ts", "readonly reason: CodecErrorReason | undefined");
-assertContains("packages/ts/src/errors.ts", "readonly origin: CodecErrorOrigin | undefined");
+assertContains("packages/ts/src/proto/generated/sdkContract.ts", "readonly reason: CodecErrorReason | undefined");
+assertContains("packages/ts/src/proto/generated/sdkContract.ts", "readonly origin: CodecErrorOrigin | undefined");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodecException.kt", "public val reason: CodecErrorReason?");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodecException.kt", "public val origin: CodecErrorOrigin?");
 assertContains("packages/swift/Sources/ReallyMeCodec/Generated/CodecSdkContract.swift", "case operationFailure(");
@@ -1528,9 +1543,9 @@ for (const reasonRange of [
 }
 for (const typedSdkResultReaderPath of [
   "packages/swift/Sources/ReallyMeCodec/StructuredResults.swift",
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "packages/kotlin/src/main/kotlin/me/really/codec/StructuredResults.kt",
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
 ]) {
   assertNotContains(typedSdkResultReaderPath, "inputErrorOrProviderFailure");
   assertNotContains(typedSdkResultReaderPath, "reason.rawValue");
@@ -1547,7 +1562,7 @@ assertContains(
 );
 assertContains(
   "packages/kotlin/src/main/kotlin/me/really/codec/CallCodec.kt",
-  "internal fun exceptionForCodecError(codecError: CodecError)",
+  "internal fun exceptionForCodecError(codecError: CodecApiError)",
 );
 assertContains(
   "packages/kotlin/src/main/kotlin/me/really/codec/CallCodec.kt",
@@ -1571,10 +1586,10 @@ for (const deletedOperationProtoApi of [
   for (const sdkSourcePath of [
     "packages/ts/src/index.ts",
     "packages/ts/src/multiformat.ts",
-    "packages/ts/src/cbor.ts",
+    "packages/ts/src/processCbor.ts",
     "packages/ts/src/pem.ts",
     "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
-    "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+    "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
   ]) {
     assertNotContains(sdkSourcePath, deletedOperationProtoApi);
   }
@@ -1598,8 +1613,8 @@ for (const deletedProtoPayloadShim of [
     "packages/ts/src/index.ts",
     "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
     "packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift",
-    "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
-    "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodecNative.kt",
+    "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
+    "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodecNative.kt",
     "crates/ffi/src/kotlin_codec.rs",
   ]) {
     assertNotContains(sdkSourcePath, deletedProtoPayloadShim);
@@ -1608,17 +1623,17 @@ for (const deletedProtoPayloadShim of [
 
 // Semantic resource ceilings are generated from one reviewed table for Rust
 // and every SDK. A source edit without regenerating all lanes fails readiness.
-requireTracked("scripts/codec_limits.json");
+requireTracked("scripts/read_codec_limits.mjs");
 requireTracked("scripts/generate_codec_limits.mjs");
 try {
   execFileSync(process.execPath, ["scripts/generate_codec_limits.mjs", "--check"], {
     stdio: "pipe",
   });
 } catch {
-  fail("codec resource limits differ from scripts/codec_limits.json");
+  fail("codec resource limits differ from codec.proto");
 }
 assertContains(
-  "packages/ts/src/deterministicCborBoundary.ts",
+  "packages/ts/src/proto/generated/limits.ts",
   "MAX_DETERMINISTIC_CBOR_PROTO_RECURSION_DEPTH = 198",
 );
 assertContains(
@@ -1655,23 +1670,23 @@ assertContains(
   "compareDeterministicCborUtf8(",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "public enum ReallyMeDeterministicCbor",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "public enum ReallyMeDagCbor",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DataErgonomics.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/DataOperations.swift",
   "func base64urlEncode(_ data: Data) throws(ReallyMeCodecError) -> String",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DataErgonomics.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/DataOperations.swift",
   "func deterministicCborEncodeData(",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "public static func bytes(_ value: Data)",
 );
 assertContains(
@@ -1679,19 +1694,19 @@ assertContains(
   "rejectDuplicateProviderDeterministicCborMapKeys(",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
   "public object ReallyMeDeterministicCbor",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
   "public object ReallyMeDagCbor",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
   "entries: List<Pair<String, ReallyMeDeterministicCborValue>>",
 );
-assertContains("packages/ts/src/constructCbor.ts", "export const ReallyMeDeterministicCbor =");
-assertContains("packages/ts/src/constructCbor.ts", "export const ReallyMeDagCbor =");
+assertContains("packages/ts/src/constructCbor.ts", "const ReallyMeDeterministicCbor =");
+assertContains("packages/ts/src/constructCbor.ts", "const ReallyMeDagCbor =");
 assertContains("packages/ts/src/constructCbor.ts", "bytes(value: Uint8Array)");
 assertContains("packages/ts/src/constructCbor.ts", "negative(value: number | bigint)");
 assertContains("packages/ts/src/constructCbor.ts", "text(value: string)");
@@ -1726,7 +1741,7 @@ for (const semanticPath of [
   assertNotContains(semanticPath, "Vec::with_capacity(");
 }
 assertContains(
-  "crates/cbor/src/deterministic/error.rs",
+  "crates/cbor/src/generated/deterministic.rs",
   "AllocationFailure",
 );
 for (const [conversionPath, conversionNeedle] of [
@@ -1751,13 +1766,13 @@ assertContains("buf.gen.yaml", "local: protoc-gen-swift");
 assertContains("buf.gen.yaml", "protoc_builtin: java");
 assertContains("buf.gen.yaml", "protoc_builtin: kotlin");
 assertNotContains("buf.gen.yaml", "remote:");
-assertContains("scripts/check_local_proto_tools.mjs", "libprotoc 36.2");
-assertContains("scripts/check_local_proto_tools.mjs", "protoc-gen-swift 1.41.0");
+assertContains("scripts/check_local_proto_tools.mjs", "libprotoc 37.0");
+assertContains("scripts/check_local_proto_tools.mjs", "protoc-gen-swift 1.44.0");
 assertContains("crates/proto/src/generated/buffa/mod.rs", "pub mod codec");
-assertContains("crates/proto/src/error.rs", "pub struct CodecWireError");
-assertContains("crates/proto/src/error.rs", "pub fn try_new");
-assertContains("crates/proto/src/limits.rs", "MAX_CODEC_PROTO_MESSAGE_BYTES");
-assertContains("crates/proto/src/limits.rs", "MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES");
+assertContains("crates/proto/src/generated/errors.rs", "pub struct CodecWireError");
+assertContains("crates/proto/src/generated/errors.rs", "pub fn try_new");
+assertContains("crates/proto/src/generated/transport_limits.rs", "MAX_CODEC_PROTO_MESSAGE_BYTES");
+assertContains("crates/proto/src/generated/transport_limits.rs", "MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES");
 for (const transportDerivationNeedle of [
   "CODEC_PROTO_DETERMINISTIC_CBOR_TEXT_BYTES",
   "CODEC_PROTO_DETERMINISTIC_CBOR_BYTE_STRING_BYTES",
@@ -1768,7 +1783,7 @@ for (const transportDerivationNeedle of [
   "max_codec_proto_tlv_json_bytes_const()",
   "MAX_CODEC_TLV_INPUT_BYTES.checked_add(CODEC_PROTO_MAX_FIXED_OPERATION_BYTES)",
 ]) {
-  assertContains("crates/proto/src/limits.rs", transportDerivationNeedle);
+  assertContains(transportDerivationNeedle.includes("checked_add") ? "crates/proto/src/generated/transport_limits.rs" : "crates/proto/src/limits.rs", transportDerivationNeedle);
 }
 for (const typescriptTransportNeedle of [
   "MAX_CODEC_PROTO_STRUCTURAL_BYTES_PER_NODE",
@@ -1778,7 +1793,7 @@ for (const typescriptTransportNeedle of [
   "MAX_CODEC_PROTO_MESSAGE_BYTES =",
   "MAX_CODEC_PROTO_JSON_BYTES =",
 ]) {
-  assertContains("packages/ts/src/boundary.ts", typescriptTransportNeedle);
+  assertContains("packages/ts/src/proto/generated/limits.ts", typescriptTransportNeedle);
 }
 for (const kotlinTransportNeedle of [
   "MAX_CODEC_PROTO_MESSAGE_BYTES: Int =",
@@ -1801,7 +1816,7 @@ assertContains(
   "protobuf envelope validation rejects shared and invalid provider storage",
 );
 assertContains(
-  "crates/proto/src/wire.rs",
+  "crates/proto/src/generated/wire_api.rs",
   "pub fn encode_protobuf<M: Message>(message: &M) -> CodecWireResult<Zeroizing<Vec<u8>>>",
 );
 assertContains(
@@ -1814,8 +1829,8 @@ assertContains(".github/workflows/release-readiness.yml", "scripts/run_pinned_re
 assertContains(".github/workflows/release-readiness.yml", "cargo install reallyme-protoc-gen-buffa-packaging");
 assertContains("scripts/generate_codec_proto.mjs", '["buf", ["lint"]]');
 assertContains(".github/workflows/protobuf-ci.yml", "fetch-depth: 0");
-assertContains(".github/workflows/protobuf-ci.yml", "buf breaking --against \".git#tag=${release_tag}\"");
-assertContains(".github/workflows/protobuf-ci.yml", "buf breaking --against '.git#branch=origin/main'");
+assertContains(".github/workflows/protobuf-ci.yml", "check_codec_compatibility \".git#tag=${release_tag}\"");
+assertContains(".github/workflows/protobuf-ci.yml", "check_codec_compatibility '.git#branch=origin/main'");
 assertContains(
   "crates/proto/proto/reallyme/codec/v1/codec.proto",
   "repeated CodecDeterministicCborMapEntry entries = 1;",
@@ -1855,8 +1870,8 @@ const tsCodecLockPackages = readJson("packages/ts/package-lock.json").packages;
 if (tsCodecLockPackages?.["node_modules/@bufbuild/protobuf"]?.version !== "2.17.0") {
   fail("packages/ts/package-lock.json must resolve the reviewed Protobuf-ES runtime");
 }
-assertContains("packages/ts/package.json", '"fast-check": "4.11.0"');
-assertContains("packages/ts/package.json", '"typescript": "7.0.2"');
+assertContains("packages/ts/package.json", '"fast-check": "5.0.1"');
+assertContains("packages/ts/package.json", '"typescript": "7.1.2"');
 assertContains("packages/ts/package.json", '"NOTICE"');
 readText("packages/ts/NOTICE");
 assertTypescriptProtoFacadeCompleteness({
@@ -1911,11 +1926,11 @@ assertContains("packages/kotlin/build.gradle.kts", "dependencyLocking {");
 assertContains("packages/kotlin/build.gradle.kts", "lockAllConfigurations()");
 assertContains(
   "packages/kotlin/gradle/wrapper/gradle-wrapper.properties",
-  "distributionSha256Sum=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b",
+  "distributionSha256Sum=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
 );
 assertContains(
   "packages/kotlin/gradle/wrapper/gradle-wrapper.properties",
-  "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.9.3-bin.zip",
+  "distributionUrl=https\\://services.gradle.org/distributions/gradle-9.9.4-bin.zip",
 );
 assertContains(
   "packages/kotlin/gradle.properties",
@@ -2105,9 +2120,9 @@ assertContains(".github/workflows/npm-package-release.yml", "NODE_AUTH_TOKEN: ${
 assertContains(".github/workflows/crates-release.yml", "secrets.CARGO_REGISTRY_TOKEN");
 assertContains(".github/workflows/crates-package-preflight.yml", "verify_release_availability.mjs");
 assertContains("scripts/verify_release_version.mjs", "workspace-path-requirement-mismatch");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_package_version_major");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_package_version_minor");
-assertContains("crates/ffi/src/codec.rs", "rm_codec_package_version_patch");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_package_version_major");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_package_version_minor");
+assertContains("crates/ffi/src/generated/api.rs", "rm_codec_package_version_patch");
 assertContains("packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift", "requireCompatiblePackageVersion");
 assertContains("scripts/publish_crates_in_order.mjs", "published-crate-checksum-mismatch");
 assertContains("scripts/maven-central-bundle.local.sh", "git diff --quiet --no-ext-diff HEAD --");
@@ -2158,7 +2173,7 @@ assertContains(".github/workflows/fuzz.yml", "fuzz run guarded_json fuzz/seeds/g
 assertContains("fuzz/Cargo.toml", 'name = "guarded_json"');
 assertContains("fuzz/README.md", "`guarded_json`");
 assertContains("fuzz/tests/targets/guarded_json.rs", "reallyme_codec::json::decode(input, None)");
-assertContains("fuzz/tests/targets/guarded_json.rs", "reallyme_codec::json::from_slice::<CodecTextResult>(input, None)");
+assertContains("fuzz/tests/targets/guarded_json.rs", "codec_proto::decode_json::<CodecTextResult>(input)");
 assertContains("fuzz/Cargo.toml", 'name = "operation_contract"');
 assertContains("fuzz/README.md", "`operation_contract`");
 assertContains("fuzz/tests/targets/operation_contract.rs", "process_operation_response(data)");
@@ -2211,7 +2226,7 @@ assertContains(".github/workflows/kotlin-android-package-release.yml", "Sign and
 assertNotContains(".github/workflows/kotlin-android-package-release.yml", "bundleReleaseAar");
 assertContains(".github/workflows/kotlin-android-package-preflight.yml", "requireFullNativeResources=true");
 assertContains("packages/kotlin/settings.gradle.kts", 'rootProject.name = "reallyme-codec"');
-assertContains("packages/kotlin/README.md", "me.really:codec:0.4.7");
+assertContains("packages/kotlin/README.md", `me.really:codec:${codecPackageVersion}`);
 assertContains("packages/kotlin/README.md", "JNI libraries as platform resources");
 assertContains(
   "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodecRustNativeProvider.kt",
@@ -2257,13 +2272,13 @@ assertNotContains(
   "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodecRustNativeProvider.kt",
   "File.createTempFile",
 );
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "@JvmStatic");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt", "@JvmStatic");
 assertContains(
   "packages/kotlin/src/main/kotlin/me/really/codec/WithCodecBytes.kt",
   "UnsafeByteOperations.unsafeWrap(bytes)",
 );
 assertNotContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt",
   "ByteString.copyFrom(bytes)",
 );
 assertContains("packages/kotlin/build.gradle.kts", "fun nonBlank(value: String?): String?");
@@ -2272,10 +2287,10 @@ assertContains("packages/kotlin/build.gradle.kts", "remote Maven publishing is n
 assertContains("packages/kotlin/build.gradle.kts", 'parsed.scheme != "https"');
 assertNotContains("packages/kotlin/build.gradle.kts", "reallyme.maven.requireRemote");
 assertNotContains(".github/workflows/kotlin-android-package-release.yml", "-Preallyme.maven.requireRemote=true");
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "public fun tryParseCid(cid: String): String?");
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "public fun dagCborCodecCode(): Int");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt", "public fun tryParseCid(cid: String): String?");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt", "public fun dagCborCodecCode(): Int");
 assertContains("crates/ffi/src/codec.rs", "MAX_CODEC_FFI_OUTPUT_BYTES");
-for (const functionNeedle of ["fn call_operation_boundary<", "fn process_output_with_function<"]) {
+for (const functionNeedle of ["fn call_operation_boundary<"]) {
   assertRustFunction({
     path: "crates/ffi/src/kotlin_codec.rs",
     functionNeedle,
@@ -2296,7 +2311,7 @@ assertContains("packages/kotlin/src/main/kotlin/me/really/codec/WithCodecBytes.k
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/WithCodecBytes.kt", "bytes.fill(0)");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/WithCodecBytes.kt", "Character.isSurrogate(character)");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/CallCodec.kt", "CODEC_ERROR_REASON_CANONICAL_INTERNAL");
-assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodec.kt", "withTextBytes");
+assertContains("packages/kotlin/src/main/kotlin/me/really/codec/generated/ReallyMeCodec.kt", "requireBoundaryAggregate(utf8Length(");
 assertContains(
   "packages/kotlin/src/test/kotlin/me/really/codec/NativeProviderSafetyTest.kt",
   "nativeDigestMetadataAndTempPermissionsFailClosed",
@@ -2469,7 +2484,7 @@ assertNotContains("packages/swift/Sources/ReallyMeCodec/Generated/CodecProto.swi
 assertNotContains("gen/swift/reallyme/codec/v1/codec.pb.swift", "public nonisolated struct ReallyMeProto");
 assertContains("buf.gen.yaml", "Visibility=Internal");
 assertContains("Package.swift", 'name: "ReallyMeCodecFFI"');
-assertContains("Package.swift", 'from: "1.41.0"');
+assertContains("Package.swift", 'from: "1.44.0"');
 assertContains("Package.swift", "ReallyMeCodecFFI.xcframework.zip");
 assertContains("Package.swift", 'let ffiArtifactLocalPathOverride = "');
 assertContains("Package.swift", 'ffiArtifactVersion == packageVersion');
@@ -2477,10 +2492,10 @@ assertContains("Package.swift", "path: ffiArtifactLocalPathOverride");
 assertContains("Package.swift", "runtimeFfiPathExists = FileManager.default.fileExists(");
 assertContains("Package.swift", "runtimeFfiPathIsDirectory.boolValue");
 assertContains("Package.swift", "REALLYME_CODEC_SWIFTPM_RUNTIME_FFI");
-assertContains("packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift", "public func tryParseCid(_ cid: String) throws(ReallyMeCodecError) -> String?");
-assertContains("packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift", "public func dagCborCodecCode() throws(ReallyMeCodecError) -> UInt32");
+assertContains("packages/swift/Sources/ReallyMeCodec/Generated/ScalarOperations.swift", "public func tryParseCid(_ text: String) throws(ReallyMeCodecError) -> String?");
+assertContains("packages/swift/Sources/ReallyMeCodec/Generated/ScalarOperations.swift", "public func dagCborCodecCode() throws(ReallyMeCodecError) -> UInt32");
 assertContains("packages/swift/Sources/ReallyMeCodec/WithCodecBytes.swift", "consuming [UInt8]");
-assertContains("packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift", "withTextBytes");
+assertContains("packages/swift/Sources/ReallyMeCodec/Generated/ScalarOperations.swift", "try requireBoundaryAggregate(");
 assertContains("packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift", "withOwnedBytes");
 assertContains("packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift", "operationResult.result = nil");
 assertContains("packages/swift/Sources/ReallyMeCodec/MemoryHygiene.swift", "memset_s");
@@ -2493,7 +2508,7 @@ assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "detach
 assertContains("packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift", "expectedCodecAbiVersion");
 assertContains(
   "packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift",
-  "expectedCodecAbiVersion: UInt32 = 6",
+  "expectedCodecAbiVersion: UInt32 = 7",
 );
 assertContains(
   "packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift",
@@ -2501,7 +2516,7 @@ assertContains(
 );
 assertContains(
   "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
-  "func processGeneratedOperation(request: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeProtoCodecOperationResult",
+  "func processGeneratedOperation(request: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeProtoCodecApiOperationResult",
 );
 assertContains(
   "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
@@ -2613,10 +2628,10 @@ assertContains(
   "packages/ts/src/readDeterministicCborProto.ts",
   "recordDeterministicCborMapKey(key, keys, providerFailure)",
 );
-assertContains("packages/ts/src/boundary.ts", "MAX_CODEC_BOUNDARY_NODES = MAX_CODEC_FFI_INPUT_BYTES");
-assertNotContains("packages/ts/src/boundary.ts", "MAX_CODEC_BOUNDARY_NODES = 65_536");
-assertContains("packages/ts/src/boundary.ts", 'readOwnDataProperty(value, "length")');
-assertContains("packages/ts/src/jcs.ts", "stringifyBoundaryJson");
+assertContains("packages/ts/src/proto/generated/limits.ts", "MAX_CODEC_BOUNDARY_NODES = MAX_CODEC_FFI_INPUT_BYTES");
+assertNotContains("packages/ts/src/proto/generated/limits.ts", "MAX_CODEC_BOUNDARY_NODES = 65_536");
+assertNotContains("packages/ts/src/boundary.ts", "JSON.stringify");
+assertContains("packages/ts/src/jcs.ts", "requireBoundaryUtf8String(json, false)");
 assertContains("packages/ts/src/multiformat.ts", "MAX_MULTICODEC_TABLE_ENTRIES");
 assertContains("packages/ts/src/pem.ts", "snapshotDecodePolicy");
 assertContains("packages/ts/src/pem.ts", "const pemSnapshot = snapshotBoundedBytesInput(input, MAX_CODEC_PEM_INPUT_BYTES)");
@@ -2633,23 +2648,23 @@ assertContains(
   "packages/ts/src/operationContract.ts",
   "clearGeneratedOperationResult(response.outcome.value)",
 );
-assertContains("packages/ts/src/clearGeneratedOperation.ts", "wipeGeneratedCborValue");
-assertContains("packages/ts/src/wasmProvider.ts", '"processOperation"');
+assertContains("packages/ts/src/proto/generated/resultOwners.ts", "visitCodecDeterministicCborValue");
+assertContains("packages/ts/src/proto/generated/wasm.ts", '"processOperation"');
 assertContains(
   "packages/ts/src/operationContract.ts",
-  "export const processGeneratedOperationRequest =",
+  "const processGeneratedOperationRequest =",
 );
-assertContains("packages/ts/src/operationContract.ts", "CodecOperationResponseSchema");
+assertContains("packages/ts/src/operationContract.ts", "CodecApiOperationResponseSchema");
 assertContains(
   "packages/ts/src/operationContract.ts",
   "detachGeneratedOperationResultBytes(response.outcome.value)",
 );
 assertContains(
-  "packages/ts/src/clearGeneratedOperation.ts",
+  "packages/ts/src/proto/generated/resultOwners.ts",
   "export const clearGeneratedOperationResult =",
 );
-assertContains("packages/ts/src/proto.ts", "CodecOperationResponseSchema");
-assertContains("packages/ts/src/proto.ts", "CodecOperationResultSchema");
+assertContains("packages/ts/src/proto.ts", "CodecApiOperationResponseSchema");
+assertContains("packages/ts/src/proto.ts", "CodecApiOperationResultSchema");
 assertContains("packages/ts/src/operationContract.ts", "errorForCodecErrorMessage");
 assertContains("packages/ts/src/operationContract.ts", "MAX_CODEC_PROTO_MESSAGE_BYTES");
 assertContains("packages/ts/src/classifyOperationError.ts", "CodecErrorReason.CANONICAL_INTERNAL");
@@ -2728,7 +2743,10 @@ for (const adapterPath of [
   assertNotContains(adapterPath, "lookup_codec_prefix");
 }
 assertContains(codecContractMapErrorsPath, "MulticodecOperationError::AllocationFailure");
-assertContains("crates/ffi/src/codec.rs", "MulticodecOperationError::AllocationFailure");
+assertContains("crates/codec/src/multicodec.rs", "MulticodecOperationError::AllocationFailure");
+for (const handler of ["process_operation_response,", "process_operation_response_json,"]) {
+  assertContains("crates/ffi/src/generated/api.rs", "codec_runtime::operation_contract::" + handler);
+}
 assertContains(
   "crates/wasm/src/multiformat.rs",
   "MulticodecOperationError::AllocationFailure",
@@ -2758,14 +2776,14 @@ assertNotContains("crates/wasm/src/cbor.rs", "js_name = dagCborVerifyCid");
 assertContains("packages/ts/src/proto.ts", "CodecBackendErrorSchema");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", 'assert.deepEqual(base58btcDecode(""), bytes())');
 assertContains("packages/ts/test/reallyme-codec.test.mjs", 'dagCborVerifyCidDetails("", encoded)');
-assertContains("packages/ts/src/processCbor.ts", "export const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>");
+assertContains("packages/ts/src/processCbor.ts", "const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", "binary protobuf and generated ProtoJSON return equivalent responses");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", "superseded direct WASM structured result exports are absent");
-assertContains("packages/ts/test/reallyme-codec.test.mjs", "array metadata is snapshotted once without invoking proxy getters");
+assertContains("packages/ts/test/reallyme-codec.test.mjs", "JCS rejects objects without inspecting their properties");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", "byte boundaries reject proxy-wrapped typed arrays before length reads");
-assertContains("packages/ts/test/reallyme-codec.test.mjs", "JCS object boundary matches text boundary for bounded JSON values");
+assertContains("packages/ts/test/reallyme-codec.test.mjs", "JCS canonical text is idempotent for bounded JSON values");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", 'canonicalizeJsonText("1e19")');
-assertContains("packages/ts/test/reallyme-codec.test.mjs", "fc.assert(");
+assertContains("packages/ts/test/reallyme-codec.test.mjs", "assertProperty(");
 assertContains("packages/ts/test/structured-operation-provider.test.mjs", "public contract processors pass providers a wiped SDK-owned snapshot");
 assertContains("packages/ts/test/structured-operation-provider.test.mjs", "public contract processors reject oversized input before provider invocation");
 assertContains("packages/ts/src/pem.ts", "maxInputLen: requireProtoUint32(snapshot.maxInputLen)");
@@ -2780,7 +2798,7 @@ assertContains("packages/ts/test/reallyme-codec.test.mjs", "encodePem rejects ov
 // request lane, whose descriptor-driven serializer leaves one wiped copy.
 assertTypescriptExport({
   path: "packages/ts/src/pem.ts",
-  exportNeedle: "export const encodePem = (",
+  exportNeedle: "const encodePem = (",
   requiredNeedles: [
     "processGeneratedOperationRequest(",
     'case: "pemEncode"',
@@ -2788,17 +2806,17 @@ assertTypescriptExport({
   ],
 });
 assertNotContains("packages/ts/src/pem.ts", "toBinary(");
-assertContains("packages/ts/src/operationContract.ts", "export const processOperationRequestBytes = (");
+assertContains("packages/ts/src/operationContract.ts", "const processOperationRequestBytes = (");
 // Generated requests are serialized from their descriptors into one exactly
 // sized, wiped buffer; the protobuf-es writer would leave unwipeable copies
 // of sensitive text and byte fields in its abandoned growth buffers.
 assertTypescriptExport({
   path: "packages/ts/src/operationContract.ts",
-  exportNeedle: "export const processGeneratedOperationRequest = (",
+  exportNeedle: "const processGeneratedOperationRequest = (",
   requiredNeedles: [
     "validateGeneratedOperationRequest(request)",
-    "serializeExactBinary(CodecOperationRequestSchema, request)",
-    "processOperationRequestBytes(requestBytes)",
+    "serializeExactBinary(CodecApiOperationRequestSchema, request)",
+    "processOperationRequestBytes(requestBytes, expected)",
   ],
   forbiddenNeedles: ["toBinary("],
 });
@@ -2968,7 +2986,7 @@ assertContains("scripts/test_android_consumer_r8_runtime.sh", "$SDKMANAGER\" \"e
 assertContains("scripts/test_android_consumer_r8_runtime.sh", "Android AVD was not available after creation");
 assertContains("scripts/test_android_consumer_r8_runtime.sh", "$AVDMANAGER\" create avd --force");
 assertContains("scripts/test_android_consumer_r8_runtime.sh", "Android consumer R8 runtime gate passed");
-assertContains("packages/kotlin-android/README.md", "me.really:codec-android:0.4.7");
+assertContains("packages/kotlin-android/README.md", `me.really:codec-android:${codecPackageVersion}`);
 assertContains(
   "packages/kotlin-android/gradle.properties",
   "org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8",
@@ -3051,7 +3069,7 @@ assertContains(".github/workflows/release-readiness.yml", "Test TypeScript codec
 assertContains(".github/workflows/npm-package-preflight.yml", "Test TypeScript codec package in browser");
 
 assertContains("README.md", "https://www.npmjs.com/package/@reallyme/codec");
-assertContains("README.md", "me.really:codec:0.4.7");
+assertContains("README.md", `me.really:codec:${codecPackageVersion}`);
 assertContains("README.md", "reallyme-codec-proto");
 assertContains("README.md", "`me.really:codec-android` AAR");
 assertContains("CONTRACT.md", "crates/proto/proto/reallyme/codec/v1/codec.proto");
@@ -3060,8 +3078,8 @@ assertContains("SECURITY_MEMORY_MODEL.md", "Wire-byte and node limits do not imp
 assertContains("buf.yaml", "modules:");
 assertContains("buf.yaml", "- path: crates/proto/proto");
 assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", "package reallyme.codec.v1;");
-assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", "message CodecError");
-assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", "message CodecOperationRequest");
+assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", "message CodecApiError");
+assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", "message CodecApiOperationRequest");
 assertContains("crates/proto/proto/reallyme/codec/v1/codec.proto", "reserved 1 to 999;");
 assertContains(
   "crates/proto/proto/reallyme/codec/v1/codec.proto",
@@ -3115,6 +3133,11 @@ for (const message of codecProtoSensitiveMessageNames) {
 }
 
 const { assertNativeProtoPolicy } = await import("./release-readiness/native-proto-policy.mjs");
+// Projection files also live beside the primitives that own their borrowed
+// types. Check them before regeneration can overwrite a stale projection.
+assertNativeProtoPolicy(readinessContext, {
+  sensitiveMessages: codecProtoSensitiveMessageNames,
+});
 assertReallyMeProtobufReleasePolicy({
   workflow: ".github/workflows/release-readiness.yml",
   generatedFreshnessStepName: "Run release readiness checks",
@@ -3140,15 +3163,15 @@ assertReallyMeProtobufReleasePolicy({
   generatedFreshness: {
     generatedPaths: [
       "crates/proto/src/generated", "packages/ts/src/proto/generated", "gen",
+      "crates/wasm/src/generated", "crates/base64/src/generated", "crates/base64url/src/generated", "crates/hex/src/generated", "crates/cbor/src/generated", "crates/multibase/src/generated", "crates/multikey/src/generated", "crates/jcs/src/generated", "crates/ffi/src/generated",
+      "crates/codec/src/generated", "crates/multicodec/src/generated", "crates/pem/src/generated",
       "packages/swift/Sources/ReallyMeCodec/Generated",
       "packages/kotlin/src/main/kotlin/me/really/codec/generated",
     ],
     commands: [["node", ["scripts/generate_codec_proto.mjs"]]],
   },
 });
-assertNativeProtoPolicy(readinessContext, {
-  sensitiveMessages: codecProtoSensitiveMessageNames,
-});
+
 
 assertContains(
   "crates/proto/tests/generated_tests.rs",

@@ -8,7 +8,7 @@
 //! this module. Keeping one response operation contract prevents the WASM ABI from
 //! becoming a second, hand-maintained protobuf dispatch surface. Binary
 //! protobuf and generated ProtoJSON both return a fully discriminated
-//! `CodecOperationResponse`.
+//! `CodecApiOperationResponse`.
 
 use codec_core::operation_contract::{
     process_operation_response as process_operation_response_request,
@@ -17,15 +17,13 @@ use codec_core::operation_contract::{
 };
 use codec_proto::{MAX_CODEC_PROTO_JSON_BYTES, MAX_CODEC_PROTO_MESSAGE_BYTES};
 use js_sys::Uint8Array;
-use wasm_bindgen::prelude::wasm_bindgen;
 use wasm_bindgen::JsValue;
 use zeroize::Zeroizing;
 
 use crate::boundary::{byte_array_len, zeroizing_bytes_with_maximum};
 
-#[wasm_bindgen(js_name = processOperation)]
 /// Execute one generated binary protobuf request and return a fully discriminated response.
-pub fn process_operation(request: &Uint8Array) -> Result<Uint8Array, JsValue> {
+pub(crate) fn process_operation(request: &Uint8Array) -> Result<Uint8Array, JsValue> {
     let Some(request) = bounded_proto_request(request, MAX_CODEC_PROTO_MESSAGE_BYTES)? else {
         let output = resource_limit_operation_response();
         return Ok(Uint8Array::from(output.as_slice()));
@@ -34,9 +32,8 @@ pub fn process_operation(request: &Uint8Array) -> Result<Uint8Array, JsValue> {
     Ok(Uint8Array::from(output.as_slice()))
 }
 
-#[wasm_bindgen(js_name = processOperationJson)]
 /// Execute one generated ProtoJSON request and return a discriminated response.
-pub fn process_operation_json(request_json: &Uint8Array) -> Result<Uint8Array, JsValue> {
+pub(crate) fn process_operation_json(request_json: &Uint8Array) -> Result<Uint8Array, JsValue> {
     let Some(request_json) = bounded_proto_request(request_json, MAX_CODEC_PROTO_JSON_BYTES)?
     else {
         let output = resource_limit_operation_response();

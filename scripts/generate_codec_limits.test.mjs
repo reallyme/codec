@@ -14,12 +14,11 @@ const repository = fileURLToPath(new URL("../", import.meta.url));
 const swiftFile = "packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift";
 const declaration = /private let maxProtoJsonRequestLength = [\d_]+/u;
 const inputs = [
-  "scripts/generate_codec_limits.mjs", "scripts/codec_limits.json",
-  "crates/cbor/src/deterministic/limits.rs", "crates/cbor/src/limits.rs",
-  "crates/codec/src/tlv/validate_options.rs", "crates/proto/src/limits.rs",
+  "scripts/generate_codec_limits.mjs", "scripts/read_codec_limits.mjs", "buf.yaml", "crates/proto/proto/reallyme/codec/v1/codec.proto",
+  "crates/proto/src/limits.rs",
   "packages/kotlin/src/main/kotlin/me/really/codec/CodecWireLimits.kt",
   swiftFile, "packages/swift/Sources/ReallyMeCodec/ValidateDeterministicCbor.swift",
-  "packages/ts/src/boundary.ts", "packages/ts/src/deterministicCborBoundary.ts",
+  "packages/ts/src/proto/generated/limits.ts",
 ];
 
 function fixture(t) {
@@ -42,7 +41,7 @@ test("limit generation checks and repairs the Swift ProtoJSON transport cap", (t
   writeFileSync(file, original.replace(declaration, "private let maxProtoJsonRequestLength = 1"));
   const rejected = run("--check");
   assert.notEqual(rejected.status, 0);
-  assert.match(rejected.stderr, /codec limits differ from scripts\/codec_limits.json/u);
+  assert.match(rejected.stderr, /codec limits differ from codec.proto/u);
   assert.equal(run("--write").status, 0);
   assert.equal(readFileSync(file, "utf8"), original);
   assert.equal(run("--check").status, 0);
@@ -50,14 +49,13 @@ test("limit generation checks and repairs the Swift ProtoJSON transport cap", (t
 
 test("Swift ProtoJSON cap follows changed shared payload and framing limits", (t) => {
   const { root, run } = fixture(t);
-  const path = join(root, "scripts/codec_limits.json");
-  const limits = JSON.parse(readFileSync(path, "utf8"));
-  limits.tlv.maximumInputBytes += 7;
-  limits.protobuf.fixedOperationBytes += 32;
-  writeFileSync(path, JSON.stringify(limits));
+  const path = join(root, "crates/proto/proto/reallyme/codec/v1/codec.proto");
+  const source = readFileSync(path, "utf8");
+  writeFileSync(path, source.replace("tlv.maximumInputBytes 16777216", "tlv.maximumInputBytes 16777223")
+    .replace("protobuf.fixedOperationBytes 4096", "protobuf.fixedOperationBytes 4128"));
   assert.notEqual(run("--check").status, 0);
   assert.equal(run("--write").status, 0);
-  const expected = Math.ceil(limits.tlv.maximumInputBytes / 3) * 4 + limits.protobuf.fixedOperationBytes;
+  const expected = Math.ceil(16777223 / 3) * 4 + 4128;
   const text = readFileSync(join(root, swiftFile), "utf8");
   const actual = text.match(declaration)?.[0].split(" = ")[1].replaceAll("_", "");
   assert.equal(actual, String(expected));

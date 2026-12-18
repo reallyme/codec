@@ -11,7 +11,7 @@
 #![allow(missing_docs)]
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
-use codec_jcs::{canonicalize_json_text, canonicalize_trusted_json_value, JcsError};
+use codec_jcs::{canonicalize_json_text, JcsError};
 use serde_json::json;
 
 #[test]
@@ -32,7 +32,7 @@ fn number_serialization_matches_ecmascript() {
     ];
     for (input, expected) in cases {
         let actual =
-            canonicalize_trusted_json_value(&json!(input)).expect("finite number canonicalizes");
+            canonicalize_json_text(&json!(input).to_string()).expect("finite number canonicalizes");
         assert!(
             actual == *expected,
             "number serialization differs from the expected vector"
@@ -46,20 +46,20 @@ fn rfc8785_appendix_numbers_parse_with_roundtrip_precision() {
         serde_json::from_str("333333333.33333329").expect("appendix number is valid JSON");
 
     assert_eq!(
-        canonicalize_trusted_json_value(&value).unwrap(),
+        canonicalize_json_text(&value.to_string()).unwrap(),
         "333333333.3333333"
     );
 }
 
 #[test]
 fn interoperable_integers_are_emitted_verbatim() {
-    assert_eq!(canonicalize_trusted_json_value(&json!(0)).unwrap(), "0");
+    assert_eq!(canonicalize_json_text(&json!(0).to_string()).unwrap(), "0");
     assert_eq!(
-        canonicalize_trusted_json_value(&json!(9_007_199_254_740_991_i64)).unwrap(),
+        canonicalize_json_text(&json!(9_007_199_254_740_991_i64).to_string()).unwrap(),
         "9007199254740991"
     );
     assert_eq!(
-        canonicalize_trusted_json_value(&json!(-9_007_199_254_740_991_i64)).unwrap(),
+        canonicalize_json_text(&json!(-9_007_199_254_740_991_i64).to_string()).unwrap(),
         "-9007199254740991"
     );
 }
@@ -67,11 +67,11 @@ fn interoperable_integers_are_emitted_verbatim() {
 #[test]
 fn non_interoperable_integers_are_rejected() {
     assert_eq!(
-        canonicalize_trusted_json_value(&json!(9_007_199_254_740_992_u64)),
+        canonicalize_json_text(&json!(9_007_199_254_740_992_u64).to_string()),
         Err(JcsError::IntegerOutsideInteroperableRange)
     );
     assert_eq!(
-        canonicalize_trusted_json_value(&json!(-9_007_199_254_740_992_i64)),
+        canonicalize_json_text(&json!(-9_007_199_254_740_992_i64).to_string()),
         Err(JcsError::IntegerOutsideInteroperableRange)
     );
     assert_eq!(
@@ -122,7 +122,7 @@ fn object_keys_sorted_by_utf16_code_unit() {
         "\u{FB00}": 1,
         "\u{1F600}": 2,
     });
-    let canonical = canonicalize_trusted_json_value(&value).unwrap();
+    let canonical = canonicalize_json_text(&value.to_string()).unwrap();
     let emoji_at = canonical.find('\u{1F600}').expect("emoji key present");
     let bmp_at = canonical.find('\u{FB00}').expect("bmp key present");
     assert!(
@@ -136,7 +136,7 @@ fn ascii_keys_sorted_lexicographically() {
     let value = json!({ "b": 1, "a": 2, "c": 3, "A": 4 });
     // Uppercase 'A' (0x41) sorts before lowercase letters (0x61+).
     assert_eq!(
-        canonicalize_trusted_json_value(&value).unwrap(),
+        canonicalize_json_text(&value.to_string()).unwrap(),
         r#"{"A":4,"a":2,"b":1,"c":3}"#
     );
 }
@@ -148,7 +148,7 @@ fn nested_structure_is_fully_canonicalized() {
         "a": { "y": 1e-7, "x": 42 },
     });
     assert_eq!(
-        canonicalize_trusted_json_value(&value).unwrap(),
+        canonicalize_json_text(&value.to_string()).unwrap(),
         r#"{"a":{"x":42,"y":1e-7},"z":[3,2,1]}"#
     );
 }

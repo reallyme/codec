@@ -92,9 +92,6 @@ plugins:
       - borrowed_views_only_in=.reallyme.codec.v1.CodecMultikeyEncodeRequest
       - borrowed_views_only_in=.reallyme.codec.v1.CodecMultikeyParseRequest
       - borrowed_views_only_in=.reallyme.codec.v1.CodecMultikeyParseResult
-      - borrowed_views_only_in=.reallyme.codec.v1.CodecOperationRequest
-      - borrowed_views_only_in=.reallyme.codec.v1.CodecOperationResponse
-      - borrowed_views_only_in=.reallyme.codec.v1.CodecOperationResult
       - borrowed_views_only_in=.reallyme.codec.v1.CodecOptionalTextResult
       - borrowed_views_only_in=.reallyme.codec.v1.CodecPemBundleBlock
       - borrowed_views_only_in=.reallyme.codec.v1.CodecPemBundleDecodeRequest
@@ -159,3 +156,53 @@ plugins:
     out: gen/kotlin
     opt:
       - lite
+
+  # Descriptor-derived native and SDK views use the same schema image as the wire bindings.
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/codec/src/generated
+    opt: [crates/codec/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/pem/src/generated
+    opt: [crates/pem/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/multicodec/src/generated
+    opt: [crates/multicodec/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: packages/swift/Sources/ReallyMeCodec/Generated
+    opt: [packages/swift/Sources/ReallyMeCodec/Generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: packages/kotlin/src/main/kotlin/me/really/codec/generated
+    opt: [packages/kotlin/src/main/kotlin/me/really/codec/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: packages/ts/src/proto/generated
+    opt: [packages/ts/src/proto/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/base64/src/generated
+    opt: [crates/base64/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/base64url/src/generated
+    opt: [crates/base64url/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/cbor/src/generated
+    opt: [crates/cbor/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/multikey/src/generated
+    opt: [crates/multikey/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/multibase/src/generated
+    opt: [crates/multibase/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/hex/src/generated
+    opt: [crates/hex/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/proto/src/generated
+    opt: [crates/proto/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/wasm/src/generated
+    opt: [crates/wasm/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/jcs/src/generated
+    opt: [crates/jcs/src/generated]
+  - local: [node, scripts/generate_codec_sdk_contract.mjs, --plugin]
+    out: crates/ffi/src/generated
+    opt: [crates/ffi/src/generated]

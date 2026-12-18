@@ -4,11 +4,11 @@
 
 package me.really.codec
 
+import me.really.codec.v1.CodecApiError
 import me.really.codec.v1.CodecBackendError
 import me.really.codec.v1.CodecBaseEncodingError
 import me.really.codec.v1.CodecBoundaryError
 import me.really.codec.v1.CodecCanonicalizationError
-import me.really.codec.v1.CodecError
 import me.really.codec.v1.CodecErrorOrigin
 import me.really.codec.v1.CodecErrorReason
 import me.really.codec.v1.CodecMultiformatError
@@ -36,7 +36,7 @@ class SdkErrorContextTest {
         val provider = CodecErrorOrigin.CODEC_ERROR_ORIGIN_PROVIDER
         val cases =
             listOf(
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(caller)
                     .setBaseEncoding(
@@ -44,7 +44,7 @@ class SdkErrorContextTest {
                             .newBuilder()
                             .setReason(CodecErrorReason.CODEC_ERROR_REASON_BASE_INVALID_BASE64),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(caller)
                     .setPem(
@@ -52,7 +52,7 @@ class SdkErrorContextTest {
                             .newBuilder()
                             .setReason(CodecErrorReason.CODEC_ERROR_REASON_PEM_RESOURCE_LIMIT_EXCEEDED),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(caller)
                     .setMultiformat(
@@ -60,7 +60,7 @@ class SdkErrorContextTest {
                             .newBuilder()
                             .setReason(CodecErrorReason.CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(caller)
                     .setCanonicalization(
@@ -68,7 +68,7 @@ class SdkErrorContextTest {
                             .newBuilder()
                             .setReason(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_NON_CANONICAL_JSON),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(provider)
                     .setCanonicalization(
@@ -76,7 +76,7 @@ class SdkErrorContextTest {
                             .newBuilder()
                             .setReason(CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_INTERNAL),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(provider)
                     .setCanonicalization(
@@ -84,7 +84,7 @@ class SdkErrorContextTest {
                             CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_JSON_ALLOCATION_FAILURE,
                         ),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(provider)
                     .setCanonicalization(
@@ -92,7 +92,7 @@ class SdkErrorContextTest {
                             CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_JSON_ARITHMETIC_OVERFLOW,
                         ),
                     ).build(),
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(provider)
                     .setBackend(
@@ -103,11 +103,11 @@ class SdkErrorContextTest {
         for (error in cases) {
             val expectedReason =
                 when (error.errorCase) {
-                    CodecError.ErrorCase.BASE_ENCODING -> error.baseEncoding.reason
-                    CodecError.ErrorCase.PEM -> error.pem.reason
-                    CodecError.ErrorCase.MULTIFORMAT -> error.multiformat.reason
-                    CodecError.ErrorCase.CANONICALIZATION -> error.canonicalization.reason
-                    CodecError.ErrorCase.BACKEND -> error.backend.reason
+                    CodecApiError.ErrorCase.BASE_ENCODING -> error.baseEncoding.reason
+                    CodecApiError.ErrorCase.PEM -> error.pem.reason
+                    CodecApiError.ErrorCase.MULTIFORMAT -> error.multiformat.reason
+                    CodecApiError.ErrorCase.CANONICALIZATION -> error.canonicalization.reason
+                    CodecApiError.ErrorCase.BACKEND -> error.backend.reason
                     else -> error.boundary.reason
                 }
             val mapped = exceptionForCodecError(error)
@@ -129,7 +129,7 @@ class SdkErrorContextTest {
             boundary(699, CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER),
             boundary(101, CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER),
             boundary(601, CodecErrorOrigin.CODEC_ERROR_ORIGIN_PROVIDER),
-            CodecError
+            CodecApiError
                 .newBuilder()
                 .setOrigin(CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER)
                 .setCanonicalization(
@@ -137,7 +137,7 @@ class SdkErrorContextTest {
                         CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_JSON_ALLOCATION_FAILURE,
                     ),
                 ).build(),
-            CodecError
+            CodecApiError
                 .newBuilder()
                 .setOrigin(CodecErrorOrigin.CODEC_ERROR_ORIGIN_CALLER)
                 .setCanonicalization(
@@ -145,7 +145,7 @@ class SdkErrorContextTest {
                         CodecErrorReason.CODEC_ERROR_REASON_CANONICAL_JSON_ARITHMETIC_OVERFLOW,
                     ),
                 ).build(),
-            CodecError.getDefaultInstance(),
+            CodecApiError.getDefaultInstance(),
         )) {
             val mapped = exceptionForCodecError(error)
             assertIs<ReallyMeCodecException.ProviderFailure>(mapped)
@@ -163,7 +163,7 @@ class SdkErrorContextTest {
             CodecErrorReason.CODEC_ERROR_REASON_BASE_LENGTH_OVERFLOW,
         )) {
             val builder =
-                CodecError
+                CodecApiError
                     .newBuilder()
                     .setOrigin(CodecErrorOrigin.CODEC_ERROR_ORIGIN_PROVIDER)
                     .setBaseEncoding(CodecBaseEncodingError.newBuilder().setReason(reason))
@@ -176,8 +176,8 @@ class SdkErrorContextTest {
         }
     }
 
-    private fun boundary(reason: Int, origin: CodecErrorOrigin): CodecError =
-        CodecError
+    private fun boundary(reason: Int, origin: CodecErrorOrigin): CodecApiError =
+        CodecApiError
             .newBuilder()
             .setOrigin(origin)
             .setBoundary(

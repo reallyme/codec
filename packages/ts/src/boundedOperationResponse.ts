@@ -6,24 +6,18 @@ import {
   CodecBoundaryErrorSchema,
   CodecErrorOrigin,
   CodecErrorReason,
-  CodecErrorSchema,
-  CodecOperationResponseSchema,
+  CodecApiErrorSchema,
+  CodecApiOperationResponseSchema,
 } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import { create, toBinary } from "@bufbuild/protobuf";
 
-export const PROTO_REQUEST_OVERHEAD_BUDGET = 64;
-
-export const DETERMINISTIC_CBOR_PROTO_NODE_OVERHEAD_BUDGET = 16;
-
-export const DAG_CBOR_I64_MAX = (1n << 63n) - 1n;
-
 export const resourceLimitOperationResponse = (): Uint8Array =>
   toBinary(
-    CodecOperationResponseSchema,
-    create(CodecOperationResponseSchema, {
+    CodecApiOperationResponseSchema,
+    create(CodecApiOperationResponseSchema, {
       outcome: {
         case: "error",
-        value: create(CodecErrorSchema, {
+        value: create(CodecApiErrorSchema, {
           error: {
             case: "boundary",
             value: create(CodecBoundaryErrorSchema, {

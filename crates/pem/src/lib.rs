@@ -12,7 +12,7 @@
 mod decode;
 mod decode_bundle;
 mod encode;
-mod error;
+include!("generated/api.rs");
 mod frame_bundle;
 mod label;
 mod policy;
@@ -22,10 +22,6 @@ pub use codec_proto::generated::proto::reallyme::codec::v1::{
     CodecPemBundleBlock, CodecPemBundleDecodeOptions, CodecPemBundleDecodeRequest,
     CodecPemBundleDecodeResult, CodecPemDecodeScope, CodecPemSyntaxProfile,
 };
-pub use decode::decode_pem;
-pub use decode_bundle::decode_pem_bundle;
-pub use encode::{encode_pem, preflight_pem_encoded_length};
-pub use error::PemError;
 pub use label::PemLabel;
 pub use policy::{PemDecodePolicy, PemEncodeOptions, PemLineEnding};
 pub use types::PemDocument;

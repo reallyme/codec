@@ -20,7 +20,7 @@ fn binary_and_proto_json_dispatch_match() {
     let requests = [
         (table_request(), true),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMulticodecPrefixForNameRequest {
                         name: "ed25519-pub".to_owned().into(),
@@ -33,7 +33,7 @@ fn binary_and_proto_json_dispatch_match() {
             true,
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMulticodecLookupPrefixRequest {
                         value: vec![0xed, 0x01, 0xaa].into(),
@@ -46,7 +46,7 @@ fn binary_and_proto_json_dispatch_match() {
             true,
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMulticodecPrefixForNameRequest {
                         name: "not-a-codec".to_owned().into(),
@@ -59,7 +59,7 @@ fn binary_and_proto_json_dispatch_match() {
             false,
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMulticodecLookupPrefixRequest {
                         value: vec![0, 0, 7].into(),
@@ -79,11 +79,11 @@ fn binary_and_proto_json_dispatch_match() {
         let from_json = process_operation_response_json(&json);
         assert_eq!(binary.as_slice(), from_json.as_slice());
 
-        let response = decode_protobuf::<CodecOperationResponse>(&binary).unwrap();
+        let response = decode_protobuf::<CodecApiOperationResponse>(&binary).unwrap();
         assert_eq!(
             matches!(
                 response.outcome,
-                Some(codec_operation_response::Outcome::Result(_))
+                Some(codec_api_operation_response::Outcome::Result(_))
             ),
             expects_result
         );
@@ -92,7 +92,7 @@ fn binary_and_proto_json_dispatch_match() {
 
 #[test]
 fn discriminated_response_selects_the_exact_generated_result_variant() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecPrefixForNameRequest {
                 name: "ed25519-pub".to_owned().into(),
@@ -104,16 +104,16 @@ fn discriminated_response_selects_the_exact_generated_result_variant() {
     };
 
     let encoded = process_operation_response(&request.encode_to_vec());
-    let response = decode_protobuf::<CodecOperationResponse>(&encoded).unwrap();
+    let response = decode_protobuf::<CodecApiOperationResponse>(&encoded).unwrap();
     assert!(matches!(
         response.outcome.as_ref(),
-        Some(codec_operation_response::Outcome::Result(_))
+        Some(codec_api_operation_response::Outcome::Result(_))
     ));
-    let Some(codec_operation_response::Outcome::Result(result)) = response.outcome.as_ref()
+    let Some(codec_api_operation_response::Outcome::Result(result)) = response.outcome.as_ref()
     else {
         return;
     };
-    let Some(codec_operation_result::Result::MulticodecPrefixForName(result)) =
+    let Some(codec_api_operation_result::Result::MulticodecPrefixForName(result)) =
         result.result.as_ref()
     else {
         return;
@@ -124,7 +124,7 @@ fn discriminated_response_selects_the_exact_generated_result_variant() {
 
 #[test]
 fn discriminated_response_preserves_typed_error_attribution() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecPrefixForNameRequest {
                 name: "not-a-codec".to_owned().into(),
@@ -136,12 +136,12 @@ fn discriminated_response_preserves_typed_error_attribution() {
     };
 
     let encoded = process_operation_response(&request.encode_to_vec());
-    let response = decode_protobuf::<CodecOperationResponse>(&encoded).unwrap();
+    let response = decode_protobuf::<CodecApiOperationResponse>(&encoded).unwrap();
     assert!(matches!(
         response.outcome.as_ref(),
-        Some(codec_operation_response::Outcome::Error(_))
+        Some(codec_api_operation_response::Outcome::Error(_))
     ));
-    let Some(codec_operation_response::Outcome::Error(_)) = response.outcome.as_ref() else {
+    let Some(codec_api_operation_response::Outcome::Error(_)) = response.outcome.as_ref() else {
         return;
     };
     let decoded = codec_error_payload(&encoded);
@@ -154,7 +154,7 @@ fn discriminated_response_preserves_typed_error_attribution() {
 
 #[test]
 fn multicodec_prefix_for_name_dispatch_uses_semantic_result() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecPrefixForNameRequest {
                 name: "ed25519-pub".to_owned().into(),
@@ -177,7 +177,7 @@ fn multicodec_prefix_for_name_dispatch_uses_semantic_result() {
 
 #[test]
 fn multicodec_lookup_prefix_dispatch_uses_semantic_result() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecLookupPrefixRequest {
                 value: vec![0xed, 0x01, 0xaa].into(),
@@ -251,7 +251,7 @@ fn multicodec_table_proto_preserves_every_semantic_field() {
 
 #[test]
 fn multicodec_dispatch_preserves_semantic_errors() {
-    let unknown_name = CodecOperationRequest {
+    let unknown_name = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecPrefixForNameRequest {
                 name: "not-a-codec".to_owned().into(),
@@ -269,7 +269,7 @@ fn multicodec_dispatch_preserves_semantic_errors() {
         CodecErrorReason::CODEC_ERROR_REASON_MULTIFORMAT_UNKNOWN_MULTICODEC
     );
 
-    let invalid_prefix = CodecOperationRequest {
+    let invalid_prefix = CodecApiOperationRequest {
         operation: Some(
             CodecMulticodecLookupPrefixRequest {
                 value: vec![0, 0, 7].into(),
@@ -323,7 +323,7 @@ fn multicodec_requests_reject_nested_unknown_fields() {
 
 #[test]
 fn missing_operation_is_a_structured_boundary_error() {
-    let request = CodecOperationRequest::default();
+    let request = CodecApiOperationRequest::default();
     let error = codec_error_payload(&process_operation_response(&request.encode_to_vec()));
     assert_eq!(error.branch(), CodecWireErrorBranch::Boundary);
     assert_eq!(

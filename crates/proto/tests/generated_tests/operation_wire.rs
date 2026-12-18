@@ -7,16 +7,16 @@ use super::{
 };
 use buffa::{Message, MessageView};
 use reallyme_codec_proto::generated::proto::reallyme::codec::v1::{
+    CodecApiError, CodecApiOperationRequest, CodecApiOperationResponse,
+    CodecApiOperationResponseView, CodecApiOperationResult, CodecApiOperationResultView,
     CodecDagCborVerifyCidRequest, CodecDagCborVerifyCidResult, CodecDeterministicCborDecodeRequest,
     CodecDeterministicCborDecodeResult, CodecDeterministicCborEncodeRequest,
     CodecDeterministicCborEncodeResult, CodecDeterministicCborInteger,
     CodecDeterministicCborNegativeInteger, CodecDeterministicCborUnsignedInteger,
-    CodecDeterministicCborValueView, CodecError, CodecErrorReason,
-    CodecMulticodecLookupPrefixRequest, CodecMulticodecLookupResult,
-    CodecMulticodecPrefixForNameRequest, CodecMulticodecSpec, CodecMulticodecTableRequest,
-    CodecMulticodecTableResult, CodecMultikeyParseRequest, CodecMultikeyParseResult,
-    CodecOperationRequest, CodecOperationResponse, CodecOperationResponseView,
-    CodecOperationResult, CodecOperationResultView, CodecPemDecodeRequest, CodecPemDecodeResult,
+    CodecDeterministicCborValueView, CodecErrorReason, CodecMulticodecLookupPrefixRequest,
+    CodecMulticodecLookupResult, CodecMulticodecPrefixForNameRequest, CodecMulticodecSpec,
+    CodecMulticodecTableRequest, CodecMulticodecTableResult, CodecMultikeyParseRequest,
+    CodecMultikeyParseResult, CodecPemDecodeRequest, CodecPemDecodeResult,
 };
 use reallyme_codec_proto::{decode_protobuf, CodecWireErrorBranch};
 
@@ -24,7 +24,7 @@ use reallyme_codec_proto::{decode_protobuf, CodecWireErrorBranch};
 fn operation_request_wire_tags_use_sparse_family_bands() {
     let cases = [
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMulticodecPrefixForNameRequest {
                         name: String::new().into(),
@@ -35,7 +35,7 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
             &[0xc2, 0x3e, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMulticodecLookupPrefixRequest {
                         value: Vec::new().into(),
@@ -46,13 +46,13 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
             &[0xca, 0x3e, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(CodecMulticodecTableRequest {}.into()),
             },
             &[0xd2, 0x3e, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecMultikeyParseRequest {
                         multikey: String::new().into(),
@@ -63,7 +63,7 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
             &[0x82, 0x7d, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecDagCborVerifyCidRequest {
                         cid: String::new().into(),
@@ -75,7 +75,7 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
             &[0xc2, 0xbb, 0x01, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecPemDecodeRequest {
                         pem: Vec::new().into(),
@@ -87,7 +87,7 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
             &[0x82, 0xfa, 0x01, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecDeterministicCborEncodeRequest {
                         value: buffa::MessageField::none(),
@@ -98,7 +98,7 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
             &[0xc2, 0xb8, 0x02, 0x00][..],
         ),
         (
-            CodecOperationRequest {
+            CodecApiOperationRequest {
                 operation: Some(
                     CodecDeterministicCborDecodeRequest {
                         encoded: Vec::new().into(),
@@ -117,7 +117,7 @@ fn operation_request_wire_tags_use_sparse_family_bands() {
 
 #[test]
 fn operation_request_rejects_old_compact_operation_tags() {
-    let error = decode_protobuf::<CodecOperationRequest>(&[0x0a, 0x00]).unwrap_err();
+    let error = decode_protobuf::<CodecApiOperationRequest>(&[0x0a, 0x00]).unwrap_err();
     assert_eq!(error.branch(), CodecWireErrorBranch::Boundary);
     assert_eq!(
         error.reason(),
@@ -129,49 +129,49 @@ fn operation_request_rejects_old_compact_operation_tags() {
 fn operation_result_wire_tags_use_sparse_family_bands() {
     let cases = [
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecMulticodecSpec::default().into()),
             },
             &[0xc2, 0x3e, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecMulticodecLookupResult::default().into()),
             },
             &[0xca, 0x3e, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecMulticodecTableResult::default().into()),
             },
             &[0xd2, 0x3e, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecMultikeyParseResult::default().into()),
             },
             &[0x82, 0x7d, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecDagCborVerifyCidResult::default().into()),
             },
             &[0xc2, 0xbb, 0x01, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecPemDecodeResult::default().into()),
             },
             &[0x82, 0xfa, 0x01, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecDeterministicCborEncodeResult::default().into()),
             },
             &[0xc2, 0xb8, 0x02, 0x00][..],
         ),
         (
-            CodecOperationResult {
+            CodecApiOperationResult {
                 result: Some(CodecDeterministicCborDecodeResult::default().into()),
             },
             &[0xca, 0xb8, 0x02, 0x00][..],
@@ -185,13 +185,13 @@ fn operation_result_wire_tags_use_sparse_family_bands() {
 
 #[test]
 fn operation_response_outcome_wire_tags_are_stable() {
-    let result = CodecOperationResponse {
-        outcome: Some(CodecOperationResult::default().into()),
+    let result = CodecApiOperationResponse {
+        outcome: Some(CodecApiOperationResult::default().into()),
     };
     assert_eq!(result.encode_to_vec(), &[0x0a, 0x00]);
 
-    let error = CodecOperationResponse {
-        outcome: Some(CodecError::default().into()),
+    let error = CodecApiOperationResponse {
+        outcome: Some(CodecApiError::default().into()),
     };
     assert_eq!(error.encode_to_vec(), &[0x12, 0x00]);
 }
@@ -220,12 +220,12 @@ fn deterministic_cbor_contract_wire_bytes_are_stable() {
     };
     assert_eq!(encode_result.encode_to_vec(), &[0x0a, 0x01, 0xa0]);
 
-    let prefix_result = CodecOperationResult {
+    let prefix_result = CodecApiOperationResult {
         result: Some(CodecMulticodecSpec::default().into()),
     };
     assert_eq!(prefix_result.encode_to_vec(), &[0xc2, 0x3e, 0x00]);
 
-    let operation_result = CodecOperationResult {
+    let operation_result = CodecApiOperationResult {
         result: Some(encode_result.into()),
     };
     assert_eq!(
@@ -233,7 +233,7 @@ fn deterministic_cbor_contract_wire_bytes_are_stable() {
         &[0xc2, 0xb8, 0x02, 0x03, 0x0a, 0x01, 0xa0]
     );
 
-    let response = CodecOperationResponse {
+    let response = CodecApiOperationResponse {
         outcome: Some(operation_result.into()),
     };
     assert_eq!(
@@ -241,7 +241,7 @@ fn deterministic_cbor_contract_wire_bytes_are_stable() {
         &[0x0a, 0x07, 0xc2, 0xb8, 0x02, 0x03, 0x0a, 0x01, 0xa0]
     );
 
-    let decode_result = CodecOperationResult {
+    let decode_result = CodecApiOperationResult {
         result: Some(
             CodecDeterministicCborDecodeResult {
                 value: buffa::MessageField::some(deterministic_cbor_text_value("hi")),
@@ -266,7 +266,7 @@ fn deterministic_cbor_generated_debug_redacts_recursive_values() {
     let view = CodecDeterministicCborValueView::decode_view(&encoded).unwrap();
     assert_redacts_sensitive_debug(format!("{view:?}"));
 
-    let operation_result = CodecOperationResult {
+    let operation_result = CodecApiOperationResult {
         result: Some(
             CodecDeterministicCborDecodeResult {
                 value: buffa::MessageField::some(map),
@@ -274,7 +274,7 @@ fn deterministic_cbor_generated_debug_redacts_recursive_values() {
             .into(),
         ),
     };
-    let response = CodecOperationResponse {
+    let response = CodecApiOperationResponse {
         outcome: Some(operation_result.clone().into()),
     };
 
@@ -282,13 +282,13 @@ fn deterministic_cbor_generated_debug_redacts_recursive_values() {
     assert_redacts_sensitive_debug(response_debug);
 
     let encoded_response = response.encode_to_vec();
-    let response_view = CodecOperationResponseView::decode_view(&encoded_response).unwrap();
+    let response_view = CodecApiOperationResponseView::decode_view(&encoded_response).unwrap();
     assert_redacts_sensitive_debug(format!("{response_view:?}"));
 
     let result_debug = format!("{operation_result:?}");
     assert_redacts_sensitive_debug(result_debug);
 
     let encoded_result = operation_result.encode_to_vec();
-    let result_view = CodecOperationResultView::decode_view(&encoded_result).unwrap();
+    let result_view = CodecApiOperationResultView::decode_view(&encoded_result).unwrap();
     assert_redacts_sensitive_debug(format!("{result_view:?}"));
 }

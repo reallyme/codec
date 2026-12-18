@@ -5,8 +5,8 @@
 import Foundation
 import SwiftProtobuf
 
-public extension ReallyMeCodec {
-    func deterministicCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
+extension ReallyMeCodec {
+    func performDeterministicCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
         try validateDeterministicCborValue(value)
         var request = ReallyMeProtoCodecDeterministicCborEncodeRequest()
         request.value = protoValue(value)
@@ -31,7 +31,7 @@ public extension ReallyMeCodec {
         return Array(result.encoded)
     }
 
-    func deterministicCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
+    func performDeterministicCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecDeterministicCborDecodeRequest()
         request.encoded = Data(bytes)
@@ -57,7 +57,7 @@ public extension ReallyMeCodec {
         return try sdkValue(result.value)
     }
 
-    func dagCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
+    func performDagCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
         try validateDeterministicCborValue(value)
         var request = ReallyMeProtoCodecDagCborEncodeRequest()
         request.value = protoValue(value)
@@ -86,7 +86,7 @@ public extension ReallyMeCodec {
         return Array(result.encoded)
     }
 
-    func dagCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
+    func performDagCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecDagCborDecodeRequest()
         request.encoded = Data(bytes)
@@ -178,9 +178,9 @@ private func clearProtoMapEntry(_ entry: inout ReallyMeProtoCodecDeterministicCb
 }
 
 private func deterministicCborOperationRequest(
-    _ operation: ReallyMeProtoCodecOperationRequest.OneOf_Operation
+    _ operation: ReallyMeProtoCodecApiOperationRequest.OneOf_Operation
 ) throws(ReallyMeCodecError) -> [UInt8] {
-    var request = ReallyMeProtoCodecOperationRequest()
+    var request = ReallyMeProtoCodecApiOperationRequest()
     request.operation = operation
     var serialized: Data
     do {

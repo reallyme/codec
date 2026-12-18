@@ -14,11 +14,11 @@ export function assertSdkSourcePolicies(context) {
   delete kotlinEnv.REALLYME_CODEC_FFI_LIBRARY_PATH;
   context.assertTypeScriptSourcePolicy({
     generatedPrefixes: ["gen/es", "packages/ts/src/proto/generated"],
-    facadeFiles: ["packages/ts/src/cbor.ts"],
+    facadeFiles: ["packages/ts/src/index.ts"],
     tsconfigPaths: ["packages/ts/tsconfig.json"],
     staticAnalysis: { files: [{
       path: "packages/ts/scripts/lint-typescript.mjs",
-      required: ["typescript/unstable/sync", "node.forEachChild(inspect)",
+      required: ["typescript/sync", "node.forEachChild(inspect)",
         "SyntaxKind.AnyKeyword", "SyntaxKind.NonNullExpression", "SyntaxKind.AsExpression"],
     }] },
     verification: [
@@ -37,13 +37,13 @@ export function assertSdkSourcePolicies(context) {
     auditedConcurrencyBridges: [
       {
         path: "packages/swift/Sources/ReallyMeCodec/RustCAbiLibrary.swift",
-        digest: "132d4788486fc08df8af68dbb2f1562a5b4a4ca7e3d6f9febe01d4c153ee7945",
+        digest: "f605bd21e689082925217746e1603fe82307346eeabd007184c72d2678246770",
         reason: "The immutable dlopen handle is retained for every function call and closed only after the last owning reference ends.",
         tokens: ["@unchecked Sendable"],
       },
       {
         path: "packages/swift/Sources/ReallyMeCodec/StructuredResults.swift",
-        digest: "062f35803af65430f981911568de13ea839dbae354455ec9e2cd5a6b16431e4a",
+        digest: "46cb94148353e33ecf20527b71baa4340b2bbdb89234ee24cd143718bd36f876",
         reason: "The DER array is immutable after construction until its final reference is released; deinit wipes the owner without concurrent access.",
         tokens: ["@unchecked Sendable"],
       },

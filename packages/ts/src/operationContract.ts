@@ -2,14 +2,15 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { MAX_CODEC_PROTO_JSON_BYTES, MAX_CODEC_PROTO_MESSAGE_BYTES } from "./boundary.js";
 import { resourceLimitOperationResponse } from "./boundedOperationResponse.js";
 import { errorForCodecErrorMessage } from "./classifyOperationError.js";
-import { clearGeneratedOperationResult, detachGeneratedOperationResultBytes } from "./clearGeneratedOperation.js";
-import { MAX_DETERMINISTIC_CBOR_PROTO_RECURSION_DEPTH } from "./deterministicCborBoundary.js";
+import { clearGeneratedOperationResult, detachGeneratedOperationResultBytes } from "./proto/generated/resultOwners.js";
+import { MAX_DETERMINISTIC_CBOR_PROTO_RECURSION_DEPTH } from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
-import { CodecOperationRequestSchema, CodecOperationResponseSchema } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
-import type { CodecOperationRequest, CodecOperationResult } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+import { CodecApiOperationRequestSchema, CodecApiOperationResponseSchema } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+import type { CodecApiOperationRequest, CodecApiOperationResult } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
 import {
   ensureBytesInput,
   readIndependentBoundedBytesOutput,
@@ -23,12 +24,12 @@ import { fromBinary } from "@bufbuild/protobuf";
 
 /**
  * Execute one binary generated-protobuf request and return the fully
- * discriminated binary `CodecOperationResponse`.
+ * discriminated binary `CodecApiOperationResponse`.
  *
  * Oversized and malformed requests are represented by the response error
  * oneof. Caller-owned oversized bytes are not copied into WASM.
  */
-export const processOperation = (requestBytes: Uint8Array): Uint8Array => {
+const processOperation = (requestBytes: Uint8Array): Uint8Array => {
   ensureBytesInput(requestBytes);
   if (requestBytes.length > MAX_CODEC_PROTO_MESSAGE_BYTES) {
     return resourceLimitOperationResponse();
@@ -52,7 +53,7 @@ export const processOperation = (requestBytes: Uint8Array): Uint8Array => {
  * Execute one generated ProtoJSON request and return the same discriminated
  * binary response used by `processOperation`.
  */
-export const processOperationJson = (requestJson: Uint8Array): Uint8Array => {
+const processOperationJson = (requestJson: Uint8Array): Uint8Array => {
   ensureBytesInput(requestJson);
   if (requestJson.length > MAX_CODEC_PROTO_JSON_BYTES) {
     return resourceLimitOperationResponse();
@@ -78,9 +79,9 @@ export const processOperationJson = (requestJson: Uint8Array): Uint8Array => {
  * Structured convenience methods use this boundary so a provider cannot
  * return a valid payload of the wrong operation-specific result type.
  */
-export const processGeneratedOperationRequest = (
-  request: CodecOperationRequest,
-): CodecOperationResult => {
+const processGeneratedOperationRequest = (
+  request: CodecApiOperationRequest,
+): CodecApiOperationResult => {
   let withinBoundary: boolean;
   try {
     withinBoundary = validateGeneratedOperationRequest(request);
@@ -94,19 +95,21 @@ export const processGeneratedOperationRequest = (
     throw new ReallyMeCodecError("invalid-input");
   }
 
+  const expected = request.operation.case;
+  if (expected === undefined) throw new ReallyMeCodecError("invalid-input");
   let requestBytes: Uint8Array;
   try {
     // Generated serialization through the descriptor, into one exactly sized
     // buffer: the protobuf-es writer's abandoned growth buffers would keep
     // copies of sensitive text and byte fields that cannot be wiped.
-    requestBytes = serializeExactBinary(CodecOperationRequestSchema, request);
+    requestBytes = serializeExactBinary(CodecApiOperationRequestSchema, request);
   } catch (error: unknown) {
     if (error instanceof ReallyMeCodecError) {
       throw error;
     }
     throw new ReallyMeCodecError("provider-failure");
   }
-  return processOperationRequestBytes(requestBytes);
+  return processOperationRequestBytes(requestBytes, expected);
 };
 
 /**
@@ -115,16 +118,17 @@ export const processGeneratedOperationRequest = (
  * Takes ownership of `requestBytes` and wipes it on every exit path. Sensitive
  * operations use descriptor-driven serialization so no serializer copy survives.
  */
-export const processOperationRequestBytes = (
+const processOperationRequestBytes = (
   requestBytes: Uint8Array,
-): CodecOperationResult => {
+  expected: NonNullable<CodecApiOperationRequest["operation"]["case"]>,
+): CodecApiOperationResult => {
   try {
     if (requestBytes.length > MAX_CODEC_PROTO_MESSAGE_BYTES) {
       throw new ReallyMeCodecError("invalid-input");
     }
     const responseBytes = processOperation(requestBytes);
     try {
-      const response = fromBinary(CodecOperationResponseSchema, responseBytes, {
+      const response = fromBinary(CodecApiOperationResponseSchema, responseBytes, {
         readUnknownFields: true,
         recursionLimit: MAX_DETERMINISTIC_CBOR_PROTO_RECURSION_DEPTH,
       });
@@ -133,7 +137,7 @@ export const processOperationRequestBytes = (
       }
       switch (response.outcome.case) {
         case "result":
-          if (hasUnknownFields(response.outcome.value)) {
+          if (response.outcome.value.result.case !== expected || hasUnknownFields(response.outcome.value)) {
             clearGeneratedOperationResult(response.outcome.value);
             throw new ReallyMeCodecError("provider-failure");
           }
@@ -168,4 +172,12 @@ export const processOperationRequestBytes = (
 
 export {
   clearGeneratedOperationResult,
-} from "./clearGeneratedOperation.js";
+} from "./proto/generated/resultOwners.js";
+
+bindings.operationContract.bind({
+  processGeneratedOperationRequest,
+  processOperation,
+  processOperationJson,
+});
+
+export { processGeneratedOperationRequest } from "./proto/generated/bindings.js";

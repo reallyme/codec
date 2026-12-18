@@ -10,30 +10,16 @@ import Foundation
     import ReallyMeCodecFFI
 #endif
 
-private let expectedCodecAbiVersion: UInt32 = 6
+private let expectedCodecAbiVersion: UInt32 = 7
 private let expectedCodecPackageMajor: UInt32 = 0
-private let expectedCodecPackageMinor: UInt32 = 4
-private let expectedCodecPackagePatch: UInt32 = 9
+private let expectedCodecPackageMinor: UInt32 = 5
+private let expectedCodecPackagePatch: UInt32 = 0
 // Shared transport cap includes JSON expansion and operation framing. Its value
 // is derived and checked by scripts/generate_codec_limits.mjs.
 private let maxProtoJsonRequestLength = 22_373_720
 
 private typealias CodecAbiVersionFunction = @convention(c) () -> UInt32
 private typealias CodecSizeLimitFunction = @convention(c) () -> UInt
-
-private typealias CodecProcessFunction =
-    @convention(c) (
-        UInt32,
-        UnsafePointer<UInt8>?,
-        Int,
-        UnsafePointer<UInt8>?,
-        Int,
-        UnsafePointer<UInt8>?,
-        Int,
-        UnsafeMutablePointer<UInt8>?,
-        Int,
-        UnsafeMutablePointer<Int>?
-    ) -> Int32
 
 private typealias CodecProcessProtoFunction =
     @convention(c) (
@@ -44,24 +30,12 @@ private typealias CodecProcessProtoFunction =
         UnsafeMutablePointer<Int>?
     ) -> Int32
 
-private typealias CodecBoolFunction =
-    @convention(c) (
-        UInt32,
-        UnsafePointer<UInt8>?,
-        Int,
-        UnsafePointer<UInt8>?,
-        Int,
-        UnsafeMutablePointer<Int32>?
-    ) -> Int32
-
 struct ReallyMeCodecRustCAbiProvider: Sendable {
     // Keep the dlopen handle alive for as long as the dlsym function pointers
     // can be called; dropping it would let deinit dlclose the loaded image.
     private let library: ReallyMeCodecRustCAbiLibrary?
-    private let processFunction: CodecProcessFunction
     private let processOperationFunction: CodecProcessProtoFunction
     private let processOperationJsonFunction: CodecProcessProtoFunction
-    private let boolFunction: CodecBoolFunction
     private let maxFfiInputLength: Int
     private let maxFfiOutputLength: Int
     private let maxOperationResponseLength: Int
@@ -81,10 +55,8 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
                 maxFfiOutputLength: maxFfiOutputLength
             )
             library = nil
-            processFunction = rm_codec_process
             processOperationFunction = rm_codec_process_operation
             processOperationJsonFunction = rm_codec_process_operation_json
-            boolFunction = rm_codec_process_bool
         }
     #endif
 
@@ -130,7 +102,6 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             operationResponseLimitFunction(),
             maxFfiOutputLength: maxFfiOutputLength
         )
-        processFunction = try library.loadFunction("rm_codec_process", as: CodecProcessFunction.self)
         processOperationFunction = try library.loadFunction(
             "rm_codec_process_operation",
             as: CodecProcessProtoFunction.self
@@ -139,7 +110,6 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             "rm_codec_process_operation_json",
             as: CodecProcessProtoFunction.self
         )
-        boolFunction = try library.loadFunction("rm_codec_process_bool", as: CodecBoolFunction.self)
     }
 
     static func requireCompatibleAbiVersion(_ actualVersion: UInt32) throws(ReallyMeCodecError) {
@@ -180,18 +150,6 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
         return converted
     }
 
-    func process(operation: UInt32, first: [UInt8], second: [UInt8] = [], third: [UInt8] = [])
-        throws(ReallyMeCodecError) -> [UInt8]
-    {
-        try processWithFunction(
-            processFunction,
-            operation: operation,
-            first: first,
-            second: second,
-            third: third
-        )
-    }
-
     var ffiInputLimit: Int {
         maxFfiInputLength
     }
@@ -212,98 +170,6 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
         )
     }
 
-    private func processWithFunction(
-        _ function: CodecProcessFunction,
-        operation: UInt32,
-        first: [UInt8],
-        second: [UInt8],
-        third: [UInt8]
-    ) throws(ReallyMeCodecError) -> [UInt8] {
-        try processWithStatus(
-            function,
-            operation: operation,
-            first: first,
-            second: second,
-            third: third
-        ).bytes
-    }
-
-    private func processWithStatus(
-        _ function: CodecProcessFunction,
-        operation: UInt32,
-        first: [UInt8],
-        second: [UInt8],
-        third: [UInt8]
-    ) throws(ReallyMeCodecError) -> (status: Int32, bytes: [UInt8]) {
-        try validateAggregateInputLengths([first.count, second.count, third.count])
-        var producedLength = 0
-        let firstStatus = first.withUnsafeBufferPointer { firstBuffer in
-            second.withUnsafeBufferPointer { secondBuffer in
-                third.withUnsafeBufferPointer { thirdBuffer in
-                    function(
-                        operation,
-                        firstBuffer.baseAddress,
-                        first.count,
-                        secondBuffer.baseAddress,
-                        second.count,
-                        thirdBuffer.baseAddress,
-                        third.count,
-                        nil,
-                        0,
-                        &producedLength
-                    )
-                }
-            }
-        }
-        if firstStatus != ReallyMeCodecRustCAbiStatus.ok && firstStatus != ReallyMeCodecRustCAbiStatus.bufferTooSmall {
-            try ReallyMeCodecRustCAbiStatus.throwIfError(firstStatus)
-        }
-        let validEmptyProbe = firstStatus == ReallyMeCodecRustCAbiStatus.ok && producedLength == 0
-        let validNonEmptyProbe =
-            firstStatus == ReallyMeCodecRustCAbiStatus.bufferTooSmall && producedLength > 0
-            && producedLength <= maxFfiOutputLength
-        guard validEmptyProbe || validNonEmptyProbe else {
-            throw ReallyMeCodecError.providerFailure
-        }
-        if producedLength == 0 {
-            return (firstStatus, [])
-        }
-
-        var output = [UInt8](repeating: 0, count: producedLength)
-        let outputCapacity = output.count
-        let status = first.withUnsafeBufferPointer { firstBuffer in
-            second.withUnsafeBufferPointer { secondBuffer in
-                third.withUnsafeBufferPointer { thirdBuffer in
-                    output.withUnsafeMutableBufferPointer { outputBuffer in
-                        function(
-                            operation,
-                            firstBuffer.baseAddress,
-                            first.count,
-                            secondBuffer.baseAddress,
-                            second.count,
-                            thirdBuffer.baseAddress,
-                            third.count,
-                            outputBuffer.baseAddress,
-                            outputCapacity,
-                            &producedLength
-                        )
-                    }
-                }
-            }
-        }
-        do {
-            try ReallyMeCodecRustCAbiStatus.throwIfError(status)
-        } catch {
-            ReallyMeCodecMemory.clearOwned(&output)
-            throw error
-        }
-        guard producedLength == output.count else {
-            ReallyMeCodecMemory.clearOwned(&output)
-            throw ReallyMeCodecError.providerFailure
-        }
-        return (status, output)
-    }
-
     private func processOperationResponse(
         request: [UInt8],
         maxRequestLength: Int,
@@ -312,10 +178,10 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
         if request.count > maxRequestLength {
             var boundary = ReallyMeProtoCodecBoundaryError()
             boundary.reason = .boundaryResourceLimitExceeded
-            var error = ReallyMeProtoCodecError()
+            var error = ReallyMeProtoCodecApiError()
             error.boundary = boundary
             error.origin = .caller
-            var response = ReallyMeProtoCodecOperationResponse()
+            var response = ReallyMeProtoCodecApiOperationResponse()
             response.error = error
             do {
                 return Array(try response.serializedData())
@@ -365,42 +231,5 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             throw ReallyMeCodecError.providerFailure
         }
         return output
-    }
-
-    func processBool(operation: UInt32, first: [UInt8], second: [UInt8] = []) throws(ReallyMeCodecError) -> Bool {
-        try validateAggregateInputLengths([first.count, second.count])
-        var result: Int32 = 0
-        let status = first.withUnsafeBufferPointer { firstBuffer in
-            second.withUnsafeBufferPointer { secondBuffer in
-                boolFunction(
-                    operation,
-                    firstBuffer.baseAddress,
-                    first.count,
-                    secondBuffer.baseAddress,
-                    second.count,
-                    &result
-                )
-            }
-        }
-        try ReallyMeCodecRustCAbiStatus.throwIfError(status)
-        switch result {
-        case 0:
-            return false
-        case 1:
-            return true
-        default:
-            throw ReallyMeCodecError.providerFailure
-        }
-    }
-
-    private func validateAggregateInputLengths(_ lengths: [Int]) throws(ReallyMeCodecError) {
-        var aggregate = 0
-        for length in lengths {
-            let (next, overflow) = aggregate.addingReportingOverflow(length)
-            guard !overflow, next <= maxFfiInputLength else {
-                throw ReallyMeCodecError.invalidInput
-            }
-            aggregate = next
-        }
     }
 }

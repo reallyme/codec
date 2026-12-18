@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.5.0
+
+- Remove the `CodecOperation*` and `CodecError` envelopes. Use
+  `CodecApiOperationRequest` and `CodecApiOperationResponse` for binary and
+  ProtoJSON operations. Responses use binary protobuf in both cases.
+- Use TypeScript `canonicalizeJsonText` with the original JSON text. The
+  object-based `canonicalizeJson` helper has been removed. Replace
+  `dagCborCidMatches` with `dagCborVerifyCid`.
+- Remove generic `json::from_slice` projections. Use `json::decode` to read a
+  generated `CodecJsonDecodeResult` or the generated ProtoJSON codec for messages.
+- Replace the Rust `serde` base64url field adapters with the generated
+  `base64url_encode` and `base64url_decode` operations.
+- Use native ABI 7 with matching 0.5.0 Swift and Kotlin packages. The scalar
+  and boolean dispatch functions have been removed. C callers use
+  `rm_codec_process_operation` or `rm_codec_process_operation_json`.
+- Rust JCS now accepts only original JSON text through `canonicalize_json_text`.
+  Enabling Serde arbitrary precision elsewhere no longer changes JCS behavior.
+- Recognize overlapping PEM delimiters in compatible mode. Strict mode still
+  rejects extra text before a block.
+- Update Rust dependencies, SwiftProtobuf to 1.44.0 and JVM protobuf to 4.37.0.
+
 ## 0.4.9
 
 - Raise the Rust `serde` minimum to 1.0.230 and refresh locked dependencies.

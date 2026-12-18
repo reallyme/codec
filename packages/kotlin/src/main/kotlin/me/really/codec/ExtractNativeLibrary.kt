@@ -4,8 +4,8 @@
 
 package me.really.codec
 
-import me.really.codec.ReallyMeCodecRustNativeProvider.ExpectedNativeDigest
-import me.really.codec.ReallyMeCodecRustNativeProvider.NativeResource
+import me.really.codec.NativeLibraryRuntime.ExpectedNativeDigest
+import me.really.codec.NativeLibraryRuntime.NativeResource
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException

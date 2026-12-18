@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use buffa::{DecodeError, DecodeOptions, Message};
-use serde::de::DeserializeOwned;
+include!("generated/wire_api.rs");
 use zeroize::Zeroizing;
 
 use crate::error::{
@@ -58,9 +58,8 @@ fn account_array_element(
 }
 
 fn match_entries_character(position: &mut usize, matches: &mut bool, byte: u8) {
-    const ENTRIES: &[u8] = b"entries";
     if *matches {
-        *matches = ENTRIES.get(*position).copied() == Some(byte);
+        *matches = MAP_LIST_FIELD.get(*position).copied() == Some(byte);
     }
     *position = position.saturating_add(1);
 }
@@ -80,7 +79,7 @@ fn hex_digit(byte: u8) -> Option<u16> {
 ///
 /// Returns a resource-limit error when the message exceeds the protobuf size
 /// limit. Encoding errors are mapped without retaining message contents.
-pub fn encode_protobuf<M: Message>(message: &M) -> CodecWireResult<Zeroizing<Vec<u8>>> {
+fn encode_bounded<M: Message>(message: &M) -> CodecWireResult<Zeroizing<Vec<u8>>> {
     let wire_length = message
         .try_encoded_len()
         .map_err(|_| resource_limit_error())?;
@@ -98,42 +97,19 @@ pub fn encode_protobuf<M: Message>(message: &M) -> CodecWireResult<Zeroizing<Vec
     Ok(encoded)
 }
 
-/// Decodes a bounded protobuf message from untrusted bytes.
-///
-/// # Errors
-///
-/// Returns a boundary wire error when input exceeds the size limit or fails
-/// protobuf decoding.
-pub fn decode_protobuf<M: Message>(bytes: &[u8]) -> CodecWireResult<M> {
-    decode_protobuf_with_limit(bytes, MAX_CODEC_PROTO_MESSAGE_BYTES)
-}
-
-/// Decodes a generated protobuf message from proto3-compatible JSON bytes.
-///
-/// The decoded message is immediately re-encoded to protobuf so compact JSON
-/// that expands past the binary protobuf cap is rejected at the same boundary
-/// as native protobuf input.
-///
-/// # Errors
-///
-/// Returns a boundary wire error for oversized or malformed JSON and for JSON
-/// messages whose binary encoding exceeds the protobuf cap.
-pub fn decode_json<M: DeserializeOwned + Message>(bytes: &[u8]) -> CodecWireResult<M> {
+fn validate_json_input(bytes: &[u8]) -> CodecWireResult<()> {
     if bytes.len() > MAX_CODEC_PROTO_JSON_BYTES {
         return Err(resource_limit_error());
     }
+    validate_json_nesting(bytes)
+}
 
-    validate_json_nesting(bytes)?;
-    let mut deserializer = serde_json::Deserializer::from_slice(bytes);
-    deserializer.disable_recursion_limit();
-    let message = <M as serde::Deserialize>::deserialize(&mut deserializer)
-        .map_err(|_| malformed_json_error())?;
-    deserializer.end().map_err(|_| malformed_json_error())?;
-    let encoded = encode_protobuf(&message)?;
+fn validate_binary_size<M: Message>(message: &M) -> CodecWireResult<()> {
+    let encoded = encode_bounded(message)?;
     if encoded.len() > MAX_CODEC_PROTO_MESSAGE_BYTES {
         return Err(resource_limit_error());
     }
-    Ok(message)
+    Ok(())
 }
 
 fn validate_json_nesting(bytes: &[u8]) -> CodecWireResult<()> {
@@ -186,7 +162,8 @@ fn validate_json_nesting(bytes: &[u8]) -> CodecWireResult<()> {
                 escaped = true;
             } else if *byte == b'"' {
                 in_string = false;
-                last_string_is_entries = string_matches_entries && entries_position == 7;
+                last_string_is_entries =
+                    string_matches_entries && entries_position == MAP_LIST_FIELD.len();
             } else {
                 match_entries_character(&mut entries_position, &mut string_matches_entries, *byte);
             }
@@ -267,7 +244,9 @@ fn validate_json_nesting(bytes: &[u8]) -> CodecWireResult<()> {
                 pending_entries_array = false;
                 last_string_is_entries = false;
             }
-            b'.' | b'e' | b'E' if in_number => return Err(malformed_json_error()),
+            suffix if in_number && invalid_numeric_suffix(suffix) => {
+                return Err(malformed_json_error())
+            }
             b' ' | b'\n' | b'\r' | b'\t' => in_number = false,
             _ => {
                 in_number = false;

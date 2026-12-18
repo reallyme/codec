@@ -20,7 +20,7 @@ import java.nio.file.Files;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import me.really.codec.v1.CodecDeterministicCborText;
-import me.really.codec.v1.CodecOperationResponse;
+import me.really.codec.v1.CodecApiOperationResponse;
 import me.really.codec.v1.CodecPemDecodeResult;
 import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Test;
@@ -110,10 +110,10 @@ final class ReallyMeCodecJavaTest {
         );
 
         assertArrayEquals(binaryResponse, jsonResponse);
-        CodecOperationResponse decodedResponse =
-            CodecOperationResponse.parseFrom(binaryResponse);
+        CodecApiOperationResponse decodedResponse =
+            CodecApiOperationResponse.parseFrom(binaryResponse);
         assertEquals(
-            CodecOperationResponse.OutcomeCase.RESULT,
+            CodecApiOperationResponse.OutcomeCase.RESULT,
             decodedResponse.getOutcomeCase()
         );
         String requiredName = vectorString("multicodecTableRequiredName");

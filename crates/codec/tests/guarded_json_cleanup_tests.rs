@@ -98,19 +98,18 @@ fn escaped_string_payloads_and_keys_are_wiped() {
 }
 
 #[test]
-fn typed_projection_wipes_success_and_late_failure() {
+fn generated_document_wipes_success_and_late_failure() {
     let _case = CASE_LOCK.lock().unwrap();
-    use codec_proto::generated::proto::reallyme::codec::v1::CodecTextResult;
     use reallyme_codec::json;
     for (input, accepted) in [
         (format!(r#"{{"value":"{MARKER}\n"}}"#), true),
-        (format!(r#"{{"value":"{MARKER}\n","unknown":true}}"#), false),
+        (format!(r#"{{"value":"{MARKER}\n","second":true}}"#), true),
         (format!(r#"{{"value":"{MARKER}\n","value":null}}"#), false),
         (format!(r#"{{"value":"{MARKER}\uD800"}}"#), false),
     ] {
         assert_eq!(
             releases(|| {
-                let result = json::from_slice::<CodecTextResult>(input.as_bytes(), None);
+                let result = json::decode(input.as_bytes(), None);
                 assert_eq!(result.is_ok(), accepted);
                 drop(result);
             }),

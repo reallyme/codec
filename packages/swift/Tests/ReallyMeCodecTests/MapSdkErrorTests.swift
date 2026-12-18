@@ -20,27 +20,27 @@ extension ReallyMeCodecTests {
     }
 
     func testSdkErrorMapperRetainsEveryWireErrorFamily() {
-        var base = ReallyMeProtoCodecError()
+        var base = ReallyMeProtoCodecApiError()
         base.baseEncoding.reason = .baseInvalidBase64
-        var pem = ReallyMeProtoCodecError()
+        var pem = ReallyMeProtoCodecApiError()
         pem.pem.reason = .pemResourceLimitExceeded
-        var multiformat = ReallyMeProtoCodecError()
+        var multiformat = ReallyMeProtoCodecApiError()
         multiformat.multiformat.reason = .multiformatUnknownMulticodec
-        var canonical = ReallyMeProtoCodecError()
+        var canonical = ReallyMeProtoCodecApiError()
         canonical.canonicalization.reason = .canonicalNonCanonicalJson
-        var internalCanonical = ReallyMeProtoCodecError()
+        var internalCanonical = ReallyMeProtoCodecApiError()
         internalCanonical.canonicalization.reason = .canonicalInternal
-        var allocation = ReallyMeProtoCodecError()
+        var allocation = ReallyMeProtoCodecApiError()
         allocation.canonicalization.reason = .canonicalJsonAllocationFailure
-        var overflow = ReallyMeProtoCodecError()
+        var overflow = ReallyMeProtoCodecApiError()
         overflow.canonicalization.reason = .canonicalJsonArithmeticOverflow
-        var backend = ReallyMeProtoCodecError()
+        var backend = ReallyMeProtoCodecApiError()
         backend.backend.reason = .backendInternal
-        var boundary = ReallyMeProtoCodecError()
+        var boundary = ReallyMeProtoCodecApiError()
         boundary.boundary.reason = .boundaryMalformedJson
         let cases:
             [(
-                ReallyMeProtoCodecError, ReallyMeProtoCodecErrorReason, ReallyMeProtoCodecSdkErrorCategory,
+                ReallyMeProtoCodecApiError, ReallyMeProtoCodecErrorReason, ReallyMeProtoCodecSdkErrorCategory,
                 ReallyMeProtoCodecErrorOrigin
             )] = [
                 (base, .baseInvalidBase64, .invalidInput, .caller),
@@ -63,19 +63,19 @@ extension ReallyMeCodecTests {
     }
 
     func testSdkErrorMapperRejectsUntrustedContext() {
-        var error = ReallyMeProtoCodecError()
+        var error = ReallyMeProtoCodecApiError()
         error.boundary.reason = .boundaryMalformedJson
         error.origin = .provider
-        var unknown = ReallyMeProtoCodecError()
+        var unknown = ReallyMeProtoCodecApiError()
         unknown.boundary.reason = .UNRECOGNIZED(699)
         unknown.origin = .caller
-        var allocation = ReallyMeProtoCodecError()
+        var allocation = ReallyMeProtoCodecApiError()
         allocation.canonicalization.reason = .canonicalJsonAllocationFailure
         allocation.origin = .caller
-        var overflow = ReallyMeProtoCodecError()
+        var overflow = ReallyMeProtoCodecApiError()
         overflow.canonicalization.reason = .canonicalJsonArithmeticOverflow
         overflow.origin = .caller
-        for invalid in [error, unknown, allocation, overflow, ReallyMeProtoCodecError()] {
+        for invalid in [error, unknown, allocation, overflow, ReallyMeProtoCodecApiError()] {
             let mapped = ReallyMeCodecRustCAbiProvider.errorForCodecError(invalid)
             XCTAssertEqual(mapped, .providerFailure)
             XCTAssertNil(mapped.reason)
@@ -84,7 +84,7 @@ extension ReallyMeCodecTests {
     }
     func testBase64ProviderFailuresPreserveContextAndRejectForgedCallerOrigin() {
         for reason: ReallyMeProtoCodecErrorReason in [.baseAllocationFailure, .baseLengthOverflow] {
-            var error = ReallyMeProtoCodecError()
+            var error = ReallyMeProtoCodecApiError()
             error.baseEncoding.reason = reason
             error.origin = .provider
             let mapped = ReallyMeCodecRustCAbiProvider.errorForCodecError(error)

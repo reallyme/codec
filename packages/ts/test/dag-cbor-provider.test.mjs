@@ -23,19 +23,19 @@ import {
   CodecDeterministicCborNullSchema,
   CodecDeterministicCborUnsignedIntegerSchema,
   CodecDeterministicCborValueSchema,
-  CodecOperationResponseSchema,
-  CodecOperationResultSchema,
+  CodecApiOperationResponseSchema,
+  CodecApiOperationResultSchema,
 } from "../dist/proto.js";
 
 let currentResult = create(CodecDagCborDecodeResultSchema);
 
 wasm.setOperationHandler(() => {
     return toBinary(
-      CodecOperationResponseSchema,
-      create(CodecOperationResponseSchema, {
+      CodecApiOperationResponseSchema,
+      create(CodecApiOperationResponseSchema, {
         outcome: {
           case: "result",
-          value: create(CodecOperationResultSchema, {
+          value: create(CodecApiOperationResultSchema, {
             result: {
               case: "dagCborDecode",
               value: currentResult,

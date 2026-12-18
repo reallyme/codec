@@ -8,23 +8,23 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [[ "$(uname -s)" != Darwin ]]; then
-  printf '%s\n' 'Install protoc 36.2 and protoc-gen-swift 1.41.0 locally on this platform.' >&2
+  printf '%s\n' 'Install protoc 37.0 and protoc-gen-swift 1.44.0 locally on this platform.' >&2
   exit 1
 fi
 
 tools_root="$PWD/.build/codec-proto-tools"
 mkdir -p "$tools_root/bin"
-if [[ ! -x "$tools_root/bin/protoc" ]] || [[ "$("$tools_root/bin/protoc" --version)" != 'libprotoc 36.2' ]]; then
+if [[ ! -x "$tools_root/bin/protoc" ]] || [[ "$("$tools_root/bin/protoc" --version)" != 'libprotoc 37.0' ]]; then
   archive="$tools_root/protoc.zip"
   curl --fail --location --proto '=https' --tlsv1.2 --retry 3 \
     --output "$archive" \
-    https://github.com/protocolbuffers/protobuf/releases/download/v36.2/protoc-36.2-osx-universal_binary.zip
-  printf '%s  %s\n' '83d0dc80672f53486f54299bca6177159f9cad1fd54d4d3143eeea53c4423e1b' "$archive" | shasum -a 256 --check
+    https://github.com/protocolbuffers/protobuf/releases/download/v37.0/protoc-37.0-osx-universal_binary.zip
+  printf '%s  %s\n' '98cdf5b2aabb6f02648b21e2940faca114997da183c758411000654990d60fce' "$archive" | shasum -a 256 --check
   unzip -q -o "$archive" -d "$tools_root"
 fi
-if [[ ! -x "$tools_root/bin/protoc-gen-swift" ]] || [[ "$("$tools_root/bin/protoc-gen-swift" --version)" != 'protoc-gen-swift 1.41.0' ]]; then
+if [[ ! -x "$tools_root/bin/protoc-gen-swift" ]] || [[ "$("$tools_root/bin/protoc-gen-swift" --version)" != 'protoc-gen-swift 1.44.0' ]]; then
   swift_source="$tools_root/swift-protobuf"
-  swift_revision=fed2f76413026cb0ae90999a8c9116949dfe6aa6
+  swift_revision=d872f9c7082449ce9319f7c427afc411422be4de
   git init --quiet "$swift_source"
   git -C "$swift_source" fetch --depth 1 https://github.com/apple/swift-protobuf.git "$swift_revision"
   test "$(git -C "$swift_source" rev-parse FETCH_HEAD)" = "$swift_revision"

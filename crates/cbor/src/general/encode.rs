@@ -12,38 +12,7 @@ use super::read_header::{preferred_width, ArgumentWidth, MajorType, MajorTypeCod
 use super::receipt::Frame;
 use super::scan::{add, scan};
 
-/// Borrowed encoding input. Arrays and maps retain caller order. Scalar integer
-/// copies zeroize on drop; borrowed storage remains the caller's responsibility.
-/// No payload-printing or cloning traits are implemented.
-pub enum ValueRef<'a> {
-    /// Full unsigned 64-bit integer.
-    Unsigned(u64),
-    /// Full unsigned argument `n` for the negative integer `-1-n`.
-    Negative(u64),
-    /// Borrowed byte contents.
-    Bytes(&'a [u8]),
-    /// Borrowed UTF-8 text.
-    Text(&'a str),
-    /// Ordered array elements.
-    Array(&'a [ValueRef<'a>]),
-    /// Ordered unique map entries; equivalence is checked before returning output.
-    Map(&'a [MapEntry<'a>]),
-    /// Arbitrary tag and its child; application-specific semantics remain opaque.
-    Tag(u64, &'a ValueRef<'a>),
-    /// Borrowed protected floating-point value.
-    Float(&'a Float),
-    /// Boolean.
-    Bool(bool),
-    /// Null.
-    Null,
-    /// Undefined.
-    Undefined,
-    /// Simple value (0..23 or 32..255); codes 24..31 are reserved.
-    Simple(u8),
-    /// Embed the complete received encoding verbatim, subject to the selected
-    /// profile and remaining budgets. This variant never normalizes input.
-    Received(&'a Frame<'a>),
-}
+include!("../generated/general_encode.rs");
 
 impl Drop for ValueRef<'_> {
     fn drop(&mut self) {
@@ -58,34 +27,8 @@ impl Drop for ValueRef<'_> {
 impl ZeroizeOnDrop for ValueRef<'_> {}
 
 /// One ordered pair of borrowed encoding inputs, without hidden key sorting.
-pub struct MapEntry<'a> {
-    key: ValueRef<'a>,
-    value: ValueRef<'a>,
-}
-
-impl<'a> MapEntry<'a> {
-    /// Construct a pair; the encoder validates key uniqueness across the map.
-    #[must_use]
-    pub const fn new(key: ValueRef<'a>, value: ValueRef<'a>) -> Self {
-        Self { key, value }
-    }
-}
 impl ZeroizeOnDrop for MapEntry<'_> {}
 
-/// Protected general CBOR output. The initialized allocation is wiped on drop,
-/// including partial output on every encoding or validation failure.
-pub struct EncodedCbor {
-    bytes: Zeroizing<Vec<u8>>,
-}
-
-impl EncodedCbor {
-    /// Borrow the protected encoding. Copies made by the caller need an owner
-    /// that provides the same memory hygiene as the original allocation.
-    #[must_use]
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes
-    }
-}
 impl ZeroizeOnDrop for EncodedCbor {}
 
 struct Encoder {
@@ -422,3 +365,5 @@ fn encode_with(
         bytes: encoder.bytes,
     })
 }
+
+include!("../generated/general_output.rs");

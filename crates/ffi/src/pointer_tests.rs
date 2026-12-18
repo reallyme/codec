@@ -4,7 +4,7 @@
 
 use super::{
     read_slice, validate_disjoint_ranges, validate_input_scalar_output, validate_len_output,
-    validate_output_len_pair, validate_write_pair, write_i32, write_len, write_slice, CodecStatus,
+    validate_output_len_pair, validate_write_pair, write_len, write_slice, CodecStatus,
 };
 use crate::status::{CODEC_BUFFER_TOO_SMALL, CODEC_INVALID_ARGUMENT, CODEC_OK};
 use core::ptr::NonNull;
@@ -143,10 +143,6 @@ fn typed_output_writes_reject_null_and_misaligned_pointers() {
         validate_len_output(core::ptr::null_mut()),
         CODEC_INVALID_ARGUMENT
     );
-    assert_eq!(
-        unsafe { write_i32(core::ptr::null_mut(), 1) },
-        CODEC_INVALID_ARGUMENT
-    );
 
     let mut usize_storage = [0_usize; 2];
     let misaligned_usize = usize_storage
@@ -158,28 +154,14 @@ fn typed_output_writes_reject_null_and_misaligned_pointers() {
         unsafe { write_len(misaligned_usize, 1) },
         CODEC_INVALID_ARGUMENT
     );
-
-    let mut i32_storage = [0_i32; 2];
-    let misaligned_i32 = i32_storage
-        .as_mut_ptr()
-        .cast::<u8>()
-        .wrapping_add(1)
-        .cast::<i32>();
-    assert_eq!(
-        unsafe { write_i32(misaligned_i32, 1) },
-        CODEC_INVALID_ARGUMENT
-    );
 }
 
 #[test]
 fn typed_output_writes_accept_aligned_pointers() {
     let mut len_out = 0_usize;
-    let mut flag_out = 0_i32;
 
     assert_eq!(unsafe { write_len(&mut len_out, 7) }, CODEC_OK);
-    assert_eq!(unsafe { write_i32(&mut flag_out, 1) }, CODEC_OK);
     assert_eq!(len_out, 7);
-    assert_eq!(flag_out, 1);
 }
 
 /// Copies `value` into the output buffer `(ptr, len)`, returning

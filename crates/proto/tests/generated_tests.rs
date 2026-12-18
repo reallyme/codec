@@ -16,17 +16,18 @@ mod operation_wire;
 use buffa::{EnumValue, Enumeration, Message, MessageView};
 use reallyme_codec_proto::generated::{
     proto::reallyme::codec::v1::{
-        CodecDagCborVerifyCidRequest, CodecDeterministicCborArray, CodecDeterministicCborBool,
-        CodecDeterministicCborBytes, CodecDeterministicCborDecodeRequest,
-        CodecDeterministicCborDecodeResult, CodecDeterministicCborEncodeRequest,
-        CodecDeterministicCborEncodeResult, CodecDeterministicCborInteger,
-        CodecDeterministicCborMap, CodecDeterministicCborMapEntry, CodecDeterministicCborMapKey,
-        CodecDeterministicCborNegativeInteger, CodecDeterministicCborText,
-        CodecDeterministicCborUnsignedInteger, CodecDeterministicCborValue, CodecError,
-        CodecErrorOrigin, CodecErrorReason, CodecMulticodecLookupPrefixRequest,
-        CodecMulticodecPrefixForNameRequest, CodecMultikeyParseResult, CodecOperationRequest,
-        CodecOperationRequestView, CodecOperationResponse, CodecPemDecodeRequest,
-        CodecPemDecodeResult, CodecPemDecodeResultView, CodecPemError,
+        CodecApiError, CodecApiOperationRequest, CodecApiOperationRequestView,
+        CodecApiOperationResponse, CodecDagCborVerifyCidRequest, CodecDeterministicCborArray,
+        CodecDeterministicCborBool, CodecDeterministicCborBytes,
+        CodecDeterministicCborDecodeRequest, CodecDeterministicCborDecodeResult,
+        CodecDeterministicCborEncodeRequest, CodecDeterministicCborEncodeResult,
+        CodecDeterministicCborInteger, CodecDeterministicCborMap, CodecDeterministicCborMapEntry,
+        CodecDeterministicCborMapKey, CodecDeterministicCborNegativeInteger,
+        CodecDeterministicCborText, CodecDeterministicCborUnsignedInteger,
+        CodecDeterministicCborValue, CodecErrorOrigin, CodecErrorReason,
+        CodecMulticodecLookupPrefixRequest, CodecMulticodecPrefixForNameRequest,
+        CodecMultikeyParseResult, CodecPemDecodeRequest, CodecPemDecodeResult,
+        CodecPemDecodeResultView, CodecPemError,
     },
     CODEC_PROTO_PACKAGE,
 };
@@ -60,7 +61,7 @@ fn error_reason_enum_value_is_stable() {
 
 #[test]
 fn codec_error_envelope_round_trips_with_buffa() {
-    let error = CodecError {
+    let error = CodecApiError {
         error: CodecPemError {
             reason: EnumValue::from(CodecErrorReason::CODEC_ERROR_REASON_PEM_INVALID_BOUNDARY),
         }
@@ -69,7 +70,7 @@ fn codec_error_envelope_round_trips_with_buffa() {
     };
 
     let encoded = error.encode_to_vec();
-    let decoded = CodecError::decode(&mut encoded.as_slice()).unwrap();
+    let decoded = CodecApiError::decode(&mut encoded.as_slice()).unwrap();
 
     assert_eq!(decoded, error);
 }
@@ -158,7 +159,7 @@ fn sensitive_bytes_proto_json_is_canonical_for_owned_and_borrowed_messages() {
 
 #[test]
 fn generated_proto_json_rejects_unknown_fields() {
-    let response = serde_json::from_str::<CodecOperationResponse>(
+    let response = serde_json::from_str::<CodecApiOperationResponse>(
         r#"{"result":{"multicodecTable":{"entries":[]}},"unexpected":true}"#,
     );
     assert!(response.is_err());
@@ -168,10 +169,10 @@ fn generated_proto_json_rejects_unknown_fields() {
     );
     assert!(request.is_err());
 
-    // CodecOperationRequest uses Buffa's flattened-oneof visitor rather than
+    // CodecApiOperationRequest uses Buffa's flattened-oneof visitor rather than
     // the simple derived Wire helper above. Keep a direct regression test so a
     // generator change cannot restore IgnoredAny on that separate path.
-    let operation = serde_json::from_str::<CodecOperationRequest>(
+    let operation = serde_json::from_str::<CodecApiOperationRequest>(
         r#"{"multicodecTable":{},"unexpectedOperation":{}}"#,
     );
     assert!(operation.is_err());
@@ -182,7 +183,7 @@ fn generated_proto_json_applies_bounded_structural_nesting() {
     let mut excessive_nesting = vec![b'['; 300];
     excessive_nesting.push(b'0');
     excessive_nesting.extend((0..300).map(|_| b']'));
-    let error = decode_json::<CodecOperationRequest>(&excessive_nesting).unwrap_err();
+    let error = decode_json::<CodecApiOperationRequest>(&excessive_nesting).unwrap_err();
     assert_eq!(error.branch(), CodecWireErrorBranch::Boundary);
     assert_eq!(
         error.reason(),
@@ -221,7 +222,7 @@ fn proto_json_rejects_empty_object_amplification_before_decode() {
         json.extend_from_slice(b"{}");
     }
     json.push(b']');
-    let error = decode_json::<CodecOperationRequest>(&json).unwrap_err();
+    let error = decode_json::<CodecApiOperationRequest>(&json).unwrap_err();
     assert_eq!(
         error.reason(),
         CodecErrorReason::CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED,
@@ -264,7 +265,7 @@ fn proto_json_accepts_maximum_nodes_with_distinct_integer_map_keys() {
             ),
         })
         .collect();
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             CodecDeterministicCborEncodeRequest {
                 value: buffa::MessageField::some(CodecDeterministicCborValue {
@@ -280,11 +281,11 @@ fn proto_json_accepts_maximum_nodes_with_distinct_integer_map_keys() {
     assert!(json.len() < MAX_CODEC_PROTO_JSON_BYTES);
     assert!(binary.len() < MAX_CODEC_PROTO_MESSAGE_BYTES);
     assert_eq!(
-        decode_json::<CodecOperationRequest>(&json).unwrap(),
+        decode_json::<CodecApiOperationRequest>(&json).unwrap(),
         request
     );
     assert_eq!(
-        decode_protobuf::<CodecOperationRequest>(&binary).unwrap(),
+        decode_protobuf::<CodecApiOperationRequest>(&binary).unwrap(),
         request
     );
 }
@@ -320,7 +321,7 @@ fn generated_sensitive_fields_redact_debug_output() {
     };
     assert_redacts_field(format!("{multikey:?}"), "public_key");
 
-    let operation = CodecOperationRequest {
+    let operation = CodecApiOperationRequest {
         operation: Some(pem_request.into()),
     };
     let operation_debug = format!("{operation:?}");
@@ -328,7 +329,7 @@ fn generated_sensitive_fields_redact_debug_output() {
     assert!(!operation_debug.contains("PRIVATE KEY"));
 
     let encoded = operation.encode_to_vec();
-    let operation_view = CodecOperationRequestView::decode_view(&encoded).unwrap();
+    let operation_view = CodecApiOperationRequestView::decode_view(&encoded).unwrap();
     let operation_view_debug = format!("{operation_view:?}");
     assert!(operation_view_debug.contains("[REDACTED]"));
     assert!(!operation_view_debug.contains("PRIVATE KEY"));

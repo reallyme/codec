@@ -5,12 +5,7 @@
 use super::read::Container;
 use super::{DerError, DerErrorReason, DerLimits, DerReader, DerUnsignedIntegerPair};
 
-/// Decode exactly one DER value using the caller's typed ASN.1 schema.
-///
-/// The closure cannot make a failed read succeed by ignoring its error. The
-/// document and every opened container must be exhausted before success. Input
-/// bytes are borrowed; the decoder never assumes ownership or wipes the input.
-pub fn decode_der<'a, T>(
+fn implement_decode_der<'a, T>(
     input: &'a [u8],
     limits: DerLimits,
     decode: impl FnOnce(&mut DerReader<'a>) -> Result<T, DerError>,
@@ -44,3 +39,7 @@ pub fn decode_unsigned_integer_pair(
         })
     })
 }
+
+include!("../generated/der_decode.rs");
+
+include!("../generated/der_document.rs");

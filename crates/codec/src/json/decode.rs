@@ -7,7 +7,7 @@ use core::fmt;
 use buffa::MessageField;
 use codec_proto::generated::proto::reallyme::codec::v1 as proto;
 use proto::codec_json_value::Kind;
-use serde::de::{DeserializeOwned, MapAccess, SeqAccess, Visitor};
+use serde::de::{MapAccess, SeqAccess, Visitor};
 use serde::Deserializer;
 use serde_json::value::RawValue;
 use zeroize::Zeroizing;
@@ -35,16 +35,6 @@ pub fn decode(input: &[u8], limits: Option<&Limits>) -> Result<DecodeResult, Jso
     Ok(DecodeResult {
         value: MessageField::some(value),
     })
-}
-
-/// Project the same guarded decoding operation into an owned Serde target.
-/// The target remains responsible for wiping its own sensitive field storage.
-pub fn from_slice<T: DeserializeOwned>(
-    input: &[u8],
-    limits: Option<&Limits>,
-) -> Result<T, JsonError> {
-    let value = decode(input, limits)?;
-    super::project::from_value(value.value.as_option().ok_or_else(invalid_json)?)
 }
 
 fn parse(raw: &RawValue, budget: &mut Budget, depth: usize) -> Result<Value, JsonError> {

@@ -12,8 +12,7 @@ public inline fun codecApiOperationRequest(block: me.really.codec.v1.CodecApiOpe
   me.really.codec.v1.CodecApiOperationRequestKt.Dsl._create(me.really.codec.v1.CodecApiOperationRequest.newBuilder()).apply { block() }._build()
 /**
  * ```
- * Expanded operation envelope. Existing CodecOperation* messages retain their
- * original branches and field numbers, preserving their wire bytes.
+ * The codec API uses the same operation tags for requests and results.
  * ```
  *
  * Protobuf type `reallyme.codec.v1.CodecApiOperationRequest`
@@ -391,6 +390,7 @@ public object CodecApiOperationRequestKt {
     /**
      * ```
      * Schema-defined scalar, borrowed-parser, and provider metadata operations.
+     * wasm: multiformat multicodec_strip_prefix multicodecStripPrefix
      * ```
      *
      * `.reallyme.codec.v1.CodecBytesRequest multicodec_strip_prefix = 1003 [json_name = "multicodecStripPrefix"];`
@@ -405,6 +405,7 @@ public object CodecApiOperationRequestKt {
     /**
      * ```
      * Schema-defined scalar, borrowed-parser, and provider metadata operations.
+     * wasm: multiformat multicodec_strip_prefix multicodecStripPrefix
      * ```
      *
      * `.reallyme.codec.v1.CodecBytesRequest multicodec_strip_prefix = 1003 [json_name = "multicodecStripPrefix"];`
@@ -415,6 +416,7 @@ public object CodecApiOperationRequestKt {
     /**
      * ```
      * Schema-defined scalar, borrowed-parser, and provider metadata operations.
+     * wasm: multiformat multicodec_strip_prefix multicodecStripPrefix
      * ```
      *
      * `.reallyme.codec.v1.CodecBytesRequest multicodec_strip_prefix = 1003 [json_name = "multicodecStripPrefix"];`
@@ -425,6 +427,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat multikey_encode multikeyEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecMultikeyEncodeRequest multikey_encode = 2001 [json_name = "multikeyEncode"];`
      */
     public var multikeyEncode: me.really.codec.v1.CodecMultikeyEncodeRequest
@@ -435,12 +441,20 @@ public object CodecApiOperationRequestKt {
         _builder.multikeyEncode = value
       }
     /**
+     * ```
+     * wasm: multiformat multikey_encode multikeyEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecMultikeyEncodeRequest multikey_encode = 2001 [json_name = "multikeyEncode"];`
      */
     public fun clearMultikeyEncode() {
       _builder.clearMultikeyEncode()
     }
     /**
+     * ```
+     * wasm: multiformat multikey_encode multikeyEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecMultikeyEncodeRequest multikey_encode = 2001 [json_name = "multikeyEncode"];`
      * @return Whether the multikeyEncode field is set.
      */
@@ -449,6 +463,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat binding_type_matches_codec_wasm bindingTypeMatchesCodec
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBindingTypeMatchesCodecRequest binding_type_matches_codec = 2002 [json_name = "bindingTypeMatchesCodec"];`
      */
     public var bindingTypeMatchesCodec: me.really.codec.v1.CodecBindingTypeMatchesCodecRequest
@@ -459,12 +477,20 @@ public object CodecApiOperationRequestKt {
         _builder.bindingTypeMatchesCodec = value
       }
     /**
+     * ```
+     * wasm: multiformat binding_type_matches_codec_wasm bindingTypeMatchesCodec
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBindingTypeMatchesCodecRequest binding_type_matches_codec = 2002 [json_name = "bindingTypeMatchesCodec"];`
      */
     public fun clearBindingTypeMatchesCodec() {
       _builder.clearBindingTypeMatchesCodec()
     }
     /**
+     * ```
+     * wasm: multiformat binding_type_matches_codec_wasm bindingTypeMatchesCodec
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBindingTypeMatchesCodecRequest binding_type_matches_codec = 2002 [json_name = "bindingTypeMatchesCodec"];`
      * @return Whether the bindingTypeMatchesCodec field is set.
      */
@@ -473,6 +499,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat validate_key_binding_wasm validateKeyBinding
+     * ```
+     *
      * `.reallyme.codec.v1.CodecValidateKeyBindingRequest validate_key_binding = 2003 [json_name = "validateKeyBinding"];`
      */
     public var validateKeyBinding: me.really.codec.v1.CodecValidateKeyBindingRequest
@@ -483,12 +513,20 @@ public object CodecApiOperationRequestKt {
         _builder.validateKeyBinding = value
       }
     /**
+     * ```
+     * wasm: multiformat validate_key_binding_wasm validateKeyBinding
+     * ```
+     *
      * `.reallyme.codec.v1.CodecValidateKeyBindingRequest validate_key_binding = 2003 [json_name = "validateKeyBinding"];`
      */
     public fun clearValidateKeyBinding() {
       _builder.clearValidateKeyBinding()
     }
     /**
+     * ```
+     * wasm: multiformat validate_key_binding_wasm validateKeyBinding
+     * ```
+     *
      * `.reallyme.codec.v1.CodecValidateKeyBindingRequest validate_key_binding = 2003 [json_name = "validateKeyBinding"];`
      * @return Whether the validateKeyBinding field is set.
      */
@@ -497,6 +535,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat require_supported_multicodec requireSupportedMulticodec
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest require_supported_multicodec = 2004 [json_name = "requireSupportedMulticodec"];`
      */
     public var requireSupportedMulticodec: me.really.codec.v1.CodecTextRequest
@@ -507,12 +549,20 @@ public object CodecApiOperationRequestKt {
         _builder.requireSupportedMulticodec = value
       }
     /**
+     * ```
+     * wasm: multiformat require_supported_multicodec requireSupportedMulticodec
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest require_supported_multicodec = 2004 [json_name = "requireSupportedMulticodec"];`
      */
     public fun clearRequireSupportedMulticodec() {
       _builder.clearRequireSupportedMulticodec()
     }
     /**
+     * ```
+     * wasm: multiformat require_supported_multicodec requireSupportedMulticodec
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest require_supported_multicodec = 2004 [json_name = "requireSupportedMulticodec"];`
      * @return Whether the requireSupportedMulticodec field is set.
      */
@@ -521,6 +571,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: cbor dag_cbor_compute_cid dagCborComputeCid
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_compute_cid = 3003 [json_name = "dagCborComputeCid"];`
      */
     public var dagCborComputeCid: me.really.codec.v1.CodecBytesRequest
@@ -531,12 +585,20 @@ public object CodecApiOperationRequestKt {
         _builder.dagCborComputeCid = value
       }
     /**
+     * ```
+     * wasm: cbor dag_cbor_compute_cid dagCborComputeCid
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_compute_cid = 3003 [json_name = "dagCborComputeCid"];`
      */
     public fun clearDagCborComputeCid() {
       _builder.clearDagCborComputeCid()
     }
     /**
+     * ```
+     * wasm: cbor dag_cbor_compute_cid dagCborComputeCid
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_compute_cid = 3003 [json_name = "dagCborComputeCid"];`
      * @return Whether the dagCborComputeCid field is set.
      */
@@ -545,6 +607,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: cbor dag_cbor_multihash_wasm dagCborMultihash
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_multihash = 3004 [json_name = "dagCborMultihash"];`
      */
     public var dagCborMultihash: me.really.codec.v1.CodecBytesRequest
@@ -555,12 +621,20 @@ public object CodecApiOperationRequestKt {
         _builder.dagCborMultihash = value
       }
     /**
+     * ```
+     * wasm: cbor dag_cbor_multihash_wasm dagCborMultihash
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_multihash = 3004 [json_name = "dagCborMultihash"];`
      */
     public fun clearDagCborMultihash() {
       _builder.clearDagCborMultihash()
     }
     /**
+     * ```
+     * wasm: cbor dag_cbor_multihash_wasm dagCborMultihash
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_multihash = 3004 [json_name = "dagCborMultihash"];`
      * @return Whether the dagCborMultihash field is set.
      */
@@ -569,6 +643,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: cbor dag_cbor_sha256_content_hash dagCborSha256ContentHash
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_sha256_content_hash = 3005 [json_name = "dagCborSha256ContentHash"];`
      */
     public var dagCborSha256ContentHash: me.really.codec.v1.CodecBytesRequest
@@ -579,12 +657,20 @@ public object CodecApiOperationRequestKt {
         _builder.dagCborSha256ContentHash = value
       }
     /**
+     * ```
+     * wasm: cbor dag_cbor_sha256_content_hash dagCborSha256ContentHash
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_sha256_content_hash = 3005 [json_name = "dagCborSha256ContentHash"];`
      */
     public fun clearDagCborSha256ContentHash() {
       _builder.clearDagCborSha256ContentHash()
     }
     /**
+     * ```
+     * wasm: cbor dag_cbor_sha256_content_hash dagCborSha256ContentHash
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest dag_cbor_sha256_content_hash = 3005 [json_name = "dagCborSha256ContentHash"];`
      * @return Whether the dagCborSha256ContentHash field is set.
      */
@@ -593,6 +679,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: cbor is_valid_cid_string_wasm isValidCidString
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest is_valid_cid_string = 3006 [json_name = "isValidCidString"];`
      */
     public var isValidCidString: me.really.codec.v1.CodecTextRequest
@@ -603,12 +693,20 @@ public object CodecApiOperationRequestKt {
         _builder.isValidCidString = value
       }
     /**
+     * ```
+     * wasm: cbor is_valid_cid_string_wasm isValidCidString
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest is_valid_cid_string = 3006 [json_name = "isValidCidString"];`
      */
     public fun clearIsValidCidString() {
       _builder.clearIsValidCidString()
     }
     /**
+     * ```
+     * wasm: cbor is_valid_cid_string_wasm isValidCidString
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest is_valid_cid_string = 3006 [json_name = "isValidCidString"];`
      * @return Whether the isValidCidString field is set.
      */
@@ -617,6 +715,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: cbor try_parse_cid_wasm tryParseCid
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest try_parse_cid = 3007 [json_name = "tryParseCid"];`
      */
     public var tryParseCid: me.really.codec.v1.CodecTextRequest
@@ -627,12 +729,20 @@ public object CodecApiOperationRequestKt {
         _builder.tryParseCid = value
       }
     /**
+     * ```
+     * wasm: cbor try_parse_cid_wasm tryParseCid
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest try_parse_cid = 3007 [json_name = "tryParseCid"];`
      */
     public fun clearTryParseCid() {
       _builder.clearTryParseCid()
     }
     /**
+     * ```
+     * wasm: cbor try_parse_cid_wasm tryParseCid
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest try_parse_cid = 3007 [json_name = "tryParseCid"];`
      * @return Whether the tryParseCid field is set.
      */
@@ -641,6 +751,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: cbor dag_cbor_codec_code dagCborCodecCode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecEmptyRequest dag_cbor_codec_code = 3008 [json_name = "dagCborCodecCode"];`
      */
     public var dagCborCodecCode: me.really.codec.v1.CodecEmptyRequest
@@ -651,12 +765,20 @@ public object CodecApiOperationRequestKt {
         _builder.dagCborCodecCode = value
       }
     /**
+     * ```
+     * wasm: cbor dag_cbor_codec_code dagCborCodecCode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecEmptyRequest dag_cbor_codec_code = 3008 [json_name = "dagCborCodecCode"];`
      */
     public fun clearDagCborCodecCode() {
       _builder.clearDagCborCodecCode()
     }
     /**
+     * ```
+     * wasm: cbor dag_cbor_codec_code dagCborCodecCode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecEmptyRequest dag_cbor_codec_code = 3008 [json_name = "dagCborCodecCode"];`
      * @return Whether the dagCborCodecCode field is set.
      */
@@ -953,6 +1075,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: base64 bytes_to_base64
+     * wasm: base_encoding base64_encode base64Encode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64_encode = 8000 [json_name = "base64Encode"];`
      */
     public var base64Encode: me.really.codec.v1.CodecBytesRequest
@@ -963,12 +1090,22 @@ public object CodecApiOperationRequestKt {
         _builder.base64Encode = value
       }
     /**
+     * ```
+     * rust-api: base64 bytes_to_base64
+     * wasm: base_encoding base64_encode base64Encode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64_encode = 8000 [json_name = "base64Encode"];`
      */
     public fun clearBase64Encode() {
       _builder.clearBase64Encode()
     }
     /**
+     * ```
+     * rust-api: base64 bytes_to_base64
+     * wasm: base_encoding base64_encode base64Encode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64_encode = 8000 [json_name = "base64Encode"];`
      * @return Whether the base64Encode field is set.
      */
@@ -977,6 +1114,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: base64 base64_to_bytes input=2097152 output=1572864
+     * wasm: base_encoding base64_decode base64Decode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base64_decode = 8001 [json_name = "base64Decode"];`
      */
     public var base64Decode: me.really.codec.v1.CodecTextRequest
@@ -987,12 +1129,22 @@ public object CodecApiOperationRequestKt {
         _builder.base64Decode = value
       }
     /**
+     * ```
+     * rust-api: base64 base64_to_bytes input=2097152 output=1572864
+     * wasm: base_encoding base64_decode base64Decode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base64_decode = 8001 [json_name = "base64Decode"];`
      */
     public fun clearBase64Decode() {
       _builder.clearBase64Decode()
     }
     /**
+     * ```
+     * rust-api: base64 base64_to_bytes input=2097152 output=1572864
+     * wasm: base_encoding base64_decode base64Decode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base64_decode = 8001 [json_name = "base64Decode"];`
      * @return Whether the base64Decode field is set.
      */
@@ -1001,6 +1153,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: base64 base64_to_bytes_with_limits
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBase64DecodeRequest base64_decode_with_limits = 8002 [json_name = "base64DecodeWithLimits"];`
      */
     public var base64DecodeWithLimits: me.really.codec.v1.CodecBase64DecodeRequest
@@ -1011,12 +1167,20 @@ public object CodecApiOperationRequestKt {
         _builder.base64DecodeWithLimits = value
       }
     /**
+     * ```
+     * rust-api: base64 base64_to_bytes_with_limits
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBase64DecodeRequest base64_decode_with_limits = 8002 [json_name = "base64DecodeWithLimits"];`
      */
     public fun clearBase64DecodeWithLimits() {
       _builder.clearBase64DecodeWithLimits()
     }
     /**
+     * ```
+     * rust-api: base64 base64_to_bytes_with_limits
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBase64DecodeRequest base64_decode_with_limits = 8002 [json_name = "base64DecodeWithLimits"];`
      * @return Whether the base64DecodeWithLimits field is set.
      */
@@ -1025,6 +1189,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: base64url bytes_to_base64url
+     * wasm: base_encoding base64url_encode base64urlEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64url_encode = 8010 [json_name = "base64urlEncode"];`
      */
     public var base64UrlEncode: me.really.codec.v1.CodecBytesRequest
@@ -1035,12 +1204,22 @@ public object CodecApiOperationRequestKt {
         _builder.base64UrlEncode = value
       }
     /**
+     * ```
+     * rust-api: base64url bytes_to_base64url
+     * wasm: base_encoding base64url_encode base64urlEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64url_encode = 8010 [json_name = "base64urlEncode"];`
      */
     public fun clearBase64UrlEncode() {
       _builder.clearBase64UrlEncode()
     }
     /**
+     * ```
+     * rust-api: base64url bytes_to_base64url
+     * wasm: base_encoding base64url_encode base64urlEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64url_encode = 8010 [json_name = "base64urlEncode"];`
      * @return Whether the base64urlEncode field is set.
      */
@@ -1049,6 +1228,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: base64url base64url_to_bytes input=2097152
+     * wasm: base_encoding base64url_decode base64urlDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base64url_decode = 8011 [json_name = "base64urlDecode"];`
      */
     public var base64UrlDecode: me.really.codec.v1.CodecTextRequest
@@ -1059,12 +1243,22 @@ public object CodecApiOperationRequestKt {
         _builder.base64UrlDecode = value
       }
     /**
+     * ```
+     * rust-api: base64url base64url_to_bytes input=2097152
+     * wasm: base_encoding base64url_decode base64urlDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base64url_decode = 8011 [json_name = "base64urlDecode"];`
      */
     public fun clearBase64UrlDecode() {
       _builder.clearBase64UrlDecode()
     }
     /**
+     * ```
+     * rust-api: base64url base64url_to_bytes input=2097152
+     * wasm: base_encoding base64url_decode base64urlDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base64url_decode = 8011 [json_name = "base64urlDecode"];`
      * @return Whether the base64urlDecode field is set.
      */
@@ -1073,6 +1267,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: base64url base64url_bytes_to_bytes
+     * wasm: base_encoding base64url_decode_bytes base64urlDecodeBytes
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64url_decode_bytes = 8012 [json_name = "base64urlDecodeBytes"];`
      */
     public var base64UrlDecodeBytes: me.really.codec.v1.CodecBytesRequest
@@ -1083,12 +1282,22 @@ public object CodecApiOperationRequestKt {
         _builder.base64UrlDecodeBytes = value
       }
     /**
+     * ```
+     * rust-api: base64url base64url_bytes_to_bytes
+     * wasm: base_encoding base64url_decode_bytes base64urlDecodeBytes
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64url_decode_bytes = 8012 [json_name = "base64urlDecodeBytes"];`
      */
     public fun clearBase64UrlDecodeBytes() {
       _builder.clearBase64UrlDecodeBytes()
     }
     /**
+     * ```
+     * rust-api: base64url base64url_bytes_to_bytes
+     * wasm: base_encoding base64url_decode_bytes base64urlDecodeBytes
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base64url_decode_bytes = 8012 [json_name = "base64urlDecodeBytes"];`
      * @return Whether the base64urlDecodeBytes field is set.
      */
@@ -1097,6 +1306,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: hex bytes_to_lower_hex append=write_lower_hex
+     * wasm: base_encoding bytes_to_lower_hex_wasm bytesToLowerHex
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest lower_hex_encode = 8020 [json_name = "lowerHexEncode"];`
      */
     public var lowerHexEncode: me.really.codec.v1.CodecBytesRequest
@@ -1107,12 +1321,22 @@ public object CodecApiOperationRequestKt {
         _builder.lowerHexEncode = value
       }
     /**
+     * ```
+     * rust-api: hex bytes_to_lower_hex append=write_lower_hex
+     * wasm: base_encoding bytes_to_lower_hex_wasm bytesToLowerHex
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest lower_hex_encode = 8020 [json_name = "lowerHexEncode"];`
      */
     public fun clearLowerHexEncode() {
       _builder.clearLowerHexEncode()
     }
     /**
+     * ```
+     * rust-api: hex bytes_to_lower_hex append=write_lower_hex
+     * wasm: base_encoding bytes_to_lower_hex_wasm bytesToLowerHex
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest lower_hex_encode = 8020 [json_name = "lowerHexEncode"];`
      * @return Whether the lowerHexEncode field is set.
      */
@@ -1121,6 +1345,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: hex lower_hex_to_bytes
+     * wasm: base_encoding lower_hex_to_bytes_wasm lowerHexToBytes
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest lower_hex_decode = 8021 [json_name = "lowerHexDecode"];`
      */
     public var lowerHexDecode: me.really.codec.v1.CodecTextRequest
@@ -1131,12 +1360,22 @@ public object CodecApiOperationRequestKt {
         _builder.lowerHexDecode = value
       }
     /**
+     * ```
+     * rust-api: hex lower_hex_to_bytes
+     * wasm: base_encoding lower_hex_to_bytes_wasm lowerHexToBytes
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest lower_hex_decode = 8021 [json_name = "lowerHexDecode"];`
      */
     public fun clearLowerHexDecode() {
       _builder.clearLowerHexDecode()
     }
     /**
+     * ```
+     * rust-api: hex lower_hex_to_bytes
+     * wasm: base_encoding lower_hex_to_bytes_wasm lowerHexToBytes
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest lower_hex_decode = 8021 [json_name = "lowerHexDecode"];`
      * @return Whether the lowerHexDecode field is set.
      */
@@ -1145,6 +1384,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat base58btc_encode_wasm base58btcEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base58btc_encode = 8030 [json_name = "base58btcEncode"];`
      */
     public var base58BtcEncode: me.really.codec.v1.CodecBytesRequest
@@ -1155,12 +1398,20 @@ public object CodecApiOperationRequestKt {
         _builder.base58BtcEncode = value
       }
     /**
+     * ```
+     * wasm: multiformat base58btc_encode_wasm base58btcEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base58btc_encode = 8030 [json_name = "base58btcEncode"];`
      */
     public fun clearBase58BtcEncode() {
       _builder.clearBase58BtcEncode()
     }
     /**
+     * ```
+     * wasm: multiformat base58btc_encode_wasm base58btcEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest base58btc_encode = 8030 [json_name = "base58btcEncode"];`
      * @return Whether the base58btcEncode field is set.
      */
@@ -1169,6 +1420,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat base58btc_decode_wasm base58btcDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base58btc_decode = 8031 [json_name = "base58btcDecode"];`
      */
     public var base58BtcDecode: me.really.codec.v1.CodecTextRequest
@@ -1179,12 +1434,20 @@ public object CodecApiOperationRequestKt {
         _builder.base58BtcDecode = value
       }
     /**
+     * ```
+     * wasm: multiformat base58btc_decode_wasm base58btcDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base58btc_decode = 8031 [json_name = "base58btcDecode"];`
      */
     public fun clearBase58BtcDecode() {
       _builder.clearBase58BtcDecode()
     }
     /**
+     * ```
+     * wasm: multiformat base58btc_decode_wasm base58btcDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest base58btc_decode = 8031 [json_name = "base58btcDecode"];`
      * @return Whether the base58btcDecode field is set.
      */
@@ -1193,6 +1456,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat multibase_base58btc_encode multibaseBase58btcEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest multibase_base58btc_encode = 8040 [json_name = "multibaseBase58btcEncode"];`
      */
     public var multibaseBase58BtcEncode: me.really.codec.v1.CodecBytesRequest
@@ -1203,12 +1470,20 @@ public object CodecApiOperationRequestKt {
         _builder.multibaseBase58BtcEncode = value
       }
     /**
+     * ```
+     * wasm: multiformat multibase_base58btc_encode multibaseBase58btcEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest multibase_base58btc_encode = 8040 [json_name = "multibaseBase58btcEncode"];`
      */
     public fun clearMultibaseBase58BtcEncode() {
       _builder.clearMultibaseBase58BtcEncode()
     }
     /**
+     * ```
+     * wasm: multiformat multibase_base58btc_encode multibaseBase58btcEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest multibase_base58btc_encode = 8040 [json_name = "multibaseBase58btcEncode"];`
      * @return Whether the multibaseBase58btcEncode field is set.
      */
@@ -1217,6 +1492,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest multibase_base64url_encode = 8041 [json_name = "multibaseBase64urlEncode"];`
      */
     public var multibaseBase64UrlEncode: me.really.codec.v1.CodecBytesRequest
@@ -1227,12 +1506,20 @@ public object CodecApiOperationRequestKt {
         _builder.multibaseBase64UrlEncode = value
       }
     /**
+     * ```
+     * wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest multibase_base64url_encode = 8041 [json_name = "multibaseBase64urlEncode"];`
      */
     public fun clearMultibaseBase64UrlEncode() {
       _builder.clearMultibaseBase64UrlEncode()
     }
     /**
+     * ```
+     * wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecBytesRequest multibase_base64url_encode = 8041 [json_name = "multibaseBase64urlEncode"];`
      * @return Whether the multibaseBase64urlEncode field is set.
      */
@@ -1241,6 +1528,10 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * wasm: multiformat multibase_decode multibaseDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest multibase_decode = 8042 [json_name = "multibaseDecode"];`
      */
     public var multibaseDecode: me.really.codec.v1.CodecTextRequest
@@ -1251,12 +1542,20 @@ public object CodecApiOperationRequestKt {
         _builder.multibaseDecode = value
       }
     /**
+     * ```
+     * wasm: multiformat multibase_decode multibaseDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest multibase_decode = 8042 [json_name = "multibaseDecode"];`
      */
     public fun clearMultibaseDecode() {
       _builder.clearMultibaseDecode()
     }
     /**
+     * ```
+     * wasm: multiformat multibase_decode multibaseDecode
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest multibase_decode = 8042 [json_name = "multibaseDecode"];`
      * @return Whether the multibaseDecode field is set.
      */
@@ -1265,6 +1564,11 @@ public object CodecApiOperationRequestKt {
     }
 
     /**
+     * ```
+     * rust-api: jcs canonicalize_json_text depth=128
+     * wasm: jcs canonicalize_json_wasm canonicalizeJson
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest canonicalize_json = 9000 [json_name = "canonicalizeJson"];`
      */
     public var canonicalizeJson: me.really.codec.v1.CodecTextRequest
@@ -1275,12 +1579,22 @@ public object CodecApiOperationRequestKt {
         _builder.canonicalizeJson = value
       }
     /**
+     * ```
+     * rust-api: jcs canonicalize_json_text depth=128
+     * wasm: jcs canonicalize_json_wasm canonicalizeJson
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest canonicalize_json = 9000 [json_name = "canonicalizeJson"];`
      */
     public fun clearCanonicalizeJson() {
       _builder.clearCanonicalizeJson()
     }
     /**
+     * ```
+     * rust-api: jcs canonicalize_json_text depth=128
+     * wasm: jcs canonicalize_json_wasm canonicalizeJson
+     * ```
+     *
      * `.reallyme.codec.v1.CodecTextRequest canonicalize_json = 9000 [json_name = "canonicalizeJson"];`
      * @return Whether the canonicalizeJson field is set.
      */

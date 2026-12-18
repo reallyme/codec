@@ -24,7 +24,7 @@ import {
   MAX_CODEC_PROTO_MESSAGE_BYTES,
 } from "../dist/boundary.js";
 import {
-  CodecOperationRequestSchema,
+  CodecApiOperationRequestSchema,
   CodecPemDecodeRequestSchema,
 } from "../dist/proto/generated/reallyme/codec/v1/codec_pb.js";
 import {
@@ -32,8 +32,8 @@ import {
   CodecMulticodecLookupResultSchema,
   CodecMulticodecSpecSchema,
   CodecMulticodecTableResultSchema,
-  CodecOperationResponseSchema,
-  CodecOperationResultSchema,
+  CodecApiOperationResponseSchema,
+  CodecApiOperationResultSchema,
   CodecErrorReason,
   CodecErrorOrigin,
   CodecTag,
@@ -41,15 +41,15 @@ import {
 
 const MAX_MULTICODEC_TABLE_ENTRIES = 1_024;
 
-let currentResult = create(CodecOperationResultSchema);
+let currentResult = create(CodecApiOperationResultSchema);
 let lastProviderInput = new Uint8Array(0);
 let lastProviderOutput = new Uint8Array(0);
 
 const operationHandler = (request) => {
     lastProviderInput = request;
     lastProviderOutput = toBinary(
-      CodecOperationResponseSchema,
-      create(CodecOperationResponseSchema, {
+      CodecApiOperationResponseSchema,
+      create(CodecApiOperationResponseSchema, {
         outcome: {
           case: "result",
           value: currentResult,
@@ -73,7 +73,7 @@ const metadata = (prefix = Uint8Array.of(0xed, 0x01)) =>
   });
 
 const operationResult = (result) =>
-  create(CodecOperationResultSchema, { result });
+  create(CodecApiOperationResultSchema, { result });
 
 const assertProviderFailure = (operation) => {
   assert.throws(
@@ -105,7 +105,7 @@ test("public contract processors reject oversized input before provider invocati
   lastProviderInput = Uint8Array.of(0xa5);
   for (const excess of [1, 16]) {
     const binary = fromBinary(
-      CodecOperationResponseSchema,
+      CodecApiOperationResponseSchema,
       processOperation(new Uint8Array(MAX_CODEC_PROTO_MESSAGE_BYTES + excess)),
     );
     assert.equal(binary.outcome.case, "error");
@@ -115,7 +115,7 @@ test("public contract processors reject oversized input before provider invocati
     assert.deepEqual(lastProviderInput, Uint8Array.of(0xa5));
 
     const json = fromBinary(
-      CodecOperationResponseSchema,
+      CodecApiOperationResponseSchema,
       processOperationJson(new Uint8Array(MAX_CODEC_PROTO_JSON_BYTES + excess)),
     );
     assert.deepEqual(json, binary);
@@ -127,7 +127,7 @@ test("PEM decode rejects armor beyond its text ceiling before provider invocatio
   lastProviderInput = Uint8Array.of(0xa5);
   const oversized = new Uint8Array(MAX_CODEC_PEM_INPUT_BYTES + 1);
   try {
-    const request = create(CodecOperationRequestSchema, {
+    const request = create(CodecApiOperationRequestSchema, {
       operation: {
         case: "pemDecode",
         value: create(CodecPemDecodeRequestSchema, { pem: oversized }),
@@ -197,5 +197,22 @@ test("structured SDK table rejects excess entries and clears output", () => {
     for (const entry of entries) {
       entry.prefix.fill(0);
     }
+  }
+});
+
+test("generated SDK bindings are private and cannot be replaced after module initialization", async () => {
+  const sdk = await import("../dist/index.js");
+  const { bindings } = await import("../dist/proto/generated/bindings.js");
+  assert.equal("bindings" in sdk, false);
+  assert.equal("processGeneratedOperationRequest" in sdk.ReallyMeCodec, false);
+  assert.equal("requireReallyMeCodecWasmProvider" in sdk, false);
+  assert.equal(Object.isFrozen(sdk.ReallyMeDeterministicCbor), true);
+  assert.equal(Object.isFrozen(sdk.ReallyMeDagCbor), true);
+  for (const port of Object.values(bindings)) {
+    const original = port.read();
+    assert.equal(Object.isFrozen(original), true);
+    assert.throws(() => port.bind({}), (error) =>
+      error instanceof ReallyMeCodecError && error.code === "provider-failure");
+    assert.equal(port.read(), original);
   }
 });

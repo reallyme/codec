@@ -2,21 +2,37 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
-export { ReallyMeCodecError, CodecErrorReason, CodecErrorOrigin } from "./errors.js";
-export type { ReallyMeCodecErrorCode } from "./errors.js";
+export { ReallyMeCodec, installReallyMeCodecWasmProvider } from "./proto/generated/api.js";
+export { REALLYME_CODEC_WASM_EXPORTS, type ReallyMeCodecWasmProvider } from "./proto/generated/wasm.js";
+export { CodecErrorReason, CodecErrorOrigin } from "./proto/generated/reallyme/codec/v1/codec_pb.js";
+export { ReallyMeCodecError, type ReallyMeCodecErrorCode } from "./proto/generated/sdkContract.js";
 export {
+  ReallyMeDagCbor,
+  ReallyMeDeterministicCbor,
+  base58btcDecode,
+  base58btcEncode,
   base64Decode,
   base64Encode,
   base64urlDecode,
   base64urlDecodeBytes,
   base64urlEncode,
-  bytesToLowerHex,
-  lowerHexToBytes,
-} from "./baseEncoding.js";
-export {
-  base58btcDecode,
-  base58btcEncode,
   bindingTypeMatchesCodec,
+  bytesToLowerHex,
+  canonicalizeJsonText,
+  dagCborCodecCode,
+  dagCborComputeCid,
+  dagCborDecode,
+  dagCborEncode,
+  dagCborMultihash,
+  dagCborSha256ContentHash,
+  dagCborVerifyCid,
+  dagCborVerifyCidDetails,
+  decodePem,
+  deterministicCborDecode,
+  deterministicCborEncode,
+  encodePem,
+  isValidCidString,
+  lowerHexToBytes,
   multibaseBase58btcEncode,
   multibaseBase64urlEncode,
   multibaseDecode,
@@ -26,57 +42,22 @@ export {
   multicodecTable,
   multikeyEncode,
   multikeyParse,
+  processOperation,
+  processOperationJson,
   requireSupportedMulticodec,
-  validateKeyBinding,
-} from "./multiformat.js";
-export type {
-  ReallyMeKeyMaterialKind,
-  ReallyMeMulticodecLookupResult,
-  ReallyMeMulticodecMetadata,
-  ReallyMeMulticodecTable,
-  ReallyMeMulticodecTag,
-  ReallyMeParsedMultikey,
-} from "./multiformat.js";
-export {
-  dagCborCodecCode,
-  dagCborCidMatches,
-  dagCborComputeCid,
-  dagCborDecode,
-  dagCborEncode,
-  dagCborMultihash,
-  dagCborSha256ContentHash,
-  dagCborVerifyCid,
-  dagCborVerifyCidDetails,
-  deterministicCborDecode,
-  deterministicCborEncode,
-  isValidCidString,
-  ReallyMeDagCbor,
-  ReallyMeDeterministicCbor,
   tryParseCid,
-} from "./cbor.js";
+  validateKeyBinding,
+} from "./proto/generated/operations.js";
+export type { ReallyMeKeyMaterialKind, ReallyMeMulticodecTag } from "./proto/generated/sdkContract.js";
+export type { ReallyMeMulticodecMetadata, ReallyMeMulticodecLookupResult, ReallyMeMulticodecTable, ReallyMeParsedMultikey } from "./proto/generated/sdkViews.js";
+export type { ReallyMePemLabel, ReallyMePemLineEnding } from "./proto/generated/sdkContract.js";
+export type { ReallyMePemDecodePolicy, ReallyMePemEncodeOptions, ReallyMePemDocument } from "./proto/generated/sdkViews.js";
 export type {
+  ReallyMeCborMapEntry,
+  ReallyMeCborValue,
   ReallyMeDeterministicCborInteger,
   ReallyMeDeterministicCborMapEntry,
   ReallyMeDeterministicCborMapKey,
   ReallyMeDeterministicCborValue,
-  ReallyMeCborMapEntry,
-  ReallyMeCborValue,
-  ReallyMeDagCborCidVerification,
-} from "./cbor.js";
-export { canonicalizeJson, canonicalizeJsonText } from "./jcs.js";
-export { decodePem, encodePem } from "./pem.js";
-export { processOperation, processOperationJson } from "./operationContract.js";
-export type {
-  ReallyMePemDecodePolicy,
-  ReallyMePemDocument,
-  ReallyMePemEncodeOptions,
-  ReallyMePemLabel,
-  ReallyMePemLineEnding,
-} from "./pem.js";
-export {
-  REALLYME_CODEC_WASM_EXPORTS,
-  installReallyMeCodecWasmProvider,
-} from "./wasmProvider.js";
-export type { ReallyMeCodecWasmProvider } from "./wasmProvider.js";
-
-export { ReallyMeCodec } from "./composeCodec.js";
+} from "./proto/generated/cborViews.js";
+export type { ReallyMeDagCborCidVerification } from "./proto/generated/sdkViews.js";

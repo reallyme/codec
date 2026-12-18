@@ -28,32 +28,7 @@ impl TryFrom<&proto::CodecGeneralCborOptions> for Profile {
     }
 }
 
-impl TryFrom<&proto::CodecGeneralCborOptions> for Limits {
-    type Error = CborError;
-    fn try_from(value: &proto::CodecGeneralCborOptions) -> Result<Self, Self::Error> {
-        let mut limits = Self::default();
-        // Absence and zero have different meanings; do not use numeric defaults
-        // to represent optional wire presence.
-        macro_rules! apply {
-            ($field:ident, $setter:ident) => {
-                if let Some(value) = value.$field {
-                    limits = limits.$setter(
-                        usize::try_from(value).map_err(|_| error(ErrorReason::InvalidLimit))?,
-                    )?;
-                }
-            };
-        }
-        apply!(input_bytes, with_input_bytes);
-        apply!(output_bytes, with_output_bytes);
-        apply!(depth, with_depth);
-        apply!(nodes, with_nodes);
-        apply!(entries, with_entries);
-        apply!(byte_string_bytes, with_byte_string_bytes);
-        apply!(text_bytes, with_text_bytes);
-        apply!(work, with_work);
-        Ok(limits)
-    }
-}
+include!("../generated/general_contract.rs");
 
 /// Encode a generated value through the native bounded, zeroizing writer.
 pub fn encode_value(

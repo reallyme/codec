@@ -543,7 +543,7 @@ const abiFixture = (t, packageId) => {
     for (const name of ${JSON.stringify([
       "rm_codec_abi_version", "rm_codec_package_version_major", "rm_codec_package_version_minor",
       "rm_codec_package_version_patch", "rm_codec_max_ffi_input_bytes", "rm_codec_max_ffi_output_bytes",
-      "rm_codec_max_operation_response_bytes", "rm_codec_process", "rm_codec_process_bool",
+      "rm_codec_max_operation_response_bytes",
       "rm_codec_process_operation", "rm_codec_process_operation_json",
     ])}) console.log("T " + name);
   `);
@@ -614,15 +614,14 @@ test("C ABI harness rejects a library from a different package release", { skip:
   writeFileSync(stub, `
     #include <stddef.h>
     #include <stdint.h>
-    uint32_t rm_codec_abi_version(void) { return 6; }
+    uint32_t rm_codec_abi_version(void) { return 7; }
     uint32_t rm_codec_package_version_major(void) { return 9; }
     uint32_t rm_codec_package_version_minor(void) { return 12; }
     uint32_t rm_codec_package_version_patch(void) { return 344; }
     size_t rm_codec_max_ffi_output_bytes(void) { return 4096; }
-    int32_t rm_codec_process(uint32_t op, const uint8_t *a, size_t al,
-      const uint8_t *b, size_t bl, const uint8_t *c, size_t cl,
+    int32_t rm_codec_process_operation(const uint8_t *a, size_t al,
       uint8_t *out, size_t cap, size_t *len) {
-      (void)op; (void)a; (void)al; (void)b; (void)bl; (void)c; (void)cl;
+      (void)a; (void)al;
       (void)out; (void)cap; (void)len;
       return 0;
     }

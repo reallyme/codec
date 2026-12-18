@@ -2,15 +2,16 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+use crate::DecodedBytes;
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use zeroize::Zeroizing;
 
-use crate::{Base64DecodeLimits, Base64Error, MAX_BASE64_INPUT_LEN};
+use crate::{
+    Base64DecodeLimits, Base64Error, DEFAULT_BASE64_DECODED_OUTPUT_BYTES, MAX_BASE64_INPUT_LEN,
+};
 
 const BASE64_QUANTUM: usize = 4;
 const DECODED_QUANTUM: usize = 3;
-/// Default decoded-byte budget paired with the historical encoded-input cap.
-pub const DEFAULT_BASE64_DECODED_OUTPUT_BYTES: usize = 1_572_864;
 
 /// Decode standard padded Base64 with the historical 2 MiB input limit.
 /// The returned bytes retain the existing caller-owned cleanup contract.
@@ -27,7 +28,7 @@ pub fn base64_to_bytes(input: &str) -> Result<Vec<u8>, Base64Error> {
 pub fn base64_to_bytes_with_limits(
     input: &str,
     limits: &Base64DecodeLimits,
-) -> Result<Zeroizing<Vec<u8>>, Base64Error> {
+) -> Result<DecodedBytes, Base64Error> {
     let input_limit = limit(limits.encoded_input_bytes, MAX_BASE64_INPUT_LEN)?;
     let output_limit = limit(
         limits.decoded_output_bytes,

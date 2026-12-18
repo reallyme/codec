@@ -184,7 +184,7 @@ fn dag_cbor_encode_request_returns_primitive_canonical_bytes() {
         ("z".to_owned(), CborValue::Int(-1)),
         ("a".to_owned(), CborValue::Bytes(vec![1, 2, 3])),
     ]);
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             codec_proto::generated::proto::reallyme::codec::v1::CodecDagCborEncodeRequest {
                 value: buffa::MessageField::some(dag_cbor_proto_fixture()),
@@ -214,7 +214,7 @@ fn dag_cbor_decode_request_returns_typed_generated_value() {
         CborValue::Array(vec![CborValue::Bool(true), CborValue::Int(-2)]),
     )]))
     .unwrap();
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             codec_proto::generated::proto::reallyme::codec::v1::CodecDagCborDecodeRequest {
                 encoded: encoded.to_vec().into(),
@@ -227,7 +227,7 @@ fn dag_cbor_decode_request_returns_typed_generated_value() {
 
     let result = result_payload(&process_operation_response(&request.encode_to_vec()));
     let mut decoded = decode_protobuf::<CodecDagCborDecodeResult>(result.bytes()).unwrap();
-    let reencoded_request = CodecOperationRequest {
+    let reencoded_request = CodecApiOperationRequest {
         operation: Some(
             codec_proto::generated::proto::reallyme::codec::v1::CodecDagCborEncodeRequest {
                 value: core::mem::take(&mut decoded.value),
@@ -246,7 +246,7 @@ fn dag_cbor_decode_request_returns_typed_generated_value() {
 
 #[test]
 fn dag_cbor_encode_rejects_integer_map_keys() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             codec_proto::generated::proto::reallyme::codec::v1::CodecDagCborEncodeRequest {
                 value: buffa::MessageField::some(deterministic_cbor_map_fixture()),
@@ -267,7 +267,7 @@ fn dag_cbor_encode_rejects_integer_map_keys() {
 
 #[test]
 fn dag_cbor_encode_rejects_unsigned_values_outside_i64() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(
             codec_proto::generated::proto::reallyme::codec::v1::CodecDagCborEncodeRequest {
                 value: buffa::MessageField::some(CodecDeterministicCborValue {
@@ -350,7 +350,7 @@ fn pem_generated_result_takes_semantic_der_ownership() {
         },
     )
     .unwrap();
-    let der_allocation = decoded.der().as_ptr();
+    let der_allocation = decoded.der.as_ptr();
 
     let result = pem_decode_result_proto(decoded).unwrap();
 
@@ -494,7 +494,7 @@ fn duplicate_binary_secret_fields_are_rejected_before_protobuf_merge() {
 
 #[test]
 fn binary_pem_label_preflight_stops_repeated_enum_allocation() {
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(CodecPemDecodeRequest {
             pem: b"-----BEGIN PUBLIC KEY-----\nAQ==\n-----END PUBLIC KEY-----\n".to_vec().into(),
             options: buffa::MessageField::some(CodecPemDecodeOptions {
@@ -518,7 +518,7 @@ fn binary_pem_label_preflight_stops_repeated_enum_allocation() {
 fn pem_encode_output_cap_rejects_expansion_before_building_armor() {
     use codec_proto::generated::proto::reallyme::codec::v1::CodecPemEncodeRequest;
 
-    let request = CodecOperationRequest {
+    let request = CodecApiOperationRequest {
         operation: Some(CodecPemEncodeRequest {
             label: CodecPemLabel::CODEC_PEM_LABEL_PUBLIC_KEY.into(),
             der: vec![0x01; 8 * 1024 * 1024].into(),
@@ -545,7 +545,7 @@ fn pem_encode_rejects_unknown_line_ending_in_binary_and_json() {
     use codec_proto::generated::proto::reallyme::codec::v1::CodecPemEncodeRequest;
 
     for unknown in [-1, 3, i32::MAX] {
-        let request = CodecOperationRequest {
+        let request = CodecApiOperationRequest {
             operation: Some(CodecPemEncodeRequest {
                 label: CodecPemLabel::CODEC_PEM_LABEL_PUBLIC_KEY.into(),
                 der: vec![0x01].into(),
@@ -567,7 +567,7 @@ fn pem_encode_rejects_unknown_line_ending_in_binary_and_json() {
 fn pem_requests_reject_unknown_labels_as_malformed_and_unspecified_as_unsupported() {
     use codec_proto::generated::proto::reallyme::codec::v1::CodecPemEncodeRequest;
 
-    let encode_request = |label: EnumValue<CodecPemLabel>| CodecOperationRequest {
+    let encode_request = |label: EnumValue<CodecPemLabel>| CodecApiOperationRequest {
         operation: Some(
             CodecPemEncodeRequest {
                 label,
@@ -627,7 +627,7 @@ fn pem_encode_preserves_absent_unspecified_and_known_line_endings() {
             line_ending: EnumValue::from(number),
             ..Default::default()
         });
-        let request = CodecOperationRequest {
+        let request = CodecApiOperationRequest {
             operation: Some(CodecPemEncodeRequest {
                 label: CodecPemLabel::CODEC_PEM_LABEL_PUBLIC_KEY.into(),
                 der: vec![0x01].into(),

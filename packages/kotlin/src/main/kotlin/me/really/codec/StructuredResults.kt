@@ -11,107 +11,36 @@ import me.really.codec.v1.CodecMulticodecTableResult
 import me.really.codec.v1.CodecMultikeyParseResult
 import me.really.codec.v1.CodecPemDecodeResult
 
-public class ReallyMeMulticodecMetadata internal constructor(
-    public val name: String,
-    public val algorithmName: String,
-    public val tag: ReallyMeMulticodecTag,
-    public val keyMaterialKind: ReallyMeKeyMaterialKind,
-    prefix: ByteArray,
-    public val expectedKeyLength: Long?,
-) {
-    private val prefixBytes: ByteArray = prefix.copyOf()
+internal class PemStorage(result: CodecPemDecodeResult) : AutoCloseable {
+    internal val label: ReallyMePemLabel
+    private val derBytes: ByteArray
+    private var closed: Boolean = false
 
-    public fun prefix(): ByteArray = prefixBytes.copyOf()
-
-    override fun toString(): String = "ReallyMeMulticodecMetadata(<redacted>)"
-}
-
-public class ReallyMeMulticodecLookupResult internal constructor(
-    public val name: String,
-    public val prefixLength: Long,
-    public val metadata: ReallyMeMulticodecMetadata,
-) {
-    override fun toString(): String = "ReallyMeMulticodecLookupResult(<redacted>)"
-}
-
-public class ReallyMeMulticodecTable internal constructor(entries: List<ReallyMeMulticodecMetadata>) {
-    public val entries: List<ReallyMeMulticodecMetadata> = entries.toList()
-
-    override fun toString(): String = "ReallyMeMulticodecTable(<redacted>)"
-}
-
-public class ReallyMeParsedMultikey internal constructor(
-    public val codecName: String,
-    public val algorithmName: String,
-    publicKey: ByteArray,
-    public val expectedPublicKeyLength: Long?,
-) {
-    private val publicKeyBytes: ByteArray = publicKey.copyOf()
-
-    public fun publicKey(): ByteArray = publicKeyBytes.copyOf()
-
-    override fun toString(): String = "ReallyMeParsedMultikey(<redacted>)"
-}
-
-public class ReallyMeDagCborCidVerification internal constructor(
-    public val valid: Boolean,
-    public val expectedCid: String,
-    public val actualCid: String,
-) {
-    override fun toString(): String = "ReallyMeDagCborCidVerification(<redacted>)"
-}
-
-public class ReallyMePemDecodeOptions
-    @JvmOverloads
-    public constructor(
-        allowedLabels: List<ReallyMePemLabel> = emptyList(),
-        public val maxInputLen: Int = 0,
-        public val maxDerLen: Int = 0,
-    ) {
-        public val allowedLabels: List<ReallyMePemLabel> = allowedLabels.toList()
-
-        init {
-            if (maxInputLen < 0 || maxDerLen < 0) {
-                throw ReallyMeCodecException.InvalidInput()
-            }
+    init {
+        if (result.reallyMeHasUnknownFieldsForValidation()) {
+            throw ReallyMeCodecException.ProviderFailure()
         }
+        label = sdkPemLabel(result.label)
+        // The generated result is cleared by the caller after projection.
+        derBytes = result.der.toByteArray()
     }
 
-public class ReallyMePemEncodeOptions
-    @JvmOverloads
-    public constructor(
-        public val maxDerLen: Int = 0,
-        public val lineWidth: Int = 0,
-        public val lineEnding: ReallyMePemLineEnding? = null,
-    ) {
-        init {
-            if (maxDerLen < 0 || lineWidth < 0 || lineWidth > 76) {
-                throw ReallyMeCodecException.InvalidInput()
-            }
+    @Synchronized
+    internal fun der(): ByteArray {
+        if (closed) {
+            throw ReallyMeCodecException.InvalidInput()
         }
+        return derBytes.copyOf()
     }
 
-public class ReallyMePemDocument internal constructor(public val label: ReallyMePemLabel, der: ByteArray) :
-    AutoCloseable {
-        private var derBytes: ByteArray = der.copyOf()
-        private var closed: Boolean = false
-
-        @Synchronized
-        public fun der(): ByteArray {
-            if (closed) {
-                throw ReallyMeCodecException.InvalidInput()
-            }
-            return derBytes.copyOf()
-        }
-
-        @Synchronized
-        override fun close() {
-            derBytes.fill(0)
-            closed = true
-        }
-
-        override fun toString(): String = "ReallyMePemDocument(<redacted>)"
+    @Synchronized
+    override fun close() {
+        derBytes.fill(0)
+        closed = true
     }
+
+    override fun toString(): String = "ReallyMePemDocument(<redacted>)"
+}
 
 internal fun sdkMulticodecLookupResult(result: CodecMulticodecLookupResult): ReallyMeMulticodecLookupResult {
     if (result.reallyMeHasUnknownFieldsForValidation() || !result.hasMetadata()) {
@@ -167,18 +96,6 @@ internal fun sdkDagCborCidVerification(result: CodecDagCborVerifyCidResult): Rea
         throw ReallyMeCodecException.ProviderFailure()
     }
     return ReallyMeDagCborCidVerification(result.valid, result.expectedCid, result.actualCid)
-}
-
-internal fun sdkPemDocument(result: CodecPemDecodeResult): ReallyMePemDocument {
-    if (result.reallyMeHasUnknownFieldsForValidation()) {
-        throw ReallyMeCodecException.ProviderFailure()
-    }
-    val der = result.der.toByteArray()
-    return try {
-        ReallyMePemDocument(sdkPemLabel(result.label), der)
-    } finally {
-        der.fill(0)
-    }
 }
 
 internal fun sdkMulticodecMetadata(result: CodecMulticodecSpec): ReallyMeMulticodecMetadata {

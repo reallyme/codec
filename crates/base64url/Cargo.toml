@@ -4,7 +4,7 @@
 
 [package]
 name = "reallyme-codec-base64url"
-version = "0.4.9"
+version = "0.5.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -18,22 +18,8 @@ name = "codec_base64url"
 
 [dependencies]
 base64 = { workspace = true }
-serde = { workspace = true, optional = true }
 thiserror = { workspace = true }
 zeroize = { workspace = true }
-
-[features]
-default = []
-serde = ["dep:serde"]
-
-[dev-dependencies]
-serde = { workspace = true, features = ["derive"] }
-serde_json = { workspace = true }
-
-[[test]]
-name = "base64url_serde_tests"
-path = "tests/base64url_serde_tests.rs"
-required-features = ["serde"]
 
 [lints]
 workspace = true

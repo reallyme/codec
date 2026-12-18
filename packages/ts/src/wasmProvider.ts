@@ -2,85 +2,17 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { ReallyMeCodecError } from "./errors.js";
 import type { ReallyMeCodecErrorCode } from "./errors.js";
 import { isReallyMeCodecErrorCode } from "./proto/generated/sdkContract.js";
 import { matchesBundledWasmModule } from "../dist/wasm/bundledModule.js";
 
-type BytesToStringFn = (bytes: Uint8Array) => unknown;
-type StringToBytesFn = (text: string) => unknown;
-type StringToStringFn = (text: string) => unknown;
-type StringToUnknownFn = (text: string) => unknown;
-type BytesToBytesFn = (bytes: Uint8Array) => unknown;
-type StringBytesToStringFn = (text: string, bytes: Uint8Array) => unknown;
-type StringToBooleanFn = (text: string) => unknown;
-type StringStringToBooleanFn = (left: string, right: string) => unknown;
-type ValidateKeyBindingFn = (
-  bindingType: string,
-  algorithm: string | undefined,
-  multikey: string,
-) => unknown;
-type Function0 = () => unknown;
+import { bindWasmProvider, type ReallyMeCodecWasmProvider } from "./proto/generated/wasm.js";
+export { REALLYME_CODEC_WASM_EXPORTS, type ReallyMeCodecWasmProvider } from "./proto/generated/wasm.js";
+
 type WasmArgument = Uint8Array | string | undefined;
 type WasmCallable = (...args: ReadonlyArray<WasmArgument>) => unknown;
-
-export const REALLYME_CODEC_WASM_EXPORTS = [
-  "base64Decode",
-  "base64Encode",
-  "base64urlDecode",
-  "base64urlDecodeBytes",
-  "base64urlEncode",
-  "bytesToLowerHex",
-  "lowerHexToBytes",
-  "base58btcDecode",
-  "base58btcEncode",
-  "multibaseBase58btcEncode",
-  "multibaseBase64urlEncode",
-  "multibaseDecode",
-  "multicodecStripPrefix",
-  "multikeyEncode",
-  "bindingTypeMatchesCodec",
-  "validateKeyBinding",
-  "requireSupportedMulticodec",
-  "dagCborCodecCode",
-  "dagCborComputeCid",
-  "dagCborMultihash",
-  "dagCborSha256ContentHash",
-  "isValidCidString",
-  "tryParseCid",
-  "canonicalizeJson",
-  "processOperation",
-  "processOperationJson",
-] as const;
-
-export type ReallyMeCodecWasmProvider = Readonly<{
-  base64Decode: StringToBytesFn;
-  base64Encode: BytesToStringFn;
-  base64urlDecode: StringToBytesFn;
-  base64urlDecodeBytes: BytesToBytesFn;
-  base64urlEncode: BytesToStringFn;
-  bytesToLowerHex: BytesToStringFn;
-  lowerHexToBytes: StringToBytesFn;
-  base58btcDecode: StringToBytesFn;
-  base58btcEncode: BytesToStringFn;
-  multibaseBase58btcEncode: BytesToStringFn;
-  multibaseBase64urlEncode: BytesToStringFn;
-  multibaseDecode: StringToBytesFn;
-  multicodecStripPrefix: BytesToBytesFn;
-  multikeyEncode: StringBytesToStringFn;
-  bindingTypeMatchesCodec: StringStringToBooleanFn;
-  validateKeyBinding: ValidateKeyBindingFn;
-  requireSupportedMulticodec: StringToStringFn;
-  dagCborCodecCode: Function0;
-  dagCborComputeCid: BytesToStringFn;
-  dagCborMultihash: BytesToBytesFn;
-  dagCborSha256ContentHash: BytesToBytesFn;
-  isValidCidString: StringToBooleanFn;
-  tryParseCid: StringToUnknownFn;
-  canonicalizeJson: StringToStringFn;
-  processOperation: BytesToBytesFn;
-  processOperationJson: BytesToBytesFn;
-}>;
 
 let installedProvider: ReallyMeCodecWasmProvider | undefined;
 let providerNeedsRecovery = false;
@@ -146,52 +78,7 @@ const recoverProviderIfNeeded = (): void => {
   }
 };
 
-const function0 = (module: object, name: string): Function0 => {
-  const callable = requireFunction(module, name);
-  return (): unknown => callable();
-};
-
-const stringFunction1 = (module: object, name: string): StringToBytesFn => {
-  const callable = requireFunction(module, name);
-  return (text: string): unknown => callable(text);
-};
-
-const bytesFunction1 = (module: object, name: string): BytesToStringFn => {
-  const callable = requireFunction(module, name);
-  return (bytes: Uint8Array): unknown => callable(bytes);
-};
-
-const stringBytesFunction2 = (module: object, name: string): StringBytesToStringFn => {
-  const callable = requireFunction(module, name);
-  return (text: string, bytes: Uint8Array): unknown => callable(text, bytes);
-};
-
-const stringStringBooleanFunction = (
-  module: object,
-  name: string,
-): StringStringToBooleanFn => {
-  const callable = requireFunction(module, name);
-  return (left: string, right: string): unknown => callable(left, right);
-};
-
-const stringBooleanFunction = (module: object, name: string): StringToBooleanFn => {
-  const callable = requireFunction(module, name);
-  return (text: string): unknown => callable(text);
-};
-
-const validateKeyBindingFunction = (
-  module: object,
-  name: string,
-): ValidateKeyBindingFn => {
-  const callable = requireFunction(module, name);
-  return (
-    bindingType: string,
-    algorithm: string | undefined,
-    multikey: string,
-  ): unknown => callable(bindingType, algorithm, multikey);
-};
-
-export const installReallyMeCodecWasmProvider = (module: unknown): void => {
+const installReallyMeCodecWasmProvider = (module: unknown): void => {
   if (installedProvider !== undefined) {
     throw new ReallyMeCodecError("provider-failure");
   }
@@ -222,56 +109,22 @@ export const installReallyMeCodecWasmProvider = (module: unknown): void => {
   if (typeof recovery !== "function") {
     throw new ReallyMeCodecError("provider-failure");
   }
+  const provider = bindWasmProvider((name) => requireFunction(providerModule, name));
   reinstantiate = recovery;
-  installedProvider = {
-    base64Decode: stringFunction1(providerModule, "base64Decode"),
-    base64Encode: bytesFunction1(providerModule, "base64Encode"),
-    base64urlDecode: stringFunction1(providerModule, "base64urlDecode"),
-    base64urlDecodeBytes: bytesFunction1(providerModule, "base64urlDecodeBytes"),
-    base64urlEncode: bytesFunction1(providerModule, "base64urlEncode"),
-    bytesToLowerHex: bytesFunction1(providerModule, "bytesToLowerHex"),
-    lowerHexToBytes: stringFunction1(providerModule, "lowerHexToBytes"),
-    base58btcDecode: stringFunction1(providerModule, "base58btcDecode"),
-    base58btcEncode: bytesFunction1(providerModule, "base58btcEncode"),
-    multibaseBase58btcEncode: bytesFunction1(
-      providerModule,
-      "multibaseBase58btcEncode",
-    ),
-    multibaseBase64urlEncode: bytesFunction1(
-      providerModule,
-      "multibaseBase64urlEncode",
-    ),
-    multibaseDecode: stringFunction1(providerModule, "multibaseDecode"),
-    multicodecStripPrefix: bytesFunction1(providerModule, "multicodecStripPrefix"),
-    multikeyEncode: stringBytesFunction2(providerModule, "multikeyEncode"),
-    bindingTypeMatchesCodec: stringStringBooleanFunction(
-      providerModule,
-      "bindingTypeMatchesCodec",
-    ),
-    validateKeyBinding: validateKeyBindingFunction(providerModule, "validateKeyBinding"),
-    requireSupportedMulticodec: stringFunction1(
-      providerModule,
-      "requireSupportedMulticodec",
-    ),
-    dagCborCodecCode: function0(providerModule, "dagCborCodecCode"),
-    dagCborComputeCid: bytesFunction1(providerModule, "dagCborComputeCid"),
-    dagCborMultihash: bytesFunction1(providerModule, "dagCborMultihash"),
-    dagCborSha256ContentHash: bytesFunction1(
-      providerModule,
-      "dagCborSha256ContentHash",
-    ),
-    isValidCidString: stringBooleanFunction(providerModule, "isValidCidString"),
-    tryParseCid: stringFunction1(providerModule, "tryParseCid"),
-    canonicalizeJson: stringFunction1(providerModule, "canonicalizeJson"),
-    processOperation: bytesFunction1(providerModule, "processOperation"),
-    processOperationJson: bytesFunction1(providerModule, "processOperationJson"),
-  };
+  installedProvider = provider;
 };
 
-export const requireReallyMeCodecWasmProvider = (): ReallyMeCodecWasmProvider => {
+const requireReallyMeCodecWasmProvider = (): ReallyMeCodecWasmProvider => {
   if (installedProvider === undefined) {
     throw new ReallyMeCodecError("provider-failure");
   }
   recoverProviderIfNeeded();
   return installedProvider;
 };
+
+bindings.wasmProvider.bind({
+  requireReallyMeCodecWasmProvider,
+  installReallyMeCodecWasmProvider,
+});
+
+export { requireReallyMeCodecWasmProvider } from "./proto/generated/bindings.js";

@@ -7,7 +7,9 @@ import type { ReallyMeCborMapEntry, ReallyMeCborValue } from "./cborValues.js";
 import {
   MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES,
   MAX_DETERMINISTIC_CBOR_NODES,
-} from "./deterministicCborBoundary.js";
+  i64Max,
+  i64Min,
+} from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
 import { ensureBytesInput, snapshotBoundedBytesInput } from "./readOutput.js";
 
@@ -61,15 +63,10 @@ const snapshotArray = (
   return entries;
 };
 
-export const i64Min = -(1n << 63n);
-
-export const i64Max = (1n << 63n) - 1n;
-
 const decimalIntegerPattern = /^-?(0|[1-9][0-9]*)$/u;
-
 const maxCborContainerDepth = 128;
 
-export const maxDagCborInputLength = 1024 * 1024;
+export { i64Max, i64Min, maxDagCborInputLength } from "./proto/generated/limits.js";
 
 type CborValidationState = {
   nodes: number;

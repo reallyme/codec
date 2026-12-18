@@ -15,8 +15,6 @@ readonly SYMBOLS=(
   rm_codec_max_ffi_input_bytes
   rm_codec_max_ffi_output_bytes
   rm_codec_max_operation_response_bytes
-  rm_codec_process
-  rm_codec_process_bool
   rm_codec_process_operation
   rm_codec_process_operation_json
 )
