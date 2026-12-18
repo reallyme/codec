@@ -187,11 +187,17 @@ internal object NativeLibraryRuntime {
         account: String,
     ): UserPrincipal? = lookupTrustedNativeAclPrincipal(lookup, sid, account)
 
+    internal fun resolveCurrentAclPrincipal(
+        lookup: UserPrincipalLookupService,
+        currentUser: String,
+        userDomain: String?,
+    ): UserPrincipal = resolveCurrentWindowsPrincipal(lookup, currentUser, userDomain)
+
     internal fun isTrustedAclPrincipal(
         owner: UserPrincipal,
         current: UserPrincipal,
-        system: UserPrincipal,
-        administrators: UserPrincipal,
+        system: UserPrincipal?,
+        administrators: UserPrincipal?,
     ): Boolean = isTrustedNativeAclPrincipal(owner, current, system, administrators)
 
     private fun loadExtractedLibrary(path: File): Boolean =

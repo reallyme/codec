@@ -54,8 +54,18 @@ const requireFunction = (module: object, name: string): WasmCallable => {
       const code = wasmErrorCode(error);
       if (code === undefined) {
         // Any exception escaping the WASM call may have skipped Rust cleanup.
-        // The next call must use a fresh instance, including for RangeError.
+        // Reinstantiate immediately so unwiped linear memory does not persist
+        // when no further codec call follows; keep the recovery flag set if
+        // reinstantiation fails so subsequent calls remain fail-closed.
         providerNeedsRecovery = true;
+        if (reinstantiate !== undefined) {
+          try {
+            reinstantiate();
+            providerNeedsRecovery = false;
+          } catch {
+            // Leave providerNeedsRecovery set so the next call retries or fails closed.
+          }
+        }
         throw new ReallyMeCodecError("provider-failure");
       }
       throw new ReallyMeCodecError(code);

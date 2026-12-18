@@ -223,6 +223,54 @@ fn every_resource_budget_has_a_closed_failure() {
 }
 
 #[test]
+fn large_objects_reach_configured_entry_ceiling_and_still_reject_duplicates() {
+    let mut encoded = String::from("{");
+    for index in 0..4_096 {
+        if index > 0 {
+            encoded.push(',');
+        }
+        encoded.push_str(&format!("\"k{index}\":0"));
+    }
+    encoded.push('}');
+    let limits = Limits {
+        container_entries: Some(4_096),
+        ..Default::default()
+    };
+    let decoded = decode(encoded.as_bytes(), Some(&limits)).unwrap();
+    let member_count = match decoded.value.as_option().and_then(|v| v.kind.as_ref()) {
+        Some(Kind::ObjectValue(object)) => object.members.len(),
+        _ => 0,
+    };
+    assert_eq!(member_count, 4_096);
+
+    let mut duplicate = encoded;
+    duplicate.pop();
+    duplicate.push_str(r#","\u006b0":1}"#);
+    assert_eq!(
+        reason(
+            duplicate.as_bytes(),
+            &Limits {
+                container_entries: Some(4_097),
+                ..Default::default()
+            }
+        ),
+        R::CODEC_ERROR_REASON_CANONICAL_JSON_DUPLICATE_PROPERTY
+    );
+}
+
+#[test]
+fn escaped_strings_reserve_exact_decoded_capacity() {
+    let escaped = format!("\"{}\"", "\\u0041".repeat(4_096));
+    let decoded = decode(escaped.as_bytes(), None).unwrap();
+    let text = match decoded.value.as_option().and_then(|v| v.kind.as_ref()) {
+        Some(Kind::StringValue(text)) => text.as_str(),
+        _ => "",
+    };
+    assert_eq!(text.len(), 4_096);
+    assert!(text.bytes().all(|byte| byte == b'A'));
+}
+
+#[test]
 fn common_prefix_keys_consume_the_validation_work_budget() {
     let entries: BTreeMap<String, u8> = (0..100)
         .map(|index| (format!("{}-{index}", "a".repeat(64)), 1))

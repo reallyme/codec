@@ -53,6 +53,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .multikeyParse(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -94,7 +95,7 @@ extension ReallyMeCodec {
         defer {
             ReallyMeCodecMemory.clearOwned(&responseBytes)
         }
-        let response: ReallyMeProtoCodecApiOperationResponse
+        var response: ReallyMeProtoCodecApiOperationResponse
         do {
             var options = SwiftProtobuf.BinaryDecodingOptions()
             // Recursive CBOR values expand through generated Value, Map, and
@@ -110,11 +111,17 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         guard response.unknownFields.data.isEmpty else {
+            if case .result(var leaked)? = response.outcome {
+                response.outcome = nil
+                clearUnexpectedOperationResult(&leaked)
+            }
             throw ReallyMeCodecError.providerFailure
         }
         switch response.outcome {
-        case .result(let result):
+        case .result(var result):
+            response.outcome = nil
             guard result.unknownFields.data.isEmpty, result.result != nil else {
+                clearUnexpectedOperationResult(&result)
                 throw ReallyMeCodecError.providerFailure
             }
             return result
@@ -154,6 +161,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .pemDecode(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -180,6 +188,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .pemEncode(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -188,5 +197,67 @@ extension ReallyMeCodec {
         }
         try requireNoStructuredProviderUnknownFields(result.unknownFields)
         return Array(result.pem)
+    }
+}
+
+/// Clears sensitive byte storage from an unexpected or rejected operation
+/// result variant before throwing a provider failure.
+func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecApiOperationResult) {
+    var detached: ReallyMeProtoCodecApiOperationResult.OneOf_Result? = nil
+    swap(&operationResult.result, &detached)
+    switch detached {
+    case .pemDecode(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.der)
+    case .pemEncode(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.pem)
+    case .multikeyParse(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.publicKey)
+    case .deterministicCborEncode(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.encoded)
+    case .deterministicCborDecode(var result):
+        detached = nil
+        if result.hasValue {
+            var value = result.value
+            result.clearValue()
+            clearProtoValue(&value)
+        }
+    case .dagCborEncode(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.encoded)
+    case .dagCborDecode(var result):
+        detached = nil
+        if result.hasValue {
+            var value = result.value
+            result.clearValue()
+            clearProtoValue(&value)
+        }
+    case .pemBundleDecode(var result):
+        detached = nil
+        for index in result.blocks.indices {
+            ReallyMeCodecMemory.clearOwned(&result.blocks[index].der)
+        }
+    case .multicodecStripPrefix(var result),
+        .dagCborMultihash(var result),
+        .dagCborSha256ContentHash(var result),
+        .generalCborEncode(var result),
+        .base64Decode(var result),
+        .base64DecodeWithLimits(var result),
+        .base64URLDecode(var result),
+        .base64URLDecodeBytes(var result),
+        .lowerHexDecode(var result),
+        .base58BtcDecode(var result),
+        .multibaseDecode(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.value)
+    case .derDecodeUnsignedIntegerPair(var result):
+        detached = nil
+        ReallyMeCodecMemory.clearOwned(&result.first)
+        ReallyMeCodecMemory.clearOwned(&result.second)
+    default:
+        break
     }
 }

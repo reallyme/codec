@@ -10,7 +10,7 @@ publish = false
 
 [workspace]
 
-[dependencies]
+[dev-dependencies]
 reallyme-codec-jcs = { version = "^0.5.0", path = "../../crates/jcs" }
 serde_json = { version = "1.0.157", features = ["arbitrary_precision", "preserve_order"] }
 

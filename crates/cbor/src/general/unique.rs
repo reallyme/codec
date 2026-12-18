@@ -73,7 +73,7 @@ impl KeyStarts {
         Ok(())
     }
 
-    fn as_slice(&self) -> Result<&[usize], CborError> {
+    pub(super) fn as_slice(&self) -> Result<&[usize], CborError> {
         if self.heap.is_empty() {
             self.inline
                 .get(..self.len)

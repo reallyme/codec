@@ -185,6 +185,9 @@ jobs:
       - name: Dependency policy
         run: cargo +1.100.1 deny --locked --workspace --all-features --config deny.toml check advisories licenses sources
 
+      - name: Dependency bans policy
+        run: cargo +1.100.1 deny --locked --workspace --all-features --config deny.toml check bans
+
       - name: Security advisory audit
         run: scripts/audit_committed_lockfiles.sh
 

@@ -303,3 +303,16 @@ fn dag_two_byte_simple_values_are_disallowed_not_non_minimal_integers() {
     }
     assert_eq!(decode_dag_cbor(&[0xf8]), Err(CborError::TruncatedArgument));
 }
+
+#[test]
+fn dag_non_text_map_keys_are_rejected_before_decoding_key_body() {
+    // Even if a non-text key declares an oversized or deeply nested body,
+    // DAG-CBOR rejects the key major type immediately without decoding it.
+    for input in [
+        &[0xa1, 0x5a, 0xff, 0xff, 0xff, 0xff][..], // truncated huge byte string key
+        &[0xa1, 0x9f, 0xff, 0x00][..],             // indefinite array key
+        &[0xa1, 0x18, 0x01, 0x00][..],             // non-canonical int key
+    ] {
+        assert_eq!(decode_dag_cbor(input), Err(CborError::MapKeyMustBeString));
+    }
+}

@@ -74,7 +74,7 @@ fn binary64_rounding_matches_independent_serde_number_parsing() {
                         Err(JcsError::IntegerOutsideInteroperableRange)
                     }
                     Ok(value) => Ok(ryu_js::Buffer::new().format_finite(value).to_owned()),
-                    Err(_) => Err(JcsError::InvalidJson),
+                    Err(_) => Err(JcsError::NonFiniteNumber),
                 };
                 assert_eq!(canonicalize_json_text(&input), expected);
             }

@@ -198,4 +198,35 @@ fn sets_reserve_actual_children_with_bounded_document_allocations() {
         ),
         proto::CodecDerErrorReason::SetOrdering,
     );
+
+    // An oversized SEQUENCE schema against an empty payload must not
+    // preallocate for unparsed schema children before reading the body.
+    // Decoding the 4,095-child protobuf request itself uses ~262 KiB; pre-fix
+    // result.children preallocation added >500 KiB on top.
+    let bloated_sequence = schema(
+        proto::CodecDerType::CODEC_DER_TYPE_SEQUENCE,
+        vec![null(); 4_095],
+    );
+    rejected(
+        execute(vec![0x30, 0x00], bloated_sequence, None, 384 * 1024),
+        proto::CodecDerErrorReason::TruncatedInput,
+    );
+
+    // Element-budget exhaustion takes precedence over decoding an invalid child header.
+    let two_nulls = schema(
+        proto::CodecDerType::CODEC_DER_TYPE_SEQUENCE,
+        vec![null(), null()],
+    );
+    rejected(
+        execute(
+            vec![0x30, 0x03, 0x05, 0x00, 0x05],
+            two_nulls,
+            Some(proto::CodecDerLimits {
+                elements: Some(2),
+                ..Default::default()
+            }),
+            SMALL_ALLOCATION_CEILING,
+        ),
+        proto::CodecDerErrorReason::TooManyElements,
+    );
 }

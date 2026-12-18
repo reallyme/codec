@@ -170,7 +170,9 @@ class NativeProviderSafetyTest {
         assertTrue(NativeLibraryRuntime.isSecurePosixTempMode(0x1c0))
         assertFalse(NativeLibraryRuntime.isSecurePosixTempMode(0x1ff))
         assertTrue(NativeLibraryRuntime.isTrustedPosixTempOwner("root", "codec"))
+        assertTrue(NativeLibraryRuntime.isTrustedPosixTempOwner("0", "?"))
         assertTrue(NativeLibraryRuntime.isTrustedPosixTempOwner("codec", "codec"))
+        assertFalse(NativeLibraryRuntime.isTrustedPosixTempOwner("?", "?"))
         assertFalse(NativeLibraryRuntime.isTrustedPosixTempOwner("attacker", "codec"))
         val current =
             java.nio.file.attribute
@@ -196,6 +198,8 @@ class NativeProviderSafetyTest {
             NativeLibraryRuntime.isTrustedAclPrincipal(spoofedCurrent, current, system, administrators),
         )
         assertFalse(NativeLibraryRuntime.isTrustedAclPrincipal(spoofedSid, current, system, administrators))
+        assertTrue(NativeLibraryRuntime.isTrustedAclPrincipal(current, current, null, null))
+        assertFalse(NativeLibraryRuntime.isTrustedAclPrincipal(spoofedCurrent, current, null, null))
     }
 
     @Test
@@ -213,6 +217,8 @@ class NativeProviderSafetyTest {
         }
 
         var extracted: java.nio.file.Path? = null
+        var symlinkRoot: java.nio.file.Path? = null
+        var symlinkExtracted: java.nio.file.Path? = null
         try {
             Files.setPosixFilePermissions(root, PosixFilePermissions.fromString("rwxrwxrwx"))
             assertNull(
@@ -228,7 +234,19 @@ class NativeProviderSafetyTest {
                 PosixFilePermissions.fromString("rwx------"),
                 extracted?.let { Files.getPosixFilePermissions(it, LinkOption.NOFOLLOW_LINKS) },
             )
+
+            // Symlinked roots such as macOS /tmp -> /private/tmp resolve to
+            // their real directory, which is then checked strictly.
+            val linkPath = root.resolveSibling("${root.fileName}-link")
+            symlinkRoot = Files.createSymbolicLink(linkPath, root)
+            symlinkExtracted =
+                NativeLibraryRuntime.createPrivateExtractionDirectory(
+                    symlinkRoot.toString(),
+                )
+            assertNotNull(symlinkExtracted)
         } finally {
+            symlinkExtracted?.let { Files.deleteIfExists(it) }
+            symlinkRoot?.let { Files.deleteIfExists(it) }
             extracted?.let { Files.deleteIfExists(it) }
             Files.setPosixFilePermissions(root, PosixFilePermissions.fromString("rwx------"))
             Files.deleteIfExists(root)
@@ -285,6 +303,29 @@ class NativeProviderSafetyTest {
                 "BUILTIN\\Administrators",
             )
         }
+
+        val domainPrincipal = UserPrincipal { "CORP\\codec" }
+        val localPrincipal = UserPrincipal { "LOCAL\\codec" }
+        val domainLookup =
+            object : UserPrincipalLookupService() {
+                override fun lookupPrincipalByName(name: String): UserPrincipal =
+                    when (name) {
+                        "CORP\\codec" -> domainPrincipal
+                        "codec" -> localPrincipal
+                        else -> throw UserPrincipalNotFoundException(name)
+                    }
+
+                override fun lookupPrincipalByGroupName(group: String): GroupPrincipal =
+                    throw UserPrincipalNotFoundException(group)
+            }
+        assertEquals(
+            domainPrincipal,
+            NativeLibraryRuntime.resolveCurrentAclPrincipal(domainLookup, "codec", "CORP"),
+        )
+        assertEquals(
+            localPrincipal,
+            NativeLibraryRuntime.resolveCurrentAclPrincipal(domainLookup, "codec", "MISSING"),
+        )
     }
 
     @Test

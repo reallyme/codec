@@ -23,8 +23,13 @@ pub fn decode_pem(input: &str, policy: PemDecodePolicy<'_>) -> Result<PemDocumen
         return Err(PemError::InvalidOptions);
     }
 
-    let normalized = Zeroizing::new(normalize_line_endings(input)?);
-    let mut lines = normalized.split('\n');
+    let normalized = if input.as_bytes().contains(&b'\r') {
+        Some(Zeroizing::new(normalize_line_endings(input)?))
+    } else {
+        None
+    };
+    let text = normalized.as_deref().map_or(input, String::as_str);
+    let mut lines = text.split('\n');
 
     let begin_line = next_nonempty_line(&mut lines).ok_or(PemError::MissingBegin)?;
     if !begin_line.starts_with(BEGIN_PREFIX) {
@@ -39,8 +44,10 @@ pub fn decode_pem(input: &str, policy: PemDecodePolicy<'_>) -> Result<PemDocumen
     let encoded_limit = encoded_len_limit(policy.max_der_len)?;
     // Every body byte is drawn from `input`, so this upper bound prevents the
     // secret-bearing String from reallocating while it is assembled.
-    let body_capacity = input.len().min(encoded_limit);
-    let mut body = Zeroizing::new(String::with_capacity(body_capacity));
+    let body_capacity = text.len().min(encoded_limit);
+    let mut body = Zeroizing::new(String::new());
+    body.try_reserve_exact(body_capacity)
+        .map_err(|_| PemError::ResourceLimitExceeded)?;
     let mut found_end = false;
 
     for line in lines {
@@ -83,7 +90,11 @@ pub fn decode_pem(input: &str, policy: PemDecodePolicy<'_>) -> Result<PemDocumen
 
     // Decode into one conservatively sized allocation. `Zeroizing<Vec<_>>`
     // wipes the full capacity, including the unused estimate tail, on drop.
-    let mut der = Zeroizing::new(vec![0_u8; decoded_len_estimate(body.len())]);
+    let der_capacity = decoded_len_estimate(body.len());
+    let mut der = Zeroizing::new(Vec::new());
+    der.try_reserve_exact(der_capacity)
+        .map_err(|_| PemError::ResourceLimitExceeded)?;
+    der.resize(der_capacity, 0);
     let decoded_length = STANDARD
         .decode_slice(body.as_bytes(), der.as_mut_slice())
         .map_err(|_| PemError::InvalidBase64)?;
@@ -99,7 +110,10 @@ fn normalize_line_endings(input: &str) -> Result<String, PemError> {
     // The normalized text cannot exceed the original byte length. Reserving
     // that exact upper bound avoids the chained `replace` allocations that
     // previously left private-key armor in freed heap blocks.
-    let mut output = String::with_capacity(input.len());
+    let mut output = String::new();
+    output
+        .try_reserve_exact(input.len())
+        .map_err(|_| PemError::ResourceLimitExceeded)?;
     let bytes = input.as_bytes();
     let mut cursor = 0_usize;
     while cursor < bytes.len() {

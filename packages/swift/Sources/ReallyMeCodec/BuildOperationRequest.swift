@@ -86,6 +86,12 @@ func pemDecodeOperationRequestBytes(
     options: ReallyMePemDecodeOptions,
     maxFfiInputLength: Int
 ) throws(ReallyMeCodecError) -> [UInt8] {
+    if let maxInputLen = options.maxInputLen, maxInputLen == 0 {
+        throw ReallyMeCodecError.invalidInput
+    }
+    if let maxDerLen = options.maxDerLen, maxDerLen == 0 {
+        throw ReallyMeCodecError.invalidInput
+    }
     try requireBoundaryAggregate([pem.count], maxFfiInputLength: maxFfiInputLength)
     var request = ReallyMeProtoCodecPemDecodeRequest()
     request.pem = Data(pem)
@@ -106,7 +112,10 @@ func pemEncodeOperationRequestBytes(
     options: ReallyMePemEncodeOptions,
     maxFfiInputLength: Int
 ) throws(ReallyMeCodecError) -> [UInt8] {
-    if let lineWidth = options.lineWidth, lineWidth > 76 {
+    if let maxDerLen = options.maxDerLen, maxDerLen == 0 {
+        throw ReallyMeCodecError.invalidInput
+    }
+    if let lineWidth = options.lineWidth, lineWidth == 0 || lineWidth > 76 {
         throw ReallyMeCodecError.invalidInput
     }
     try requireBoundaryAggregate([der.count], maxFfiInputLength: maxFfiInputLength)

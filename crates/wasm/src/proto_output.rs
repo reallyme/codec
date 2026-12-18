@@ -20,7 +20,7 @@ use js_sys::Uint8Array;
 use wasm_bindgen::JsValue;
 use zeroize::Zeroizing;
 
-use crate::boundary::{byte_array_len, zeroizing_bytes_with_maximum};
+use crate::boundary::zeroizing_bytes_if_within;
 
 /// Execute one generated binary protobuf request and return a fully discriminated response.
 pub(crate) fn process_operation(request: &Uint8Array) -> Result<Uint8Array, JsValue> {
@@ -48,8 +48,5 @@ fn bounded_proto_request(
     request: &Uint8Array,
     maximum: usize,
 ) -> Result<Option<Zeroizing<Vec<u8>>>, JsValue> {
-    if byte_array_len(request)? > maximum {
-        return Ok(None);
-    }
-    zeroizing_bytes_with_maximum(request, maximum).map(Some)
+    zeroizing_bytes_if_within(request, maximum)
 }

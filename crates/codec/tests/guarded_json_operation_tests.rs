@@ -118,3 +118,57 @@ fn generated_json_provider_failures_keep_their_origin() {
         assert_eq!(error.origin(), codec_proto::CodecWireErrorOrigin::Provider);
     }
 }
+
+#[test]
+#[allow(
+    clippy::panic,
+    reason = "test assertions on generated operation error envelope"
+)]
+fn wire_json_decode_never_emits_an_undecodable_oversized_response() {
+    let mut json = String::with_capacity(2_200_000);
+    json.push('[');
+    for arr in 0..10 {
+        if arr > 0 {
+            json.push(',');
+        }
+        json.push('[');
+        for item in 0..60_000 {
+            if item > 0 {
+                json.push(',');
+            }
+            json.push('0');
+        }
+        json.push(']');
+    }
+    json.push(']');
+    let limits = p::CodecJsonLimits {
+        input_bytes: Some(16 * 1024 * 1024),
+        container_entries: Some(65_536),
+        nodes: Some(1_048_576),
+        work_bytes: Some(1024 * 1024 * 1024),
+        ..Default::default()
+    };
+    let request = p::CodecApiOperationRequest {
+        operation: Some(p::codec_api_operation_request::Operation::JsonDecode(
+            Box::new(p::CodecJsonDecodeRequest {
+                encoded: json.into_bytes().into(),
+                limits: MessageField::some(limits),
+            }),
+        )),
+    };
+    let encoded = codec_proto::encode_protobuf(&request).unwrap();
+    let result = operation_contract::process_operation_response(&encoded);
+    assert!(result.len() <= codec_proto::MAX_CODEC_PROTO_MESSAGE_BYTES);
+    let response = codec_proto::decode_protobuf::<p::CodecApiOperationResponse>(&result).unwrap();
+    let Some(p::codec_api_operation_response::Outcome::Error(error)) = response.outcome.as_ref()
+    else {
+        panic!("expected boundary resource limit error envelope")
+    };
+    let Some(p::codec_api_error::Error::Boundary(boundary)) = error.error.as_ref() else {
+        panic!("expected boundary error branch")
+    };
+    assert_eq!(
+        boundary.reason.as_known(),
+        Some(p::CodecErrorReason::CODEC_ERROR_REASON_BOUNDARY_RESOURCE_LIMIT_EXCEEDED)
+    );
+}

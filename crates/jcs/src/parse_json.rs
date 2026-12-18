@@ -221,7 +221,7 @@ impl Parser<'_> {
         // Validate JSON grammar first: FromStr also accepts non-JSON numbers.
         let value = token.parse::<f64>().map_err(|_| JcsError::InvalidJson)?;
         if !value.is_finite() {
-            return Err(JcsError::InvalidJson);
+            return Err(JcsError::NonFiniteNumber);
         }
         Ok(SensitiveJsonValue::Number(SensitiveNumber::Float(value)))
     }

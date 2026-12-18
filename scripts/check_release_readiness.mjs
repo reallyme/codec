@@ -76,17 +76,17 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_native_views.mjs", "dc4320d335a05f04fd244015344f28b92183e5fb3e25773eacb83a41107aeefe"],
   ["packages/ts/scripts/lint-typescript.mjs", "86448da30797288801cb68b4b74b4785e3503c8330a188c9b3c600023711bc41"],
   ["scripts/check_swift_source_style.mjs", "24a53cb703ea5763ace64a7c6e43a96ec721235cfe6efec6b0bec134b43d0455"],
-  ["scripts/release-readiness/sdk-source-policy.mjs", "119e198986d03cbde6ab3e71fdb03442e8df9fc3d3eec84063e55b2ef5561f71"],
+  ["scripts/release-readiness/sdk-source-policy.mjs", "a8d4056df926b272c176a9e322420718f8f9fa0982d0a94fe8e70f929e73892e"],
   ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
-  ["scripts/codec_proto_schema.mjs", "4ee81a8a3c896d70a871bfb4a0724c007d709891a88580c3eed777bb80ddcbc9"],
+  ["scripts/codec_proto_schema.mjs", "16190795b371ae324419d1e73d75a872368607f5a076e1de721c8c2798da233f"],
   ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
   ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
   ["scripts/generate_codec_proto.mjs", "07979a127107e964eb5c1cf1727e1d7f117fe17dd15e97afd101d683d03cf11b"],
   ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
-  ["scripts/harden_codec_sdk_proto.mjs", "4bf1c51dcb1f1a29f0d31d9d7dc4c8c01fd61208ead65cc26a997858c60d3255"],
+  ["scripts/harden_codec_sdk_proto.mjs", "c8ce1d3e86328e32925c2727b4e769a02daf3b7f356fe1d92a6959fd127e8d70"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
   ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
-  ["scripts/codec_proto_sensitivity.mjs", "c2f14b6f472c8c148ce3058135707afa342b4d2a0751b1534569d9ad519dca76"],
+  ["scripts/codec_proto_sensitivity.mjs", "45132292d02c1a8f35f58cbde59a3e930e5605b35df655eeb93840c97d86ffc0"],
   ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
   ["scripts/generate_codec_limits.mjs", "756ef83dade25c562063b88b1a03d1e00fcb33c78bf313168188c0718831c7f3"],
 ]);
@@ -680,7 +680,7 @@ assertContains("crates/ffi/src/guard.rs", "with_redacted_panic_hook");
 assertContains("crates/ffi/src/guard.rs", "INSIDE_NATIVE_BOUNDARY");
 assertContains("crates/ffi/src/kotlin_codec.rs", "with_redacted_panic_hook");
 assertContains("crates/pem/src/encode.rs", "String::with_capacity(output_length)");
-assertContains("crates/pem/src/decode.rs", "String::with_capacity(body_capacity)");
+assertContains("crates/pem/src/decode.rs", "body.try_reserve_exact(body_capacity)");
 assertNotContains("crates/pem/src/decode.rs", '.replace("\\r\\n"');
 assertContains("crates/codec/src/jcs.rs", "canonicalize_json_text");
 assertNotContains("crates/codec/src/jcs.rs", "canonicalize_trusted_json_value");
@@ -1996,6 +1996,10 @@ for (const path of packagePreflightWorkflows) {
 assertContains(".github/workflows/kotlin-android-package-preflight.yml", "Write native checksum manifest");
 assertContains(".github/workflows/kotlin-android-package-preflight.yml", "Test host native loader");
 assertContains("scripts/stage_maven_central_bundle.mjs", "verify_linux_glibc_floor.sh");
+assertContains(
+  ".github/workflows/kotlin-android-package-preflight.yml",
+  "bash scripts/verify_linux_glibc_floor.sh build/kotlin-native-resources",
+);
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/swift-package-release.yml",
   workflow: { contents: "read" },
@@ -2061,7 +2065,7 @@ for (const path of packagePreflightWorkflows) {
 }
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/dependency-security.yml",
-  workflow: { actions: "read", contents: "read", "security-events": "write" },
+  workflow: { actions: "read", contents: "read" },
 });
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/codeql.yml",
@@ -2159,7 +2163,7 @@ assertNotContains(".github/workflows/codeql.yml", "- language: swift");
 assertNotContains(".github/workflows/codeql.yml", "matrix.language == 'swift'");
 assertContains(".github/workflows/release-readiness.yml", "runs-on: macos-26");
 assertContains(".github/workflows/release-readiness.yml", 'test "$(uname -m)" = arm64');
-assertContains("scripts/release-readiness/sdk-source-policy.mjs", '"test", "--arch", "arm64"');
+assertContains("scripts/release-readiness/sdk-source-policy.mjs", '"test", "--arch", process.arch === "arm64" ? "arm64" : "x86_64"');
 assertContains(".github/workflows/release-readiness.yml", 'REALLYME_CODEC_SWIFTPM_RUNTIME_FFI: "1"');
 assertContains(".github/workflows/code-checks.yml", "npm audit --prefix packages/ts --omit=dev --audit-level=high");
 assertContains("scripts/verify_release_dependency_security.mjs", "DEPENDENCY_SECURITY_WORKFLOW");
@@ -2823,7 +2827,7 @@ assertTypescriptExport({
 const serializerExceptionPath = "packages/ts/src/serializeExactBinary.ts";
 const serializerExceptionDigest = createHash("sha256")
   .update(readFileSync(new URL(`../${serializerExceptionPath}`, import.meta.url))).digest("hex");
-if (serializerExceptionDigest !== "e9f644b3c10200cf1db04434d1fcec0197c83f68e81199eb7ec61407acc861be") {
+if (serializerExceptionDigest !== "92e9001d138c7075df5cbd27a0d9393719734a8bc635618e818afc8bc68a8a25") {
   fail("the temporary TypeScript serializer exception requires review");
 }
 assertContains(serializerExceptionPath, "reflect(schema, message, false)");

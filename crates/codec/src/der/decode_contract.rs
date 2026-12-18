@@ -67,11 +67,6 @@ fn read_value(
     let invalid = || DerError::new(DerErrorReason::InvalidValue);
     let kind = schema.kind.as_known().ok_or_else(invalid)?;
     let start = reader.contract_remaining()?;
-    let mut header_reader =
-        SliceReader::new_with_encoding_rules(start, EncodingRules::Der).map_err(map_backend)?;
-    Header::decode(&mut header_reader).map_err(map_backend)?;
-    let header_len = usize::try_from(header_reader.position())
-        .map_err(|_| DerError::new(DerErrorReason::ArithmeticOverflow))?;
     let mut result = proto::CodecDerValue::default();
     result.kind = kind.into();
     match kind {
@@ -98,9 +93,16 @@ fn read_value(
             result.bytes_value = copy_bytes(reader.read_utf8_string()?.as_bytes())?.into()
         }
         Kind::CODEC_DER_TYPE_SEQUENCE => {
-            result.children =
-                reserve_children(schema.children.len().min(reader.contract_element_limit()))?;
             reader.read_sequence(|nested| {
+                // Every DER TLV occupies at least two octets, so a sequence
+                // payload cannot hold more children than half its length.
+                let max_possible = nested.contract_remaining()?.len() / 2;
+                let capacity = schema
+                    .children
+                    .len()
+                    .min(nested.contract_remaining_elements()?)
+                    .min(max_possible);
+                result.children = reserve_children(capacity)?;
                 for child in &schema.children {
                     result.children.push(read_value(nested, source, child)?);
                 }
@@ -135,6 +137,11 @@ fn read_value(
         .checked_sub(start.as_ptr().addr())
         .ok_or(DerError::new(DerErrorReason::ArithmeticOverflow))?;
     let received = start.get(..length).ok_or_else(invalid)?;
+    let mut header_reader =
+        SliceReader::new_with_encoding_rules(received, EncodingRules::Der).map_err(map_backend)?;
+    Header::decode(&mut header_reader).map_err(map_backend)?;
+    let header_len = usize::try_from(header_reader.position())
+        .map_err(|_| DerError::new(DerErrorReason::ArithmeticOverflow))?;
     let contents = received.get(header_len..).ok_or_else(invalid)?;
     result.received = Some(span(source, received)?).into();
     result.contents = Some(span(source, contents)?).into();

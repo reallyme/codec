@@ -3136,7 +3136,10 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborInteger: Sendable, CustomR
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Value: Equatable, Sendable {
+  nonisolated enum OneOf_Value: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecDeterministicCborInteger.OneOf_Value(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case unsignedValue(ReallyMeProtoCodecDeterministicCborUnsignedInteger)
     case negativeValue(ReallyMeProtoCodecDeterministicCborNegativeInteger)
 
@@ -3250,7 +3253,10 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborMapKey: Sendable, CustomRe
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Key: Equatable, Sendable {
+  nonisolated enum OneOf_Key: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecDeterministicCborMapKey.OneOf_Key(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case integerKey(ReallyMeProtoCodecDeterministicCborInteger)
     case textKey(ReallyMeProtoCodecDeterministicCborText)
 
@@ -3454,7 +3460,10 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborValue: Sendable, CustomRef
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Value: Equatable, Sendable {
+  nonisolated enum OneOf_Value: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecDeterministicCborValue.OneOf_Value(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case nullValue(ReallyMeProtoCodecDeterministicCborNull)
     case boolValue(ReallyMeProtoCodecDeterministicCborBool)
     case integerValue(ReallyMeProtoCodecDeterministicCborInteger)
@@ -5016,7 +5025,10 @@ nonisolated struct ReallyMeProtoCodecGeneralCborInspectionResult: Sendable, Cust
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Value: Equatable, Sendable {
+  nonisolated enum OneOf_Value: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecGeneralCborInspectionResult.OneOf_Value(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case bytesValue(ReallyMeProtoCodecBytesResult)
     case textValue(ReallyMeProtoCodecTextResult)
     case integerValue(ReallyMeProtoCodecGeneralCborInteger)
@@ -5408,7 +5420,10 @@ nonisolated struct ReallyMeProtoCodecGeneralCborValue: @unchecked Sendable, Cust
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Value: Equatable, Sendable {
+  nonisolated enum OneOf_Value: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecGeneralCborValue.OneOf_Value(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case unsignedValue(ReallyMeProtoCodecGeneralCborUnsigned)
     case negativeValue(ReallyMeProtoCodecGeneralCborNegative)
     case bytesValue(ReallyMeProtoCodecBytesResult)
@@ -6542,7 +6557,10 @@ nonisolated struct ReallyMeProtoCodecJsonValue: Sendable, CustomReflectable {
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Kind: Equatable, Sendable {
+  nonisolated enum OneOf_Kind: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecJsonValue.OneOf_Kind(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case nullValue(ReallyMeProtoCodecJsonNull)
     /// SENSITIVE: scalar observations may identify a person.
     case boolValue(Bool)
@@ -6806,7 +6824,10 @@ nonisolated struct ReallyMeProtoCodecProviderOperationRequest: Sendable, CustomR
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Operation: Equatable, Sendable {
+  nonisolated enum OneOf_Operation: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecProviderOperationRequest.OneOf_Operation(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case info(ReallyMeProtoCodecProviderInfoRequest)
     case verifyLibrary(ReallyMeProtoCodecVerifiedLibraryRequest)
     case loadLibrary(ReallyMeProtoCodecLibraryLoadRequest)
@@ -7644,7 +7665,10 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Operation: Equatable, Sendable {
+  nonisolated enum OneOf_Operation: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecApiOperationRequest.OneOf_Operation(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     /// 1000-1999: multicodec table and prefix lookups. The upstream registry
     /// is intentionally broad, so keep ample room for validation and lookup
     /// operations without mixing them with adjacent codec families.
@@ -8243,7 +8267,10 @@ nonisolated struct ReallyMeProtoCodecApiOperationResult: Sendable, CustomReflect
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Result: Equatable, Sendable {
+  nonisolated enum OneOf_Result: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecApiOperationResult.OneOf_Result(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case multicodecPrefixForName(ReallyMeProtoCodecMulticodecSpec)
     case multicodecLookupPrefix(ReallyMeProtoCodecMulticodecLookupResult)
     case multicodecTable(ReallyMeProtoCodecMulticodecTableResult)
@@ -8351,7 +8378,10 @@ nonisolated struct ReallyMeProtoCodecApiOperationResponse: Sendable, CustomRefle
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
-  nonisolated enum OneOf_Outcome: Equatable, Sendable {
+  nonisolated enum OneOf_Outcome: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {
+    // Security post-processing: oneof variants can hold secrets or PII.
+    var debugDescription: String { "ReallyMeProtoCodecApiOperationResponse.OneOf_Outcome(<redacted>)" }
+    var customMirror: Mirror { Mirror(self, children: []) }
     case result(ReallyMeProtoCodecApiOperationResult)
     case error(ReallyMeProtoCodecApiError)
 

@@ -155,8 +155,15 @@ fn nested_structure_is_fully_canonicalized() {
 
 #[test]
 fn non_finite_numbers_rejected() {
-    // These tokens are outside JSON and must fail at the text boundary.
-    for source in ["NaN", "Infinity", "-Infinity", "1e400"] {
+    // Non-JSON tokens fail syntax validation; overflowing finite-syntax
+    // JSON numbers report NonFiniteNumber.
+    for source in ["NaN", "Infinity", "-Infinity"] {
         assert_eq!(canonicalize_json_text(source), Err(JcsError::InvalidJson));
+    }
+    for source in ["1e400", "-1e400"] {
+        assert_eq!(
+            canonicalize_json_text(source),
+            Err(JcsError::NonFiniteNumber)
+        );
     }
 }

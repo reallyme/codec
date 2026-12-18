@@ -105,6 +105,18 @@ function redactSwiftDebug() {
         fail(`generated Swift message ${swiftName} is missing ${required}`);
       }
     }
+    const structStart = source.indexOf(declaration);
+    const structEnd = source.indexOf("\n}\n", structStart);
+    if (structStart < 0 || structEnd < 0) {
+      fail(`unable to locate closing brace for Swift message ${swiftName}`);
+    }
+    let structBody = source.slice(structStart, structEnd);
+    const oneofPattern = /  nonisolated enum (OneOf_\w+): Equatable, Sendable \{/gu;
+    structBody = structBody.replace(oneofPattern, (_match, oneofName) => {
+      const redactedOneof = `  nonisolated enum ${oneofName}: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {\n    // Security post-processing: oneof variants can hold secrets or PII.\n    var debugDescription: String { "${swiftName}.${oneofName}(<redacted>)" }\n    var customMirror: Mirror { Mirror(self, children: []) }`;
+      return redactedOneof;
+    });
+    source = source.slice(0, structStart) + structBody + source.slice(structEnd);
   }
   // SwiftProtobuf formats through a generic Message extension. Public message
   // types would expose raw fields even when their concrete formatter is redacted.
@@ -184,14 +196,6 @@ ${hashOverride}`;
     ) {
       fail(`generated Java message ${messageName} is missing redaction overrides`);
     }
-    // The Java lite generator currently emits unstable whitespace around the
-    // bytes-field setter. Normalize it so checked-in generation is byte-for-
-    // byte reproducible across clean CI and local regeneration.
-    source = source.replace(
-      "   */\n  private void setPem(com.google.protobuf.ByteString value)",
-      "  */\n  private void setPem(com.google.protobuf.ByteString value)",
-    );
-    source = source.replace("value.getClass();\n  \n    pem_", "value.getClass();\n\n    pem_");
     const trailingNewlines = messageName === "CodecPemDecodeRequest" ? "\n" : "\n\n";
     source = source.replace(/\n+$/u, trailingNewlines);
     writeFileSync(filePath, source);

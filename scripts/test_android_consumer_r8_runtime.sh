@@ -195,7 +195,7 @@ if [[ -n "$AVD_NAME" ]]; then
     ensure_avd_exists
     # Runtime gates must not inherit a stale or undersized userdata image. The
     # Android 17 image's default partition can be too small for package install.
-    "$EMULATOR" -avd "$AVD_NAME" -wipe-data -partition-size "$ANDROID_R8_DATA_PARTITION_MB" -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect >"$EMULATOR_LOG" 2>&1 &
+    "$EMULATOR" -avd "$AVD_NAME" -wipe-data -partition-size "$ANDROID_R8_DATA_PARTITION_MB" -no-window -no-audio -no-boot-anim -no-snapshot -gpu software >"$EMULATOR_LOG" 2>&1 &
     emulator_pid="$!"
 fi
 

@@ -13,13 +13,30 @@ use crate::{
 use base64::{decoded_len_estimate, engine::general_purpose::STANDARD, Engine as _};
 use zeroize::Zeroizing;
 const DEFAULT_MAX_BLOCKS: usize = 64;
+const HARD_MAX_PEM_INPUT_LEN: usize = 16 * 1024 * 1024;
+const HARD_MAX_DER_LEN: usize = 16 * 1024 * 1024;
+const HARD_MAX_BLOCKS: usize = 4_096;
 
-fn limit(configured: u32, default: usize) -> Result<usize, PemError> {
+fn limit(configured: u32, default: usize, hard_max: usize) -> Result<usize, PemError> {
     if configured == 0 {
         Ok(default)
     } else {
-        usize::try_from(configured).map_err(|_| PemError::InvalidOptions)
+        let value = usize::try_from(configured).map_err(|_| PemError::InvalidOptions)?;
+        if value > hard_max {
+            return Err(PemError::InvalidOptions);
+        }
+        Ok(value)
     }
+}
+
+fn encoded_der_limit(max_der: usize) -> Result<usize, PemError> {
+    let max_der_u64 = u64::try_from(max_der).map_err(|_| PemError::InvalidOptions)?;
+    let encoded = max_der_u64
+        .checked_add(2)
+        .and_then(|value| value.checked_div(3))
+        .and_then(|value| value.checked_mul(4))
+        .ok_or(PemError::InvalidOptions)?;
+    usize::try_from(encoded).map_err(|_| PemError::InvalidOptions)
 }
 
 /// Decode bounded PEM blocks into schema-generated owners that clear labels
@@ -34,9 +51,14 @@ pub fn decode_pem_bundle(
     input: &[u8],
     options: &CodecPemBundleDecodeOptions,
 ) -> Result<CodecPemBundleDecodeResult, PemError> {
-    let max_input = limit(options.max_input_len, DEFAULT_MAX_PEM_INPUT_LEN)?;
-    let max_der = limit(options.max_der_len, DEFAULT_MAX_DER_LEN)?;
-    let max_blocks = limit(options.max_blocks, DEFAULT_MAX_BLOCKS)?;
+    let max_input = limit(
+        options.max_input_len,
+        DEFAULT_MAX_PEM_INPUT_LEN,
+        HARD_MAX_PEM_INPUT_LEN,
+    )?;
+    let max_der = limit(options.max_der_len, DEFAULT_MAX_DER_LEN, HARD_MAX_DER_LEN)?;
+    let max_blocks = limit(options.max_blocks, DEFAULT_MAX_BLOCKS, HARD_MAX_BLOCKS)?;
+    let encoded_limit = encoded_der_limit(max_der)?;
     if input.len() > max_input {
         return Err(PemError::InputTooLarge);
     }
@@ -62,11 +84,6 @@ pub fn decode_pem_bundle(
         if result.blocks.len() >= max_blocks {
             return Err(PemError::ResourceLimitExceeded);
         }
-        let encoded_limit = max_der
-            .checked_add(2)
-            .and_then(|value| value.checked_div(3))
-            .and_then(|value| value.checked_mul(4))
-            .ok_or(PemError::InvalidOptions)?;
         // Count before allocating. Never grow a buffer that contains armor or
         // decoded identifying bytes, including during malformed-base64 failure.
         let count = frame

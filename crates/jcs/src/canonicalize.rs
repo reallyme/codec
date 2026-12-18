@@ -91,17 +91,19 @@ fn write_sensitive_canonical(
         }
         SensitiveJsonValue::Object(values) => {
             let child_depth = descend(depth)?;
-            let mut keys: Vec<&String> = values.keys().collect();
-            keys.sort_by(|left, right| utf16_cmp(left, right));
+            let mut entries: Vec<(&String, &SensitiveJsonValue)> = values
+                .iter()
+                .map(|(key, value)| (key, value.as_ref()))
+                .collect();
+            entries.sort_by(|left, right| utf16_cmp(left.0, right.0));
 
             output.push('{');
-            for (index, key) in keys.iter().enumerate() {
+            for (index, (key, value)) in entries.iter().enumerate() {
                 if index > 0 {
                     output.push(',');
                 }
                 write_escaped_string(key, output);
                 output.push(':');
-                let value = values.get(*key).ok_or(JcsError::SerializationError)?;
                 write_sensitive_canonical(value, child_depth, output)?;
             }
             output.push('}');
@@ -152,20 +154,16 @@ fn canonical_sensitive_object_len(
     depth: usize,
 ) -> Result<usize, JcsError> {
     let child_depth = descend(depth)?;
-    let mut keys: Vec<&String> = values.keys().collect();
-    keys.sort_by(|left, right| utf16_cmp(left, right));
-
     let mut length = "{"
         .len()
         .checked_add("}".len())
         .ok_or(JcsError::SerializationError)?;
-    for (index, key) in keys.iter().enumerate() {
+    for (index, (key, value)) in values.iter().enumerate() {
         if index > 0 {
             length = length
                 .checked_add(",".len())
                 .ok_or(JcsError::SerializationError)?;
         }
-        let value = values.get(*key).ok_or(JcsError::SerializationError)?;
         let value_length = canonicalized_sensitive_len(value, child_depth)?;
         length = length
             .checked_add(escaped_string_len(key)?)

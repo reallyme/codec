@@ -19,6 +19,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .deterministicCborEncode(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -44,6 +45,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .deterministicCborDecode(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -74,6 +76,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .dagCborEncode(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -99,6 +102,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .dagCborDecode(var result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         operationResult.result = nil
@@ -112,7 +116,7 @@ extension ReallyMeCodec {
         guard result.unknownFields.data.isEmpty, result.hasValue else {
             throw ReallyMeCodecError.providerFailure
         }
-        try validateProviderDeterministicCborValue(result.value)
+        try validateProviderDagCborValue(result.value)
         return try sdkValue(result.value)
     }
 }
@@ -144,7 +148,7 @@ private func clearProtoDecodeResult(
 // A live second owner would make Data allocate a copy and leave the original
 // bytes unwiped. The serialized request/result buffer has a separate wipe;
 // managed-runtime ownership outside this tree cannot be guaranteed here.
-private func clearProtoValue(_ value: inout ReallyMeProtoCodecDeterministicCborValue) {
+func clearProtoValue(_ value: inout ReallyMeProtoCodecDeterministicCborValue) {
     var detachedValue: ReallyMeProtoCodecDeterministicCborValue.OneOf_Value? = nil
     swap(&value.value, &detachedValue)
     switch detachedValue {

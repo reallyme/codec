@@ -290,4 +290,102 @@ extension ReallyMeCodecTests {
         otherRequest.hash(into: &otherHasher)
         XCTAssertEqual(redactedHash, otherHasher.finalize())
     }
+
+    func testPemExplicitZeroBoundsAreRejectedAsInvalidInput() {
+        XCTAssertThrowsError(
+            try pemDecodeOperationRequestBytes(
+                pem: Array("-----BEGIN PUBLIC KEY-----\nAA==\n-----END PUBLIC KEY-----\n".utf8),
+                options: ReallyMePemDecodeOptions(maxInputLen: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+        XCTAssertThrowsError(
+            try pemDecodeOperationRequestBytes(
+                pem: Array("-----BEGIN PUBLIC KEY-----\nAA==\n-----END PUBLIC KEY-----\n".utf8),
+                options: ReallyMePemDecodeOptions(maxDerLen: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+        XCTAssertThrowsError(
+            try pemEncodeOperationRequestBytes(
+                label: .publicKey,
+                der: [1, 2, 3],
+                options: ReallyMePemEncodeOptions(maxDerLen: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+        XCTAssertThrowsError(
+            try pemEncodeOperationRequestBytes(
+                label: .publicKey,
+                der: [1, 2, 3],
+                options: ReallyMePemEncodeOptions(lineWidth: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+    }
+
+    func testValidateProviderDagCborRejectsOutOfRangeUnsignedAndIntegerMapKeys() {
+        var unsigned = ReallyMeProtoCodecDeterministicCborUnsignedInteger()
+        unsigned.value = UInt64(Int64.max) + 1
+        var integer = ReallyMeProtoCodecDeterministicCborInteger()
+        integer.unsignedValue = unsigned
+        var largeUnsignedValue = ReallyMeProtoCodecDeterministicCborValue()
+        largeUnsignedValue.integerValue = integer
+        XCTAssertNoThrow(try validateProviderDeterministicCborValue(largeUnsignedValue))
+        XCTAssertThrowsError(try validateProviderDagCborValue(largeUnsignedValue)) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .providerFailure)
+        }
+
+        var smallUnsigned = ReallyMeProtoCodecDeterministicCborUnsignedInteger()
+        smallUnsigned.value = 1
+        var intKeyInteger = ReallyMeProtoCodecDeterministicCborInteger()
+        intKeyInteger.unsignedValue = smallUnsigned
+        var key = ReallyMeProtoCodecDeterministicCborMapKey()
+        key.integerKey = intKeyInteger
+        var nullValue = ReallyMeProtoCodecDeterministicCborValue()
+        nullValue.nullValue = ReallyMeProtoCodecDeterministicCborNull()
+        var entry = ReallyMeProtoCodecDeterministicCborMapEntry()
+        entry.key = key
+        entry.value = nullValue
+        var map = ReallyMeProtoCodecDeterministicCborMap()
+        map.entries = [entry]
+        var intKeyMapValue = ReallyMeProtoCodecDeterministicCborValue()
+        intKeyMapValue.mapValue = map
+        XCTAssertNoThrow(try validateProviderDeterministicCborValue(intKeyMapValue))
+        XCTAssertThrowsError(try validateProviderDagCborValue(intKeyMapValue)) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .providerFailure)
+        }
+    }
+
+    #if canImport(Darwin)
+        func testVerifiedLibraryLoadRejectsFifoWithoutBlocking() throws {
+            let temporaryDirectory = FileManager.default.temporaryDirectory
+                .appendingPathComponent("reallyme-codec-fifo-\(UUID().uuidString)")
+            try FileManager.default.createDirectory(
+                at: temporaryDirectory,
+                withIntermediateDirectories: true
+            )
+            defer {
+                try? FileManager.default.removeItem(at: temporaryDirectory)
+            }
+            let fifoPath = temporaryDirectory.appendingPathComponent("libfake.dylib").path
+            XCTAssertEqual(mkfifo(fifoPath, 0o600), 0)
+            XCTAssertThrowsError(
+                try ReallyMeCodecRustCAbiLibrary(
+                    path: fifoPath,
+                    expectedSHA256: [UInt8](repeating: 0, count: 32)
+                )
+            ) { error in
+                XCTAssertEqual(error as? ReallyMeCodecError, .dynamicLibraryNotFound)
+            }
+        }
+    #endif
 }

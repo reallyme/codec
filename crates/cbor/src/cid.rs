@@ -69,7 +69,7 @@ pub fn verify_dag_cbor_cid(
     let _validated = Zeroizing::new(decode_dag_cbor(bytes)?);
     let expected_cid = dag_cbor_cid(dag_cbor_multihash(bytes));
     let expected = expected_cid.to_string();
-    let Some((actual_cid, _base)) = parse_cid_string(cid_str) else {
+    let Some((actual_cid, _base)) = parse_cid_string(cid_str, false) else {
         return Ok(DagCborCidVerification {
             status: CidVerificationStatus::InvalidCid,
             expected_cid: expected,
@@ -118,10 +118,28 @@ pub fn is_valid_cid_string(s: &str) -> bool {
 /// codes and 0..=64 digest bytes when the declared length matches the suffix;
 /// successful parsing makes no hash-support or content-integrity claim.
 pub fn try_parse_cid(s: &str) -> Option<ParsedCid> {
-    parse_cid_string(s).map(|(cid, _base)| ParsedCid(cid))
+    parse_cid_string(s, true).map(|(cid, _base)| ParsedCid(cid))
 }
 
-fn parse_cid_string(s: &str) -> Option<(Cid, Option<Base>)> {
+fn has_valid_multibase_case(base: Base, payload: &str) -> bool {
+    match base {
+        Base::Base16Lower
+        | Base::Base32Lower
+        | Base::Base32PadLower
+        | Base::Base32HexLower
+        | Base::Base32HexPadLower
+        | Base::Base36Lower => !payload.bytes().any(|byte| byte.is_ascii_uppercase()),
+        Base::Base16Upper
+        | Base::Base32Upper
+        | Base::Base32PadUpper
+        | Base::Base32HexUpper
+        | Base::Base32HexPadUpper
+        | Base::Base36Upper => !payload.bytes().any(|byte| byte.is_ascii_lowercase()),
+        _ => true,
+    }
+}
+
+fn parse_cid_string(s: &str, strict_case: bool) -> Option<(Cid, Option<Base>)> {
     if s.len() > MAX_CID_STRING_LEN {
         return None;
     }
@@ -131,6 +149,15 @@ fn parse_cid_string(s: &str) -> Option<(Cid, Option<Base>)> {
         (None, Base::Base58Btc.decode(s).ok()?)
     } else {
         let (base, bytes) = multibase_decode(s).ok()?;
+        if base == Base::Identity {
+            return None;
+        }
+        if strict_case {
+            let payload = s.get(base.code().len_utf8()..)?;
+            if !has_valid_multibase_case(base, payload) {
+                return None;
+            }
+        }
         (Some(base), bytes)
     };
     let cid = parse_cid_wire(&decoded, base.is_some())?;

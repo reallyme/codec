@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+use core::cell::RefCell;
+
 use js_sys::{Function, JsString, Object, Reflect, Symbol, Uint8Array};
 use wasm_bindgen::convert::TryFromJsValue;
 use wasm_bindgen::{JsCast, JsValue};
@@ -21,7 +23,75 @@ const SHADOWED_BYTE_METADATA: [&str; 6] = [
     "subarray",
 ];
 
-fn checked_array_length(value: &Uint8Array) -> Result<u32, JsValue> {
+struct TypedArrayIntrinsics {
+    uint8_array_prototype: Object,
+    to_string_tag_getter: Function,
+    length_getter: Function,
+    subarray: Function,
+    set: Function,
+    uint8_array_brand: JsValue,
+    shadowed_keys: [JsValue; 6],
+}
+
+impl TypedArrayIntrinsics {
+    fn resolve() -> Result<Self, JsValue> {
+        let probe = Uint8Array::new_with_length(0);
+        let uint8_array_prototype = Object::get_prototype_of(&probe);
+        let typed_array_prototype = Object::get_prototype_of(&uint8_array_prototype);
+        let get_key = JsValue::from_str("get");
+        let to_string_tag_descriptor = Object::get_own_property_descriptor(
+            &typed_array_prototype,
+            Symbol::to_string_tag().as_ref(),
+        );
+        let to_string_tag_getter = Reflect::get(&to_string_tag_descriptor, &get_key)?
+            .dyn_into::<Function>()
+            .map_err(|_| invalid_input())?;
+        let length_descriptor = Object::get_own_property_descriptor(
+            &typed_array_prototype,
+            &JsValue::from_str("length"),
+        );
+        let length_getter = Reflect::get(&length_descriptor, &get_key)?
+            .dyn_into::<Function>()
+            .map_err(|_| invalid_input())?;
+        let subarray = Reflect::get(&uint8_array_prototype, &JsValue::from_str("subarray"))?
+            .dyn_into::<Function>()
+            .map_err(|_| invalid_input())?;
+        let set = Reflect::get(&uint8_array_prototype, &JsValue::from_str("set"))?
+            .dyn_into::<Function>()
+            .map_err(|_| invalid_input())?;
+        Ok(Self {
+            uint8_array_prototype,
+            to_string_tag_getter,
+            length_getter,
+            subarray,
+            set,
+            uint8_array_brand: JsValue::from_str(UINT8_ARRAY_BRAND),
+            shadowed_keys: SHADOWED_BYTE_METADATA.map(JsValue::from_str),
+        })
+    }
+}
+
+thread_local! {
+    static TYPED_ARRAY_INTRINSICS: RefCell<Option<TypedArrayIntrinsics>> = const { RefCell::new(None) };
+}
+
+fn with_intrinsics<T>(
+    operation: impl FnOnce(&TypedArrayIntrinsics) -> Result<T, JsValue>,
+) -> Result<T, JsValue> {
+    TYPED_ARRAY_INTRINSICS.with(|slot| {
+        let mut guard = slot.borrow_mut();
+        if guard.is_none() {
+            *guard = Some(TypedArrayIntrinsics::resolve()?);
+        }
+        let intrinsics = guard.as_ref().ok_or_else(invalid_input)?;
+        operation(intrinsics)
+    })
+}
+
+fn checked_array_length_with(
+    value: &Uint8Array,
+    intrinsics: &TypedArrayIntrinsics,
+) -> Result<u32, JsValue> {
     // A detached typed array reports length zero. Read it before and after
     // the copy so a length race fails closed without reusing caller storage.
     // Raw WASM callers can bypass TypeScript and pass null despite the Rust
@@ -30,25 +100,28 @@ fn checked_array_length(value: &Uint8Array) -> Result<u32, JsValue> {
     // The intrinsic brand distinguishes the actual element type even when a
     // different view has been given Uint8Array.prototype. Proxies lack the slot;
     // inspect it before any operation that could invoke a proxy prototype trap.
-    let brand = typed_array_getter(Symbol::to_string_tag().as_ref())?
+    let brand = intrinsics
+        .to_string_tag_getter
         .call0(raw)
         .map_err(|_| invalid_input())?;
-    if brand != JsValue::from_str(UINT8_ARRAY_BRAND) {
+    if brand != intrinsics.uint8_array_brand {
         return Err(invalid_input());
     }
-    let native_prototype = Object::get_prototype_of(&Uint8Array::new_with_length(0));
-    if !Object::is(&Object::get_prototype_of(value), &native_prototype) {
+    if !Object::is(
+        &Object::get_prototype_of(value),
+        &intrinsics.uint8_array_prototype,
+    ) {
         return Err(invalid_input());
     }
     // Native subarray consults constructor/species. Reject caller overrides
     // before that operation can invoke a getter or substitute different bytes.
-    for property in SHADOWED_BYTE_METADATA {
-        if !Object::get_own_property_descriptor(value, &JsValue::from_str(property)).is_undefined()
-        {
+    for key in &intrinsics.shadowed_keys {
+        if !Object::get_own_property_descriptor(value, key).is_undefined() {
             return Err(invalid_input());
         }
     }
-    let length = typed_array_getter(&JsValue::from_str("length"))?
+    let length = intrinsics
+        .length_getter
         .call0(raw)
         .map_err(|_| invalid_input())?;
     let number = length.as_f64().ok_or_else(invalid_input)?;
@@ -61,32 +134,27 @@ fn checked_array_length(value: &Uint8Array) -> Result<u32, JsValue> {
     u32::try_from_js_value(length).map_err(|_| invalid_input())
 }
 
-fn typed_array_getter(property: &JsValue) -> Result<Function, JsValue> {
-    let typed_array_prototype =
-        Object::get_prototype_of(&Object::get_prototype_of(&Uint8Array::new_with_length(0)));
-    let descriptor = Object::get_own_property_descriptor(&typed_array_prototype, property);
-    Reflect::get(&descriptor, &JsValue::from_str("get"))?
-        .dyn_into::<Function>()
-        .map_err(|_| invalid_input())
-}
-
-fn typed_array_method(name: &str) -> Result<Function, JsValue> {
-    let prototype = Object::get_prototype_of(&Uint8Array::new_with_length(0));
-    Reflect::get(&prototype, &JsValue::from_str(name))?
-        .dyn_into::<Function>()
-        .map_err(|_| invalid_input())
+fn checked_array_length(value: &Uint8Array) -> Result<u32, JsValue> {
+    with_intrinsics(|intrinsics| checked_array_length_with(value, intrinsics))
 }
 
 fn checked_subarray(value: &Uint8Array, start: u32, end: u32) -> Result<Uint8Array, JsValue> {
-    typed_array_method("subarray")?
-        .call2(value.as_ref(), &JsValue::from(start), &JsValue::from(end))?
-        .dyn_into::<Uint8Array>()
-        .map_err(|_| invalid_input())
+    with_intrinsics(|intrinsics| {
+        intrinsics
+            .subarray
+            .call2(value.as_ref(), &JsValue::from(start), &JsValue::from(end))?
+            .dyn_into::<Uint8Array>()
+            .map_err(|_| invalid_input())
+    })
 }
 
 fn checked_set(value: &Uint8Array, source: &JsValue, offset: u32) -> Result<(), JsValue> {
-    let _ = typed_array_method("set")?.call2(value.as_ref(), source, &JsValue::from(offset))?;
-    Ok(())
+    with_intrinsics(|intrinsics| {
+        let _ = intrinsics
+            .set
+            .call2(value.as_ref(), source, &JsValue::from(offset))?;
+        Ok(())
+    })
 }
 
 /// Transfer an encoded string to JavaScript while wiping its Rust allocation.
@@ -209,8 +277,17 @@ pub(crate) fn zeroizing_bytes_with_maximum(
     value: &Uint8Array,
     maximum: usize,
 ) -> Result<Zeroizing<Vec<u8>>, JsValue> {
+    zeroizing_bytes_if_within(value, maximum)?.ok_or_else(invalid_input)
+}
+
+pub(crate) fn zeroizing_bytes_if_within(
+    value: &Uint8Array,
+    maximum: usize,
+) -> Result<Option<Zeroizing<Vec<u8>>>, JsValue> {
     let source_length = checked_array_length(value).map_err(|_| invalid_input())?;
-    let capacity = snapshot_capacity(source_length, maximum).ok_or_else(invalid_input)?;
+    let Some(capacity) = snapshot_capacity(source_length, maximum) else {
+        return Ok(None);
+    };
 
     // Do not call Uint8Array::to_vec() on caller-owned storage. js-sys sizes
     // that allocation from one length read and performs its unsafe raw copy
@@ -235,7 +312,7 @@ pub(crate) fn zeroizing_bytes_with_maximum(
     // soon as Rust has its zeroizing copy.
     let result = Zeroizing::new(snapshot.to_vec());
     snapshot.fill(0, 0, capacity);
-    Ok(result)
+    Ok(Some(result))
 }
 
 pub(crate) fn validate_input_lengths(lengths: &[usize]) -> Result<(), JsValue> {

@@ -267,6 +267,7 @@ export const codecProtoProviderOutputMessages = Object.freeze([
   "CodecEmptyResult",
   "CodecByteSpan",
   "CodecGeneralCborTaggedBytes",
+  "CodecGeneralCborOptions",
   "CodecGeneralCborError",
   "CodecDerError",
   "CodecTlvError",

@@ -21,7 +21,10 @@ jobs:
       fail-fast: false
       matrix:
         target:
+          - base64
           - base64url
+          - hex
+          - pem_decode
           - dag_cbor
           - deterministic_cbor
           - general_cbor

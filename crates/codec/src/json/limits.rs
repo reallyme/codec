@@ -78,12 +78,23 @@ impl Budget {
         Ok(())
     }
 
-    pub(super) fn string_capacity(&self, encoded: usize) -> Result<usize, JsonError> {
-        let remaining = self
-            .total_string
-            .checked_sub(self.used_string)
+    pub(super) fn check_text(&self, current: usize, additional: usize) -> Result<(), JsonError> {
+        let next_string = current.checked_add(additional).ok_or_else(overflow)?;
+        if next_string > self.string {
+            return Err(JsonError::new(
+                R::CODEC_ERROR_REASON_CANONICAL_JSON_STRING_LIMIT,
+            ));
+        }
+        let next_total = self
+            .used_string
+            .checked_add(next_string)
             .ok_or_else(overflow)?;
-        Ok(encoded.min(self.string).min(remaining))
+        if next_total > self.total_string {
+            return Err(JsonError::new(
+                R::CODEC_ERROR_REASON_CANONICAL_JSON_TOTAL_STRING_LIMIT,
+            ));
+        }
+        Ok(())
     }
 
     pub(super) fn text(&mut self, current: usize, additional: usize) -> Result<(), JsonError> {

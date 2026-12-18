@@ -21,8 +21,9 @@ pub(super) fn identifier_length(
         .first()
         .ok_or(TlvError::new(ErrorReason::EmptyInput))?;
     // End-of-contents terminates an indefinite container; it is never an outer
-    // definite value. Recovery from padding belongs to the consuming protocol.
-    if first == 0 {
+    // definite value. In DER, universal tag 0 (constructed 0x20 as well as
+    // primitive 0x00) is reserved for EOC and never a valid definite tag.
+    if first == 0 || (options.der && first == 0x20) {
         return Err(TlvError::new(ErrorReason::InvalidIdentifier));
     }
     let mut offset = 1usize;

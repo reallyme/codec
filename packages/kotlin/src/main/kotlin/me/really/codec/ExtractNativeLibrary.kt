@@ -135,7 +135,7 @@ internal fun extractVerifiedLibrary(resource: NativeResource, expected: Expected
 internal fun createNativeExtractionDirectory(configuredRoot: String? = System.getProperty("java.io.tmpdir")): Path? {
     return try {
         val rootValue = configuredRoot ?: return null
-        val root = Path.of(rootValue).toRealPath(LinkOption.NOFOLLOW_LINKS)
+        val root = Path.of(rootValue).toRealPath()
         if (!Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS)) {
             return null
         }
@@ -153,11 +153,17 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
                     "unix:mode",
                     LinkOption.NOFOLLOW_LINKS,
                 ) as? Int ?: return null
-            val currentUser = System.getProperty("user.name") ?: return null
-            if (
-                !isSecureNativePosixTempMode(mode) ||
-                !isTrustedNativePosixTempOwner(attributes.owner().name, currentUser)
-            ) {
+            val ownerUid =
+                Files.getAttribute(
+                    root,
+                    "unix:uid",
+                    LinkOption.NOFOLLOW_LINKS,
+                ) as? Int
+            val currentUser = System.getProperty("user.name") ?: ""
+            val trustedOwner =
+                ownerUid == 0 ||
+                    isTrustedNativePosixTempOwner(attributes.owner().name, currentUser)
+            if (!isSecureNativePosixTempMode(mode) || !trustedOwner) {
                 return null
             }
             Files.createTempDirectory(
@@ -175,7 +181,7 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
                     LinkOption.NOFOLLOW_LINKS,
                 ) ?: return null
             val currentUser = System.getProperty("user.name") ?: return null
-            if (!isSecureAclTempRoot(aclView, currentUser)) {
+            if (!isSecureAclTempRoot(aclView, currentUser, System.getenv("USERDOMAIN"))) {
                 return null
             }
             val directory = Files.createTempDirectory(root, "reallyme-codec-native-")
@@ -203,23 +209,25 @@ internal fun isSecureNativePosixTempMode(mode: Int): Boolean {
 }
 
 internal fun isTrustedNativePosixTempOwner(owner: String, currentUser: String): Boolean =
-    owner == currentUser || owner == "root" || owner == "0"
+    owner == "root" ||
+        owner == "0" ||
+        (currentUser.isNotEmpty() && currentUser != "?" && owner == currentUser)
 
-private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String): Boolean {
+private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String, userDomain: String?): Boolean {
     // Windows display names are not identities: another domain can have
     // the same final username, and a name may contain a SID as text.
     // Resolve principals through the filesystem provider and compare the
     // returned identities, which Windows backs with account SIDs.
     val lookup = FileSystems.getDefault().userPrincipalLookupService
-    val currentPrincipal = lookup.lookupPrincipalByName(currentUser)
+    val currentPrincipal = resolveCurrentWindowsPrincipal(lookup, currentUser, userDomain)
     val systemPrincipal =
-        lookupTrustedNativeAclPrincipal(
+        tryLookupTrustedNativeAclPrincipal(
             lookup,
             WINDOWS_SYSTEM_SID,
             WINDOWS_SYSTEM_ACCOUNT,
         )
     val administratorsPrincipal =
-        lookupTrustedNativeAclPrincipal(
+        tryLookupTrustedNativeAclPrincipal(
             lookup,
             WINDOWS_ADMINISTRATORS_SID,
             WINDOWS_ADMINISTRATORS_ACCOUNT,
@@ -253,6 +261,23 @@ private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String)
     }
 }
 
+internal fun resolveCurrentWindowsPrincipal(
+    lookup: UserPrincipalLookupService,
+    currentUser: String,
+    userDomain: String?,
+): UserPrincipal {
+    val domain = userDomain?.trim().orEmpty()
+    if (domain.isNotEmpty() && !currentUser.contains('\\') && !currentUser.contains('@')) {
+        try {
+            return lookup.lookupPrincipalByName("$domain\\$currentUser")
+        } catch (_: UserPrincipalNotFoundException) {
+            // Fall through to the unqualified principal lookup when USERDOMAIN
+            // is absent from the active account database.
+        }
+    }
+    return lookup.lookupPrincipalByName(currentUser)
+}
+
 internal fun lookupTrustedNativeAclPrincipal(
     lookup: UserPrincipalLookupService,
     sid: String,
@@ -265,15 +290,33 @@ internal fun lookupTrustedNativeAclPrincipal(
         // LookupAccountName. Some hosts do not accept textual SIDs there.
         // The fully qualified fallback is still resolved to a principal and
         // compared by identity, never by its display name.
-        lookup.lookupPrincipalByName(qualifiedAccountName)
+        try {
+            lookup.lookupPrincipalByName(qualifiedAccountName)
+        } catch (_: UserPrincipalNotFoundException) {
+            lookup.lookupPrincipalByGroupName(qualifiedAccountName)
+        }
+    }
+
+private fun tryLookupTrustedNativeAclPrincipal(
+    lookup: UserPrincipalLookupService,
+    sid: String,
+    qualifiedAccountName: String,
+): UserPrincipal? =
+    try {
+        lookupTrustedNativeAclPrincipal(lookup, sid, qualifiedAccountName)
+    } catch (_: UserPrincipalNotFoundException) {
+        null
     }
 
 internal fun isTrustedNativeAclPrincipal(
     principal: UserPrincipal,
     currentUser: UserPrincipal,
-    system: UserPrincipal,
-    administrators: UserPrincipal,
-): Boolean = principal == currentUser || principal == system || principal == administrators
+    system: UserPrincipal?,
+    administrators: UserPrincipal?,
+): Boolean =
+    principal == currentUser ||
+        (system != null && principal == system) ||
+        (administrators != null && principal == administrators)
 
 private fun restrictAclToOwner(path: Path, writable: Boolean): Boolean {
     return try {

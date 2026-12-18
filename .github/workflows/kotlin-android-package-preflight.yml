@@ -246,6 +246,9 @@ jobs:
           path: build/kotlin-native-resources
           merge-multiple: true
 
+      - name: Verify Linux glibc compatibility floor
+        run: bash scripts/verify_linux_glibc_floor.sh build/kotlin-native-resources
+
       - name: Write native checksum manifest
         run: node scripts/write_native_manifest.mjs build/kotlin-native-resources build/kotlin-native-resources/me/really/codec/native/native-manifest.json
 

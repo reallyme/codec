@@ -50,14 +50,16 @@ fn compatibility_matches_established_pem_admission_and_exact_der() {
                     parity(format!("-----BEGIN {label}-----{newline}{spaced}{newline}-----END {label}-----").as_bytes());
                 }
             }
-            for headers in [
-                "Name: Value\n\n",
-                "Name: Value\r\n\r\n",
-                "Broken header\n\n",
+            for (headers, body_newline) in [
+                ("Name: Value\n\n", "\n"),
+                ("Name: Value\r\n\r\n", "\r\n"),
+                ("Broken header\n\n", "\n"),
             ] {
                 parity(
-                    format!("-----BEGIN {label}-----\n{headers}{encoded}\n-----END {label}-----")
-                        .as_bytes(),
+                    format!(
+                        "-----BEGIN {label}-----\n{headers}{encoded}{body_newline}-----END {label}-----"
+                    )
+                    .as_bytes(),
                 );
             }
         }
@@ -215,6 +217,47 @@ fn strict_armor_boundaries_occupy_separate_lines() {
                 .blocks
                 .len(),
             2
+        );
+    }
+    assert!(decode_pem_bundle(format!("{block}\n\u{000c}").as_bytes(), &options).is_err());
+}
+
+#[test]
+fn bundle_options_enforce_hard_ceilings() {
+    let block = b"-----BEGIN CERTIFICATE-----\nAQID\n-----END CERTIFICATE-----\n";
+    let over_16_mib = 16 * 1024 * 1024 + 1;
+    for options in [
+        CodecPemBundleDecodeOptions::default().with_max_input_len(over_16_mib),
+        CodecPemBundleDecodeOptions::default().with_max_input_len(u32::MAX),
+        CodecPemBundleDecodeOptions::default().with_max_der_len(over_16_mib),
+        CodecPemBundleDecodeOptions::default().with_max_der_len(u32::MAX),
+        CodecPemBundleDecodeOptions::default().with_max_blocks(4_097),
+        CodecPemBundleDecodeOptions::default().with_max_blocks(u32::MAX),
+    ] {
+        assert_eq!(
+            decode_pem_bundle(block, &options).err(),
+            Some(PemError::InvalidOptions)
+        );
+    }
+}
+
+#[test]
+fn compatible_mode_splits_earliest_header_separator_and_rejects_control_labels() {
+    let crlf_header_lf_gap =
+        b"-----BEGIN CERTIFICATE-----\r\nProc-Type: 4,ENCRYPTED\r\n\r\nAQID\n\nBAUG\n-----END CERTIFICATE-----\n";
+    let decoded = decode_pem_bundle(crlf_header_lf_gap, &compatible()).unwrap();
+    assert_eq!(decoded.blocks.len(), 1);
+    assert_eq!(decoded.blocks[0].der.as_ref(), &[1, 2, 3, 4, 5, 6]);
+
+    for control in [b'\0', b'\n', b'\r', 0x1b, 0x7f] {
+        let mut crafted = b"-----BEGIN A".to_vec();
+        crafted.push(control);
+        crafted.extend_from_slice(b"B-----\nAQID\n-----END A");
+        crafted.push(control);
+        crafted.extend_from_slice(b"B-----\n");
+        assert_eq!(
+            decode_pem_bundle(&crafted, &compatible()).err(),
+            Some(PemError::InvalidBoundary)
         );
     }
 }

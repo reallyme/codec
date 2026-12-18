@@ -339,6 +339,13 @@ val verifyBundledNativeResources =
                     "missing ReallyMe codec native resources: ${missing.joinToString(", ")}",
                 )
             }
+            val manifestText = root.resolve("me/really/codec/native/native-manifest.json").readText()
+            if (
+                !manifestText.contains("\"schemaVersion\": 1") ||
+                !manifestText.contains("\"package\": \"reallyme-codec-native\"")
+            ) {
+                throw GradleException("ReallyMe codec native-manifest.json is missing required metadata")
+            }
             for (relativePath in requiredNativeResources.filter {
                 it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll")
             }) {
@@ -348,6 +355,15 @@ val verifyBundledNativeResources =
                 if (sidecar.readText() != expected) {
                     throw GradleException(
                         "ReallyMe codec native digest does not match $relativePath",
+                    )
+                }
+                val expectedSha = expected.substringBefore(" ")
+                if (
+                    !manifestText.contains("\"path\": \"$relativePath\"") ||
+                    !manifestText.contains("\"sha256\": \"$expectedSha\"")
+                ) {
+                    throw GradleException(
+                        "ReallyMe codec native-manifest.json does not match $relativePath",
                     )
                 }
             }
@@ -417,6 +433,15 @@ val verifyJarContainsNativeResources =
                     requiredResources.filter {
                         it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll")
                     }
+                val manifestText =
+                    if (requireFullNativeResources.get()) {
+                        val manifestEntry =
+                            archive.getEntry("me/really/codec/native/native-manifest.json")
+                                ?: throw GradleException("JVM JAR is missing native-manifest.json")
+                        archive.getInputStream(manifestEntry).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    } else {
+                        null
+                    }
                 for (relativePath in nativeLibraries) {
                     val libraryEntry =
                         archive.getEntry(relativePath)
@@ -431,8 +456,18 @@ val verifyJarContainsNativeResources =
                                 .getInputStream(sidecarEntry)
                                 .bufferedReader(Charsets.US_ASCII)
                                 .use { it.readText() }
-                        if (sidecarText != expectedNativeDigestMetadata(bytes)) {
+                        val expected = expectedNativeDigestMetadata(bytes)
+                        if (sidecarText != expected) {
                             throw GradleException("JVM JAR native digest does not match $relativePath")
+                        }
+                        if (manifestText != null) {
+                            val expectedSha = expected.substringBefore(" ")
+                            if (
+                                !manifestText.contains("\"path\": \"$relativePath\"") ||
+                                !manifestText.contains("\"sha256\": \"$expectedSha\"")
+                            ) {
+                                throw GradleException("JVM JAR native-manifest.json does not match $relativePath")
+                            }
                         }
                     } finally {
                         bytes.fill(0)

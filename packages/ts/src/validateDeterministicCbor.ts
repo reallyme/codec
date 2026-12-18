@@ -161,10 +161,10 @@ const validateDeterministicCborValue = (
         if (!(child instanceof Uint8Array)) {
           return invalidCborInput();
         }
-        const copy = snapshotDeterministicCborBytes(
-          child,
-          MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES,
-        );
+        const remainingBytes =
+          MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES -
+          state.byteStringBytes;
+        const copy = snapshotDeterministicCborBytes(child, remainingBytes);
         // Register ownership before any subsequent budget check can fail so
         // the outer cleanup scope wipes this snapshot on every error path.
         state.ownedBytes.push(copy);
@@ -176,6 +176,7 @@ const validateDeterministicCborValue = (
         return { type: "bytes", value: copy };
       }
       case "array": {
+        const childDepth = requireDeterministicCborDepth(depth);
         const children = snapshotDeterministicCborArray(
           readDeterministicCborDataProperty(object.properties, "value"),
         );
@@ -183,16 +184,12 @@ const validateDeterministicCborValue = (
           type: "array",
           value: children.map(
             (entry: unknown): ReallyMeDeterministicCborValue =>
-              validateDeterministicCborValue(
-                entry,
-                requireDeterministicCborDepth(depth),
-                seen,
-                state,
-              ),
+              validateDeterministicCborValue(entry, childDepth, seen, state),
           ),
         };
       }
       case "map": {
+        const childDepth = requireDeterministicCborDepth(depth);
         const entries = snapshotDeterministicCborArray(
           readDeterministicCborDataProperty(object.properties, "value"),
         );
@@ -220,7 +217,7 @@ const validateDeterministicCborValue = (
                     mapEntry.properties,
                     "value",
                   ),
-                  requireDeterministicCborDepth(depth),
+                  childDepth,
                   seen,
                   state,
                 ),
