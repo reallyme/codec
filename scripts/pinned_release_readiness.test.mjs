@@ -243,22 +243,27 @@ for (const [extension, language] of [["rs", "rust"], ["ts", "typescript"], ["swi
 }
 
 for (const module of [
-  "scripts/protobuf-json.mjs",
-  "scripts/protobuf-typescript.mjs",
-  "scripts/protobuf-rust.mjs",
-  "scripts/protobuf-readers.mjs",
-  "scripts/protobuf-sdk.mjs",
-  "scripts/protobuf-source.mjs",
-  "scripts/public-ci.mjs",
+  "scripts/android-publication.mjs",
+  "scripts/android-runtime.mjs",
+  "scripts/cargo-dependencies.mjs",
   "scripts/dependency-compatibility.mjs",
   "scripts/dependency-maintenance.mjs",
   "scripts/dependency-metadata.py",
-  "scripts/dependency-versions.mjs",
-  "scripts/cargo-dependencies.mjs",
   "scripts/dependency-updates.mjs",
+  "scripts/dependency-versions.mjs",
   "scripts/documentation-policy.mjs",
+  "scripts/protobuf-json.mjs",
+  "scripts/protobuf-rust.mjs",
+  "scripts/protobuf-source.mjs",
+  "scripts/protobuf-typescript.mjs",
+  "scripts/public-ci.mjs",
+  "scripts/public-release.mjs",
+  "scripts/public-repo-policy.mjs",
+  "scripts/publication-paths.py",
+  "scripts/repository-privacy.mjs",
   "scripts/secondary-dependencies.mjs",
   "scripts/tooling-compatibility.mjs",
+  "templates/cla.yaml",
 ]) {
   test(`tampered ${module} fails authentication before execution`, (t) => {
     const f = fixture(t);
