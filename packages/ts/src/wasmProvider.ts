@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { ReallyMeCodecError } from "./errors.js";
 import type { ReallyMeCodecErrorCode } from "./errors.js";
 import { isReallyMeCodecErrorCode } from "./proto/generated/sdkContract.js";
@@ -77,7 +78,7 @@ const recoverProviderIfNeeded = (): void => {
   }
 };
 
-export const installReallyMeCodecWasmProvider = (module: unknown): void => {
+const installReallyMeCodecWasmProvider = (module: unknown): void => {
   if (installedProvider !== undefined) {
     throw new ReallyMeCodecError("provider-failure");
   }
@@ -113,10 +114,17 @@ export const installReallyMeCodecWasmProvider = (module: unknown): void => {
   installedProvider = provider;
 };
 
-export const requireReallyMeCodecWasmProvider = (): ReallyMeCodecWasmProvider => {
+const requireReallyMeCodecWasmProvider = (): ReallyMeCodecWasmProvider => {
   if (installedProvider === undefined) {
     throw new ReallyMeCodecError("provider-failure");
   }
   recoverProviderIfNeeded();
   return installedProvider;
 };
+
+bindings.wasmProvider.bind({
+  requireReallyMeCodecWasmProvider,
+  installReallyMeCodecWasmProvider,
+});
+
+export { requireReallyMeCodecWasmProvider } from "./proto/generated/bindings.js";

@@ -12,17 +12,17 @@ import { resolve, sep } from "node:path";
 // Verify the immutable official package before executing its runner. Local
 // checker/module digests remain review tripwires; the package runner supplies
 // the core and enforces proof that every applicable source policy was invoked.
-const RELEASE_READINESS_COMMIT = "6ce2a3ba45430aea472d1fe349f86e0a30490ea3";
+const RELEASE_READINESS_COMMIT = "2344e518ce662c371cb030d64c1d7615d47c873b";
 const RELEASE_READINESS_CORE_SHA256 =
-  "d0c70bc15b087d1aec2e5db08602aee09ce27f98118dfe68ce75643b0467312b";
+  "9de8a796079316e5ec76f1cccb3e35100441741c845cf75419f0d1760e7fc08d";
 const LOCAL_CHECKER_SHA256 =
-  "17bd8559001fbe7cfded3ad1b070f046f36aa66ea4203a7869fd7938750a681d";
+  "5cfc9de6fe63eb475bc6c95432af86f4ec4e1b29028dc995097d0c3b947ca07a";
 const RELEASE_READINESS_CORE_URL =
   `https://raw.githubusercontent.com/reallyme/release-readiness/${RELEASE_READINESS_COMMIT}/core.mjs`;
 const RELEASE_READINESS_RUNNER_SHA256 =
   "4c1fc4f5f1fda02c0c0b606673fe3844e24383410780f5c00f9d980f3bb8e652";
 const RELEASE_READINESS_PACKAGE_SHA256 =
-  "45c9dc3492bbff7c63a148e8076899ad2df6239b422085f47c9403d042a5200d";
+  "9fee814e1efca78a90e456b25ab8ec9304e00d8aa12ef38e7bc217a7c78b237f";
 const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/android-publication.mjs", "539660a91b7b9150a9d85cafff35c5bbefd97a57541d2343f55f1d1243e3be7b"],
   ["scripts/android-runtime.mjs", "5e80d5dee4a1ac225dfe155dd6d5477e1c52bc18be103f7b6fef181a0d4cb3c9"],
@@ -33,12 +33,10 @@ const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/dependency-updates.mjs", "d74bb53e0fca45cc99b657b9cf94e55f8845c3679281c2863ef73e2a455bbc23"],
   ["scripts/dependency-versions.mjs", "0bb5da80bf477b545030bc2b96483d46d90168fd77ae7ccf3933278a29f67db0"],
   ["scripts/documentation-policy.mjs", "4fa4bd08e01bca59e9ef3c80e331c371b56ab769195be84366f5a71a6c548859"],
-  ["scripts/protobuf-json.mjs", "bd1e9f54d73a5e68fdf385333d457e54d5367718f01bb1fe9e86577c9a9aa497"],
-  ["scripts/protobuf-typescript.mjs", "52307f47e12c9676b38d6efee533afc8695785cbee04fa93e4c92d692d9ce17e"],
-  ["scripts/protobuf-readers.mjs", "c48a67d564ea032a764e55489534f5469fd9a5fdc8a86ccaa5ab2c96517d3cbf"],
-  ["scripts/protobuf-sdk.mjs", "89cf198d85de732dc8c44c23c030688b0f987a0fd545c49b0e3dd06b39eb04b3"],
-  ["scripts/protobuf-rust.mjs", "35d273fc86547602387d31776466e1cc8de128ae8730411cd075325e14834910"],
-  ["scripts/protobuf-source.mjs", "a089935cfd9f86a03480da774ac7bc6c54491f816d7c3349eb296ea759cc2575"],
+  ["scripts/protobuf-json.mjs", "c57abebb9af475094a1cea51f90bd180760858063aa6db5b2b600f78884ec6d2"],
+  ["scripts/protobuf-typescript.mjs", "347c51b217c1671cdf0172d95ca559698d5e5be5a4dc2af9b6324a54b3e9e82f"],
+  ["scripts/protobuf-rust.mjs", "8748ee10f02912053fdd5769a68ad9b7a9a9166dcefd9c54764240c834c94ba6"],
+  ["scripts/protobuf-source.mjs", "72a2a2a588616b9a38e2f7c02a644889be3a4d526eb2e528e0d9b1506518f192"],
   ["scripts/public-ci.mjs", "1d22c142b996f83b5d711504ccc368be1bdfb5f2e10aaefca98005d1f0f6286c"],
   ["scripts/public-release.mjs", "fbd02f292b9cdbdf9eeeda1f04cb9f5a174267bcf7d4738c9768e7c53d75604e"],
   ["scripts/public-repo-policy.mjs", "6ab3e85f5bc49e4af13d14c3648ad60a8137dc76dc6095be1dd261e99c9891e5"],

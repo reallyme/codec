@@ -45,8 +45,14 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 // is itself pinned by the runner, so changing any policy module requires
 // updating this table, which in turn trips the checker pin for review.
 const POLICY_MODULE_SHA256 = new Map([
+  ["scripts/generate_typescript_operations.mjs", "812cfa75b3bd6dcf7ed563b10f231a8001cc01b28647dd25c102ffb8b39df80d"],
+  ["scripts/generate_swift_facade.mjs", "80405359766069090a31e622e06cb4a35dcd486e486a9516176b6c3696d5d46d"],
+  ["scripts/generate_mobile_providers.mjs", "0bfcdd9d897f0502e00e807da6d8664da9ec39bde7729adf6d07f8f21d24df65"],
+  ["scripts/generate_cbor_factories.mjs", "b6a10e3a83b50ed5d3e6f6b11a5c7bedf1adf44ad63d46c2349cc48bb0cc64f2"],
+  ["scripts/generate_tlv_views.mjs", "5440ce3b1aac62da84a2118b6e07772e23176d4e1df689f181d2ef7b2f29151a"],
+  ["scripts/generate_reader_views.mjs", "3bdf89b93d93763887eb8a18790b6da10a25877dc181e9db17198aec63207e3b"],
   ["scripts/generate_general_views.mjs", "42a8786adf0d82d98a43770bb857180419549576b47c881544058abb3485d41a"],
-  ["scripts/generate_parser_views.mjs", "51b5fb09e04eb6ddc3f3dbafa1fbd7a381be2d6eaff838cfae31355fc0b18c76"],
+  ["scripts/generate_parser_views.mjs", "def7e94d9cbf94a95ea073363552b364131d10d2e5683f0f264c71c3495b05c0"],
   ["scripts/generate_multikey_api.mjs", "b7dc1913caaadaaff6b01b7dcd8cacf035184226e34f210084a0d3ef68fe144e"],
   ["scripts/generate_pem_api.mjs", "daa6c2d1ee4371bd735406d043f6e0c2b4da7d5ccea9879921546ff3bbbbe76b"],
   ["scripts/generate_multiformat.mjs", "351daedea37ec3b845ccfe3e447b0316f8eb73b1ba5793e4189a3cbd57d1a9fa"],
@@ -56,22 +62,22 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_cbor_api.mjs", "c09ce6322029daa7f4adf6aeb856bf2e44d827d6cc2b14761b0fa25749ee3c9f"],
   ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
   ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
-  ["scripts/generate_swift_scalars.mjs", "ea7851e56806257056ea70b0c6a07079717106ea1e607ee9ff4cd10aa959638e"],
-  ["scripts/generate_kotlin_api.mjs", "4b68b2624057301ca2080bc92ebd0506d98121e5eae8dd66ea08ad8408c728c3"],
+  ["scripts/generate_swift_scalars.mjs", "aee8b5a4c867947d2ec85b63476c384e2e47e6837944c4676966802c14de08f1"],
+  ["scripts/generate_kotlin_api.mjs", "b911c6e7a3c9243b142f2765b07f9af249b0017aebc4c1314200ff76b46f0c77"],
   ["scripts/generate_result_owners.mjs", "6fadc8dbce09c9e238a914f3b66b6285709ff5dad6372de406fcc265adf488ca"],
-  ["scripts/generate_wasm_exports.mjs", "58449cc400a6d5e480b4a03488d7f08f8d2f9ba4aa779a9259dda2ce87db1700"],
+  ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
   ["scripts/generate_jni_views.mjs", "994149039eff3880bc4aa29fc63d10b1bd85c6180641f3acdd68b0152522b100"],
   ["scripts/generate_c_api.mjs", "48819339899b32bda2b2ead10591f30d9e240039269507102881946bbe2822a4"],
   ["scripts/generate_wire_views.mjs", "47d369d04d96b13998bb6ce2fc9a02260392314e6521a86f6f56e71cabd7ae57"],
   ["scripts/generate_encoding_views.mjs", "603537b0a128d140214f2e4a91fc0884764effc3181a3d29ba68a8b44a3b040e"],
   ["scripts/generate_cbor_views.mjs", "47d6bd57efda5e5419324190646b25c360c89f474900f1c5091222add8286640"],
   ["scripts/read_codec_descriptors.mjs", "1abeb476a1555e88069d73efa88fd5f02f0557c49c6dc6315bc9a93e17f3eaa2"],
-  ["scripts/generate_sdk_views.mjs", "1d06bed5968e325ab77e0da1f10497750f0cc057e9ae51400306dd6179acb7d7"],
+  ["scripts/generate_sdk_views.mjs", "03a98e0cbb9ddee6f72d2d5c4c24936bf84bfba3d7e075621feb535ae653cc74"],
   ["scripts/generate_native_views.mjs", "dc4320d335a05f04fd244015344f28b92183e5fb3e25773eacb83a41107aeefe"],
   ["packages/ts/scripts/lint-typescript.mjs", "86448da30797288801cb68b4b74b4785e3503c8330a188c9b3c600023711bc41"],
   ["scripts/check_swift_source_style.mjs", "24a53cb703ea5763ace64a7c6e43a96ec721235cfe6efec6b0bec134b43d0455"],
-  ["scripts/release-readiness/sdk-source-policy.mjs", "02f62fbdbad2efd66bcb83d299bee4f2181fb3db8d729aa0273e4b7d8ab34f51"],
-  ["scripts/generate_codec_sdk_contract.mjs", "72334e77c9e0cbcbd18d032123599c984d2f8901d0bd1f71df8ed98b61055af5"],
+  ["scripts/release-readiness/sdk-source-policy.mjs", "119e198986d03cbde6ab3e71fdb03442e8df9fc3d3eec84063e55b2ef5561f71"],
+  ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
   ["scripts/codec_proto_schema.mjs", "4ee81a8a3c896d70a871bfb4a0724c007d709891a88580c3eed777bb80ddcbc9"],
   ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
   ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
@@ -347,7 +353,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.21" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.22" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -401,8 +407,6 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
 
 const codecPackageVersion = "0.5.0";
 const codecProtoPackageVersion = "0.5.0";
-// Installation examples must use the version available on crates.io.
-const publishedRustPackageVersion = "0.4.7";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -491,7 +495,7 @@ assertContains(
   "crates/codec/Cargo.toml",
   'include = ["/src/**/*.rs", "/Cargo.toml", "/README.md", "/LICENSE", "/NOTICE"]',
 );
-assertContains("crates/codec/README.md", `reallyme-codec = "${publishedRustPackageVersion}"`);
+assertContains("crates/codec/README.md", `reallyme-codec = "${codecPackageVersion}"`);
 
 assertContains("crates/ffi/Cargo.toml", 'name = "reallyme-codec-ffi"');
 assertContains("Cargo.toml", "publish = false");
@@ -580,7 +584,7 @@ for (const rustTypedDagCborNeedle of [
 }
 assertTypescriptExport({
   path: "packages/ts/src/processCbor.ts",
-  exportNeedle: "export const dagCborEncode = (value: ReallyMeCborValue): Uint8Array =>",
+  exportNeedle: "const dagCborEncode = (value: ReallyMeCborValue): Uint8Array =>",
   requiredNeedles: [
     "processGeneratedOperationRequest(",
     'case: "dagCborEncode"',
@@ -599,7 +603,7 @@ assertTypescriptExport({
 });
 assertTypescriptExport({
   path: "packages/ts/src/processCbor.ts",
-  exportNeedle: "export const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue =>",
+  exportNeedle: "const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue =>",
   requiredNeedles: [
     "processGeneratedOperationRequest(",
     'case: "dagCborDecode"',
@@ -639,7 +643,7 @@ assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", ".dagCb
 assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "processGeneratedOperation(request: request)");
 assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "case .dagCborEncode(var result)?");
 assertContains("packages/swift/Sources/ReallyMeCodec/ProcessCbor.swift", "case .dagCborDecode(var result)?");
-assertNotContains("packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift", "deterministicCborPayload(request:");
+assertNotContains("packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift", "deterministicCborPayload(request:");
 assertNotContains("packages/swift/Sources/ReallyMeCodec/StructuredResults.swift", "serializedBytes: resultBytes");
 assertNotContains("packages/swift/Sources/ReallyMeCodec/StructuredResults.swift", "from resultBytes");
 assertContains("packages/kotlin/src/main/kotlin/me/really/codec/ConvertCborProto.kt", ".setDagCborEncode(");
@@ -792,11 +796,11 @@ assertNotContains(
   "private func pemDecodeOptions(",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CodecFacade.swift",
   "public func processOperation(_ request: [UInt8])",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CodecFacade.swift",
   "public func processOperationJson(_ requestJson: [UInt8])",
 );
 assertContains(
@@ -845,7 +849,7 @@ assertContains(
   "responseBytes.fill(0)",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CodecFacade.swift",
   "public func decodePem(",
 );
 assertNotContains("crates/multikey/src/generated/errors.rs", "&'static str");
@@ -895,7 +899,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "6ce2a3ba45430aea472d1fe349f86e0a30490ea3"',
+  'const RELEASE_READINESS_COMMIT = "2344e518ce662c371cb030d64c1d7615d47c873b"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
@@ -947,7 +951,7 @@ assertContains(
 );
 assertContains(
   "crates/proto/README.md",
-  `reallyme-codec-proto = { version = "${publishedRustPackageVersion}", features = ["generated"] }`,
+  `reallyme-codec-proto = { version = "${codecPackageVersion}", features = ["generated"] }`,
 );
 assertProtoContract("crates/proto/proto/reallyme/codec/v1/codec.proto");
 if (findManualProtoPresenceFields(readText("crates/proto/proto/reallyme/codec/v1/codec.proto")).length !== 0) {
@@ -978,14 +982,14 @@ assertReallyMeOperationBoundaryContract({
     },
     {
       path: "packages/ts/src/operationContract.ts",
-      processOperationNeedle: "export const processOperation =",
-      processOperationJsonNeedle: "export const processOperationJson =",
+      processOperationNeedle: "const processOperation =",
+      processOperationJsonNeedle: "const processOperationJson =",
     },
     {
       path: "packages/swift/Sources/ReallyMeCodec/ReallyMeCodec.swift",
-      processOperationNeedle: "public func processOperation(_ request: [UInt8])",
+      processOperationNeedle: "func performProcessOperation(_ request: [UInt8])",
       processOperationJsonNeedle:
-        "public func processOperationJson(_ requestJson: [UInt8])",
+        "func performProcessOperationJson(_ requestJson: [UInt8])",
     },
     {
       path: "packages/swift/Sources/ReallyMeCodec/CallCodecWithRustCAbi.swift",
@@ -1068,7 +1072,7 @@ const generatedStructuredOperations = [
       "codec_spec_proto(&spec)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multicodecPrefixForName = (",
+    tsExport: "const multicodecPrefixForName = (",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'result.result.case !== "multicodecPrefixForName"',
@@ -1090,7 +1094,7 @@ const generatedStructuredOperations = [
       "multicodec_lookup_result_proto(&found)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multicodecLookupPrefix = (",
+    tsExport: "const multicodecLookupPrefix = (",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       "bytesSnapshot.fill(0)",
@@ -1112,7 +1116,7 @@ const generatedStructuredOperations = [
       "multicodec_table_result_proto(&table)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multicodecTable = (): ReallyMeMulticodecTable => {",
+    tsExport: "const multicodecTable = (): ReallyMeMulticodecTable => {",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'operationResult.result.case !== "multicodecTable"',
@@ -1132,7 +1136,7 @@ const generatedStructuredOperations = [
       "multikey_parse_result_proto(parsed)",
     ],
     tsPath: "packages/ts/src/multiformat.ts",
-    tsExport: "export const multikeyParse = (multikey: string): ReallyMeParsedMultikey =>",
+    tsExport: "const multikeyParse = (multikey: string): ReallyMeParsedMultikey =>",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'operationResult.result.case !== "multikeyParse"',
@@ -1155,7 +1159,7 @@ const generatedStructuredOperations = [
     ],
     tsPath: "packages/ts/src/processCbor.ts",
     tsExport:
-      "export const dagCborVerifyCidDetails = (\n  cid: string,\n  bytes: Uint8Array,",
+      "const dagCborVerifyCidDetails = (\n  cid: string,\n  bytes: Uint8Array,",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       "payloadSnapshot.fill(0)",
@@ -1178,7 +1182,7 @@ const generatedStructuredOperations = [
       "pem_decode_result_proto(decoded)",
     ],
     tsPath: "packages/ts/src/pem.ts",
-    tsExport: "export const decodePem = (",
+    tsExport: "const decodePem = (",
     tsNeedles: [
       "processGeneratedOperationRequest(",
       'case: "pemDecode"',
@@ -1204,7 +1208,7 @@ const generatedStructuredOperations = [
       "encode_deterministic_cbor_value(&value).map_err(deterministic_cbor_wire_error)?",
     ],
     tsPath: "packages/ts/src/processCbor.ts",
-    tsExport: "export const deterministicCborEncode = (value: unknown): Uint8Array =>",
+    tsExport: "const deterministicCborEncode = (value: unknown): Uint8Array =>",
     tsNeedles: [
       "case: \"deterministicCborEncode\"",
       "processGeneratedOperationRequest(",
@@ -1228,7 +1232,7 @@ const generatedStructuredOperations = [
     ],
     tsPath: "packages/ts/src/processCbor.ts",
     tsExport:
-      "export const deterministicCborDecode = (\n  bytes: Uint8Array,",
+      "const deterministicCborDecode = (\n  bytes: Uint8Array,",
     tsNeedles: [
       "case: \"deterministicCborDecode\"",
       "processGeneratedOperationRequest(",
@@ -1539,9 +1543,9 @@ for (const reasonRange of [
 }
 for (const typedSdkResultReaderPath of [
   "packages/swift/Sources/ReallyMeCodec/StructuredResults.swift",
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "packages/kotlin/src/main/kotlin/me/really/codec/StructuredResults.kt",
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
 ]) {
   assertNotContains(typedSdkResultReaderPath, "inputErrorOrProviderFailure");
   assertNotContains(typedSdkResultReaderPath, "reason.rawValue");
@@ -1666,23 +1670,23 @@ assertContains(
   "compareDeterministicCborUtf8(",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "public enum ReallyMeDeterministicCbor",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "public enum ReallyMeDagCbor",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DataErgonomics.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/DataOperations.swift",
   "func base64urlEncode(_ data: Data) throws(ReallyMeCodecError) -> String",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DataErgonomics.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/DataOperations.swift",
   "func deterministicCborEncodeData(",
 );
 assertContains(
-  "packages/swift/Sources/ReallyMeCodec/DeterministicCbor.swift",
+  "packages/swift/Sources/ReallyMeCodec/Generated/CborFactories.swift",
   "public static func bytes(_ value: Data)",
 );
 assertContains(
@@ -1690,19 +1694,19 @@ assertContains(
   "rejectDuplicateProviderDeterministicCborMapKeys(",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
   "public object ReallyMeDeterministicCbor",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
   "public object ReallyMeDagCbor",
 );
 assertContains(
-  "packages/kotlin/src/main/kotlin/me/really/codec/DeterministicCbor.kt",
+  "packages/kotlin/src/main/kotlin/me/really/codec/generated/CborFactories.kt",
   "entries: List<Pair<String, ReallyMeDeterministicCborValue>>",
 );
-assertContains("packages/ts/src/constructCbor.ts", "export const ReallyMeDeterministicCbor =");
-assertContains("packages/ts/src/constructCbor.ts", "export const ReallyMeDagCbor =");
+assertContains("packages/ts/src/constructCbor.ts", "const ReallyMeDeterministicCbor =");
+assertContains("packages/ts/src/constructCbor.ts", "const ReallyMeDagCbor =");
 assertContains("packages/ts/src/constructCbor.ts", "bytes(value: Uint8Array)");
 assertContains("packages/ts/src/constructCbor.ts", "negative(value: number | bigint)");
 assertContains("packages/ts/src/constructCbor.ts", "text(value: string)");
@@ -2222,7 +2226,7 @@ assertContains(".github/workflows/kotlin-android-package-release.yml", "Sign and
 assertNotContains(".github/workflows/kotlin-android-package-release.yml", "bundleReleaseAar");
 assertContains(".github/workflows/kotlin-android-package-preflight.yml", "requireFullNativeResources=true");
 assertContains("packages/kotlin/settings.gradle.kts", 'rootProject.name = "reallyme-codec"');
-assertContains("packages/kotlin/README.md", "me.really:codec:0.4.7");
+assertContains("packages/kotlin/README.md", `me.really:codec:${codecPackageVersion}`);
 assertContains("packages/kotlin/README.md", "JNI libraries as platform resources");
 assertContains(
   "packages/kotlin/src/main/kotlin/me/really/codec/ReallyMeCodecRustNativeProvider.kt",
@@ -2648,7 +2652,7 @@ assertContains("packages/ts/src/proto/generated/resultOwners.ts", "visitCodecDet
 assertContains("packages/ts/src/proto/generated/wasm.ts", '"processOperation"');
 assertContains(
   "packages/ts/src/operationContract.ts",
-  "export const processGeneratedOperationRequest =",
+  "const processGeneratedOperationRequest =",
 );
 assertContains("packages/ts/src/operationContract.ts", "CodecApiOperationResponseSchema");
 assertContains(
@@ -2772,7 +2776,7 @@ assertNotContains("crates/wasm/src/cbor.rs", "js_name = dagCborVerifyCid");
 assertContains("packages/ts/src/proto.ts", "CodecBackendErrorSchema");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", 'assert.deepEqual(base58btcDecode(""), bytes())');
 assertContains("packages/ts/test/reallyme-codec.test.mjs", 'dagCborVerifyCidDetails("", encoded)');
-assertContains("packages/ts/src/processCbor.ts", "export const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>");
+assertContains("packages/ts/src/processCbor.ts", "const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", "binary protobuf and generated ProtoJSON return equivalent responses");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", "superseded direct WASM structured result exports are absent");
 assertContains("packages/ts/test/reallyme-codec.test.mjs", "JCS rejects objects without inspecting their properties");
@@ -2794,7 +2798,7 @@ assertContains("packages/ts/test/reallyme-codec.test.mjs", "encodePem rejects ov
 // request lane, whose descriptor-driven serializer leaves one wiped copy.
 assertTypescriptExport({
   path: "packages/ts/src/pem.ts",
-  exportNeedle: "export const encodePem = (",
+  exportNeedle: "const encodePem = (",
   requiredNeedles: [
     "processGeneratedOperationRequest(",
     'case: "pemEncode"',
@@ -2808,7 +2812,7 @@ assertContains("packages/ts/src/operationContract.ts", "const processOperationRe
 // of sensitive text and byte fields in its abandoned growth buffers.
 assertTypescriptExport({
   path: "packages/ts/src/operationContract.ts",
-  exportNeedle: "export const processGeneratedOperationRequest = (",
+  exportNeedle: "const processGeneratedOperationRequest = (",
   requiredNeedles: [
     "validateGeneratedOperationRequest(request)",
     "serializeExactBinary(CodecApiOperationRequestSchema, request)",
@@ -2982,7 +2986,7 @@ assertContains("scripts/test_android_consumer_r8_runtime.sh", "$SDKMANAGER\" \"e
 assertContains("scripts/test_android_consumer_r8_runtime.sh", "Android AVD was not available after creation");
 assertContains("scripts/test_android_consumer_r8_runtime.sh", "$AVDMANAGER\" create avd --force");
 assertContains("scripts/test_android_consumer_r8_runtime.sh", "Android consumer R8 runtime gate passed");
-assertContains("packages/kotlin-android/README.md", "me.really:codec-android:0.4.7");
+assertContains("packages/kotlin-android/README.md", `me.really:codec-android:${codecPackageVersion}`);
 assertContains(
   "packages/kotlin-android/gradle.properties",
   "org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8",
@@ -3065,7 +3069,7 @@ assertContains(".github/workflows/release-readiness.yml", "Test TypeScript codec
 assertContains(".github/workflows/npm-package-preflight.yml", "Test TypeScript codec package in browser");
 
 assertContains("README.md", "https://www.npmjs.com/package/@reallyme/codec");
-assertContains("README.md", "me.really:codec:0.4.7");
+assertContains("README.md", `me.really:codec:${codecPackageVersion}`);
 assertContains("README.md", "reallyme-codec-proto");
 assertContains("README.md", "`me.really:codec-android` AAR");
 assertContains("CONTRACT.md", "crates/proto/proto/reallyme/codec/v1/codec.proto");

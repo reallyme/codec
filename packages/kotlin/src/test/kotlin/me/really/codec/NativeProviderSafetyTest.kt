@@ -41,38 +41,38 @@ class NativeProviderSafetyTest {
 
     @Test
     fun nativeAbiVersionAndLimitValidationFailsClosed() {
-        assertTrue(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(7))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(6))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatibleAbiVersion(0))
+        assertTrue(NativeLibraryRuntime.isCompatibleAbiVersion(7))
+        assertFalse(NativeLibraryRuntime.isCompatibleAbiVersion(6))
+        assertFalse(NativeLibraryRuntime.isCompatibleAbiVersion(0))
 
-        assertTrue(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 5, 0))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 5, 1))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 9))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 8))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 7))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 6))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 5))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 4))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 3))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 2))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 1))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 3, 6))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 4, 0))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 3, 5))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(0, 2, 6))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(1, 3, 6))
-        assertFalse(ReallyMeCodecRustNativeProvider.isCompatiblePackageVersion(-1, -1, -1))
+        assertTrue(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 0))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 1))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 9))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 8))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 7))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 6))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 5))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 4))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 3))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 2))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 1))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 3, 6))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 0))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 3, 5))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 2, 6))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(1, 3, 6))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(-1, -1, -1))
 
         // A NUL in the configured temporary root makes Path.of throw an
         // unchecked InvalidPathException; it must map to a typed refusal.
-        assertNull(ReallyMeCodecRustNativeProvider.createPrivateExtractionDirectory("bad\u0000root"))
+        assertNull(NativeLibraryRuntime.createPrivateExtractionDirectory("bad\u0000root"))
 
-        assertTrue(ReallyMeCodecRustNativeProvider.isValidNativeLimit(1))
-        assertTrue(ReallyMeCodecRustNativeProvider.isValidNativeLimit(Int.MAX_VALUE.toLong()))
-        assertFalse(ReallyMeCodecRustNativeProvider.isValidNativeLimit(0))
-        assertFalse(ReallyMeCodecRustNativeProvider.isValidNativeLimit(-1))
+        assertTrue(NativeLibraryRuntime.isValidNativeLimit(1))
+        assertTrue(NativeLibraryRuntime.isValidNativeLimit(Int.MAX_VALUE.toLong()))
+        assertFalse(NativeLibraryRuntime.isValidNativeLimit(0))
+        assertFalse(NativeLibraryRuntime.isValidNativeLimit(-1))
         assertFalse(
-            ReallyMeCodecRustNativeProvider.isValidNativeLimit(Int.MAX_VALUE.toLong() + 1),
+            NativeLibraryRuntime.isValidNativeLimit(Int.MAX_VALUE.toLong() + 1),
         )
     }
 
@@ -101,7 +101,7 @@ class NativeProviderSafetyTest {
     @Test
     fun androidRuntimeUsesSystemLibraryPathInsteadOfClasspathResource() {
         assertTrue(
-            ReallyMeCodecRustNativeProvider.isAndroidRuntime(
+            NativeLibraryRuntime.isAndroidRuntime(
                 runtimeName = "Android Runtime",
                 vmName = "Dalvik",
                 vmVendor = "The Android Project",
@@ -109,7 +109,7 @@ class NativeProviderSafetyTest {
         )
         assertEquals(
             null,
-            ReallyMeCodecRustNativeProvider.platformNativeResource(
+            NativeLibraryRuntime.platformNativeResource(
                 osName = "Linux",
                 osArch = "aarch64",
                 androidRuntime = true,
@@ -120,19 +120,19 @@ class NativeProviderSafetyTest {
     @Test
     fun jvmRuntimeUsesBundledPlatformResourcePath() {
         assertFalse(
-            ReallyMeCodecRustNativeProvider.isAndroidRuntime(
+            NativeLibraryRuntime.isAndroidRuntime(
                 runtimeName = "OpenJDK Runtime Environment",
                 vmName = "OpenJDK 64-Bit Server VM",
                 vmVendor = "Eclipse Adoptium",
             ),
         )
         assertEquals(
-            ReallyMeCodecRustNativeProvider.NativeResource(
+            NativeLibraryRuntime.NativeResource(
                 fileName = "libreallyme_codec_ffi.so",
                 path = "/me/really/codec/native/linux-aarch64/libreallyme_codec_ffi.so",
                 digestPath = "/me/really/codec/native/linux-aarch64/libreallyme_codec_ffi.so.sha256",
             ),
-            ReallyMeCodecRustNativeProvider.platformNativeResource(
+            NativeLibraryRuntime.platformNativeResource(
                 osName = "Linux",
                 osArch = "aarch64",
                 androidRuntime = false,
@@ -144,34 +144,34 @@ class NativeProviderSafetyTest {
     fun nativeDigestMetadataAndTempPermissionsFailClosed() {
         val digestHex = "ab".repeat(32)
         val expected =
-            ReallyMeCodecRustNativeProvider.parseDigestMetadata(
+            NativeLibraryRuntime.parseDigestMetadata(
                 "$digestHex 4096\n".toByteArray(Charsets.US_ASCII),
             )
         assertEquals(4096L, expected?.size)
         assertContentEquals(ByteArray(32) { 0xab.toByte() }, expected?.sha256)
 
         assertNull(
-            ReallyMeCodecRustNativeProvider.parseDigestMetadata(
+            NativeLibraryRuntime.parseDigestMetadata(
                 "${digestHex.uppercase()} 4096\n".toByteArray(Charsets.US_ASCII),
             ),
         )
         assertNull(
-            ReallyMeCodecRustNativeProvider.parseDigestMetadata(
+            NativeLibraryRuntime.parseDigestMetadata(
                 "$digestHex 0\n".toByteArray(Charsets.US_ASCII),
             ),
         )
         assertNull(
-            ReallyMeCodecRustNativeProvider.parseDigestMetadata(
+            NativeLibraryRuntime.parseDigestMetadata(
                 "$digestHex 134217729\n".toByteArray(Charsets.US_ASCII),
             ),
         )
 
-        assertTrue(ReallyMeCodecRustNativeProvider.isSecurePosixTempMode(0x1ff or 0x200))
-        assertTrue(ReallyMeCodecRustNativeProvider.isSecurePosixTempMode(0x1c0))
-        assertFalse(ReallyMeCodecRustNativeProvider.isSecurePosixTempMode(0x1ff))
-        assertTrue(ReallyMeCodecRustNativeProvider.isTrustedPosixTempOwner("root", "codec"))
-        assertTrue(ReallyMeCodecRustNativeProvider.isTrustedPosixTempOwner("codec", "codec"))
-        assertFalse(ReallyMeCodecRustNativeProvider.isTrustedPosixTempOwner("attacker", "codec"))
+        assertTrue(NativeLibraryRuntime.isSecurePosixTempMode(0x1ff or 0x200))
+        assertTrue(NativeLibraryRuntime.isSecurePosixTempMode(0x1c0))
+        assertFalse(NativeLibraryRuntime.isSecurePosixTempMode(0x1ff))
+        assertTrue(NativeLibraryRuntime.isTrustedPosixTempOwner("root", "codec"))
+        assertTrue(NativeLibraryRuntime.isTrustedPosixTempOwner("codec", "codec"))
+        assertFalse(NativeLibraryRuntime.isTrustedPosixTempOwner("attacker", "codec"))
         val current =
             java.nio.file.attribute
                 .UserPrincipal { "DOMAIN\\codec" }
@@ -187,15 +187,15 @@ class NativeProviderSafetyTest {
         val spoofedSid =
             java.nio.file.attribute
                 .UserPrincipal { "Administrators (S-1-5-32-544)" }
-        assertTrue(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(current, current, system, administrators))
-        assertTrue(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(system, current, system, administrators))
+        assertTrue(NativeLibraryRuntime.isTrustedAclPrincipal(current, current, system, administrators))
+        assertTrue(NativeLibraryRuntime.isTrustedAclPrincipal(system, current, system, administrators))
         assertTrue(
-            ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(administrators, current, system, administrators),
+            NativeLibraryRuntime.isTrustedAclPrincipal(administrators, current, system, administrators),
         )
         assertFalse(
-            ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(spoofedCurrent, current, system, administrators),
+            NativeLibraryRuntime.isTrustedAclPrincipal(spoofedCurrent, current, system, administrators),
         )
-        assertFalse(ReallyMeCodecRustNativeProvider.isTrustedAclPrincipal(spoofedSid, current, system, administrators))
+        assertFalse(NativeLibraryRuntime.isTrustedAclPrincipal(spoofedSid, current, system, administrators))
     }
 
     @Test
@@ -216,12 +216,12 @@ class NativeProviderSafetyTest {
         try {
             Files.setPosixFilePermissions(root, PosixFilePermissions.fromString("rwxrwxrwx"))
             assertNull(
-                ReallyMeCodecRustNativeProvider.createPrivateExtractionDirectory(root.toString()),
+                NativeLibraryRuntime.createPrivateExtractionDirectory(root.toString()),
             )
 
             Files.setPosixFilePermissions(root, PosixFilePermissions.fromString("rwx------"))
             extracted =
-                ReallyMeCodecRustNativeProvider.createPrivateExtractionDirectory(
+                NativeLibraryRuntime.createPrivateExtractionDirectory(
                     root.toString(),
                 )
             assertEquals(
@@ -264,7 +264,7 @@ class NativeProviderSafetyTest {
             }
         assertEquals(
             system,
-            ReallyMeCodecRustNativeProvider.lookupTrustedAclPrincipal(
+            NativeLibraryRuntime.lookupTrustedAclPrincipal(
                 sidLookup,
                 "S-1-5-18",
                 "NT AUTHORITY\\SYSTEM",
@@ -272,14 +272,14 @@ class NativeProviderSafetyTest {
         )
         assertEquals(
             system,
-            ReallyMeCodecRustNativeProvider.lookupTrustedAclPrincipal(
+            NativeLibraryRuntime.lookupTrustedAclPrincipal(
                 lookup,
                 "S-1-5-18",
                 "NT AUTHORITY\\SYSTEM",
             ),
         )
         assertFailsWith<UserPrincipalNotFoundException> {
-            ReallyMeCodecRustNativeProvider.lookupTrustedAclPrincipal(
+            NativeLibraryRuntime.lookupTrustedAclPrincipal(
                 lookup,
                 "S-1-5-32-544",
                 "BUILTIN\\Administrators",
@@ -289,25 +289,25 @@ class NativeProviderSafetyTest {
 
     @Test
     fun windowsHostCreatesPrivateNativeExtractionDirectory() {
-        if (ReallyMeCodecRustNativeProvider.normalizedOs(System.getProperty("os.name")) != "windows") {
+        if (NativeLibraryRuntime.normalizedOs(System.getProperty("os.name")) != "windows") {
             return
         }
         val lookup = FileSystems.getDefault().userPrincipalLookupService
         assertNotNull(
-            ReallyMeCodecRustNativeProvider.lookupTrustedAclPrincipal(
+            NativeLibraryRuntime.lookupTrustedAclPrincipal(
                 lookup,
                 "S-1-5-18",
                 "NT AUTHORITY\\SYSTEM",
             ),
         )
         assertNotNull(
-            ReallyMeCodecRustNativeProvider.lookupTrustedAclPrincipal(
+            NativeLibraryRuntime.lookupTrustedAclPrincipal(
                 lookup,
                 "S-1-5-32-544",
                 "BUILTIN\\Administrators",
             ),
         )
-        val extracted = assertNotNull(ReallyMeCodecRustNativeProvider.createPrivateExtractionDirectory())
+        val extracted = assertNotNull(NativeLibraryRuntime.createPrivateExtractionDirectory())
         Files.delete(extracted)
     }
 

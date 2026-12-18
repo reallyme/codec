@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { create } from "@bufbuild/protobuf";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -247,7 +248,7 @@ const pemEncodeOptions = (options?: ReallyMePemEncodeOptions): CodecPemEncodeOpt
   });
 };
 
-export const decodePem = (
+const decodePem = (
   input: Uint8Array,
   policy?: ReallyMePemDecodePolicy,
 ): ReallyMePemDocument => {
@@ -276,7 +277,7 @@ export const decodePem = (
   return readPemDocument(operationResult.result.value);
 };
 
-export const encodePem = (
+const encodePem = (
   label: ReallyMePemLabel,
   der: Uint8Array,
   options?: ReallyMePemEncodeOptions,
@@ -316,3 +317,8 @@ export const encodePem = (
     result.pem.fill(0);
   }
 };
+
+bindings.pem.bind({
+  decodePem,
+  encodePem,
+});

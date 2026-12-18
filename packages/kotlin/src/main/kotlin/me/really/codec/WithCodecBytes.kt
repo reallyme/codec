@@ -117,7 +117,7 @@ internal fun requireBoundaryAggregate(vararg lengths: Int) {
     }
 }
 
-private fun ffiInputLimit(): Int = ReallyMeCodecRustNativeProvider.ffiInputLimit()
+private fun ffiInputLimit(): Int = NativeLibraryRuntime.ffiInputLimit()
 
 internal fun text(bytes: ByteArray): String {
     val decoder =

@@ -22,7 +22,7 @@ import me.really.codec.v1.CodecErrorReason
  * generated result case before converting to an SDK domain value.
  */
 internal fun <T> processOperation(request: CodecApiOperationRequest, consume: (CodecApiOperationResult) -> T): T {
-    ReallyMeCodecRustNativeProvider.requireLoaded()
+    NativeLibraryRuntime.requireLoaded()
     val serializedSize = request.serializedSize
     if (serializedSize < 0) {
         throw ReallyMeCodecException.ProviderFailure()

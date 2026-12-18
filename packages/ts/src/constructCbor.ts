@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import type {
   ReallyMeCborMapEntry,
   ReallyMeCborValue,
@@ -17,7 +18,7 @@ import {
 import { ensureBytesInput, ensureStringValue, snapshotBoundedBytesInput } from "./readOutput.js";
 import { invalidCborInput, validateCborInteger } from "./validateDagCbor.js";
 
-export const ReallyMeDeterministicCbor = {
+const ReallyMeDeterministicCbor = Object.freeze({
   null(): ReallyMeDeterministicCborValue {
     return { type: "null" };
   },
@@ -126,9 +127,9 @@ export const ReallyMeDeterministicCbor = {
   ): ReallyMeDeterministicCborMapEntry {
     return { key, value };
   },
-} as const;
+});
 
-export const ReallyMeDagCbor = {
+const ReallyMeDagCbor = Object.freeze({
   null(): ReallyMeCborValue {
     return { type: "null" };
   },
@@ -196,4 +197,9 @@ export const ReallyMeDagCbor = {
       }),
     };
   },
-} as const;
+});
+
+bindings.constructCbor.bind({
+  ReallyMeDeterministicCbor,
+  ReallyMeDagCbor,
+});

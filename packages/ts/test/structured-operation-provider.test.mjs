@@ -199,3 +199,20 @@ test("structured SDK table rejects excess entries and clears output", () => {
     }
   }
 });
+
+test("generated SDK bindings are private and cannot be replaced after module initialization", async () => {
+  const sdk = await import("../dist/index.js");
+  const { bindings } = await import("../dist/proto/generated/bindings.js");
+  assert.equal("bindings" in sdk, false);
+  assert.equal("processGeneratedOperationRequest" in sdk.ReallyMeCodec, false);
+  assert.equal("requireReallyMeCodecWasmProvider" in sdk, false);
+  assert.equal(Object.isFrozen(sdk.ReallyMeDeterministicCbor), true);
+  assert.equal(Object.isFrozen(sdk.ReallyMeDagCbor), true);
+  for (const port of Object.values(bindings)) {
+    const original = port.read();
+    assert.equal(Object.isFrozen(original), true);
+    assert.throws(() => port.bind({}), (error) =>
+      error instanceof ReallyMeCodecError && error.code === "provider-failure");
+    assert.equal(port.read(), original);
+  }
+});

@@ -5,13 +5,13 @@
 import Foundation
 import SwiftProtobuf
 
-public final class ReallyMePemDocument:
+final class PemStorage:
     @unchecked Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable
 {
-    public let label: ReallyMePemLabel
+    let label: ReallyMePemLabel
     private var derBytes: [UInt8]
 
-    public var der: [UInt8] {
+    var der: [UInt8] {
         derBytes
     }
 
@@ -25,15 +25,15 @@ public final class ReallyMePemDocument:
         ReallyMeCodecMemory.clearOwned(&derBytes)
     }
 
-    public var description: String {
+    var description: String {
         "ReallyMePemDocument(<redacted>)"
     }
 
-    public var debugDescription: String {
+    var debugDescription: String {
         description
     }
 
-    public var customMirror: Mirror {
+    var customMirror: Mirror {
         Mirror(self, children: [])
     }
 }

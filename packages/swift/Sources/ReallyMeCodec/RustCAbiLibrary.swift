@@ -11,29 +11,10 @@
 import Foundation
 
 /// Runtime handle for the ReallyMe codec symbols in the Rust C ABI library.
-public final class ReallyMeCodecRustCAbiLibrary: @unchecked Sendable {
+final class LoadedCodecLibrary: @unchecked Sendable {
     private let handle: UnsafeMutableRawPointer
 
-    /// Largest library file the digest-pinned initializer will hash.
-    public static let maximumVerifiedLibraryBytes = 134_217_728
-
-    /// Load a library only if its bytes match a pinned SHA-256 digest.
-    ///
-    /// The file is hashed before `dlopen`, so a replaced or tampered library
-    /// at `path` is refused. Loading also fails when a `DYLD_LIBRARY_PATH`
-    /// or `DYLD_IMAGE_SUFFIX` candidate would make the dynamic loader map a
-    /// different file, and when the loaded image is not the hashed file.
-    /// Store the library where only its owner can write it; this check does
-    /// not close the window between hashing and loading if another process
-    /// can rewrite the file.
-    public convenience init(path: String, expectedSHA256: [UInt8]) throws(ReallyMeCodecError) {
-        var request = ReallyMeProtoCodecVerifiedLibraryRequest()
-        request.absolutePath = path
-        request.expectedSha256 = Data(expectedSHA256)
-        try self.init(verificationRequest: request)
-    }
-
-    private convenience init(verificationRequest request: ReallyMeProtoCodecVerifiedLibraryRequest)
+    convenience init(verificationRequest request: ReallyMeProtoCodecVerifiedLibraryRequest)
         throws(ReallyMeCodecError)
     {
         let path = request.absolutePath
@@ -47,7 +28,7 @@ public final class ReallyMeCodecRustCAbiLibrary: @unchecked Sendable {
             let resolvedPath = URL(fileURLWithPath: path).resolvingSymlinksInPath().path
             guard let hashedIdentity = LoadedFileIdentity(path: resolvedPath),
                 hashedIdentity.size > 0,
-                hashedIdentity.size <= Self.maximumVerifiedLibraryBytes,
+                hashedIdentity.size <= ReallyMeCodecRustCAbiLibrary.maximumVerifiedLibraryBytes,
                 let contents = FileManager.default.contents(atPath: resolvedPath),
                 contents.count == hashedIdentity.size
             else {
@@ -66,21 +47,7 @@ public final class ReallyMeCodecRustCAbiLibrary: @unchecked Sendable {
         #endif
     }
 
-    /// Load a library from an absolute path without verifying its bytes.
-    ///
-    /// Use this only for libraries built in the same trusted environment,
-    /// such as local tests. Prefer ``init(path:expectedSHA256:)`` whenever
-    /// the file could be replaced by another process.
-    ///
-    /// Loading fails when the dynamic loader maps a file other than the one
-    /// at `path`.
-    public convenience init(path: String) throws(ReallyMeCodecError) {
-        var request = ReallyMeProtoCodecLibraryLoadRequest()
-        request.absolutePath = path
-        try self.init(loadRequest: request)
-    }
-
-    private convenience init(loadRequest request: ReallyMeProtoCodecLibraryLoadRequest) throws(ReallyMeCodecError) {
+    convenience init(loadRequest request: ReallyMeProtoCodecLibraryLoadRequest) throws(ReallyMeCodecError) {
         let path = request.absolutePath
         #if canImport(Darwin)
             guard (path as NSString).isAbsolutePath else {

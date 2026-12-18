@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { MAX_CODEC_PROTO_JSON_BYTES, MAX_CODEC_PROTO_MESSAGE_BYTES } from "./boundary.js";
 import { resourceLimitOperationResponse } from "./boundedOperationResponse.js";
 import { errorForCodecErrorMessage } from "./classifyOperationError.js";
@@ -28,7 +29,7 @@ import { fromBinary } from "@bufbuild/protobuf";
  * Oversized and malformed requests are represented by the response error
  * oneof. Caller-owned oversized bytes are not copied into WASM.
  */
-export const processOperation = (requestBytes: Uint8Array): Uint8Array => {
+const processOperation = (requestBytes: Uint8Array): Uint8Array => {
   ensureBytesInput(requestBytes);
   if (requestBytes.length > MAX_CODEC_PROTO_MESSAGE_BYTES) {
     return resourceLimitOperationResponse();
@@ -52,7 +53,7 @@ export const processOperation = (requestBytes: Uint8Array): Uint8Array => {
  * Execute one generated ProtoJSON request and return the same discriminated
  * binary response used by `processOperation`.
  */
-export const processOperationJson = (requestJson: Uint8Array): Uint8Array => {
+const processOperationJson = (requestJson: Uint8Array): Uint8Array => {
   ensureBytesInput(requestJson);
   if (requestJson.length > MAX_CODEC_PROTO_JSON_BYTES) {
     return resourceLimitOperationResponse();
@@ -78,7 +79,7 @@ export const processOperationJson = (requestJson: Uint8Array): Uint8Array => {
  * Structured convenience methods use this boundary so a provider cannot
  * return a valid payload of the wrong operation-specific result type.
  */
-export const processGeneratedOperationRequest = (
+const processGeneratedOperationRequest = (
   request: CodecApiOperationRequest,
 ): CodecApiOperationResult => {
   let withinBoundary: boolean;
@@ -172,3 +173,11 @@ const processOperationRequestBytes = (
 export {
   clearGeneratedOperationResult,
 } from "./proto/generated/resultOwners.js";
+
+bindings.operationContract.bind({
+  processGeneratedOperationRequest,
+  processOperation,
+  processOperationJson,
+});
+
+export { processGeneratedOperationRequest } from "./proto/generated/bindings.js";

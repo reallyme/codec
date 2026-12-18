@@ -10,14 +10,6 @@ use super::profile::FloatPolicy;
 
 include!("../generated/general_float.rs");
 
-/// Owned floating-point bits, zeroized on drop without content-printing traits.
-///
-/// NaN payloads and signs are retained. Shortening a NaN preserves its
-/// significand by right-side zero extension, rather than canonicalizing it.
-pub struct Float {
-    bits: FloatBits,
-}
-
 enum FloatBits {
     Binary16(u16),
     Binary32(u32),
@@ -25,51 +17,6 @@ enum FloatBits {
 }
 
 impl Float {
-    /// Preserve all binary16 bits.
-    #[must_use]
-    pub const fn binary16(bits: u16) -> Self {
-        Self {
-            bits: FloatBits::Binary16(bits),
-        }
-    }
-    /// Preserve all binary32 bits.
-    #[must_use]
-    pub const fn binary32(bits: u32) -> Self {
-        Self {
-            bits: FloatBits::Binary32(bits),
-        }
-    }
-    /// Preserve all binary64 bits.
-    #[must_use]
-    pub const fn binary64(bits: u64) -> Self {
-        Self {
-            bits: FloatBits::Binary64(bits),
-        }
-    }
-    /// Preserve a Rust binary64 value's bits.
-    #[must_use]
-    pub fn from_f64(value: f64) -> Self {
-        Self::binary64(value.to_bits())
-    }
-    /// Inspect representation width.
-    #[must_use]
-    pub const fn width(&self) -> FloatWidth {
-        match self.bits {
-            FloatBits::Binary16(_) => FloatWidth::Binary16,
-            FloatBits::Binary32(_) => FloatWidth::Binary32,
-            FloatBits::Binary64(_) => FloatWidth::Binary64,
-        }
-    }
-    /// Explicitly extract the original bits; callers own any resulting copy.
-    #[must_use]
-    pub fn bits(&self) -> u64 {
-        match self.bits {
-            FloatBits::Binary16(value) => u64::from(value),
-            FloatBits::Binary32(value) => u64::from(value),
-            FloatBits::Binary64(value) => value,
-        }
-    }
-
     fn layout(&self) -> (u32, u64, u32) {
         match self.bits {
             FloatBits::Binary16(_) => (10, 0x1f, 15),
@@ -83,21 +30,15 @@ impl Float {
         self.bits() & ((1_u64 << fraction_bits) - 1)
     }
 
-    /// Inspect whether the represented value is a NaN.
-    #[must_use]
-    pub fn is_nan(&self) -> bool {
+    fn implement_is_nan(&self) -> bool {
         !self.is_finite() && self.fraction() != 0
     }
-    /// Inspect whether the represented value is finite.
-    #[must_use]
-    pub fn is_finite(&self) -> bool {
+    fn implement_is_finite(&self) -> bool {
         let (fraction_bits, exponent_mask, _) = self.layout();
         (self.bits() >> fraction_bits) & exponent_mask != exponent_mask
     }
 
-    /// Convert without losing a NaN's sign or significand.
-    #[must_use]
-    pub fn to_f64(&self) -> f64 {
+    fn implement_to_f64(&self) -> f64 {
         if self.is_nan() {
             let (fraction_bits, _, sign_bit) = self.layout();
             let sign = (self.bits() >> sign_bit) << 63;
@@ -229,3 +170,5 @@ impl Drop for Float {
     }
 }
 impl ZeroizeOnDrop for Float {}
+
+include!("../generated/general_number.rs");

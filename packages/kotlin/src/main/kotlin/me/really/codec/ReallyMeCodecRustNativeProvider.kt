@@ -12,15 +12,7 @@ import java.nio.file.attribute.UserPrincipal
 import java.nio.file.attribute.UserPrincipalLookupService
 import java.util.Locale
 
-/**
- * Explicit loader for the ReallyMe Rust codec provider.
- *
- * Kotlin does not implement codec primitives locally. The Maven artifact ships
- * platform native libraries as resources and loads the matching one on first
- * use; `loadLibrary(path)` remains available for local development and tests
- * against a freshly built Rust cdylib.
- */
-public object ReallyMeCodecRustNativeProvider {
+internal object NativeLibraryRuntime {
     private const val RESOURCE_ROOT: String = "/me/really/codec/native"
     private const val ANDROID_LIBRARY_NAME: String = "reallyme_codec_ffi"
     private const val EXPECTED_CODEC_ABI_VERSION: Int = 7
@@ -48,13 +40,8 @@ public object ReallyMeCodecRustNativeProvider {
     @Volatile
     private var maxOperationResponseBytes: Int = 0
 
-    @JvmStatic
     @Synchronized
-    public fun loadLibrary(path: String) {
-        loadLibraryRequest(CodecLibraryLoadRequest.newBuilder().setAbsolutePath(path).build())
-    }
-
-    private fun loadLibraryRequest(request: CodecLibraryLoadRequest) {
+    internal fun loadLibraryRequest(request: CodecLibraryLoadRequest) {
         val path = request.absolutePath
         if (path.isEmpty()) {
             throw ReallyMeCodecException.InvalidInput()

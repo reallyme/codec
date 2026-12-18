@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import { create } from "@bufbuild/protobuf";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -95,35 +96,35 @@ const validateMulticodecMetadata = (
   requireProjectedMetadata(projectKeyMaterialKind(value.keyMaterialKind));
 };
 
-export const base58btcEncode = (bytes: Uint8Array): string => {
+const base58btcEncode = (bytes: Uint8Array): string => {
   return withSnapshotBytesInput(bytes, (snapshot) =>
     readStringOutput(requireReallyMeCodecWasmProvider().base58btcEncode(snapshot)),
   );
 };
 
-export const base58btcDecode = (encoded: string): Uint8Array => {
+const base58btcDecode = (encoded: string): Uint8Array => {
   ensureStringValue(encoded);
   return readBytesOutput(requireReallyMeCodecWasmProvider().base58btcDecode(encoded));
 };
 
-export const multibaseBase64urlEncode = (bytes: Uint8Array): string => {
+const multibaseBase64urlEncode = (bytes: Uint8Array): string => {
   return withSnapshotBytesInput(bytes, (snapshot) =>
     readStringOutput(requireReallyMeCodecWasmProvider().multibaseBase64urlEncode(snapshot)),
   );
 };
 
-export const multibaseBase58btcEncode = (bytes: Uint8Array): string => {
+const multibaseBase58btcEncode = (bytes: Uint8Array): string => {
   return withSnapshotBytesInput(bytes, (snapshot) =>
     readStringOutput(requireReallyMeCodecWasmProvider().multibaseBase58btcEncode(snapshot)),
   );
 };
 
-export const multibaseDecode = (encoded: string): Uint8Array => {
+const multibaseDecode = (encoded: string): Uint8Array => {
   ensureStringInput(encoded);
   return readBytesOutput(requireReallyMeCodecWasmProvider().multibaseDecode(encoded));
 };
 
-export const multicodecPrefixForName = (
+const multicodecPrefixForName = (
   codecName: string,
 ): ReallyMeMulticodecMetadata => {
   ensureStringInput(codecName);
@@ -152,7 +153,7 @@ const multicodecPrefixForNameRequest = (
     },
   });
 
-export const multicodecLookupPrefix = (
+const multicodecLookupPrefix = (
   bytes: Uint8Array,
 ): ReallyMeMulticodecLookupResult => {
   ensureBytesInput(bytes);
@@ -195,13 +196,13 @@ const multicodecLookupPrefixRequest = (
   },
 });
 
-export const multicodecStripPrefix = (bytes: Uint8Array): Uint8Array => {
+const multicodecStripPrefix = (bytes: Uint8Array): Uint8Array => {
   return withSnapshotBytesInput(bytes, (snapshot) =>
     readBytesOutput(requireReallyMeCodecWasmProvider().multicodecStripPrefix(snapshot)),
   );
 };
 
-export const multicodecTable = (): ReallyMeMulticodecTable => {
+const multicodecTable = (): ReallyMeMulticodecTable => {
   const operationResult = processGeneratedOperationRequest(multicodecTableRequest());
   if (operationResult.result.case !== "multicodecTable") {
     clearGeneratedOperationResult(operationResult);
@@ -234,14 +235,14 @@ const multicodecTableRequest = () => create(CodecApiOperationRequestSchema, {
     },
   });
 
-export const multikeyEncode = (codecName: string, publicKey: Uint8Array): string => {
+const multikeyEncode = (codecName: string, publicKey: Uint8Array): string => {
   ensureStringInput(codecName);
   return withSnapshotBytesInput(publicKey, (snapshot) =>
     readStringOutput(requireReallyMeCodecWasmProvider().multikeyEncode(codecName, snapshot)),
   );
 };
 
-export const multikeyParse = (multikey: string): ReallyMeParsedMultikey => {
+const multikeyParse = (multikey: string): ReallyMeParsedMultikey => {
   ensureStringInput(multikey);
   const operationResult = processGeneratedOperationRequest(multikeyParseRequest(multikey));
   if (operationResult.result.case !== "multikeyParse") {
@@ -280,7 +281,7 @@ const multikeyParseRequest = (
     },
   });
 
-export const bindingTypeMatchesCodec = (
+const bindingTypeMatchesCodec = (
   bindingType: string,
   codecName: string,
 ): boolean => {
@@ -291,7 +292,7 @@ export const bindingTypeMatchesCodec = (
   );
 };
 
-export const validateKeyBinding = (
+const validateKeyBinding = (
   bindingType: string,
   algorithm: string | undefined,
   multikey: string,
@@ -306,7 +307,7 @@ export const validateKeyBinding = (
   );
 };
 
-export const requireSupportedMulticodec = (codecName: string): string => {
+const requireSupportedMulticodec = (codecName: string): string => {
   ensureStringInput(codecName);
   const canonical = requireReallyMeCodecWasmProvider().requireSupportedMulticodec(codecName);
   if (canonical !== codecName) {
@@ -320,3 +321,20 @@ const requireVoidProviderOutput = (value: unknown): void => {
     throw new ReallyMeCodecError("provider-failure");
   }
 };
+
+bindings.multiformat.bind({
+  base58btcEncode,
+  base58btcDecode,
+  multibaseBase64urlEncode,
+  multibaseBase58btcEncode,
+  multibaseDecode,
+  multicodecPrefixForName,
+  multicodecLookupPrefix,
+  multicodecStripPrefix,
+  multicodecTable,
+  multikeyEncode,
+  multikeyParse,
+  bindingTypeMatchesCodec,
+  validateKeyBinding,
+  requireSupportedMulticodec,
+});

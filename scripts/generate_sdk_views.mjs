@@ -134,8 +134,12 @@ function typescriptRecord({ name, options, fields }) {
   return [...lines, ""].join("\n");
 }
 
+export function sdkModels(messages, lowerCamel) {
+  return Array.from(names, ([contract, name]) => model(messages, contract, name, lowerCamel));
+}
+
 export function sdkViews(messages, lowerCamel) {
-  const models = Array.from(names, ([contract, name]) => model(messages, contract, name, lowerCamel));
+  const models = sdkModels(messages, lowerCamel);
   // Native PEM documents are lifecycle guards with explicit cleanup, not records.
   const records = models.filter(({ name }) => name !== "ReallyMePemDocument");
   return new Map([

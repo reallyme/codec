@@ -29,20 +29,6 @@ impl ZeroizeOnDrop for ValueRef<'_> {}
 /// One ordered pair of borrowed encoding inputs, without hidden key sorting.
 impl ZeroizeOnDrop for MapEntry<'_> {}
 
-/// Protected general CBOR output. The initialized allocation is wiped on drop,
-/// including partial output on every encoding or validation failure.
-pub struct EncodedCbor {
-    bytes: Zeroizing<Vec<u8>>,
-}
-
-impl EncodedCbor {
-    /// Borrow the protected encoding. Copies made by the caller need an owner
-    /// that provides the same memory hygiene as the original allocation.
-    #[must_use]
-    pub fn as_bytes(&self) -> &[u8] {
-        &self.bytes
-    }
-}
 impl ZeroizeOnDrop for EncodedCbor {}
 
 struct Encoder {
@@ -379,3 +365,5 @@ fn encode_with(
         bytes: encoder.bytes,
     })
 }
+
+include!("../generated/general_output.rs");

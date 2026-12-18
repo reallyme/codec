@@ -11,6 +11,8 @@ import { multiformat } from "./generate_multiformat.mjs";
 import { wireErrors } from "./generate_wire_errors.mjs";
 import { rustBindings } from "./generate_rust_bindings.mjs";
 import { cborApi } from "./generate_cbor_api.mjs";
+import { cborFactories } from "./generate_cbor_factories.mjs";
+import { mobileProviders } from "./generate_mobile_providers.mjs";
 import { cborViews } from "./generate_cbor_views.mjs";
 import { sdkViews } from "./generate_sdk_views.mjs";
 import { typescriptLimits } from "./read_codec_limits.mjs";
@@ -19,7 +21,7 @@ import { resultOwners } from "./generate_result_owners.mjs";
 import { jsonApi } from "./generate_json_api.mjs";
 import { cApi } from "./generate_c_api.mjs";
 import { jniViews } from "./generate_jni_views.mjs";
-import { swiftScalars } from "./generate_swift_scalars.mjs";
+import { swiftFacade } from "./generate_swift_facade.mjs";
 import { kotlinApi } from "./generate_kotlin_api.mjs";
 import { wireViews } from "./generate_wire_views.mjs";
 import { encodingViews } from "./generate_encoding_views.mjs";
@@ -154,21 +156,20 @@ function exportBlock(kind, identifiers) {
 }
 const outputs = new Map([
   ...(!plugin || request.parameter === "crates/proto/src/generated" ? wireViews(descriptor, messages) : []),
-  ["packages/ts/src/proto/generated/operations.ts", wasmExports(descriptor, messages, "operations")],
-  ["packages/ts/src/proto/generated/api.ts", `export * as ReallyMeCodec from "./operations.js";
-export { installReallyMeCodecWasmProvider } from "../../wasmProvider.js";
-`],
+  ...wasmExports(descriptor, messages, "operations"),
   ["packages/ts/src/proto/generated/limits.ts", typescriptLimits(descriptor)],
   ["packages/ts/src/proto/generated/wasm.ts", wasmExports(descriptor, messages, "typescript")],
   ["crates/wasm/src/generated/exports.rs", wasmExports(descriptor, messages)],
   ...jsonApi(descriptor, messages),
   ...jniViews(messages, lowerCamel),
   ["crates/ffi/src/generated/api.rs", cApi(messages)],
-  ["packages/swift/Sources/ReallyMeCodec/Generated/ScalarOperations.swift", swiftScalars(messages, lowerCamel)],
+  ...swiftFacade(messages, lowerCamel),
   ...encodingViews(descriptor, messages),
   ...nativeViews(messages, projections, upperCamel),
   ...sdkViews(messages, lowerCamel),
   ...cborViews(messages),
+  ...cborFactories(messages),
+  ...mobileProviders(messages),
   ["crates/proto/src/generated/errors.rs", wireErrors(descriptor, messages, upperCamel)],
   ...parserViews(descriptor, messages, lowerCamel, upperCamel),
   ...pemApi(descriptor, messages, upperCamel),

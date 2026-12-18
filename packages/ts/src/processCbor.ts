@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { bindings } from "./proto/generated/bindings.js";
 import type {
   ReallyMeCborValue,
   ReallyMeDagCborCidVerification,
@@ -50,7 +51,7 @@ import { requireReallyMeCodecWasmProvider } from "./wasmProvider.js";
 import { deterministicCborValueToProto } from "./writeDeterministicCborProto.js";
 import { create } from "@bufbuild/protobuf";
 
-export const dagCborEncode = (value: ReallyMeCborValue): Uint8Array => {
+const dagCborEncode = (value: ReallyMeCborValue): Uint8Array => {
   let normalized: ReallyMeCborValue | undefined;
   try {
     normalized = validateCborValue(value);
@@ -101,7 +102,7 @@ export const dagCborEncode = (value: ReallyMeCborValue): Uint8Array => {
   }
 };
 
-export const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue => {
+const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue => {
   ensureBytesInput(bytes);
   if (bytes.length > maxDagCborInputLength) {
     throw new ReallyMeCodecError("invalid-input");
@@ -146,7 +147,7 @@ export const dagCborDecode = (bytes: Uint8Array): ReallyMeCborValue => {
   }
 };
 
-export const deterministicCborEncode = (value: unknown): Uint8Array => {
+const deterministicCborEncode = (value: unknown): Uint8Array => {
   const normalized = normalizeDeterministicCborValue(value);
   let protoValue: CodecDeterministicCborValue | undefined;
   try {
@@ -184,7 +185,7 @@ export const deterministicCborEncode = (value: unknown): Uint8Array => {
   }
 };
 
-export const deterministicCborDecode = (
+const deterministicCborDecode = (
   bytes: Uint8Array,
 ): ReallyMeDeterministicCborValue => {
   ensureBytesInput(bytes);
@@ -226,7 +227,7 @@ export const deterministicCborDecode = (
   }
 };
 
-export const dagCborComputeCid = (bytes: Uint8Array): string => {
+const dagCborComputeCid = (bytes: Uint8Array): string => {
   ensureBytesInput(bytes);
   const snapshot = snapshotDeterministicCborBytes(bytes, maxDagCborInputLength);
   try {
@@ -236,7 +237,7 @@ export const dagCborComputeCid = (bytes: Uint8Array): string => {
   }
 };
 
-export const dagCborVerifyCidDetails = (
+const dagCborVerifyCidDetails = (
   cid: string,
   bytes: Uint8Array,
 ): ReallyMeDagCborCidVerification => {
@@ -264,7 +265,7 @@ export const dagCborVerifyCidDetails = (
 };
 
 /** Verify one CID and return a boolean that is safe to use directly in a condition. */
-export const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>
+const dagCborVerifyCid = (cid: string, bytes: Uint8Array): boolean =>
   dagCborVerifyCidDetails(cid, bytes).valid;
 
 /** Alias for callers that prefer an explicit comparison name. */
@@ -282,7 +283,7 @@ const dagCborVerifyCidRequest = (
   },
 });
 
-export const dagCborSha256ContentHash = (bytes: Uint8Array): Uint8Array => {
+const dagCborSha256ContentHash = (bytes: Uint8Array): Uint8Array => {
   ensureBytesInput(bytes);
   const snapshot = snapshotDeterministicCborBytes(bytes, maxDagCborInputLength);
   try {
@@ -292,7 +293,7 @@ export const dagCborSha256ContentHash = (bytes: Uint8Array): Uint8Array => {
   }
 };
 
-export const dagCborMultihash = (bytes: Uint8Array): Uint8Array => {
+const dagCborMultihash = (bytes: Uint8Array): Uint8Array => {
   ensureBytesInput(bytes);
   const snapshot = snapshotDeterministicCborBytes(bytes, maxDagCborInputLength);
   try {
@@ -306,7 +307,7 @@ export const dagCborMultihash = (bytes: Uint8Array): Uint8Array => {
  * Checks bounded CID syntax. CIDv1 hash codes and digest lengths remain opaque;
  * use dagCborVerifyCid for DAG-CBOR/SHA-256 content verification.
  */
-export const isValidCidString = (cid: string): boolean => {
+const isValidCidString = (cid: string): boolean => {
   ensureStringValue(cid);
   const value = requireReallyMeCodecWasmProvider().isValidCidString(cid);
   if (typeof value !== "boolean") {
@@ -319,7 +320,7 @@ export const isValidCidString = (cid: string): boolean => {
  * Returns canonical text for bounded CID syntax, including opaque CIDv1 hash
  * codes and digest lengths. Successful parsing makes no content-integrity claim.
  */
-export const tryParseCid = (cid: string): string | undefined => {
+const tryParseCid = (cid: string): string | undefined => {
   try {
     ensureStringValue(cid);
     const value = requireReallyMeCodecWasmProvider().tryParseCid(cid);
@@ -335,5 +336,20 @@ export const tryParseCid = (cid: string): string | undefined => {
   }
 };
 
-export const dagCborCodecCode = (): number =>
+const dagCborCodecCode = (): number =>
   readNumberOutput(requireReallyMeCodecWasmProvider().dagCborCodecCode());
+
+bindings.processCbor.bind({
+  dagCborEncode,
+  dagCborDecode,
+  deterministicCborEncode,
+  deterministicCborDecode,
+  dagCborComputeCid,
+  dagCborVerifyCidDetails,
+  dagCborVerifyCid,
+  dagCborSha256ContentHash,
+  dagCborMultihash,
+  isValidCidString,
+  tryParseCid,
+  dagCborCodecCode,
+});

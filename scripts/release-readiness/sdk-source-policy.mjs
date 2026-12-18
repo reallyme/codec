@@ -37,13 +37,13 @@ export function assertSdkSourcePolicies(context) {
     auditedConcurrencyBridges: [
       {
         path: "packages/swift/Sources/ReallyMeCodec/RustCAbiLibrary.swift",
-        digest: "132d4788486fc08df8af68dbb2f1562a5b4a4ca7e3d6f9febe01d4c153ee7945",
+        digest: "f605bd21e689082925217746e1603fe82307346eeabd007184c72d2678246770",
         reason: "The immutable dlopen handle is retained for every function call and closed only after the last owning reference ends.",
         tokens: ["@unchecked Sendable"],
       },
       {
         path: "packages/swift/Sources/ReallyMeCodec/StructuredResults.swift",
-        digest: "e9787da6a217984b91dd3c95b0d58aa54af9d7d0c641ff920a5286cf45146edc",
+        digest: "46cb94148353e33ecf20527b71baa4340b2bbdb89234ee24cd143718bd36f876",
         reason: "The DER array is immutable after construction until its final reference is released; deinit wipes the owner without concurrent access.",
         tokens: ["@unchecked Sendable"],
       },

@@ -6,7 +6,7 @@ import Foundation
 import SwiftProtobuf
 
 extension ReallyMeCodec {
-    public func deterministicCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
+    func performDeterministicCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
         try validateDeterministicCborValue(value)
         var request = ReallyMeProtoCodecDeterministicCborEncodeRequest()
         request.value = protoValue(value)
@@ -31,7 +31,7 @@ extension ReallyMeCodec {
         return Array(result.encoded)
     }
 
-    public func deterministicCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
+    func performDeterministicCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecDeterministicCborDecodeRequest()
         request.encoded = Data(bytes)
@@ -57,7 +57,7 @@ extension ReallyMeCodec {
         return try sdkValue(result.value)
     }
 
-    public func dagCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
+    func performDagCborEncode(_ value: ReallyMeDeterministicCborValue) throws(ReallyMeCodecError) -> [UInt8] {
         try validateDeterministicCborValue(value)
         var request = ReallyMeProtoCodecDagCborEncodeRequest()
         request.value = protoValue(value)
@@ -86,7 +86,7 @@ extension ReallyMeCodec {
         return Array(result.encoded)
     }
 
-    public func dagCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
+    func performDagCborDecode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeDeterministicCborValue {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecDagCborDecodeRequest()
         request.encoded = Data(bytes)

@@ -456,7 +456,7 @@ public object ReallyMeCodec {
     /** Executes a generated binary request and returns a binary CodecApiOperationResponse. */
     @JvmStatic
     public fun processOperation(request: ByteArray): ByteArray {
-        ReallyMeCodecRustNativeProvider.requireLoaded()
+        NativeLibraryRuntime.requireLoaded()
         return try {
             ReallyMeCodecNative.processOperationNative(request)
         } catch (_: UnsatisfiedLinkError) {
@@ -467,7 +467,7 @@ public object ReallyMeCodec {
     /** Executes a generated ProtoJSON request and returns a binary CodecApiOperationResponse. */
     @JvmStatic
     public fun processOperationJson(requestJson: ByteArray): ByteArray {
-        ReallyMeCodecRustNativeProvider.requireLoaded()
+        NativeLibraryRuntime.requireLoaded()
         return try {
             ReallyMeCodecNative.processOperationJsonNative(requestJson)
         } catch (_: UnsatisfiedLinkError) {

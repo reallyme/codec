@@ -8,22 +8,12 @@ use super::profile::LengthPolicy;
 use super::receipt::{check_input, Frame};
 use super::scan::{add, scan, tail};
 
-/// Framing cursor for a bounded sequence. Limits accumulate across items.
-/// After a parsing error it is fused; no malformed suffix can be skipped.
-/// Empty sequences are allowed, while `frame_exact` requires one item.
-pub struct Cursor<'a> {
-    input: &'a [u8],
-    offset: usize,
-    consumed: &'a [u8],
-    remaining: &'a [u8],
-    budget: Budget,
-    lengths: LengthPolicy,
-    failed: bool,
-}
-
 impl<'a> Cursor<'a> {
-    /// Create a cursor with explicit transport and indefinite-length limits.
-    pub fn new(input: &'a [u8], limits: Limits, lengths: LengthPolicy) -> Result<Self, CborError> {
+    fn implement_new(
+        input: &'a [u8],
+        limits: Limits,
+        lengths: LengthPolicy,
+    ) -> Result<Self, CborError> {
         super::profile::ensure_lengths_supported(lengths)?;
         check_input(input, limits)?;
         Ok(Self {
@@ -35,16 +25,6 @@ impl<'a> Cursor<'a> {
             lengths,
             failed: false,
         })
-    }
-    /// Exact successfully consumed received span.
-    #[must_use]
-    pub fn consumed_bytes(&self) -> &'a [u8] {
-        self.consumed
-    }
-    /// Remaining received span, including an item that failed to frame.
-    #[must_use]
-    pub fn remaining_bytes(&self) -> &'a [u8] {
-        self.remaining
     }
 
     fn finish_step(
@@ -89,3 +69,5 @@ impl core::iter::FusedIterator for Cursor<'_> {}
 #[cfg(kani)]
 #[path = "cursor_proof_tests.rs"]
 mod proofs;
+
+include!("../generated/general_cursor.rs");

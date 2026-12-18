@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import { operationBindings, scalarSignature, structuredSignature } from "./generate_typescript_operations.mjs";
 import { createRequire } from "node:module";
 
 const require = createRequire(new URL("../packages/ts/package.json", import.meta.url));
@@ -53,11 +54,12 @@ export function wasmExports(file, messages, language = "rust") {
     if (names.has(js) || functions.has(fn) || !result) throw new TypeError("invalid WASM export");
     names.add(js);
     const host = { base_encoding: "baseEncoding", cbor: "processCbor", proto_output: "operationContract" };
-    adapters.push([host[module] ?? module, module === "jcs" ? "canonicalizeJsonText" : js]);
     const parameters = params.map(([name, type]) => {
       const input = type === "&Uint8Array" ? "Uint8Array" : type === "&JsString" ? "string" : "string | undefined";
       return name + ": " + input;
     });
+    adapters.push([host[module] ?? module, module === "jcs" ? "canonicalizeJsonText" : js,
+      scalarSignature(parameters, result)]);
     signatures.push("  " + js + ": (" + parameters.join(", ") + ") => unknown;");
     functions.add(fn);
     const args = params.map(([name, type]) => name + ": " + type).join(", ");
@@ -102,16 +104,23 @@ export function wasmExports(file, messages, language = "rust") {
           throw new TypeError("missing TypeScript operation " + field);
         }
         const name = field.replace(/_([a-z])/gu, (_, initial) => initial.toUpperCase());
-        adapters.push([module, module === "pem" ? field.slice(4) + "Pem" : name]);
-        if (field === "dag_cbor_verify_cid") adapters.push([module, name + "Details"]);
+        const result = results.field.find((entry) => entry.name === field);
+        const signature = structuredSignature(messages, request, result);
+        if (field === "dag_cbor_verify_cid") {
+          adapters.push([module, name + "Details", signature]);
+          if (!messages.get("CodecDagCborVerifyCidResult").field.some((item) => item.name === "valid" && item.type === Type.BOOL)) {
+            throw new TypeError("missing CID verification result");
+          }
+          adapters.push([module, name, signature.replace(/=> .+$/u, "=> boolean")]);
+        } else {
+          adapters.push([module, module === "pem" ? field.slice(4) + "Pem" : name, signature]);
+        }
       }
     }
     if (!messages.has("CodecDeterministicCborValue") || messages.get("CodecDagCborEncodeRequest")?.field[0]?.typeName !== ".reallyme.codec.v1.CodecDeterministicCborValue") {
       throw new TypeError("missing CBOR construction contract");
     }
-    adapters.push(["constructCbor", "ReallyMeDeterministicCbor"], ["constructCbor", "ReallyMeDagCbor"]);
-    const entries = adapters.map(([module, name]) => 'export { ' + name + ' } from "../../' + module + '.js";');
-    return entries.sort().join("\n") + "\n";
+    return operationBindings(messages, adapters);
   }
   if (language === "typescript") {
     return `export const REALLYME_CODEC_WASM_EXPORTS = [

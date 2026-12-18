@@ -36,7 +36,7 @@ function argument(field, lowerCamel) {
   };
 }
 
-export function swiftScalars(messages, lowerCamel) {
+export function swiftScalars(messages, lowerCamel, visit) {
   const lines = ["import Foundation", "", "extension ReallyMeCodec {"];
   const results = messages.get("CodecApiOperationResult").field;
   for (const operation of messages.get("CodecApiOperationRequest").field) {
@@ -51,6 +51,7 @@ export function swiftScalars(messages, lowerCamel) {
     const args = messages.get(input).field.map((field) => argument(field, lowerCamel));
     const method = name === "lower_hex_encode" ? "bytesToLowerHex" :
       name === "lower_hex_decode" ? "lowerHexToBytes" : lowerCamel(name);
+    visit?.(method, args.map((arg) => arg.parameter), type);
     const branch = lowerCamel(name).replace("64url", "64URL").replace("58btc", "58Btc");
     if (name === "require_supported_multicodec") lines.push("    @discardableResult");
     lines.push("    public func " + method + "(" + args.map((arg) => arg.parameter).join(", ") +

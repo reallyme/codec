@@ -4,6 +4,7 @@
 
 import { enumMembers, viewFields } from "./read_codec_descriptors.mjs";
 import { codecLimits } from "./read_codec_limits.mjs";
+import { readerViews } from "./generate_reader_views.mjs";
 import { generalViews } from "./generate_general_views.mjs";
 
 const proto = "codec_proto::generated::proto::reallyme::codec::v1::";
@@ -190,6 +191,7 @@ export function parserViews(file, messages, lowerCamel, upperCamel) {
     [root + "tlv_error.rs", typedError(messages, "CodecTlv", "Tlv", "TLV framing failed")],
     ...[...checks].map(([name, source]) => [root + "tlv_" + name + ".rs", source]),
     [cbor + "general_error.rs", typedError(messages, "CodecGeneralCbor", "Cbor", "general CBOR")],
+    ...readerViews(file, messages, requirePair),
     ...generalViews(file, messages, upperCamel, requirePair),
   ];
 }

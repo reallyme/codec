@@ -110,7 +110,7 @@ export function kotlinApi(messages, lowerCamel) {
   for (const [suffix, param] of [["", "request"], ["Json", "requestJson"]]) {
     lines.push("    /** Executes a generated " + (suffix ? "ProtoJSON" : "binary") + " request and returns a binary CodecApiOperationResponse. */",
       "    @JvmStatic", "    public fun processOperation" + suffix + "(" + param + ": ByteArray): ByteArray {",
-      "        ReallyMeCodecRustNativeProvider.requireLoaded()", "        return try {",
+      "        NativeLibraryRuntime.requireLoaded()", "        return try {",
       "            ReallyMeCodecNative.processOperation" + suffix + "Native(" + param + ")",
       "        } catch (_: UnsatisfiedLinkError) {", "            throw ReallyMeCodecException.ProviderFailure()",
       "        }", "    }", "");

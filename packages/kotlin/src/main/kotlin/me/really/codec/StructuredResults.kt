@@ -11,8 +11,8 @@ import me.really.codec.v1.CodecMulticodecTableResult
 import me.really.codec.v1.CodecMultikeyParseResult
 import me.really.codec.v1.CodecPemDecodeResult
 
-public class ReallyMePemDocument internal constructor(result: CodecPemDecodeResult) : AutoCloseable {
-    public val label: ReallyMePemLabel
+internal class PemStorage(result: CodecPemDecodeResult) : AutoCloseable {
+    internal val label: ReallyMePemLabel
     private val derBytes: ByteArray
     private var closed: Boolean = false
 
@@ -26,7 +26,7 @@ public class ReallyMePemDocument internal constructor(result: CodecPemDecodeResu
     }
 
     @Synchronized
-    public fun der(): ByteArray {
+    internal fun der(): ByteArray {
         if (closed) {
             throw ReallyMeCodecException.InvalidInput()
         }

@@ -9,25 +9,8 @@ import SwiftProtobuf
 // the smaller ffiInputLimit, but a valid PEM request can exceed that limit.
 let maxOperationRequestBytes = 10_485_760
 
-/// Swift facade for ReallyMe codec operations backed by the Rust codec crates.
-public struct ReallyMeCodec: Sendable {
-    let provider: ReallyMeCodecRustCAbiProvider
-
-    /// Creates a codec backed by the Rust FFI library linked through the
-    /// SwiftPM binary target shipped with the public package.
-    public init() throws(ReallyMeCodecError) {
-        #if REALLYME_CODEC_LINKED_FFI
-            provider = try ReallyMeCodecRustCAbiProvider()
-        #else
-            throw ReallyMeCodecError.providerUnavailable
-        #endif
-    }
-
-    public init(rustCAbiLibrary: ReallyMeCodecRustCAbiLibrary) throws(ReallyMeCodecError) {
-        provider = try ReallyMeCodecRustCAbiProvider(library: rustCAbiLibrary)
-    }
-
-    public func multicodecPrefixForName(_ name: String) throws(ReallyMeCodecError) -> ReallyMeMulticodecMetadata {
+extension ReallyMeCodec {
+    func performMulticodecPrefixForName(_ name: String) throws(ReallyMeCodecError) -> ReallyMeMulticodecMetadata {
         let operationResult = try withOwnedBytes(
             multicodecPrefixForNameOperationRequestBytes(name, maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
@@ -39,7 +22,7 @@ public struct ReallyMeCodec: Sendable {
         return try sdkMulticodecMetadata(from: result)
     }
 
-    public func multicodecLookupPrefix(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeMulticodecLookupResult {
+    func performMulticodecLookupPrefix(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeMulticodecLookupResult {
         let operationResult = try withOwnedBytes(
             multicodecLookupPrefixOperationRequestBytes(bytes, maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
@@ -51,7 +34,7 @@ public struct ReallyMeCodec: Sendable {
         return try sdkMulticodecLookupResult(from: result)
     }
 
-    public func multicodecTable() throws(ReallyMeCodecError) -> ReallyMeMulticodecTable {
+    func performMulticodecTable() throws(ReallyMeCodecError) -> ReallyMeMulticodecTable {
         let operationResult = try withOwnedBytes(
             multicodecTableOperationRequestBytes(maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
@@ -63,7 +46,7 @@ public struct ReallyMeCodec: Sendable {
         return try sdkMulticodecTable(from: result)
     }
 
-    public func multikeyParse(_ multikey: String) throws(ReallyMeCodecError) -> ReallyMeParsedMultikey {
+    func performMultikeyParse(_ multikey: String) throws(ReallyMeCodecError) -> ReallyMeParsedMultikey {
         var operationResult = try withOwnedBytes(
             multikeyParseOperationRequestBytes(multikey, maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
@@ -79,7 +62,7 @@ public struct ReallyMeCodec: Sendable {
         return try sdkParsedMultikey(from: result)
     }
 
-    public func dagCborVerifyCid(
+    func performDagCborVerifyCid(
         cid: String,
         bytes payload: [UInt8]
     ) throws(ReallyMeCodecError) -> ReallyMeDagCborCidVerification {
@@ -144,7 +127,7 @@ public struct ReallyMeCodec: Sendable {
 
     /// Executes one binary generated `CodecApiOperationRequest` and returns a
     /// binary, fully discriminated `CodecApiOperationResponse`.
-    public func processOperation(_ request: [UInt8]) throws(ReallyMeCodecError) -> [UInt8] {
+    func performProcessOperation(_ request: [UInt8]) throws(ReallyMeCodecError) -> [UInt8] {
         try provider.processOperation(request: request)
     }
 
@@ -152,14 +135,14 @@ public struct ReallyMeCodec: Sendable {
     ///
     /// JSON is request-only; the returned bytes are the same binary result
     /// response returned by `processOperation(_:)`.
-    public func processOperationJson(_ requestJson: [UInt8]) throws(ReallyMeCodecError) -> [UInt8] {
+    func performProcessOperationJson(_ requestJson: [UInt8]) throws(ReallyMeCodecError) -> [UInt8] {
         try provider.processOperationJson(request: requestJson)
     }
 
     /// Decodes wipeable UTF-8 PEM armor bytes into a typed SDK owner.
-    public func decodePem(
+    func performDecodePem(
         _ pem: [UInt8],
-        options: ReallyMePemDecodeOptions = ReallyMePemDecodeOptions()
+        options: ReallyMePemDecodeOptions
     ) throws(ReallyMeCodecError) -> ReallyMePemDocument {
         var operationResult = try withOwnedBytes(
             pemDecodeOperationRequestBytes(
@@ -181,10 +164,10 @@ public struct ReallyMeCodec: Sendable {
     }
 
     /// Encodes DER into wipeable UTF-8 PEM armor bytes.
-    public func encodePem(
+    func performEncodePem(
         label: ReallyMePemLabel,
         der: [UInt8],
-        options: ReallyMePemEncodeOptions = ReallyMePemEncodeOptions()
+        options: ReallyMePemEncodeOptions
     ) throws(ReallyMeCodecError) -> [UInt8] {
         var operationResult = try withOwnedBytes(
             pemEncodeOperationRequestBytes(
