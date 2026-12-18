@@ -24,6 +24,7 @@ mod decode_deterministic_cbor;
 mod deterministic;
 mod encode_dag_cbor;
 mod encode_deterministic_cbor;
+mod order_deterministic_keys;
 include!("generated/api.rs");
 mod value;
 

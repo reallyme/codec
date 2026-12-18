@@ -50,7 +50,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_mobile_providers.mjs", "0bfcdd9d897f0502e00e807da6d8664da9ec39bde7729adf6d07f8f21d24df65"],
   ["scripts/generate_cbor_factories.mjs", "b6a10e3a83b50ed5d3e6f6b11a5c7bedf1adf44ad63d46c2349cc48bb0cc64f2"],
   ["scripts/generate_tlv_views.mjs", "5440ce3b1aac62da84a2118b6e07772e23176d4e1df689f181d2ef7b2f29151a"],
-  ["scripts/generate_reader_views.mjs", "3bdf89b93d93763887eb8a18790b6da10a25877dc181e9db17198aec63207e3b"],
+  ["scripts/generate_reader_views.mjs", "2ff53f5a78c3ea21516f5e98365babfba4bd8267e852d80deb9628d5b39fa952"],
   ["scripts/generate_general_views.mjs", "42a8786adf0d82d98a43770bb857180419549576b47c881544058abb3485d41a"],
   ["scripts/generate_parser_views.mjs", "def7e94d9cbf94a95ea073363552b364131d10d2e5683f0f264c71c3495b05c0"],
   ["scripts/generate_multikey_api.mjs", "b7dc1913caaadaaff6b01b7dcd8cacf035184226e34f210084a0d3ef68fe144e"],
@@ -59,7 +59,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_native_failures.mjs", "5a895d1091eebe8d8103619a6456f2c0605852e4f923d22d154b3dbfd0420a06"],
   ["scripts/generate_wire_errors.mjs", "da782e4def28722919c042d8b24332204a8a9dcf6c35439b8a24161c22f4e58a"],
   ["scripts/generate_rust_bindings.mjs", "60d68081c3b326a69cc53fa0b99631fbab8fd61cf7e0265d78e82e65145dd6a9"],
-  ["scripts/generate_cbor_api.mjs", "c09ce6322029daa7f4adf6aeb856bf2e44d827d6cc2b14761b0fa25749ee3c9f"],
+  ["scripts/generate_cbor_api.mjs", "2738d34b5d895524b5d3cc5d273a3fec1e7ddc20af7404197bdb2202935c895e"],
   ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
   ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
   ["scripts/generate_swift_scalars.mjs", "aee8b5a4c867947d2ec85b63476c384e2e47e6837944c4676966802c14de08f1"],
@@ -1746,8 +1746,10 @@ assertContains(
 );
 for (const [conversionPath, conversionNeedle] of [
   [codecContractCopyLimitsPath, "try_deterministic_vec"],
-  [codecContractCopyLimitsPath, "try_copy_deterministic_bytes"],
-  [codecContractCopyLimitsPath, "try_copy_deterministic_text"],
+  [codecContractDecodeDocumentsPath, "take_secret_bytes"],
+  [codecContractDecodeDocumentsPath, "take_secret_string"],
+  ["crates/codec/src/operation_contract/encode_documents.rs", "entry.into_parts()"],
+  ["crates/codec/src/operation_contract/execute_general_cbor.rs", ".into_zeroizing()"],
   ["crates/codec/src/operation_contract/map_errors.rs", "DeterministicCborError::AllocationFailure"],
   [
     "crates/codec/src/operation_contract/tests/deterministic_cbor.rs",

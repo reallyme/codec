@@ -17,4 +17,10 @@ impl EncodedCbor {
     pub fn as_bytes(&self) -> &[u8] {
         &self.bytes
     }
+
+    /// Transfer ownership of the protected encoding without copying.
+    #[must_use]
+    pub fn into_zeroizing(mut self) -> Zeroizing<Vec<u8>> {
+        Zeroizing::new(core::mem::take(&mut *self.bytes))
+    }
 }

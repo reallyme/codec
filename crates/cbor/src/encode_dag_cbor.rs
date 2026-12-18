@@ -101,9 +101,42 @@ fn encode_value_with<S: EncodingSink>(
                 return Err(CborError::NodeLimitExceeded);
             }
             ensure_minimum_encoded_len(entries.len(), 2)?;
-            let sorted = sort_map_entries(entries)?;
-            write_map_entries(&sorted, out, child_depth, nodes, encode_child)?;
+            if is_strictly_sorted_map(entries) {
+                write_sorted_map_entries(entries, out, child_depth, nodes, encode_child)?;
+            } else {
+                let sorted = sort_map_entries(entries)?;
+                write_map_entries(&sorted, out, child_depth, nodes, encode_child)?;
+            }
         }
+    }
+    Ok(())
+}
+
+fn compare_dag_keys(left: &str, right: &str) -> std::cmp::Ordering {
+    left.len()
+        .cmp(&right.len())
+        .then_with(|| left.as_bytes().cmp(right.as_bytes()))
+}
+
+fn is_strictly_sorted_map(entries: &[(String, CborValue)]) -> bool {
+    entries
+        .windows(2)
+        .all(|pair| compare_dag_keys(&pair[0].0, &pair[1].0) == std::cmp::Ordering::Less)
+}
+
+fn write_sorted_map_entries<S: EncodingSink>(
+    entries: &[(String, CborValue)],
+    out: &mut S,
+    child_depth: usize,
+    nodes: &mut usize,
+    mut encode_child: impl FnMut(&CborValue, &mut S, usize, &mut usize) -> Result<(), CborError>,
+) -> Result<(), CborError> {
+    write_header(MT_MAP, len_as_u64(entries.len())?, out)?;
+    for (key, value) in entries {
+        let bytes = key.as_bytes();
+        write_header(MT_STRING, len_as_u64(bytes.len())?, out)?;
+        extend_bytes(out, bytes)?;
+        encode_child(value, out, child_depth, nodes)?;
     }
     Ok(())
 }
@@ -116,11 +149,7 @@ fn sort_map_entries(
     // Stable canonical bytes keep the existing did:me content IDs valid.
     let mut sorted: Vec<(&String, &CborValue)> =
         entries.iter().map(|(key, value)| (key, value)).collect();
-    sorted.sort_by(|(left, _), (right, _)| {
-        left.len()
-            .cmp(&right.len())
-            .then_with(|| left.as_bytes().cmp(right.as_bytes()))
-    });
+    sorted.sort_by(|(left, _), (right, _)| compare_dag_keys(left, right));
     if sorted
         .windows(2)
         .any(|pair| pair[0].0.as_bytes() == pair[1].0.as_bytes())

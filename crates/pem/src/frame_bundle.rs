@@ -16,10 +16,23 @@ pub(super) struct Frame<'a> {
 }
 
 fn find_marker(input: &[u8], marker: &[u8]) -> Option<usize> {
-    if marker.is_empty() {
-        return None;
+    let (&first, rest) = marker.split_first()?;
+    let limit = input.len().checked_sub(marker.len())?;
+    let mut offset = 0_usize;
+    while offset <= limit {
+        let relative = input
+            .get(offset..=limit)?
+            .iter()
+            .position(|&b| b == first)?;
+        let candidate = offset.checked_add(relative)?;
+        let tail_start = candidate.checked_add(1)?;
+        let tail_end = candidate.checked_add(marker.len())?;
+        if input.get(tail_start..tail_end) == Some(rest) {
+            return Some(candidate);
+        }
+        offset = tail_start;
     }
-    input.windows(marker.len()).position(|part| part == marker)
+    None
 }
 
 fn split_marker<'a>(input: &'a [u8], marker: &[u8]) -> Option<(&'a [u8], &'a [u8])> {

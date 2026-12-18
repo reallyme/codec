@@ -42,18 +42,24 @@ const utf8ByteLengthWithPolicy = (
   if (typeof value !== "string") {
     invalidInput();
   }
+  const total = value.length;
   let length = 0;
-  for (let index = 0; index < value.length; index += 1) {
+  for (let index = 0; index < total; index += 1) {
     const codeUnit = value.charCodeAt(index);
-    let increment: number;
     if (codeUnit <= 0x7f) {
-      increment = 1;
-    } else if (codeUnit <= 0x7ff) {
+      if (length > Number.MAX_SAFE_INTEGER - 1) {
+        invalidInput();
+      }
+      length += 1;
+      continue;
+    }
+    let increment: number;
+    if (codeUnit <= 0x7ff) {
       increment = 2;
     } else if (
       codeUnit >= 0xd800 &&
       codeUnit <= 0xdbff &&
-      index + 1 < value.length
+      index + 1 < total
     ) {
       const next = value.charCodeAt(index + 1);
       if (next >= 0xdc00 && next <= 0xdfff) {
@@ -94,10 +100,22 @@ export const utf8ByteLength = (value: string): number =>
  * identical to generated serialization.
  */
 export const writeUtf8 = (target: Uint8Array, offset: number, value: string): number => {
+  const total = value.length;
   let cursor = offset;
-  for (let index = 0; index < value.length; index += 1) {
+  for (let index = 0; index < total; index += 1) {
     let codePoint = value.charCodeAt(index);
-    if (codePoint >= 0xd800 && codePoint <= 0xdbff && index + 1 < value.length) {
+    if (codePoint <= 0x7f) {
+      target[cursor] = codePoint;
+      cursor += 1;
+      continue;
+    }
+    if (codePoint <= 0x7ff) {
+      target[cursor] = 0xc0 | (codePoint >> 6);
+      target[cursor + 1] = 0x80 | (codePoint & 0x3f);
+      cursor += 2;
+      continue;
+    }
+    if (codePoint >= 0xd800 && codePoint <= 0xdbff && index + 1 < total) {
       const next = value.charCodeAt(index + 1);
       if (next >= 0xdc00 && next <= 0xdfff) {
         codePoint = 0x10000 + ((codePoint - 0xd800) << 10) + (next - 0xdc00);
@@ -107,14 +125,7 @@ export const writeUtf8 = (target: Uint8Array, offset: number, value: string): nu
     if (codePoint >= 0xd800 && codePoint <= 0xdfff) {
       codePoint = 0xfffd;
     }
-    if (codePoint <= 0x7f) {
-      target[cursor] = codePoint;
-      cursor += 1;
-    } else if (codePoint <= 0x7ff) {
-      target[cursor] = 0xc0 | (codePoint >> 6);
-      target[cursor + 1] = 0x80 | (codePoint & 0x3f);
-      cursor += 2;
-    } else if (codePoint <= 0xffff) {
+    if (codePoint <= 0xffff) {
       target[cursor] = 0xe0 | (codePoint >> 12);
       target[cursor + 1] = 0x80 | ((codePoint >> 6) & 0x3f);
       target[cursor + 2] = 0x80 | (codePoint & 0x3f);

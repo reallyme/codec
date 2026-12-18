@@ -17,10 +17,12 @@ pub(super) fn execute(operation: &mut Operation) -> Result<OperationResult, Code
                 .value
                 .as_option()
                 .ok_or_else(malformed_request_wire_error)?;
-            let encoded = cbor::encode_value(value, profile, limits).map_err(map_error)?;
+            let mut encoded = cbor::encode_value(value, profile, limits)
+                .map_err(map_error)?
+                .into_zeroizing();
             Ok(OperationResult::GeneralCborEncode(Box::new(
                 proto::CodecBytesResult {
-                    value: super::try_copy_result_bytes(encoded.as_bytes())?.into(),
+                    value: core::mem::take(&mut *encoded).into(),
                 },
             )))
         }

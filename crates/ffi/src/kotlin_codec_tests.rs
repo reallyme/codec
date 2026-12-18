@@ -9,8 +9,8 @@ use codec_proto::MAX_CODEC_PROTO_MESSAGE_BYTES;
 
 #[test]
 fn initial_operation_output_capacity_is_clamped_to_bounded_range() {
-    assert_eq!(initial_operation_output_capacity(0), 4_096);
-    assert_eq!(initial_operation_output_capacity(128), 4_096);
+    assert_eq!(initial_operation_output_capacity(0), 512);
+    assert_eq!(initial_operation_output_capacity(128), 512);
     assert_eq!(initial_operation_output_capacity(8_192), 16_384);
     assert_eq!(
         initial_operation_output_capacity(MAX_CODEC_PROTO_MESSAGE_BYTES),

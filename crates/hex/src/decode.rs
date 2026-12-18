@@ -22,12 +22,34 @@ pub fn lower_hex_to_bytes(input: &str) -> Result<Vec<u8>, HexError> {
     Ok(core::mem::take(&mut *output))
 }
 
+const HEX_UPPERCASE: u8 = 0xfe;
+const HEX_INVALID: u8 = 0xff;
+
+const LOWER_HEX_DECODE: [u8; 256] = {
+    let mut table = [HEX_INVALID; 256];
+    let mut b = b'0';
+    while b <= b'9' {
+        table[b as usize] = b - b'0';
+        b += 1;
+    }
+    let mut b = b'a';
+    while b <= b'f' {
+        table[b as usize] = b - b'a' + 10;
+        b += 1;
+    }
+    let mut b = b'A';
+    while b <= b'F' {
+        table[b as usize] = HEX_UPPERCASE;
+        b += 1;
+    }
+    table
+};
+
 fn lower_hex_value(byte: u8) -> Result<u8, HexError> {
-    match byte {
-        b'0'..=b'9' => Ok(byte - b'0'),
-        b'a'..=b'f' => Ok(byte - b'a' + 10),
-        b'A'..=b'F' => Err(HexError::Uppercase),
-        _ => Err(HexError::InvalidCharacter),
+    match LOWER_HEX_DECODE[usize::from(byte)] {
+        HEX_UPPERCASE => Err(HexError::Uppercase),
+        HEX_INVALID => Err(HexError::InvalidCharacter),
+        nibble => Ok(nibble),
     }
 }
 

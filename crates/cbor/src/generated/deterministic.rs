@@ -194,6 +194,17 @@ impl DeterministicCborMapEntry {
     pub const fn value(&self) -> &DeterministicCborValue {
         &self.value
     }
+
+    /// Transfer ownership of the key and value without copying.
+    #[must_use]
+    pub fn into_parts(mut self) -> (DeterministicCborMapKey, DeterministicCborValue) {
+        let key = core::mem::replace(
+            &mut self.key,
+            DeterministicCborMapKey::Integer(DeterministicCborInteger::unsigned(0)),
+        );
+        let value = core::mem::replace(&mut self.value, DeterministicCborValue::Null);
+        (key, value)
+    }
 }
 
 mod limits {

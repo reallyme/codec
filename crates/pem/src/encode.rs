@@ -14,15 +14,6 @@ pub fn encode_pem(
     options: PemEncodeOptions,
 ) -> Result<ArmoredPem, PemError> {
     let output_length = preflight_pem_encoded_length(label, der.len(), options)?;
-    let encoded_length = encoded_len(der.len(), true).ok_or(PemError::InvalidOptions)?;
-    let mut encoded = Zeroizing::new(vec![0_u8; encoded_length]);
-    let written = STANDARD
-        .encode_slice(der, encoded.as_mut_slice())
-        .map_err(|_| PemError::InvalidOptions)?;
-    if written != encoded_length {
-        return Err(PemError::InvalidOptions);
-    }
-
     let newline = options.line_ending.as_str();
     // Allocate the final secret-bearing buffer once. Growing a String after
     // private-key armor has been written would free prior allocations without
@@ -33,10 +24,44 @@ pub fn encode_pem(
     output.push_str("-----");
     output.push_str(newline);
 
-    for chunk in encoded.as_slice().chunks(options.line_width) {
-        let line = core::str::from_utf8(chunk).map_err(|_| PemError::InvalidBase64)?;
-        output.push_str(line);
-        output.push_str(newline);
+    if options.line_width.is_multiple_of(4) {
+        // When line_width is a multiple of 4 (including RFC 7468's 64 and 76),
+        // every line aligns with a whole 3-byte DER quantum, avoiding a full
+        // intermediate base64 heap allocation and zeroization pass.
+        let der_chunk_len = (options.line_width / 4)
+            .checked_mul(3)
+            .ok_or(PemError::InvalidOptions)?;
+        let mut line_buffer = Zeroizing::new([0_u8; 76]);
+        let line_slot = line_buffer
+            .get_mut(..options.line_width)
+            .ok_or(PemError::InvalidOptions)?;
+        for chunk in der.chunks(der_chunk_len) {
+            let written = STANDARD
+                .encode_slice(chunk, line_slot)
+                .map_err(|_| PemError::InvalidOptions)?;
+            let encoded_line = line_slot.get(..written).ok_or(PemError::InvalidOptions)?;
+            let line = core::str::from_utf8(encoded_line).map_err(|_| PemError::InvalidBase64)?;
+            output.push_str(line);
+            output.push_str(newline);
+        }
+    } else {
+        let encoded_length = encoded_len(der.len(), true).ok_or(PemError::InvalidOptions)?;
+        let mut encoded = Zeroizing::new(Vec::new());
+        encoded
+            .try_reserve_exact(encoded_length)
+            .map_err(|_| PemError::InvalidOptions)?;
+        encoded.resize(encoded_length, 0);
+        let written = STANDARD
+            .encode_slice(der, encoded.as_mut_slice())
+            .map_err(|_| PemError::InvalidOptions)?;
+        if written != encoded_length {
+            return Err(PemError::InvalidOptions);
+        }
+        for chunk in encoded.as_slice().chunks(options.line_width) {
+            let line = core::str::from_utf8(chunk).map_err(|_| PemError::InvalidBase64)?;
+            output.push_str(line);
+            output.push_str(newline);
+        }
     }
 
     output.push_str("-----END ");

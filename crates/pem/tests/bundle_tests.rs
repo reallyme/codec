@@ -261,3 +261,39 @@ fn compatible_mode_splits_earliest_header_separator_and_rejects_control_labels()
         );
     }
 }
+
+#[test]
+fn streaming_pem_encode_and_ascii_bundle_decode_preserve_exact_semantics() {
+    use codec_pem::{encode_pem, PemEncodeOptions, PemLabel, PemLineEnding};
+
+    let der: Vec<u8> = (0..257).map(|i| u8::try_from(i % 251).unwrap()).collect();
+    for line_width in [1_usize, 4, 13, 63, 64, 75, 76] {
+        for line_ending in [PemLineEnding::Lf, PemLineEnding::Crlf] {
+            let options = PemEncodeOptions {
+                line_width,
+                line_ending,
+                ..PemEncodeOptions::default()
+            };
+            let armored = encode_pem(PemLabel::PrivateKey, &der, options).unwrap();
+            let decoded =
+                decode_pem_bundle(armored.as_bytes(), &CodecPemBundleDecodeOptions::default())
+                    .unwrap();
+            assert_eq!(decoded.blocks.len(), 1);
+            assert_eq!(decoded.blocks[0].der.as_ref(), der.as_slice());
+        }
+    }
+
+    // ASCII vertical tab (0x0b) and form feed (0x0c) are Unicode whitespace in COMPATIBLE mode.
+    let vt_ff = b"-----BEGIN CERT-----\nAQ\x0bID\x0c\n-----END CERT-----\n";
+    let decoded = decode_pem_bundle(vt_ff, &compatible()).unwrap();
+    assert_eq!(decoded.blocks[0].der.as_ref(), &[1, 2, 3]);
+
+    // Mid-stream '=' padding at a 256-byte chunk boundary must still fail closed.
+    let mut padded_mid = b"-----BEGIN CERT-----\n".to_vec();
+    padded_mid.extend_from_slice(&b"A".repeat(254));
+    padded_mid.extend_from_slice(b"==\nAAAA\n-----END CERT-----\n");
+    assert_eq!(
+        decode_pem_bundle(&padded_mid, &CodecPemBundleDecodeOptions::default()).err(),
+        Some(PemError::InvalidBase64)
+    );
+}

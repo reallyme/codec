@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use crate::{
-    deterministic::try_vec_with_capacity, DeterministicCborError, DeterministicCborInteger,
-    DeterministicCborMapEntry, DeterministicCborMapKey, DeterministicCborValue,
+    deterministic::try_vec_with_capacity, order_deterministic_keys::is_strictly_sorted_keys,
+    DeterministicCborError, DeterministicCborInteger, DeterministicCborMapEntry,
+    DeterministicCborMapKey, DeterministicCborValue,
     MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES,
     MAX_DETERMINISTIC_CBOR_AGGREGATE_TEXT_BYTES, MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
     MAX_DETERMINISTIC_CBOR_NESTING_DEPTH, MAX_DETERMINISTIC_CBOR_NODES,
@@ -161,8 +162,10 @@ fn preflight_map(
     // enough: a caller can otherwise supply many individually valid,
     // large keys and force substantial temporary allocation before
     // the aggregate text/output limit rejects the map.
-    let mut decorated = decorated_map_entries(entries)?;
-    sort_map_entries(&mut decorated)?;
+    if !is_strictly_sorted_keys(entries)? {
+        let mut decorated = decorated_map_entries(entries)?;
+        sort_map_entries(&mut decorated)?;
+    }
     Ok(stats)
 }
 
@@ -286,7 +289,7 @@ fn encode_map(
     entries: &[DeterministicCborMapEntry],
     output: &mut Vec<u8>,
     depth: usize,
-    encode_child: impl FnMut(
+    mut encode_child: impl FnMut(
         &DeterministicCborValue,
         &mut Vec<u8>,
         usize,
@@ -294,6 +297,14 @@ fn encode_map(
 ) -> Result<(), DeterministicCborError> {
     let child_depth = descend(depth)?;
     ensure_container_entries(entries.len())?;
+    if is_strictly_sorted_keys(entries)? {
+        write_header(MT_MAP, len_as_u64(entries.len())?, output)?;
+        for entry in entries {
+            encode_key(entry.key(), output)?;
+            encode_child(entry.value(), output, child_depth)?;
+        }
+        return Ok(());
+    }
     let mut decorated = decorated_map_entries(entries)?;
     sort_map_entries(&mut decorated)?;
     write_map_entries(decorated, output, child_depth, encode_child)

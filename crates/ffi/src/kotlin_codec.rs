@@ -27,7 +27,7 @@ use jni::sys::{jbyteArray, jint, jlong};
 use jni::{EnvUnowned, Outcome};
 use std::ptr;
 
-const INITIAL_OPERATION_OUTPUT_CAPACITY: usize = 4_096;
+const INITIAL_OPERATION_OUTPUT_CAPACITY: usize = 512;
 
 #[path = "kotlin_codec/map_error.rs"]
 mod map_error;

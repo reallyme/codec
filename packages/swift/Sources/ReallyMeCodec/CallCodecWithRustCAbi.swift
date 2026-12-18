@@ -200,7 +200,7 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             }
         }
         let (doubledRequest, overflow) = request.count.multipliedReportingOverflow(by: 2)
-        let initialTarget = overflow ? maxOperationResponseLength : max(4_096, doubledRequest)
+        let initialTarget = overflow ? maxOperationResponseLength : max(512, doubledRequest)
         let initialCapacity = min(initialTarget, maxOperationResponseLength)
         var initialOutput = [UInt8](repeating: 0, count: initialCapacity)
         var producedLength = 0

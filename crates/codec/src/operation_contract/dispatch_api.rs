@@ -40,9 +40,9 @@ pub(super) fn execute_api_request(
         Operation::DagCborVerifyCid(request) => ApiResult::DagCborVerifyCid(Box::new(
             super::process_dag_cbor_verify_cid(&request.cid, &request.payload)?,
         )),
-        Operation::DagCborEncode(request) => {
-            ApiResult::DagCborEncode(Box::new(super::process_dag_cbor_encode(&request.value)?))
-        }
+        Operation::DagCborEncode(request) => ApiResult::DagCborEncode(Box::new(
+            super::process_dag_cbor_encode(&mut request.value)?,
+        )),
         Operation::DagCborDecode(request) => {
             ApiResult::DagCborDecode(Box::new(super::process_dag_cbor_decode(&request.encoded)?))
         }
@@ -64,9 +64,11 @@ pub(super) fn execute_api_request(
             &request.der,
             request.options.as_option(),
         )?)),
-        Operation::DeterministicCborEncode(request) => ApiResult::DeterministicCborEncode(
-            Box::new(super::process_deterministic_cbor_encode(&request.value)?),
-        ),
+        Operation::DeterministicCborEncode(request) => {
+            ApiResult::DeterministicCborEncode(Box::new(super::process_deterministic_cbor_encode(
+                &mut request.value,
+            )?))
+        }
         Operation::DeterministicCborDecode(request) => ApiResult::DeterministicCborDecode(
             Box::new(super::process_deterministic_cbor_decode(&request.encoded)?),
         ),

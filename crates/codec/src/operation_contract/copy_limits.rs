@@ -10,20 +10,6 @@ fn try_deterministic_vec<T>(capacity: usize) -> Result<Vec<T>, CodecWireError> {
     Ok(values)
 }
 
-fn try_copy_deterministic_bytes(value: &[u8]) -> Result<Vec<u8>, CodecWireError> {
-    let mut copy = try_deterministic_vec(value.len())?;
-    copy.extend_from_slice(value);
-    Ok(copy)
-}
-
-fn try_copy_deterministic_text(value: &str) -> Result<String, CodecWireError> {
-    let mut copy = String::new();
-    copy.try_reserve_exact(value.len())
-        .map_err(|_| internal_wire_error())?;
-    copy.push_str(value);
-    Ok(copy)
-}
-
 fn option_limit(value: u32, default: usize) -> Result<usize, CodecWireError> {
     if value == 0 {
         return Ok(default);
