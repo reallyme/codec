@@ -408,8 +408,8 @@ Rust and Swift available. Install the pinned local tools and run:
 
 ```sh
 npm ci --prefix packages/ts
-cargo install reallyme-protoc-gen-buffa --version '=0.1.3' --locked
-cargo install reallyme-protoc-gen-buffa-packaging --version '=0.1.3' --locked
+cargo install reallyme-protoc-gen-buffa --version '=0.1.4' --locked
+cargo install reallyme-protoc-gen-buffa-packaging --version '=0.1.4' --locked
 scripts/install_local_proto_tools.sh
 PATH="$PWD/.build/codec-proto-tools/bin:$PATH" node scripts/generate_codec_proto.mjs
 ```

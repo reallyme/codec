@@ -16,7 +16,7 @@ The [schema](proto/reallyme/codec/v1/codec.proto) ships with the crate. For
 execution, enable `operation-contract` on `reallyme-codec` and use
 `reallyme_codec::operation_contract`.
 
-Generated messages implement ReallyMe Buffa 0.1.3 traits under the `buffa`
+Generated messages implement ReallyMe Buffa 0.1.4 traits under the `buffa`
 dependency alias. Sensitive owned fields clear on drop. Borrow fields or use
 builders and `mem::take` when transferring ownership from a message with `Drop`.
 Do not log messages or serialized JSON containing sensitive fields.
