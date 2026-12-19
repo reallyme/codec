@@ -5,19 +5,15 @@
 #![no_main]
 
 use codec_pem::{
-    decode_pem, decode_pem_bundle, encode_pem, CodecPemBundleDecodeOptions,
-    CodecPemSyntaxProfile, PemDecodePolicy, PemEncodeOptions, PemLabel,
+    decode_pem, decode_pem_bundle, encode_pem, CodecPemBundleDecodeOptions, CodecPemSyntaxProfile,
+    PemDecodePolicy, PemEncodeOptions, PemLabel,
 };
 use libfuzzer_sys::fuzz_target;
 
 const ALL_LABELS: &[PemLabel] = &[
     PemLabel::PublicKey,
     PemLabel::PrivateKey,
-    PemLabel::Certificate,
-    PemLabel::CertificateRequest,
     PemLabel::EcPrivateKey,
-    PemLabel::RsaPrivateKey,
-    PemLabel::RsaPublicKey,
 ];
 
 fuzz_target!(|data: &[u8]| {

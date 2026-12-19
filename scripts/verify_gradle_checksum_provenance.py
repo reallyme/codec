@@ -56,6 +56,8 @@ PUBLISHED_ARTIFACT_NAMES = {
         "mordant-jvm-3.1.1.jar",
     ("one.util", "streamex", "0.7.2", "streamex-0.7.2.multi-release-jar"):
         "streamex-0.7.2.jar",
+    ("one.util", "streamex", "0.7.3", "streamex-0.7.3.multi-release-jar"):
+        "streamex-0.7.3.jar",
     ("com.github.ajalt.clikt", "clikt-jvm", "5.0.2", "clikt-mordant-jvm-sources.jar"):
         "clikt-jvm-5.0.2-sources.jar",
     ("com.github.ajalt.clikt", "clikt-jvm", "5.0.3", "clikt-mordant-jvm-sources.jar"):

@@ -35,9 +35,14 @@ jobs:
         # This gate verifies the actual lockfile inputs before advisory scanning.
         run: python3 scripts/gradle_runtime_lockfiles.py --check
 
+  # The reusable OSV workflow declares security-events write even when SARIF uploads are disabled.
   scan:
     name: Gate published runtime dependencies
     needs: verify-runtime-lockfiles
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
     with:
       upload-sarif: false
@@ -51,6 +56,10 @@ jobs:
 
   scan-build-tooling:
     name: Gate Gradle build tooling advisories
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
     uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@a2b667c3c1f146327c5e3ec33cc24173895ae77e # v2.8.0
     with:
       upload-sarif: false

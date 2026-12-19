@@ -68,7 +68,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
   ["scripts/generate_jni_views.mjs", "994149039eff3880bc4aa29fc63d10b1bd85c6180641f3acdd68b0152522b100"],
   ["scripts/generate_c_api.mjs", "48819339899b32bda2b2ead10591f30d9e240039269507102881946bbe2822a4"],
-  ["scripts/generate_wire_views.mjs", "3829174baea2b0dc81e8f559fb8a0ca629a1b4b415fc033fea579f288be54422"],
+  ["scripts/generate_wire_views.mjs", "90f046c815ce576350d59b5d0af846b07d7facc5a47e2d12a5725c6f277d0ac2"],
   ["scripts/generate_encoding_views.mjs", "603537b0a128d140214f2e4a91fc0884764effc3181a3d29ba68a8b44a3b040e"],
   ["scripts/generate_cbor_views.mjs", "47d6bd57efda5e5419324190646b25c360c89f474900f1c5091222add8286640"],
   ["scripts/read_codec_descriptors.mjs", "1abeb476a1555e88069d73efa88fd5f02f0557c49c6dc6315bc9a93e17f3eaa2"],
@@ -2068,6 +2068,10 @@ for (const path of packagePreflightWorkflows) {
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/dependency-security.yml",
   workflow: { actions: "read", contents: "read" },
+  jobs: {
+    scan: { actions: "read", contents: "read", "security-events": "write" },
+    "scan-build-tooling": { actions: "read", contents: "read", "security-events": "write" },
+  },
 });
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/codeql.yml",

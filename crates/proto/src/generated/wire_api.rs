@@ -163,8 +163,16 @@ pub fn decode_json<M: CodecJsonMessage>(bytes: &[u8]) -> CodecWireResult<M> {
     validate_json_input(bytes)?;
     let mut deserializer = serde_json::Deserializer::from_slice(bytes);
     deserializer.disable_recursion_limit();
-    let message = <M as serde::Deserialize>::deserialize(&mut deserializer)
-        .map_err(|_| malformed_json_error())?;
+    // Buffa counts repeated containers as well as messages. Use the same
+    // structural bound as preflight so full-depth CBOR maps remain valid.
+    let depth = u32::try_from(MAX_CODEC_PROTO_JSON_NESTING_DEPTH)
+        .map_err(|_| resource_limit_error())?;
+    let options = buffa::json::JsonParseOptions::new()
+        .recursion_limit(depth)
+        .element_memory_limit(MAX_CODEC_PROTO_ELEMENT_MEMORY_BYTES);
+    let message = buffa::json::with_json_parse_options(&options, || {
+        <M as serde::Deserialize>::deserialize(&mut deserializer)
+    }).map_err(|_| malformed_json_error())?;
     deserializer.end().map_err(|_| malformed_json_error())?;
     validate_binary_size(&message)?;
     Ok(message)
