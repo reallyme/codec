@@ -26,7 +26,7 @@ fn definite_length_matches_wire_format() {
     let discriminator = bytes[0];
     let count = usize::from(discriminator & 0x7f);
     let expected = match discriminator {
-        _ if available == 0 => Err(ErrorReason::TruncatedLength),
+        _ if available == 0 => Err(ErrorReason::EmptyInput),
         0..=0x7f => Ok((1, u64::from(discriminator))),
         0x80 => Err(ErrorReason::UnsupportedIndefiniteLength),
         0xff => Err(ErrorReason::InvalidLength),
@@ -119,6 +119,10 @@ fn identifier_admission_matches_the_first_terminator_and_profile() {
         "the limit is reached before the terminator"
     );
     kani::cover!(
+        der && input == [0x20] && actual == Err(ErrorReason::InvalidIdentifier),
+        "DER rejects reserved universal constructed tag 0"
+    );
+    kani::cover!(
         actual == Err(ErrorReason::TruncatedIdentifier),
         "source ends within the limit"
     );
@@ -128,7 +132,7 @@ fn identifier_reference(input: &[u8], cap: usize, der: bool) -> Result<usize, Er
     let Some((&initial, rest)) = input.split_first() else {
         return Err(ErrorReason::EmptyInput);
     };
-    if initial == 0 {
+    if initial == 0 || (der && initial == 0x20) {
         return Err(ErrorReason::InvalidIdentifier);
     }
     if initial % 32 != 31 {

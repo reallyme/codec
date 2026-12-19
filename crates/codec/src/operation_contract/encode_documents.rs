@@ -106,12 +106,17 @@ fn dag_cbor_value_proto(
             .into()
         }
         CborValue::Map(entries) => {
-            let owned = core::mem::take(entries);
+            // Keep remaining String keys inside a Zeroizing owner so any early
+            // reservation or recursive conversion error wipes unwiped keys.
+            let mut owned = Zeroizing::new(core::mem::take(entries));
             let mut proto_entries = try_deterministic_vec(owned.len())?;
-            for (key, item) in owned {
+            for (key, item) in owned.iter_mut() {
                 proto_entries.push(CodecDeterministicCborMapEntry {
-                    key: buffa::MessageField::some(dag_cbor_key_proto(key)),
-                    value: buffa::MessageField::some(dag_cbor_value_proto(item)?),
+                    key: buffa::MessageField::some(dag_cbor_key_proto(core::mem::take(key))),
+                    value: buffa::MessageField::some(dag_cbor_value_proto(core::mem::replace(
+                        item,
+                        CborValue::Null,
+                    ))?),
                 });
             }
             CodecDeterministicCborMap {

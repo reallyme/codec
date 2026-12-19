@@ -19,6 +19,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .multicodecStripPrefix(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -33,12 +34,13 @@ extension ReallyMeCodec {
         request.codecName = codecName
         request.publicKey = Data(publicKey)
         defer { ReallyMeCodecMemory.clearOwned(&request.publicKey) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.multikeyEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .multikeyEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -50,12 +52,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBindingTypeMatchesCodecRequest()
         request.bindingType = bindingType
         request.codecName = codecName
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.bindingTypeMatchesCodec(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .bindingTypeMatchesCodec(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -69,12 +72,13 @@ extension ReallyMeCodec {
         if algorithm == "" { throw ReallyMeCodecError.invalidInput }
         if let algorithm { request.algorithm = algorithm }
         request.multikey = multikey
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.validateKeyBinding(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .validateKeyBinding(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -85,12 +89,13 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([text.utf8.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecTextRequest()
         request.value = text
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.requireSupportedMulticodec(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .requireSupportedMulticodec(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -102,12 +107,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.dagCborComputeCid(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .dagCborComputeCid(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -125,6 +131,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .dagCborMultihash(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -144,6 +151,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .dagCborSha256ContentHash(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -156,12 +164,13 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([text.utf8.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecTextRequest()
         request.value = text
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.isValidCidString(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .isValidCidString(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -172,12 +181,13 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([text.utf8.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecTextRequest()
         request.value = text
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.tryParseCid(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .tryParseCid(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -189,12 +199,13 @@ extension ReallyMeCodec {
 
     public func dagCborCodecCode() throws(ReallyMeCodecError) -> UInt32 {
         let request = ReallyMeProtoCodecEmptyRequest()
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.dagCborCodecCode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .dagCborCodecCode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -206,12 +217,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.base64Encode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .base64Encode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -228,6 +240,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .base64Decode(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -241,12 +254,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.base64URLEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .base64URLEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -263,6 +277,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .base64URLDecode(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -282,6 +297,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .base64URLDecodeBytes(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -295,12 +311,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.lowerHexEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .lowerHexEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -317,6 +334,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .lowerHexDecode(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -330,12 +348,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.base58BtcEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .base58BtcEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -352,6 +371,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .base58BtcDecode(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -365,12 +385,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.multibaseBase58BtcEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .multibaseBase58BtcEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -382,12 +403,13 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
         defer { ReallyMeCodecMemory.clearOwned(&request.value) }
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.multibaseBase64URLEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .multibaseBase64URLEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
@@ -404,6 +426,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: bytes)
         }
         guard case .multibaseDecode(var payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
@@ -416,12 +439,13 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([text.utf8.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecTextRequest()
         request.value = text
-        let response = try withOwnedBytes(
+        var response = try withOwnedBytes(
             operationRequest(.canonicalizeJson(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: bytes)
         }
         guard case .canonicalizeJson(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
             throw ReallyMeCodecError.providerFailure
         }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }

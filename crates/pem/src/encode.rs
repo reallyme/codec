@@ -49,7 +49,7 @@ pub fn encode_pem(
         let mut encoded = Zeroizing::new(Vec::new());
         encoded
             .try_reserve_exact(encoded_length)
-            .map_err(|_| PemError::InvalidOptions)?;
+            .map_err(|_| PemError::ResourceLimitExceeded)?;
         encoded.resize(encoded_length, 0);
         let written = STANDARD
             .encode_slice(der, encoded.as_mut_slice())

@@ -159,20 +159,36 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
                     "unix:uid",
                     LinkOption.NOFOLLOW_LINKS,
                 ) as? Int
+            if (!isSecureNativePosixTempMode(mode)) {
+                return null
+            }
             val currentUser = System.getProperty("user.name") ?: ""
             val trustedOwner =
                 ownerUid == 0 ||
                     isTrustedNativePosixTempOwner(attributes.owner().name, currentUser)
-            if (!isSecureNativePosixTempMode(mode) || !trustedOwner) {
-                return null
+            val created =
+                Files.createTempDirectory(
+                    root,
+                    "reallyme-codec-native-",
+                    PosixFilePermissions.asFileAttribute(
+                        PosixFilePermissions.fromString("rwx------"),
+                    ),
+                )
+            if (!trustedOwner) {
+                // In UID-less containers (e.g. arbitrary OpenShift UIDs absent from /etc/passwd),
+                // compare root's numeric unix:uid against the newly created directory's effective UID.
+                val createdUid =
+                    Files.getAttribute(
+                        created,
+                        "unix:uid",
+                        LinkOption.NOFOLLOW_LINKS,
+                    ) as? Int
+                if (ownerUid == null || createdUid == null || ownerUid != createdUid) {
+                    Files.deleteIfExists(created)
+                    return null
+                }
             }
-            Files.createTempDirectory(
-                root,
-                "reallyme-codec-native-",
-                PosixFilePermissions.asFileAttribute(
-                    PosixFilePermissions.fromString("rwx------"),
-                ),
-            )
+            created
         } else {
             val aclView =
                 Files.getFileAttributeView(

@@ -60,11 +60,12 @@ export function swiftScalars(messages, lowerCamel, visit) {
       "], maxFfiInputLength: provider.ffiInputLimit)");
     lines.push("        " + (args.length ? "var" : "let") + " request = ReallyMeProto" + input + "()",
       ...args.flatMap((arg) => arg.statements.map((line) => "        " + line)),
-      "        " + (type === "[UInt8]" ? "var" : "let") + " response = try withOwnedBytes(",
+      "        var response = try withOwnedBytes(",
       "            operationRequest(." + branch + "(request), maxFfiInputLength: maxOperationRequestBytes)",
       "        ) { (bytes) throws(ReallyMeCodecError) in",
       "            try processGeneratedOperation(request: bytes)", "        }",
       "        guard case ." + branch + "(" + (type === "[UInt8]" ? "var" : "let") + " payload)? = response.result else {",
+      "            clearUnexpectedOperationResult(&response)",
       "            throw ReallyMeCodecError.providerFailure", "        }");
     if (type === "[UInt8]") lines.push("        response.result = nil",
       "        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }");

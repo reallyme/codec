@@ -4,7 +4,7 @@
 
 use core::cell::RefCell;
 
-use js_sys::{Function, JsString, Object, Reflect, Symbol, Uint8Array};
+use js_sys::{Function, JsString, Object, Reflect, RegExp, Symbol, Uint8Array};
 use wasm_bindgen::convert::TryFromJsValue;
 use wasm_bindgen::{JsCast, JsValue};
 use zeroize::Zeroizing;
@@ -29,6 +29,8 @@ struct TypedArrayIntrinsics {
     length_getter: Function,
     subarray: Function,
     set: Function,
+    non_ascii_regex: RegExp,
+    regex_test: Function,
     uint8_array_brand: JsValue,
     shadowed_keys: [JsValue; 6],
 }
@@ -59,12 +61,19 @@ impl TypedArrayIntrinsics {
         let set = Reflect::get(&uint8_array_prototype, &JsValue::from_str("set"))?
             .dyn_into::<Function>()
             .map_err(|_| invalid_input())?;
+        let non_ascii_regex = RegExp::new("[^\\x00-\\x7f]", "");
+        let regex_prototype = Object::get_prototype_of(&non_ascii_regex);
+        let regex_test = Reflect::get(&regex_prototype, &JsValue::from_str("test"))?
+            .dyn_into::<Function>()
+            .map_err(|_| invalid_input())?;
         Ok(Self {
             uint8_array_prototype,
             to_string_tag_getter,
             length_getter,
             subarray,
             set,
+            non_ascii_regex,
+            regex_test,
             uint8_array_brand: JsValue::from_str(UINT8_ARRAY_BRAND),
             shadowed_keys: SHADOWED_BYTE_METADATA.map(JsValue::from_str),
         })
@@ -79,10 +88,16 @@ fn with_intrinsics<T>(
     operation: impl FnOnce(&TypedArrayIntrinsics) -> Result<T, JsValue>,
 ) -> Result<T, JsValue> {
     TYPED_ARRAY_INTRINSICS.with(|slot| {
-        let mut guard = slot.borrow_mut();
-        if guard.is_none() {
-            *guard = Some(TypedArrayIntrinsics::resolve()?);
+        if slot.borrow().is_none() {
+            let resolved = TypedArrayIntrinsics::resolve()?;
+            let mut guard = slot.borrow_mut();
+            if guard.is_none() {
+                *guard = Some(resolved);
+            }
         }
+        // Hold only a shared borrow across JS invocations so re-entrant calls
+        // cannot trigger RefCell::borrow_mut panic / WASM trap.
+        let guard = slot.borrow();
         let intrinsics = guard.as_ref().ok_or_else(invalid_input)?;
         operation(intrinsics)
     })
@@ -188,6 +203,23 @@ fn utf8_byte_len_for_js_string(value: &JsString) -> Result<usize, JsValue> {
     let code_units = usize::try_from(value.length()).map_err(|_| invalid_input())?;
     if code_units > MAX_WASM_INPUT_BYTES {
         return Err(invalid_input());
+    }
+    if code_units == 0 {
+        return Ok(0);
+    }
+    // Pure ASCII strings contain no surrogates and have exact UTF-8 length equal
+    // to their UTF-16 code-unit count, avoiding per-unit JS/WASM crossings.
+    if with_intrinsics(|intrinsics| {
+        Ok(intrinsics
+            .regex_test
+            .call1(&intrinsics.non_ascii_regex, raw)
+            .ok()
+            .and_then(|res| res.as_bool())
+            == Some(false))
+    })
+    .unwrap_or(false)
+    {
+        return Ok(code_units);
     }
 
     let mut bytes = 0_usize;

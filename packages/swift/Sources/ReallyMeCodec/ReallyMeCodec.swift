@@ -11,36 +11,39 @@ let maxOperationRequestBytes = 10_485_760
 
 extension ReallyMeCodec {
     func performMulticodecPrefixForName(_ name: String) throws(ReallyMeCodecError) -> ReallyMeMulticodecMetadata {
-        let operationResult = try withOwnedBytes(
+        var operationResult = try withOwnedBytes(
             multicodecPrefixForNameOperationRequestBytes(name, maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: request)
         }
         guard case .multicodecPrefixForName(let result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         return try sdkMulticodecMetadata(from: result)
     }
 
     func performMulticodecLookupPrefix(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> ReallyMeMulticodecLookupResult {
-        let operationResult = try withOwnedBytes(
+        var operationResult = try withOwnedBytes(
             multicodecLookupPrefixOperationRequestBytes(bytes, maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: request)
         }
         guard case .multicodecLookupPrefix(let result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         return try sdkMulticodecLookupResult(from: result)
     }
 
     func performMulticodecTable() throws(ReallyMeCodecError) -> ReallyMeMulticodecTable {
-        let operationResult = try withOwnedBytes(
+        var operationResult = try withOwnedBytes(
             multicodecTableOperationRequestBytes(maxFfiInputLength: maxOperationRequestBytes)
         ) { (request) throws(ReallyMeCodecError) in
             try processGeneratedOperation(request: request)
         }
         guard case .multicodecTable(let result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         return try sdkMulticodecTable(from: result)
@@ -67,7 +70,7 @@ extension ReallyMeCodec {
         cid: String,
         bytes payload: [UInt8]
     ) throws(ReallyMeCodecError) -> ReallyMeDagCborCidVerification {
-        let operationResult = try withOwnedBytes(
+        var operationResult = try withOwnedBytes(
             dagCborVerifyCidOperationRequestBytes(
                 cid: cid,
                 payload: payload,
@@ -77,6 +80,7 @@ extension ReallyMeCodec {
             try processGeneratedOperation(request: request)
         }
         guard case .dagCborVerifyCid(let result)? = operationResult.result else {
+            clearUnexpectedOperationResult(&operationResult)
             throw ReallyMeCodecError.providerFailure
         }
         return try sdkDagCborCidVerification(from: result)
@@ -257,7 +261,30 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
         detached = nil
         ReallyMeCodecMemory.clearOwned(&result.first)
         ReallyMeCodecMemory.clearOwned(&result.second)
+    case .derDecode(var result):
+        detached = nil
+        clearProtoDerValue(&result)
+    case .derRead(var result):
+        detached = nil
+        if result.hasValue {
+            var value = result.value
+            result.clearValue()
+            clearProtoDerValue(&value)
+        }
+    case .generalCborInspect(var result):
+        detached = nil
+        if case .bytesValue(var bytesResult)? = result.value {
+            result.value = nil
+            ReallyMeCodecMemory.clearOwned(&bytesResult.value)
+        }
     default:
         break
+    }
+}
+
+private func clearProtoDerValue(_ value: inout ReallyMeProtoCodecDerValue) {
+    ReallyMeCodecMemory.clearOwned(&value.bytesValue)
+    for index in value.children.indices {
+        clearProtoDerValue(&value.children[index])
     }
 }

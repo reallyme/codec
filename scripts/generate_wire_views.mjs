@@ -123,6 +123,8 @@ pub const MAX_CODEC_PROTO_MESSAGE_BYTES: usize = larger_transport_limit(
 );
 /// Maximum encoded error envelope size.
 pub const MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES: usize = ${protobuf.fixedOperationBytes};
+/// Repeated-element footprint budget enforced by the protobuf wire decoder.
+pub const MAX_CODEC_PROTO_ELEMENT_MEMORY_BYTES: usize = codec_proto_element_memory_bytes();
 /// Account for escaped text, base64 expansion and recursive framing.
 pub const MAX_CODEC_PROTO_JSON_BYTES: usize = larger_transport_limit(
     max_codec_proto_cbor_json_bytes_const(),

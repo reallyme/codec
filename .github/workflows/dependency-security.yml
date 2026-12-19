@@ -44,6 +44,7 @@ jobs:
       fail-on-vuln: true
       scan-args: |-
         --lockfile=./Cargo.lock
+        --lockfile=./Package.resolved
         --lockfile=./packages/ts/package-lock.json
         --lockfile=./packages/kotlin/runtime/gradle.lockfile
         --lockfile=./packages/kotlin-android/runtime/gradle.lockfile

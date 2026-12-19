@@ -8,9 +8,9 @@ use codec_proto::generated::proto::reallyme::codec::v1::{
 };
 use codec_proto::{CodecWireError, CodecWireErrorBranch};
 
-// Match Buffa's wire repeated-element memory quota (65,536 * 224 bytes) so any
-// wire-emitted CodecJsonDecodeResult remains decodable by decode_protobuf.
-const MAX_WIRE_ELEMENT_MEMORY_BYTES: usize = 65_536 * 224;
+// Match Buffa's wire repeated-element memory quota so any wire-emitted
+// CodecJsonDecodeResult remains decodable by decode_protobuf.
+const MAX_WIRE_ELEMENT_MEMORY_BYTES: usize = codec_proto::MAX_CODEC_PROTO_ELEMENT_MEMORY_BYTES;
 
 pub(super) fn execute(operation: &mut Operation) -> Result<OperationResult, CodecWireError> {
     match operation {

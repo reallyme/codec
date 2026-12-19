@@ -150,8 +150,14 @@ fn parse_boundary_label<'a>(line: &'a str, prefix: &str) -> Result<&'a str, PemE
 }
 
 fn encoded_len_limit(max_der_len: usize) -> Result<usize, PemError> {
-    let groups = max_der_len.checked_add(2).ok_or(PemError::InvalidOptions)? / 3;
-    groups.checked_mul(4).ok_or(PemError::InvalidOptions)
+    // Compute in u64 so 32-bit (wasm32) and 64-bit targets enforce identical bounds.
+    let max_der_u64 = u64::try_from(max_der_len).map_err(|_| PemError::InvalidOptions)?;
+    let encoded = max_der_u64
+        .checked_add(2)
+        .and_then(|value| value.checked_div(3))
+        .and_then(|value| value.checked_mul(4))
+        .ok_or(PemError::InvalidOptions)?;
+    usize::try_from(encoded).map_err(|_| PemError::InvalidOptions)
 }
 
 fn is_label_byte(byte: u8) -> bool {

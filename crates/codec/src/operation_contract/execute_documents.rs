@@ -27,6 +27,24 @@ fn process_dag_cbor_decode(encoded: &[u8]) -> Result<CodecDagCborDecodeResult, C
     })
 }
 
+const HARD_MAX_WIRE_PEM_INPUT_LEN: usize = 16 * 1024 * 1024;
+const HARD_MAX_WIRE_PEM_DER_LEN: usize = 16 * 1024 * 1024;
+
+fn bounded_pem_option_limit(
+    value: u32,
+    default: usize,
+    hard_max: usize,
+) -> Result<usize, CodecWireError> {
+    let limit = option_limit(value, default)?;
+    if limit > hard_max {
+        return Err(wire_error(
+            CodecWireErrorBranch::Pem,
+            CodecErrorReason::CODEC_ERROR_REASON_PEM_INVALID_OPTIONS,
+        ));
+    }
+    Ok(limit)
+}
+
 fn process_pem_decode(
     pem: &[u8],
     options: Option<&CodecPemDecodeOptions>,
@@ -55,13 +73,15 @@ fn process_pem_decode(
     } else {
         labels.as_slice()
     };
-    let max_input_len = option_limit(
+    let max_input_len = bounded_pem_option_limit(
         options.map_or(0, |value| value.max_input_len),
         defaults.max_input_len,
+        HARD_MAX_WIRE_PEM_INPUT_LEN,
     )?;
-    let max_der_len = option_limit(
+    let max_der_len = bounded_pem_option_limit(
         options.map_or(0, |value| value.max_der_len),
         defaults.max_der_len,
+        HARD_MAX_WIRE_PEM_DER_LEN,
     )?;
     let decoded = decode_pem(
         input,
@@ -81,9 +101,10 @@ fn process_pem_encode(
     options: Option<&CodecPemEncodeOptions>,
 ) -> Result<CodecPemEncodeResult, CodecWireError> {
     let defaults = PemEncodeOptions::default();
-    let max_der_len = option_limit(
+    let max_der_len = bounded_pem_option_limit(
         options.map_or(0, |value| value.max_der_len),
         defaults.max_der_len,
+        HARD_MAX_WIRE_PEM_DER_LEN,
     )?;
     let line_width = option_limit(options.map_or(0, |value| value.line_width), defaults.line_width)?;
     if !(1..=76).contains(&line_width) {

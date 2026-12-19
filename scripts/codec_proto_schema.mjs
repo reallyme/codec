@@ -219,13 +219,18 @@ function validateScalarFieldClassifications() {
   }
   // Verify every `// SENSITIVE:` comment on a non-bytes/string field is
   // covered by `codecProtoSensitiveNonTextFieldClassifications`.
-  for (const messageMatch of protoSource.matchAll(/^message\s+([A-Z][A-Za-z0-9]*)\s*\{/gmu)) {
+  // Locate brace bounds on structuralProtoSource (1:1 character offsets with
+  // protoSource) so braces inside comments or string literals never corrupt
+  // block slicing.
+  for (const messageMatch of structuralProtoSource.matchAll(
+    /^message\s+([A-Z][A-Za-z0-9]*)\s*\{/gmu,
+  )) {
     const message = messageMatch[1];
     const openIndex = messageMatch.index + messageMatch[0].lastIndexOf("{");
-    const closeIndex = findMatchingBrace(protoSource, openIndex);
+    const closeIndex = findMatchingBrace(structuralProtoSource, openIndex);
     const rawBody = protoSource.slice(openIndex + 1, closeIndex);
     const sensitiveCommentedField =
-      /\/\/\s*SENSITIVE:[^\n]*\n\s*(?:(optional|required|repeated)\s+)?(\w+)\s+([a-z][a-z0-9_]*)\s*=\s*\d+/gu;
+      /\/\/\s*SENSITIVE:[^\n]*(?:\n\s*\/\/[^\n]*)*\n\s*(?:(optional|required|repeated)\s+)?(\w+)\s+([a-z][a-z0-9_]*)\s*=\s*\d+/gu;
     for (const fieldMatch of rawBody.matchAll(sensitiveCommentedField)) {
       const label = fieldMatch[1];
       const typeName = fieldMatch[2];

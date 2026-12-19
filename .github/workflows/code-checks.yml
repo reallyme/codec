@@ -337,8 +337,6 @@ jobs:
       - name: Test Kotlin codec package
         working-directory: packages/kotlin
         run: ./gradlew check "-Preallyme.codec.nativeResourcesDir=${{ github.workspace }}/build/sdk-native-resources"
-        env:
-          REALLYME_CODEC_FFI_LIBRARY_PATH: ${{ github.workspace }}/target/release/libreallyme_codec_ffi.so
   verified:
     name: Record verified code checks
     runs-on: ubuntu-24.04

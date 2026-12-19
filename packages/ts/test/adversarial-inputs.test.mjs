@@ -90,29 +90,42 @@ test("CBOR encoders reject exotic Uint8Array views, safely snapshot resizable/sh
     assert.deepEqual(dagDecoded, { type: "bytes", value: Uint8Array.of(10, 20, 30, 40) });
   }
 
-  for (const oversizedDecimal of [
+  for (const invalidDecimal of [
+    "-0",
     "9223372036854775808",
     "-9223372036854775809",
     "99999999999999999999999999999",
   ]) {
-    assertInvalidInput(() => dagCborEncode({ type: "int", value: oversizedDecimal }));
+    assertInvalidInput(() => dagCborEncode({ type: "int", value: invalidDecimal }));
   }
 });
 
-test("decodePem rejects proxied allowedLabels arrays", () => {
-  const pem = "-----BEGIN PUBLIC KEY-----\nAQID\n-----END PUBLIC KEY-----\n";
-  const proxiedLabels = new Proxy(["PUBLIC KEY"], {});
-  assertInvalidInput(() => decodePem(pem, { allowedLabels: proxiedLabels }));
+test("decodePem rejects hostile proxied allowedLabels traps as invalid-input", () => {
+  const pemBytes = new TextEncoder().encode(
+    "-----BEGIN PUBLIC KEY-----\nAQID\n-----END PUBLIC KEY-----\n",
+  );
+  const throwingDescriptorProxy = new Proxy(["PUBLIC KEY"], {
+    getOwnPropertyDescriptor() {
+      throw new Error("hostile descriptor trap");
+    },
+  });
+  const throwingProtoProxy = new Proxy(["PUBLIC KEY"], {
+    getPrototypeOf() {
+      throw new Error("hostile prototype trap");
+    },
+  });
+  assertInvalidInput(() => decodePem(pemBytes, { allowedLabels: throwingDescriptorProxy }));
+  assertInvalidInput(() => decodePem(pemBytes, { allowedLabels: throwingProtoProxy }));
 });
 
-test("cross-lane edge cases match Rust/Swift/Kotlin typed errors and outcomes", () => {
+test("cross-lane edge cases fail closed with typed errors and outcomes", () => {
   // Duplicate CBOR map keys fail on encode across both CBOR profiles.
   assertInvalidInput(() =>
     dagCborEncode({
       type: "map",
       value: [
-        ["dup", { type: "null" }],
-        ["dup", { type: "bool", value: true }],
+        { key: "dup", value: { type: "null" } },
+        { key: "dup", value: { type: "bool", value: true } },
       ],
     }),
   );

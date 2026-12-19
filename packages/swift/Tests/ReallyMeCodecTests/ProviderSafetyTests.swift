@@ -123,11 +123,11 @@ extension ReallyMeCodecTests {
             )
             XCTAssertTrue(FileManager.default.createFile(atPath: rootDecoy.path, contents: Data([0x00])))
 
-            // 2. DYLD_LIBRARY_PATH with an empty leading segment (":<dir>") and decoy in <dir>.
-            let searchDir = tempRoot.appendingPathComponent("search", isDirectory: true)
-            try FileManager.default.createDirectory(at: searchDir, withIntermediateDirectories: true)
-            let searchDecoy = searchDir.appendingPathComponent(copiedResolved.lastPathComponent)
-            XCTAssertTrue(FileManager.default.createFile(atPath: searchDecoy.path, contents: Data([0x00])))
+            // 2. DYLD_LIBRARY_PATH with an empty leading segment (":<nonexistent>") resolves "." (CWD).
+            let cwdDir = tempRoot.appendingPathComponent("cwd", isDirectory: true)
+            try FileManager.default.createDirectory(at: cwdDir, withIntermediateDirectories: true)
+            let cwdDecoy = cwdDir.appendingPathComponent(copiedResolved.lastPathComponent)
+            XCTAssertTrue(FileManager.default.createFile(atPath: cwdDecoy.path, contents: Data([0x00])))
 
             // 3. Multi-value DYLD_IMAGE_SUFFIX ("_debug:_asan") with decoy matching second suffix.
             let stem = copiedResolved.deletingPathExtension().lastPathComponent
@@ -136,9 +136,13 @@ extension ReallyMeCodecTests {
                 .appendingPathComponent("\(stem)_asan.\(ext)")
             XCTAssertTrue(FileManager.default.createFile(atPath: suffixDecoy.path, contents: Data([0x00])))
 
+            let previousCwd = FileManager.default.currentDirectoryPath
+            XCTAssertTrue(FileManager.default.changeCurrentDirectoryPath(cwdDir.path))
+            defer { _ = FileManager.default.changeCurrentDirectoryPath(previousCwd) }
+
             for (envName, envValue) in [
                 ("DYLD_ROOT_PATH", rootDir.path),
-                ("DYLD_LIBRARY_PATH", ":\(searchDir.path)"),
+                ("DYLD_LIBRARY_PATH", ":/tmp/reallyme-codec-nonexistent-\(UUID().uuidString)"),
                 ("DYLD_IMAGE_SUFFIX", "_debug:_asan"),
             ] {
                 let previous = ProcessInfo.processInfo.environment[envName]

@@ -116,6 +116,15 @@ function redactSwiftDebug() {
       const redactedOneof = `  nonisolated enum ${oneofName}: Equatable, Sendable, CustomDebugStringConvertible, CustomReflectable {\n    // Security post-processing: oneof variants can hold secrets or PII.\n    var debugDescription: String { "${swiftName}.${oneofName}(<redacted>)" }\n    var customMirror: Mirror { Mirror(self, children: []) }`;
       return redactedOneof;
     });
+    for (const oneofMatch of structBody.matchAll(/\benum\s+(OneOf_\w+)\b[^\n]*\{/gu)) {
+      const oneofName = oneofMatch[1];
+      if (!oneofMatch[0].includes("CustomDebugStringConvertible, CustomReflectable")) {
+        fail(`generated Swift oneof ${swiftName}.${oneofName} was not redacted`);
+      }
+      if (!structBody.includes(`"${swiftName}.${oneofName}(<redacted>)"`)) {
+        fail(`generated Swift oneof ${swiftName}.${oneofName} is missing redacted debugDescription`);
+      }
+    }
     source = source.slice(0, structStart) + structBody + source.slice(structEnd);
   }
   // SwiftProtobuf formats through a generic Message extension. Public message
