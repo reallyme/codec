@@ -7988,7 +7988,7 @@ pub const __CODEC_DAG_CBOR_VERIFY_CID_REQUEST_JSON_ANY: ::buffa::type_registry::
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDagCborEncodeRequest {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -8735,7 +8735,7 @@ pub const __CODEC_DAG_CBOR_DECODE_REQUEST_JSON_ANY: ::buffa::type_registry::Json
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDagCborDecodeResult {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -10857,7 +10857,7 @@ pub const __CODEC_PEM_BUNDLE_BLOCK_JSON_ANY: ::buffa::type_registry::JsonAnyEntr
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecPemBundleDecodeResult {
-    /// SENSITIVE: every returned block retains protected labels and DER.
+    /// SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
     ///
     /// Field 1: `blocks`
     #[serde(
@@ -12288,7 +12288,7 @@ pub const __CODEC_DETERMINISTIC_CBOR_NULL_JSON_ANY: ::buffa::type_registry::Json
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborBool {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -12519,7 +12519,7 @@ pub const __CODEC_DETERMINISTIC_CBOR_BOOL_JSON_ANY: ::buffa::type_registry::Json
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborUnsignedInteger {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -12757,7 +12757,7 @@ pub const __CODEC_DETERMINISTIC_CBOR_UNSIGNED_INTEGER_JSON_ANY: ::buffa::type_re
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborNegativeInteger {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -14171,7 +14171,7 @@ pub mod codec_deterministic_cbor_map_key {
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborMapEntry {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `key`
     #[serde(
@@ -14183,7 +14183,7 @@ pub struct CodecDeterministicCborMapEntry {
         CodecDeterministicCborMapKey,
         ::buffa::Inline<CodecDeterministicCborMapKey>,
     >,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `value`
     #[serde(
@@ -14503,7 +14503,7 @@ pub const __CODEC_DETERMINISTIC_CBOR_MAP_ENTRY_JSON_ANY: ::buffa::type_registry:
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborArray {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     #[serde(
@@ -14770,7 +14770,7 @@ pub const __CODEC_DETERMINISTIC_CBOR_ARRAY_JSON_ANY: ::buffa::type_registry::Jso
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborMap {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `entries`
     #[serde(
@@ -15691,7 +15691,7 @@ pub mod codec_deterministic_cbor_value {
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborEncodeRequest {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -16450,7 +16450,7 @@ pub const __CODEC_DETERMINISTIC_CBOR_DECODE_REQUEST_JSON_ANY: ::buffa::type_regi
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecDeterministicCborDecodeResult {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -22516,7 +22516,7 @@ pub const __CODEC_TEXT_RESULT_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = :
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecBoolResult {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -22747,7 +22747,7 @@ pub const __CODEC_BOOL_RESULT_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = :
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecUint32Result {
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 1: `value`
     #[serde(
@@ -25846,7 +25846,7 @@ pub struct CodecGeneralCborFloat {
     )]
     #[serde(default)]
     pub width: ::buffa::EnumValue<CodecGeneralCborFloatWidth>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `bits`
     #[serde(
@@ -26140,7 +26140,7 @@ pub const __CODEC_GENERAL_CBOR_FLOAT_JSON_ANY: ::buffa::type_registry::JsonAnyEn
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborInteger {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `negative`
     #[serde(
@@ -26150,7 +26150,7 @@ pub struct CodecGeneralCborInteger {
     )]
     #[serde(default)]
     pub negative: bool,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `argument`
     #[serde(
@@ -26450,7 +26450,7 @@ pub struct CodecGeneralCborHeader {
     )]
     #[serde(default)]
     pub width: ::buffa::EnumValue<CodecGeneralCborArgumentWidth>,
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 3: `argument`
     #[serde(
@@ -27704,7 +27704,7 @@ pub const __CODEC_GENERAL_CBOR_FRAME_JSON_ANY: ::buffa::type_registry::JsonAnyEn
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborFrames {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     #[serde(
@@ -28112,7 +28112,7 @@ pub const __CODEC_GENERAL_CBOR_FRAMES_JSON_ANY: ::buffa::type_registry::JsonAnyE
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborChunks {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     #[serde(
@@ -28375,7 +28375,7 @@ pub const __CODEC_GENERAL_CBOR_CHUNKS_JSON_ANY: ::buffa::type_registry::JsonAnyE
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborTaggedBytes {
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 1: `tag`
     #[serde(
@@ -30736,7 +30736,7 @@ pub mod codec_general_cbor_inspection_result {
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborUnsigned {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `argument`
     #[serde(
@@ -30969,7 +30969,7 @@ pub const __CODEC_GENERAL_CBOR_UNSIGNED_JSON_ANY: ::buffa::type_registry::JsonAn
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborNegative {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `argument`
     #[serde(
@@ -31202,7 +31202,7 @@ pub const __CODEC_GENERAL_CBOR_NEGATIVE_JSON_ANY: ::buffa::type_registry::JsonAn
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborSimple {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     #[serde(
@@ -31433,7 +31433,7 @@ pub const __CODEC_GENERAL_CBOR_SIMPLE_JSON_ANY: ::buffa::type_registry::JsonAnyE
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborArray {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     #[serde(
@@ -32028,7 +32028,7 @@ pub const __CODEC_GENERAL_CBOR_MAP_ENTRY_JSON_ANY: ::buffa::type_registry::JsonA
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborMap {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `entries`
     #[serde(
@@ -32295,7 +32295,7 @@ pub const __CODEC_GENERAL_CBOR_MAP_JSON_ANY: ::buffa::type_registry::JsonAnyEntr
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecGeneralCborTag {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `tag`
     #[serde(
@@ -34710,7 +34710,7 @@ pub struct CodecDerSchema {
     )]
     #[serde(default)]
     pub kind: ::buffa::EnumValue<CodecDerType>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `children`
     #[serde(
@@ -36155,7 +36155,7 @@ pub struct CodecDerValue {
     )]
     #[serde(default)]
     pub bytes_value: crate::guarded::SecretBytes,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 5: `bool_value`
     #[serde(
@@ -36166,7 +36166,7 @@ pub struct CodecDerValue {
     )]
     #[serde(default)]
     pub bool_value: ::core::option::Option<bool>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 6: `unused_bits`
     #[serde(
@@ -36177,7 +36177,7 @@ pub struct CodecDerValue {
     )]
     #[serde(default)]
     pub unused_bits: ::core::option::Option<u32>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 7: `children`
     #[serde(
@@ -39068,7 +39068,7 @@ pub struct CodecTlvLength {
         CodecByteSpan,
         ::buffa::Inline<CodecByteSpan>,
     >,
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 2: `declared_value_length`
     #[serde(
@@ -39470,7 +39470,7 @@ pub struct CodecTlvHeader {
         CodecByteSpan,
         ::buffa::Inline<CodecByteSpan>,
     >,
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 4: `declared_value_length`
     #[serde(
@@ -41856,7 +41856,7 @@ pub const __CODEC_JSON_NULL_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = ::b
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecJsonArray {
-    /// SENSITIVE: children retain caller-controlled payloads.
+    /// SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
     ///
     /// Field 1: `values`
     #[serde(
@@ -42129,7 +42129,7 @@ pub struct CodecJsonMember {
     )]
     #[serde(default)]
     pub name: crate::guarded::SecretString,
-    /// SENSITIVE: a member retains caller-controlled payloads.
+    /// SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
     ///
     /// Field 2: `value`
     #[serde(
@@ -42433,7 +42433,7 @@ pub const __CODEC_JSON_MEMBER_JSON_ANY: ::buffa::type_registry::JsonAnyEntry = :
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecJsonObject {
-    /// SENSITIVE: ordered members retain caller-controlled payloads.
+    /// SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
     ///
     /// Field 1: `members`
     #[serde(
@@ -43214,7 +43214,7 @@ pub mod codec_json_value {
 #[derive(Clone, PartialEq, Default)]
 #[derive(::serde::Serialize)]
 pub struct CodecJsonDecodeResult {
-    /// SENSITIVE: complete decoded document with recursive cleanup ownership.
+    /// SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
     ///
     /// Field 1: `value`
     #[serde(
@@ -46543,7 +46543,7 @@ pub struct CodecGeneralCborFloatProperties {
     )]
     #[serde(default)]
     pub shortest_width: ::buffa::EnumValue<CodecGeneralCborFloatWidth>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 3: `finite`
     #[serde(
@@ -46553,7 +46553,7 @@ pub struct CodecGeneralCborFloatProperties {
     )]
     #[serde(default)]
     pub finite: bool,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 4: `nan`
     #[serde(
@@ -46563,7 +46563,7 @@ pub struct CodecGeneralCborFloatProperties {
     )]
     #[serde(default)]
     pub nan: bool,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 5: `widened_binary64_bits`
     #[serde(

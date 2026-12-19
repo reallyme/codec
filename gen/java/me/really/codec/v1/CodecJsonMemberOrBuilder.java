@@ -32,7 +32,7 @@ public interface CodecJsonMemberOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: a member retains caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 2 [json_name = "value"];</code>
@@ -41,7 +41,7 @@ public interface CodecJsonMemberOrBuilder extends
   boolean hasValue();
   /**
    * <pre>
-   * SENSITIVE: a member retains caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 2 [json_name = "value"];</code>

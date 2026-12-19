@@ -217,8 +217,8 @@ function validateScalarFieldClassifications() {
       fail(`sensitive protobuf owner ${messageName} does not name a schema message`);
     }
   }
-  // Verify every `// SENSITIVE:` comment on a non-bytes/string field is
-  // covered by `codecProtoSensitiveNonTextFieldClassifications`.
+  // Verify every `// SENSITIVE_NON_TEXT:` comment on a non-bytes/string field
+  // is covered by `codecProtoSensitiveNonTextFieldClassifications`.
   // Locate brace bounds on structuralProtoSource (1:1 character offsets with
   // protoSource) so braces inside comments or string literals never corrupt
   // block slicing.
@@ -230,7 +230,7 @@ function validateScalarFieldClassifications() {
     const closeIndex = findMatchingBrace(structuralProtoSource, openIndex);
     const rawBody = protoSource.slice(openIndex + 1, closeIndex);
     const sensitiveCommentedField =
-      /\/\/\s*SENSITIVE:[^\n]*(?:\n\s*\/\/[^\n]*)*\n\s*(?:(optional|required|repeated)\s+)?(\w+)\s+([a-z][a-z0-9_]*)\s*=\s*\d+/gu;
+      /\/\/\s*SENSITIVE_NON_TEXT:[^\n]*(?:\n\s*\/\/[^\n]*)*\n\s*(?:(optional|required|repeated)\s+)?(\w+)\s+([a-z][a-z0-9_]*)\s*=\s*\d+/gu;
     for (const fieldMatch of rawBody.matchAll(sensitiveCommentedField)) {
       const label = fieldMatch[1];
       const typeName = fieldMatch[2];

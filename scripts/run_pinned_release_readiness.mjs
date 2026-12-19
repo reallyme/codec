@@ -12,37 +12,43 @@ import { resolve, sep } from "node:path";
 // Verify the immutable official package before executing its runner. Local
 // checker/module digests remain review tripwires; the package runner supplies
 // the core and enforces proof that every applicable source policy was invoked.
-const RELEASE_READINESS_COMMIT = "2344e518ce662c371cb030d64c1d7615d47c873b";
+const RELEASE_READINESS_COMMIT = "4221096d62e0a92cfb517045be9f2d0b31949a18";
 const RELEASE_READINESS_CORE_SHA256 =
-  "9de8a796079316e5ec76f1cccb3e35100441741c845cf75419f0d1760e7fc08d";
+  "2e200704940b08f5a2167cccf5763ade4b177cb707c85f552a5b82c6f232c6dc";
 const LOCAL_CHECKER_SHA256 =
-  "30a0dea60e831d080956696f3ea669bc4d79a03aa4bc0b8c3ce443490440230e";
+  "9b4d8928d69b0242a1868a8200b0a22597ca42c61f3f73905857c59b7ffd85e0";
 const RELEASE_READINESS_CORE_URL =
   `https://raw.githubusercontent.com/reallyme/release-readiness/${RELEASE_READINESS_COMMIT}/core.mjs`;
 const RELEASE_READINESS_RUNNER_SHA256 =
-  "4c1fc4f5f1fda02c0c0b606673fe3844e24383410780f5c00f9d980f3bb8e652";
+  "5bc7145f191a820aa2b694b7a3f0705ee68924447e931d0d283c7e5412ae5f11";
 const RELEASE_READINESS_PACKAGE_SHA256 =
-  "9fee814e1efca78a90e456b25ab8ec9304e00d8aa12ef38e7bc217a7c78b237f";
+  "2196326e74b64dbb853d5a3e98de0f666886fcb820fdfd5a7c9ad9f172609659";
 const RELEASE_READINESS_SUPPORT_FILES = [
   ["scripts/android-publication.mjs", "539660a91b7b9150a9d85cafff35c5bbefd97a57541d2343f55f1d1243e3be7b"],
   ["scripts/android-runtime.mjs", "5e80d5dee4a1ac225dfe155dd6d5477e1c52bc18be103f7b6fef181a0d4cb3c9"],
   ["scripts/cargo-dependencies.mjs", "cfb17590efff98e5ae79dcba220732ed924580a56be142b008f3815e2793f4e3"],
-  ["scripts/dependency-compatibility.mjs", "af953956d3d36fb0a2936563fad25077cdde8aeb35ba2930d503aaa068bf54f3"],
-  ["scripts/dependency-maintenance.mjs", "452bc7becfba31af95169e1c8f35820e199d71b01a0bd2db71f46054c9ead467"],
+  ["scripts/core-protobuf.mjs", "288100e0b2ba054067ba0ac7f8c0c647e7e4d2e43d99b454979cf3c3cdca8215"],
+  ["scripts/core-repository-shape.mjs", "e86a20b72b4b33e49573eb65bec885ed25ad8491edeea5a148d2129ffe8acd92"],
+  ["scripts/core-scrub.mjs", "35fd725421f533dc4e24559c5fd23c1acbd07812b9bc6651bb334b25836e8c32"],
+  ["scripts/core-source-policies.mjs", "6dd157bfd4897434678ae326f82b94f0de1f2e5eecac5194b4d5017affde5601"],
+  ["scripts/core-workflows.mjs", "3f50337cb37c01f45b80491f7dc783cef998793b7cb9adf950017700a861dbbc"],
+  ["scripts/dependency-compatibility.mjs", "a0d8a55b23e0ce91f7be96f4496e6bb086417862eb909b1a28ed78d27fdaf6a5"],
+  ["scripts/dependency-maintenance.mjs", "ffa90f085f5647da7a7a30dc5b1e4b080390e1af207f7b18c237cc340c2521d6"],
   ["scripts/dependency-metadata.py", "ebfab591c35b184914ec8acab2731d77d276c7a9b37a736e5977ca78d56d7c65"],
-  ["scripts/dependency-updates.mjs", "d74bb53e0fca45cc99b657b9cf94e55f8845c3679281c2863ef73e2a455bbc23"],
-  ["scripts/dependency-versions.mjs", "0bb5da80bf477b545030bc2b96483d46d90168fd77ae7ccf3933278a29f67db0"],
+  ["scripts/dependency-updates.mjs", "eb5f4dc38aef38112f7b17a2996df1eb2b489916e4f1f03b452bd1f50fa57203"],
+  ["scripts/dependency-versions.mjs", "678c561f024269eb001e14ef97468f8183424dfa63c5a49422b22b968d37c23a"],
   ["scripts/documentation-policy.mjs", "4fa4bd08e01bca59e9ef3c80e331c371b56ab769195be84366f5a71a6c548859"],
-  ["scripts/protobuf-json.mjs", "c57abebb9af475094a1cea51f90bd180760858063aa6db5b2b600f78884ec6d2"],
+  ["scripts/protobuf-bindings.mjs", "a85c91c1de0b3fe7affa8deb0bbe29fe9fcde17fde742d07e8460fa9f5e7047c"],
+  ["scripts/protobuf-json.mjs", "0483342102d6b32a71fcb4926d36b36e471790796ae7c63dd7fe809affe38d64"],
+  ["scripts/protobuf-rust.mjs", "6f6a2891c5fbb89778303c59571658052b6e68fe9bcaa642b3663af037ff03cf"],
+  ["scripts/protobuf-source.mjs", "b0ab5d80a5cfdcb63958663b283a44b88ad93c6bb0a6c4a0314efa867de9f215"],
   ["scripts/protobuf-typescript.mjs", "347c51b217c1671cdf0172d95ca559698d5e5be5a4dc2af9b6324a54b3e9e82f"],
-  ["scripts/protobuf-rust.mjs", "8748ee10f02912053fdd5769a68ad9b7a9a9166dcefd9c54764240c834c94ba6"],
-  ["scripts/protobuf-source.mjs", "72a2a2a588616b9a38e2f7c02a644889be3a4d526eb2e528e0d9b1506518f192"],
   ["scripts/public-ci.mjs", "1d22c142b996f83b5d711504ccc368be1bdfb5f2e10aaefca98005d1f0f6286c"],
-  ["scripts/public-release.mjs", "fbd02f292b9cdbdf9eeeda1f04cb9f5a174267bcf7d4738c9768e7c53d75604e"],
+  ["scripts/public-release.mjs", "976038933cd1b13abd2a3e439961c0e2ae412f5963a1c21aa881025d34eb3dba"],
   ["scripts/public-repo-policy.mjs", "6ab3e85f5bc49e4af13d14c3648ad60a8137dc76dc6095be1dd261e99c9891e5"],
   ["scripts/publication-paths.py", "34de1a347aae95feb873f978ccf1357e5c9ee0d668965c669f636163c6eabe18"],
-  ["scripts/repository-privacy.mjs", "e439055bfb8257307a99bf5f50a41d3ff0f20b66c7939ac5a9a851c96362473e"],
-  ["scripts/secondary-dependencies.mjs", "726089831be71e1fb33ae68d2d120c9aa72f78f45af42e99de59c03d9c872495"],
+  ["scripts/repository-privacy.mjs", "878906732964991aa2f06332446137accc6f697b5211e34abbc60fe8e3b8d843"],
+  ["scripts/secondary-dependencies.mjs", "9094f3d00c629ce65f120f7f5f46774450a738ebf2e687675bbbf52212e58184"],
   ["scripts/tooling-compatibility.mjs", "b7681ffb8cb08f446e8f65a1e36b7dc2897fc36758eba7cab46e3a206035e797"],
   ["templates/cla.yaml", "7330ffa42b9a514642b4c59755164fe8d612661d4c216590fc24d991f80c045b"],
 ];

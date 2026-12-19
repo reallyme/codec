@@ -12,7 +12,7 @@ public interface CodecDeterministicCborBoolOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool value = 1 [json_name = "value"];</code>

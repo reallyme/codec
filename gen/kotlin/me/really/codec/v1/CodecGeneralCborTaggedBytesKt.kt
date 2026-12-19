@@ -31,7 +31,7 @@ public object CodecGeneralCborTaggedBytesKt {
 
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint64 tag = 1 [json_name = "tag"];`
@@ -45,7 +45,7 @@ public object CodecGeneralCborTaggedBytesKt {
       }
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint64 tag = 1 [json_name = "tag"];`

@@ -12,7 +12,7 @@ public interface CodecJsonArrayOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: children retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];</code>
@@ -21,7 +21,7 @@ public interface CodecJsonArrayOrBuilder extends
       getValuesList();
   /**
    * <pre>
-   * SENSITIVE: children retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];</code>
@@ -29,7 +29,7 @@ public interface CodecJsonArrayOrBuilder extends
   me.really.codec.v1.CodecJsonValue getValues(int index);
   /**
    * <pre>
-   * SENSITIVE: children retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];</code>

@@ -37,7 +37,7 @@ public object CodecDeterministicCborArrayKt {
     public class ValuesProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`
@@ -49,7 +49,7 @@ public object CodecDeterministicCborArrayKt {
       )
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`
@@ -62,7 +62,7 @@ public object CodecDeterministicCborArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`
@@ -76,7 +76,7 @@ public object CodecDeterministicCborArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`
@@ -89,7 +89,7 @@ public object CodecDeterministicCborArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`
@@ -103,7 +103,7 @@ public object CodecDeterministicCborArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`
@@ -117,7 +117,7 @@ public object CodecDeterministicCborArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDeterministicCborValue values = 1 [json_name = "values"];`

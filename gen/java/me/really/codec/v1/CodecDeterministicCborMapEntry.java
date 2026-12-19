@@ -46,7 +46,7 @@ public  final class CodecDeterministicCborMapEntry extends
   private me.really.codec.v1.CodecDeterministicCborMapKey key_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -57,7 +57,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -68,7 +68,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -80,7 +80,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -99,7 +99,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -113,7 +113,7 @@ public  final class CodecDeterministicCborMapEntry extends
   private me.really.codec.v1.CodecDeterministicCborValue value_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -124,7 +124,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -135,7 +135,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -147,7 +147,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -166,7 +166,7 @@ public  final class CodecDeterministicCborMapEntry extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -275,7 +275,7 @@ public  final class CodecDeterministicCborMapEntry extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -286,7 +286,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -297,7 +297,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -309,7 +309,7 @@ public  final class CodecDeterministicCborMapEntry extends
       }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -322,7 +322,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -334,7 +334,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];</code>
@@ -346,7 +346,7 @@ public  final class CodecDeterministicCborMapEntry extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -357,7 +357,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -368,7 +368,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -380,7 +380,7 @@ public  final class CodecDeterministicCborMapEntry extends
       }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -393,7 +393,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>
@@ -405,7 +405,7 @@ public  final class CodecDeterministicCborMapEntry extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];</code>

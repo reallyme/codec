@@ -118,7 +118,7 @@ public object CodecTlvHeaderKt {
 
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint64 declared_value_length = 4 [json_name = "declaredValueLength"];`
@@ -132,7 +132,7 @@ public object CodecTlvHeaderKt {
       }
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint64 declared_value_length = 4 [json_name = "declaredValueLength"];`

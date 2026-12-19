@@ -12,7 +12,7 @@ public interface CodecDeterministicCborMapOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDeterministicCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -21,7 +21,7 @@ public interface CodecDeterministicCborMapOrBuilder extends
       getEntriesList();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDeterministicCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -29,7 +29,7 @@ public interface CodecDeterministicCborMapOrBuilder extends
   me.really.codec.v1.CodecDeterministicCborMapEntry getEntries(int index);
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDeterministicCborMapEntry entries = 1 [json_name = "entries"];</code>

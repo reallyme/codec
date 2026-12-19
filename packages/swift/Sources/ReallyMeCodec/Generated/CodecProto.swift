@@ -2570,7 +2570,7 @@ nonisolated struct ReallyMeProtoCodecDagCborEncodeRequest: Sendable, CustomRefle
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: ReallyMeProtoCodecDeterministicCborValue {
     get {_value ?? ReallyMeProtoCodecDeterministicCborValue()}
     set {_value = newValue}
@@ -2671,7 +2671,7 @@ nonisolated struct ReallyMeProtoCodecDagCborDecodeResult: Sendable, CustomReflec
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: ReallyMeProtoCodecDeterministicCborValue {
     get {_value ?? ReallyMeProtoCodecDeterministicCborValue()}
     set {_value = newValue}
@@ -2869,7 +2869,7 @@ nonisolated struct ReallyMeProtoCodecPemBundleDecodeResult: Sendable, CustomRefl
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: every returned block retains protected labels and DER.
+  /// SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
   var blocks: [ReallyMeProtoCodecPemBundleBlock] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -3023,7 +3023,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborBool: Sendable, CustomRefl
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: Bool = false
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -3053,7 +3053,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborUnsignedInteger: Sendable,
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: UInt64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -3083,7 +3083,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborNegativeInteger: Sendable,
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: Int64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -3287,7 +3287,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborMapEntry: Sendable, Custom
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var key: ReallyMeProtoCodecDeterministicCborMapKey {
     get {_key ?? ReallyMeProtoCodecDeterministicCborMapKey()}
     set {_key = newValue}
@@ -3297,7 +3297,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborMapEntry: Sendable, Custom
   /// Clears the value of `key`. Subsequent reads from it will return its default value.
   mutating func clearKey() {self._key = nil}
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: ReallyMeProtoCodecDeterministicCborValue {
     get {_value ?? ReallyMeProtoCodecDeterministicCborValue()}
     set {_value = newValue}
@@ -3337,7 +3337,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborArray: Sendable, CustomRef
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var values: [ReallyMeProtoCodecDeterministicCborValue] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -3367,7 +3367,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborMap: Sendable, CustomRefle
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var entries: [ReallyMeProtoCodecDeterministicCborMapEntry] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -3499,7 +3499,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborEncodeRequest: Sendable, C
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: ReallyMeProtoCodecDeterministicCborValue {
     get {_value ?? ReallyMeProtoCodecDeterministicCborValue()}
     set {_value = newValue}
@@ -3600,7 +3600,7 @@ nonisolated struct ReallyMeProtoCodecDeterministicCborDecodeResult: Sendable, Cu
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: ReallyMeProtoCodecDeterministicCborValue {
     get {_value ?? ReallyMeProtoCodecDeterministicCborValue()}
     set {_value = newValue}
@@ -4109,7 +4109,7 @@ nonisolated struct ReallyMeProtoCodecBoolResult: Sendable, CustomReflectable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: Bool = false
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -4139,7 +4139,7 @@ nonisolated struct ReallyMeProtoCodecUint32Result: Sendable, CustomReflectable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: observations retain caller-controlled scalar payloads.
+  /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   var value: UInt32 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -4454,7 +4454,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborFloat: Sendable, CustomReflectab
 
   var width: ReallyMeProtoCodecGeneralCborFloatWidth = .unspecified
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var bits: UInt64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -4485,10 +4485,10 @@ nonisolated struct ReallyMeProtoCodecGeneralCborInteger: Sendable, CustomReflect
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var negative: Bool = false
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var argument: UInt64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -4522,7 +4522,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborHeader: Sendable, CustomReflecta
 
   var width: ReallyMeProtoCodecGeneralCborArgumentWidth = .unspecified
 
-  /// SENSITIVE: observations retain caller-controlled scalar payloads.
+  /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   var argument: UInt64 {
     get {_argument ?? 0}
     set {_argument = newValue}
@@ -4675,7 +4675,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborFrames: Sendable, CustomReflecta
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var values: [ReallyMeProtoCodecGeneralCborFrame] = []
 
   var consumedBytes: UInt64 = 0
@@ -4719,7 +4719,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborChunks: Sendable, CustomReflecta
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var values: [ReallyMeProtoCodecByteSpan] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -4749,7 +4749,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborTaggedBytes: Sendable, CustomRef
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: observations retain caller-controlled scalar payloads.
+  /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   var tag: UInt64 = 0
 
   var received: ReallyMeProtoCodecByteSpan {
@@ -5066,7 +5066,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborUnsigned: Sendable, CustomReflec
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var argument: UInt64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -5096,7 +5096,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborNegative: Sendable, CustomReflec
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var argument: UInt64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -5126,7 +5126,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborSimple: Sendable, CustomReflecta
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var value: UInt32 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -5156,7 +5156,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborArray: Sendable, CustomReflectab
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var values: [ReallyMeProtoCodecGeneralCborValue] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -5234,7 +5234,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborMap: Sendable, CustomReflectable
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var entries: [ReallyMeProtoCodecGeneralCborMapEntry] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -5264,7 +5264,7 @@ nonisolated struct ReallyMeProtoCodecGeneralCborTag: @unchecked Sendable, Custom
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var tag: UInt64 {
     get {_storage._tag}
     set {_uniqueStorage()._tag = newValue}
@@ -5583,7 +5583,7 @@ nonisolated struct ReallyMeProtoCodecDerSchema: Sendable, CustomReflectable {
 
   var kind: ReallyMeProtoCodecDerType = .unspecified
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var children: [ReallyMeProtoCodecDerSchema] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -5773,7 +5773,7 @@ nonisolated struct ReallyMeProtoCodecDerValue: Sendable, CustomReflectable {
   /// SENSITIVE: payload ownership requires redaction and zeroization.
   var bytesValue: Data = Data()
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var boolValue: Bool {
     get {_boolValue ?? false}
     set {_boolValue = newValue}
@@ -5783,7 +5783,7 @@ nonisolated struct ReallyMeProtoCodecDerValue: Sendable, CustomReflectable {
   /// Clears the value of `boolValue`. Subsequent reads from it will return its default value.
   mutating func clearBoolValue() {self._boolValue = nil}
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var unusedBits: UInt32 {
     get {_unusedBits ?? 0}
     set {_unusedBits = newValue}
@@ -5793,7 +5793,7 @@ nonisolated struct ReallyMeProtoCodecDerValue: Sendable, CustomReflectable {
   /// Clears the value of `unusedBits`. Subsequent reads from it will return its default value.
   mutating func clearUnusedBits() {self._unusedBits = nil}
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var children: [ReallyMeProtoCodecDerValue] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -6060,7 +6060,7 @@ nonisolated struct ReallyMeProtoCodecTlvLength: Sendable, CustomReflectable {
   /// Clears the value of `lengthOctets`. Subsequent reads from it will return its default value.
   mutating func clearLengthOctets() {self._lengthOctets = nil}
 
-  /// SENSITIVE: observations retain caller-controlled scalar payloads.
+  /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   var declaredValueLength: UInt64 = 0
 
   var consumedBytes: UInt64 = 0
@@ -6124,7 +6124,7 @@ nonisolated struct ReallyMeProtoCodecTlvHeader: Sendable, CustomReflectable {
   /// Clears the value of `headerBytes`. Subsequent reads from it will return its default value.
   mutating func clearHeaderBytes() {self._headerBytes = nil}
 
-  /// SENSITIVE: observations retain caller-controlled scalar payloads.
+  /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   var declaredValueLength: UInt64 = 0
 
   var consumedBytes: UInt64 = 0
@@ -6400,7 +6400,7 @@ nonisolated struct ReallyMeProtoCodecJsonArray: Sendable, CustomReflectable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: children retain caller-controlled payloads.
+  /// SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
   var values: [ReallyMeProtoCodecJsonValue] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -6433,7 +6433,7 @@ nonisolated struct ReallyMeProtoCodecJsonMember: Sendable, CustomReflectable {
   /// SENSITIVE: decoded member names can contain personal data.
   var name: String = String()
 
-  /// SENSITIVE: a member retains caller-controlled payloads.
+  /// SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
   var value: ReallyMeProtoCodecJsonValue {
     get {_value ?? ReallyMeProtoCodecJsonValue()}
     set {_value = newValue}
@@ -6472,7 +6472,7 @@ nonisolated struct ReallyMeProtoCodecJsonObject: Sendable, CustomReflectable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: ordered members retain caller-controlled payloads.
+  /// SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
   var members: [ReallyMeProtoCodecJsonMember] = []
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
@@ -6512,7 +6512,7 @@ nonisolated struct ReallyMeProtoCodecJsonValue: Sendable, CustomReflectable {
     set {kind = .nullValue(newValue)}
   }
 
-  /// SENSITIVE: scalar observations may identify a person.
+  /// SENSITIVE_NON_TEXT: scalar observations may identify a person.
   var boolValue: Bool {
     get {
       if case .boolValue(let v)? = kind {return v}
@@ -6562,7 +6562,7 @@ nonisolated struct ReallyMeProtoCodecJsonValue: Sendable, CustomReflectable {
     var debugDescription: String { "ReallyMeProtoCodecJsonValue.OneOf_Kind(<redacted>)" }
     var customMirror: Mirror { Mirror(self, children: []) }
     case nullValue(ReallyMeProtoCodecJsonNull)
-    /// SENSITIVE: scalar observations may identify a person.
+    /// SENSITIVE_NON_TEXT: scalar observations may identify a person.
     case boolValue(Bool)
     /// SENSITIVE: validated original JSON number spelling.
     case numberText(String)
@@ -6598,7 +6598,7 @@ nonisolated struct ReallyMeProtoCodecJsonDecodeResult: Sendable, CustomReflectab
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// SENSITIVE: complete decoded document with recursive cleanup ownership.
+  /// SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
   var value: ReallyMeProtoCodecJsonValue {
     get {_value ?? ReallyMeProtoCodecJsonValue()}
     set {_value = newValue}
@@ -7019,13 +7019,13 @@ nonisolated struct ReallyMeProtoCodecGeneralCborFloatProperties: Sendable, Custo
 
   var shortestWidth: ReallyMeProtoCodecGeneralCborFloatWidth = .unspecified
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var finite: Bool = false
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var nan: Bool = false
 
-  /// SENSITIVE: payload ownership requires redaction and zeroization.
+  /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   var widenedBinary64Bits: UInt64 = 0
 
   var unknownFields = SwiftProtobuf.UnknownStorage()

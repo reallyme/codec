@@ -12,7 +12,7 @@ public interface CodecGeneralCborChunksOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecByteSpan values = 1 [json_name = "values"];</code>
@@ -21,7 +21,7 @@ public interface CodecGeneralCborChunksOrBuilder extends
       getValuesList();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecByteSpan values = 1 [json_name = "values"];</code>
@@ -29,7 +29,7 @@ public interface CodecGeneralCborChunksOrBuilder extends
   me.really.codec.v1.CodecByteSpan getValues(int index);
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecByteSpan values = 1 [json_name = "values"];</code>

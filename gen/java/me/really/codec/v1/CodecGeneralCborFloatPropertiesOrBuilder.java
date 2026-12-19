@@ -34,7 +34,7 @@ public interface CodecGeneralCborFloatPropertiesOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -44,7 +44,7 @@ public interface CodecGeneralCborFloatPropertiesOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -54,7 +54,7 @@ public interface CodecGeneralCborFloatPropertiesOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>

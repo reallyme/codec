@@ -45,7 +45,7 @@ public  final class CodecDeterministicCborNegativeInteger extends
   private long value_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>sint64 value = 1 [json_name = "value"];</code>
@@ -57,7 +57,7 @@ public  final class CodecDeterministicCborNegativeInteger extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>sint64 value = 1 [json_name = "value"];</code>
@@ -69,7 +69,7 @@ public  final class CodecDeterministicCborNegativeInteger extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>sint64 value = 1 [json_name = "value"];</code>
@@ -178,7 +178,7 @@ public  final class CodecDeterministicCborNegativeInteger extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>sint64 value = 1 [json_name = "value"];</code>
@@ -190,7 +190,7 @@ public  final class CodecDeterministicCborNegativeInteger extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>sint64 value = 1 [json_name = "value"];</code>
@@ -204,7 +204,7 @@ public  final class CodecDeterministicCborNegativeInteger extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>sint64 value = 1 [json_name = "value"];</code>

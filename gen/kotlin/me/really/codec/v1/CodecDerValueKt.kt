@@ -138,7 +138,7 @@ public object CodecDerValueKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `optional bool bool_value = 5 [json_name = "boolValue"];`
@@ -152,7 +152,7 @@ public object CodecDerValueKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `optional bool bool_value = 5 [json_name = "boolValue"];`
@@ -162,7 +162,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `optional bool bool_value = 5 [json_name = "boolValue"];`
@@ -174,7 +174,7 @@ public object CodecDerValueKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `optional uint32 unused_bits = 6 [json_name = "unusedBits"];`
@@ -188,7 +188,7 @@ public object CodecDerValueKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `optional uint32 unused_bits = 6 [json_name = "unusedBits"];`
@@ -198,7 +198,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `optional uint32 unused_bits = 6 [json_name = "unusedBits"];`
@@ -216,7 +216,7 @@ public object CodecDerValueKt {
     public class ChildrenProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`
@@ -228,7 +228,7 @@ public object CodecDerValueKt {
       )
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`
@@ -241,7 +241,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`
@@ -255,7 +255,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`
@@ -268,7 +268,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`
@@ -282,7 +282,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`
@@ -296,7 +296,7 @@ public object CodecDerValueKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];`

@@ -12,7 +12,7 @@ public interface CodecJsonDecodeResultOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -21,7 +21,7 @@ public interface CodecJsonDecodeResultOrBuilder extends
   boolean hasValue();
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>

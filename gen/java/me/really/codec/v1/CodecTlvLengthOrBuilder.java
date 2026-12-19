@@ -23,7 +23,7 @@ public interface CodecTlvLengthOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint64 declared_value_length = 2 [json_name = "declaredValueLength"];</code>

@@ -59,7 +59,7 @@ public object CodecGeneralCborFloatKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 bits = 2 [json_name = "bits"];`
@@ -73,7 +73,7 @@ public object CodecGeneralCborFloatKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 bits = 2 [json_name = "bits"];`

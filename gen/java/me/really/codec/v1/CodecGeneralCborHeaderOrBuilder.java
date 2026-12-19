@@ -34,7 +34,7 @@ public interface CodecGeneralCborHeaderOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -43,7 +43,7 @@ public interface CodecGeneralCborHeaderOrBuilder extends
   boolean hasArgument();
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>optional uint64 argument = 3 [json_name = "argument"];</code>

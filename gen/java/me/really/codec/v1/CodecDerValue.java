@@ -228,7 +228,7 @@ public  final class CodecDerValue extends
   private boolean boolValue_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -240,7 +240,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -252,7 +252,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -264,7 +264,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -278,7 +278,7 @@ public  final class CodecDerValue extends
   private int unusedBits_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -290,7 +290,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -302,7 +302,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -314,7 +314,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -328,7 +328,7 @@ public  final class CodecDerValue extends
   private com.google.protobuf.Internal.ProtobufList<me.really.codec.v1.CodecDerValue> children_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -339,7 +339,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -350,7 +350,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -361,7 +361,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -372,7 +372,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -391,7 +391,7 @@ public  final class CodecDerValue extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -404,7 +404,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -416,7 +416,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -429,7 +429,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -442,7 +442,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -452,7 +452,7 @@ public  final class CodecDerValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -746,7 +746,7 @@ public  final class CodecDerValue extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -758,7 +758,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -770,7 +770,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -784,7 +784,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -798,7 +798,7 @@ public  final class CodecDerValue extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -810,7 +810,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -822,7 +822,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -836,7 +836,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -850,7 +850,7 @@ public  final class CodecDerValue extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -862,7 +862,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -872,7 +872,7 @@ public  final class CodecDerValue extends
       return instance.getChildrenCount();
     }/**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -883,7 +883,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -896,7 +896,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -910,7 +910,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -922,7 +922,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -935,7 +935,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -948,7 +948,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -962,7 +962,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -975,7 +975,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -987,7 +987,7 @@ public  final class CodecDerValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>

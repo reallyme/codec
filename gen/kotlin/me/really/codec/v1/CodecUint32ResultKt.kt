@@ -31,7 +31,7 @@ public object CodecUint32ResultKt {
 
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint32 value = 1 [json_name = "value"];`
@@ -45,7 +45,7 @@ public object CodecUint32ResultKt {
       }
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint32 value = 1 [json_name = "value"];`

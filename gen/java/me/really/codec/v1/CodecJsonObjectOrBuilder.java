@@ -12,7 +12,7 @@ public interface CodecJsonObjectOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: ordered members retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];</code>
@@ -21,7 +21,7 @@ public interface CodecJsonObjectOrBuilder extends
       getMembersList();
   /**
    * <pre>
-   * SENSITIVE: ordered members retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];</code>
@@ -29,7 +29,7 @@ public interface CodecJsonObjectOrBuilder extends
   me.really.codec.v1.CodecJsonMember getMembers(int index);
   /**
    * <pre>
-   * SENSITIVE: ordered members retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];</code>

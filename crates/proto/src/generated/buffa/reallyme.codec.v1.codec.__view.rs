@@ -792,7 +792,7 @@ impl<'a> ::buffa::MessageName for CodecDagCborVerifyCidRequestView<'a> {
 /// the wider deterministic-CBOR key domain.
 #[derive(Clone, Default)]
 pub struct CodecDagCborEncodeRequestView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: ::buffa::MessageFieldView<
@@ -1305,7 +1305,7 @@ impl<'a> ::buffa::MessageName for CodecDagCborDecodeRequestView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDagCborDecodeRequestView);
 #[derive(Clone, Default)]
 pub struct CodecDagCborDecodeResultView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: ::buffa::MessageFieldView<
@@ -2646,7 +2646,7 @@ impl<'a> ::buffa::MessageName for CodecPemBundleBlockView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecPemBundleBlockView);
 #[derive(Clone, Default)]
 pub struct CodecPemBundleDecodeResultView<'a> {
-    /// SENSITIVE: every returned block retains protected labels and DER.
+    /// SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
     ///
     /// Field 1: `blocks`
     pub blocks: ::buffa::sensitive::RepeatedView<
@@ -3591,7 +3591,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborNullView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborNullView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborBoolView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: bool,
@@ -3746,7 +3746,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborBoolView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborBoolView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborUnsignedIntegerView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: u64,
@@ -3908,7 +3908,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborUnsignedIntegerView<'a> 
 );
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborNegativeIntegerView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: i64,
@@ -4984,13 +4984,13 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborMapKeyView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborMapKeyView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborMapEntryView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `key`
     pub key: ::buffa::MessageFieldView<
         super::super::__buffa::view::CodecDeterministicCborMapKeyView<'a>,
     >,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `value`
     pub value: ::buffa::MessageFieldView<
@@ -5243,7 +5243,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborMapEntryView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborMapEntryView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborArrayView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     pub values: ::buffa::sensitive::RepeatedView<
@@ -5432,7 +5432,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborArrayView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborArrayView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborMapView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `entries`
     pub entries: ::buffa::sensitive::RepeatedView<
@@ -6261,7 +6261,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborValueView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborValueView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborEncodeRequestView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: ::buffa::MessageFieldView<
@@ -6777,7 +6777,7 @@ impl<'a> ::buffa::MessageName for CodecDeterministicCborDecodeRequestView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecDeterministicCborDecodeRequestView);
 #[derive(Clone, Default)]
 pub struct CodecDeterministicCborDecodeResultView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: ::buffa::MessageFieldView<
@@ -10550,7 +10550,7 @@ impl<'a> ::buffa::MessageName for CodecTextResultView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecTextResultView);
 #[derive(Clone, Default)]
 pub struct CodecBoolResultView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: bool,
@@ -10699,7 +10699,7 @@ impl<'a> ::buffa::MessageName for CodecBoolResultView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecBoolResultView);
 #[derive(Clone, Default)]
 pub struct CodecUint32ResultView<'a> {
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 1: `value`
     pub value: u32,
@@ -12435,7 +12435,7 @@ impl<'a> ::buffa::MessageName for CodecByteSpanView<'a> {
 pub struct CodecGeneralCborFloatView<'a> {
     /// Field 1: `width`
     pub width: ::buffa::EnumValue<super::super::CodecGeneralCborFloatWidth>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `bits`
     pub bits: u64,
@@ -12619,11 +12619,11 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborFloatView<'a> {
 /// Negative integers represent -1-argument, including values below i64::MIN.
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborIntegerView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `negative`
     pub negative: bool,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `argument`
     pub argument: u64,
@@ -12805,7 +12805,7 @@ pub struct CodecGeneralCborHeaderView<'a> {
     pub major_type: ::buffa::EnumValue<super::super::CodecGeneralCborMajorType>,
     /// Field 2: `width`
     pub width: ::buffa::EnumValue<super::super::CodecGeneralCborArgumentWidth>,
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 3: `argument`
     pub argument: ::core::option::Option<u64>,
@@ -13611,7 +13611,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborFrameView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborFrameView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborFramesView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     pub values: ::buffa::sensitive::RepeatedView<
@@ -13888,7 +13888,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborFramesView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborFramesView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborChunksView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     pub values: ::buffa::sensitive::RepeatedView<
@@ -14077,7 +14077,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborChunksView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborChunksView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborTaggedBytesView<'a> {
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 1: `tag`
     pub tag: u64,
@@ -15905,7 +15905,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborInspectionResultView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborInspectionResultView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborUnsignedView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `argument`
     pub argument: u64,
@@ -16064,7 +16064,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborUnsignedView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborUnsignedView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborNegativeView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `argument`
     pub argument: u64,
@@ -16223,7 +16223,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborNegativeView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborNegativeView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborSimpleView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `value`
     pub value: u32,
@@ -16382,7 +16382,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborSimpleView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborSimpleView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborArrayView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `values`
     pub values: ::buffa::sensitive::RepeatedView<
@@ -16826,7 +16826,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborMapEntryView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborMapEntryView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborMapView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `entries`
     pub entries: ::buffa::sensitive::RepeatedView<
@@ -17015,7 +17015,7 @@ impl<'a> ::buffa::MessageName for CodecGeneralCborMapView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecGeneralCborMapView);
 #[derive(Clone, Default)]
 pub struct CodecGeneralCborTagView<'a> {
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 1: `tag`
     pub tag: u64,
@@ -18950,7 +18950,7 @@ impl<'a> ::buffa::MessageName for CodecDerLimitsView<'a> {
 pub struct CodecDerSchemaView<'a> {
     /// Field 1: `kind`
     pub kind: ::buffa::EnumValue<super::super::CodecDerType>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 2: `children`
     pub children: ::buffa::sensitive::RepeatedView<'a, Self>,
@@ -19925,15 +19925,15 @@ pub struct CodecDerValueView<'a> {
     ///
     /// Field 4: `bytes_value`
     pub bytes_value: &'a [u8],
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 5: `bool_value`
     pub bool_value: ::core::option::Option<bool>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 6: `unused_bits`
     pub unused_bits: ::core::option::Option<u32>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 7: `children`
     pub children: ::buffa::sensitive::RepeatedView<'a, Self>,
@@ -21773,7 +21773,7 @@ pub struct CodecTlvLengthView<'a> {
     pub length_octets: ::buffa::MessageFieldView<
         super::super::__buffa::view::CodecByteSpanView<'a>,
     >,
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 2: `declared_value_length`
     pub declared_value_length: u64,
@@ -22029,7 +22029,7 @@ pub struct CodecTlvHeaderView<'a> {
     pub header_bytes: ::buffa::MessageFieldView<
         super::super::__buffa::view::CodecByteSpanView<'a>,
     >,
-    /// SENSITIVE: observations retain caller-controlled scalar payloads.
+    /// SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
     ///
     /// Field 4: `declared_value_length`
     pub declared_value_length: u64,
@@ -23567,7 +23567,7 @@ impl<'a> ::buffa::MessageName for CodecJsonNullView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecJsonNullView);
 #[derive(Clone, Default)]
 pub struct CodecJsonArrayView<'a> {
-    /// SENSITIVE: children retain caller-controlled payloads.
+    /// SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
     ///
     /// Field 1: `values`
     pub values: ::buffa::sensitive::RepeatedView<
@@ -23754,7 +23754,7 @@ pub struct CodecJsonMemberView<'a> {
     ///
     /// Field 1: `name`
     pub name: &'a str,
-    /// SENSITIVE: a member retains caller-controlled payloads.
+    /// SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
     ///
     /// Field 2: `value`
     pub value: ::buffa::MessageFieldView<
@@ -23967,7 +23967,7 @@ impl<'a> ::buffa::MessageName for CodecJsonMemberView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecJsonMemberView);
 #[derive(Clone, Default)]
 pub struct CodecJsonObjectView<'a> {
-    /// SENSITIVE: ordered members retain caller-controlled payloads.
+    /// SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
     ///
     /// Field 1: `members`
     pub members: ::buffa::sensitive::RepeatedView<
@@ -24618,7 +24618,7 @@ impl<'a> ::buffa::MessageName for CodecJsonValueView<'a> {
 ::buffa::unsafe_impl_view_lifetime_parametric!(CodecJsonValueView);
 #[derive(Clone, Default)]
 pub struct CodecJsonDecodeResultView<'a> {
-    /// SENSITIVE: complete decoded document with recursive cleanup ownership.
+    /// SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
     ///
     /// Field 1: `value`
     pub value: ::buffa::MessageFieldView<
@@ -27165,15 +27165,15 @@ pub struct CodecGeneralCborFloatPropertiesView<'a> {
     >,
     /// Field 2: `shortest_width`
     pub shortest_width: ::buffa::EnumValue<super::super::CodecGeneralCborFloatWidth>,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 3: `finite`
     pub finite: bool,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 4: `nan`
     pub nan: bool,
-    /// SENSITIVE: payload ownership requires redaction and zeroization.
+    /// SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
     ///
     /// Field 5: `widened_binary64_bits`
     pub widened_binary64_bits: u64,

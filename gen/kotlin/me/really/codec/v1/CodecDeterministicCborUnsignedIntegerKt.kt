@@ -31,7 +31,7 @@ public object CodecDeterministicCborUnsignedIntegerKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 value = 1 [json_name = "value"];`
@@ -45,7 +45,7 @@ public object CodecDeterministicCborUnsignedIntegerKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 value = 1 [json_name = "value"];`

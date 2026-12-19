@@ -66,7 +66,8 @@ message CodecMulticodecLookupPrefixRequest {
   bytes value = 1;
 }
 
-message CodecMulticodecTableRequest {}
+message CodecMulticodecTableRequest {
+}
 
 message CodecMultikeyParseRequest {
   // SENSITIVE: payload ownership requires redaction and zeroization.
@@ -84,7 +85,7 @@ message CodecDagCborVerifyCidRequest {
 // the adapter even though the reusable recursive value schema can represent
 // the wider deterministic-CBOR key domain.
 message CodecDagCborEncodeRequest {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   CodecDeterministicCborValue value = 1;
 }
 
@@ -101,7 +102,7 @@ message CodecDagCborDecodeRequest {
 }
 
 message CodecDagCborDecodeResult {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   CodecDeterministicCborValue value = 1;
 }
 
@@ -163,7 +164,7 @@ message CodecPemBundleBlock {
 }
 
 message CodecPemBundleDecodeResult {
-  // SENSITIVE: every returned block retains protected labels and DER.
+  // SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
   repeated CodecPemBundleBlock blocks = 1;
 }
 
@@ -199,20 +200,21 @@ message CodecPemEncodeResult {
 
 // CodecDeterministicCborNull is the explicit null branch for the deterministic
 // generic-CBOR value union.
-message CodecDeterministicCborNull {}
+message CodecDeterministicCborNull {
+}
 
 message CodecDeterministicCborBool {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   bool value = 1;
 }
 
 message CodecDeterministicCborUnsignedInteger {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 value = 1;
 }
 
 message CodecDeterministicCborNegativeInteger {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   sint64 value = 1;
 }
 
@@ -247,19 +249,19 @@ message CodecDeterministicCborMapKey {
 }
 
 message CodecDeterministicCborMapEntry {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   CodecDeterministicCborMapKey key = 1;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   CodecDeterministicCborValue value = 2;
 }
 
 message CodecDeterministicCborArray {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecDeterministicCborValue values = 1;
 }
 
 message CodecDeterministicCborMap {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecDeterministicCborMapEntry entries = 1;
 }
 
@@ -279,7 +281,7 @@ message CodecDeterministicCborValue {
 }
 
 message CodecDeterministicCborEncodeRequest {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   CodecDeterministicCborValue value = 1;
 }
 
@@ -296,7 +298,7 @@ message CodecDeterministicCborDecodeRequest {
 }
 
 message CodecDeterministicCborDecodeResult {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   CodecDeterministicCborValue value = 1;
 }
 
@@ -774,7 +776,8 @@ message CodecBase64DecodeRequest {
   CodecBase64DecodeLimits limits = 2;
 }
 
-message CodecEmptyRequest {}
+message CodecEmptyRequest {
+}
 
 message CodecBytesResult {
   // SENSITIVE: payload ownership requires redaction and zeroization.
@@ -787,16 +790,17 @@ message CodecTextResult {
 }
 
 message CodecBoolResult {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   bool value = 1;
 }
 
 message CodecUint32Result {
-  // SENSITIVE: observations retain caller-controlled scalar payloads.
+  // SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   uint32 value = 1;
 }
 
-message CodecEmptyResult {}
+message CodecEmptyResult {
+}
 
 message CodecOptionalTextResult {
   CodecTextResult value = 1;
@@ -972,22 +976,22 @@ message CodecByteSpan {
 // IEEE bits are transported as integers so NaN payloads and signed zero survive exactly.
 message CodecGeneralCborFloat {
   CodecGeneralCborFloatWidth width = 1;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 bits = 2;
 }
 
 // Negative integers represent -1-argument, including values below i64::MIN.
 message CodecGeneralCborInteger {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   bool negative = 1;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 argument = 2;
 }
 
 message CodecGeneralCborHeader {
   CodecGeneralCborMajorType major_type = 1;
   CodecGeneralCborArgumentWidth width = 2;
-  // SENSITIVE: observations retain caller-controlled scalar payloads.
+  // SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   optional uint64 argument = 3;
   uint64 encoded_length = 4;
   optional bool preferred_argument = 5;
@@ -1008,7 +1012,7 @@ message CodecGeneralCborFrame {
 }
 
 message CodecGeneralCborFrames {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecGeneralCborFrame values = 1;
   uint64 consumed_bytes = 2;
   // Shared by every frame in this collection, including an empty collection.
@@ -1016,12 +1020,12 @@ message CodecGeneralCborFrames {
 }
 
 message CodecGeneralCborChunks {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecByteSpan values = 1;
 }
 
 message CodecGeneralCborTaggedBytes {
-  // SENSITIVE: observations retain caller-controlled scalar payloads.
+  // SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   uint64 tag = 1;
   CodecByteSpan received = 2;
   CodecByteSpan payload = 3;
@@ -1064,22 +1068,22 @@ message CodecGeneralCborInspectionResult {
 }
 
 message CodecGeneralCborUnsigned {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 argument = 1;
 }
 
 message CodecGeneralCborNegative {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 argument = 1;
 }
 
 message CodecGeneralCborSimple {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint32 value = 1;
 }
 
 message CodecGeneralCborArray {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecGeneralCborValue values = 1;
 }
 
@@ -1089,12 +1093,12 @@ message CodecGeneralCborMapEntry {
 }
 
 message CodecGeneralCborMap {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecGeneralCborMapEntry entries = 1;
 }
 
 message CodecGeneralCborTag {
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 tag = 1;
   CodecGeneralCborValue value = 2;
 }
@@ -1222,7 +1226,7 @@ message CodecDerLimits {
 // SEQUENCE children are ordered required fields; SET OF requires exactly one element schema.
 message CodecDerSchema {
   CodecDerType kind = 1;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecDerSchema children = 2;
 }
 
@@ -1254,11 +1258,11 @@ message CodecDerValue {
   CodecByteSpan contents = 3;
   // SENSITIVE: payload ownership requires redaction and zeroization.
   bytes bytes_value = 4;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   optional bool bool_value = 5;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   optional uint32 unused_bits = 6;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   repeated CodecDerValue children = 7;
 }
 
@@ -1363,7 +1367,7 @@ message CodecTlvIdentifier {
 // A complete definite length prefix. No value bytes are required.
 message CodecTlvLength {
   CodecByteSpan length_octets = 1;
-  // SENSITIVE: observations retain caller-controlled scalar payloads.
+  // SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   uint64 declared_value_length = 2;
   uint64 consumed_bytes = 3;
 }
@@ -1375,7 +1379,7 @@ message CodecTlvHeader {
   CodecByteSpan identifier = 1;
   CodecByteSpan length_octets = 2;
   CodecByteSpan header_bytes = 3;
-  // SENSITIVE: observations retain caller-controlled scalar payloads.
+  // SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
   uint64 declared_value_length = 4;
   uint64 consumed_bytes = 5;
 }
@@ -1461,29 +1465,30 @@ message CodecJsonDecodeRequest {
   CodecJsonLimits limits = 2;
 }
 
-message CodecJsonNull {}
+message CodecJsonNull {
+}
 
 message CodecJsonArray {
-  // SENSITIVE: children retain caller-controlled payloads.
+  // SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
   repeated CodecJsonValue values = 1;
 }
 
 message CodecJsonMember {
   // SENSITIVE: decoded member names can contain personal data.
   string name = 1;
-  // SENSITIVE: a member retains caller-controlled payloads.
+  // SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
   CodecJsonValue value = 2;
 }
 
 message CodecJsonObject {
-  // SENSITIVE: ordered members retain caller-controlled payloads.
+  // SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
   repeated CodecJsonMember members = 1;
 }
 
 message CodecJsonValue {
   oneof kind {
     CodecJsonNull null_value = 1;
-    // SENSITIVE: scalar observations may identify a person.
+    // SENSITIVE_NON_TEXT: scalar observations may identify a person.
     bool bool_value = 2;
     // SENSITIVE: validated original JSON number spelling.
     string number_text = 3;
@@ -1495,11 +1500,12 @@ message CodecJsonValue {
 }
 
 message CodecJsonDecodeResult {
-  // SENSITIVE: complete decoded document with recursive cleanup ownership.
+  // SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
   CodecJsonValue value = 1;
 }
 
-message CodecProviderInfoRequest {}
+message CodecProviderInfoRequest {
+}
 
 // Shared resource limits for the native provider and generated SDKs.
 // limit: provider.abiVersion 7
@@ -1609,11 +1615,11 @@ message CodecGeneralCborFloatCompareRequest {
 message CodecGeneralCborFloatProperties {
   CodecGeneralCborFloat value = 1;
   CodecGeneralCborFloatWidth shortest_width = 2;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   bool finite = 3;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   bool nan = 4;
-  // SENSITIVE: payload ownership requires redaction and zeroization.
+  // SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
   uint64 widened_binary64_bits = 5;
 }
 
@@ -1636,7 +1642,8 @@ message CodecWasmInitializeRequest {
 
 // Host recovery uses only the private module cached after byte verification.
 // A caller cannot supply an unverified compiled module through this operation.
-message CodecWasmReinstantiateRequest {}
+message CodecWasmReinstantiateRequest {
+}
 
 // C transport status only. A zero status means the response was written.
 // Operation errors are always carried in CodecApiOperationResponse.

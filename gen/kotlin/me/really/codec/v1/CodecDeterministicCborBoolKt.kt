@@ -31,7 +31,7 @@ public object CodecDeterministicCborBoolKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool value = 1 [json_name = "value"];`
@@ -45,7 +45,7 @@ public object CodecDeterministicCborBoolKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool value = 1 [json_name = "value"];`

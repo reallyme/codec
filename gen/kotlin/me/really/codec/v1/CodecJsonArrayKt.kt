@@ -37,7 +37,7 @@ public object CodecJsonArrayKt {
     public class ValuesProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`
@@ -49,7 +49,7 @@ public object CodecJsonArrayKt {
       )
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`
@@ -62,7 +62,7 @@ public object CodecJsonArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`
@@ -76,7 +76,7 @@ public object CodecJsonArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`
@@ -89,7 +89,7 @@ public object CodecJsonArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`
@@ -103,7 +103,7 @@ public object CodecJsonArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`
@@ -117,7 +117,7 @@ public object CodecJsonArrayKt {
     }
     /**
      * ```
-     * SENSITIVE: children retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonValue values = 1 [json_name = "values"];`

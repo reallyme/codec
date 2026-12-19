@@ -79,7 +79,7 @@ public object CodecGeneralCborHeaderKt {
 
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `optional uint64 argument = 3 [json_name = "argument"];`
@@ -93,7 +93,7 @@ public object CodecGeneralCborHeaderKt {
       }
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `optional uint64 argument = 3 [json_name = "argument"];`
@@ -103,7 +103,7 @@ public object CodecGeneralCborHeaderKt {
     }
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `optional uint64 argument = 3 [json_name = "argument"];`

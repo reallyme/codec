@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: 4221096d62e0a92cfb517045be9f2d0b31949a18
           path: .release-readiness
           persist-credentials: false
 
@@ -159,7 +159,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: 4221096d62e0a92cfb517045be9f2d0b31949a18
           path: .release-readiness
           persist-credentials: false
 
@@ -223,7 +223,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: 4221096d62e0a92cfb517045be9f2d0b31949a18
           path: .release-readiness
           persist-credentials: false
 
@@ -246,8 +246,13 @@ jobs:
           path: build/kotlin-native-resources
           merge-multiple: true
 
+      - name: Authenticate release-readiness package
+        run: node scripts/run_pinned_release_readiness.mjs --check-pins
+
       - name: Verify Linux glibc compatibility floor
-        run: bash scripts/verify_linux_glibc_floor.sh build/kotlin-native-resources
+        run: |
+          bash scripts/verify_linux_glibc_floor.sh build/kotlin-native-resources
+          node .release-readiness/scripts/run-consumer-check.mjs --check-jni-glibc build/kotlin-native-resources 2.34
 
       - name: Write native checksum manifest
         run: node scripts/write_native_manifest.mjs build/kotlin-native-resources build/kotlin-native-resources/me/really/codec/native/native-manifest.json
@@ -257,9 +262,6 @@ jobs:
         run: ./gradlew check publishAllPublicationsToLocalReleaseRepository -Preallyme.maven.localReleaseRepositoryDir="$MAVEN_REPOSITORY" -Preallyme.codec.nativeResourcesDir=${{ github.workspace }}/build/kotlin-native-resources -Preallyme.codec.requireFullNativeResources=true
         env:
           MAVEN_REPOSITORY: ${{ runner.temp }}/maven-jvm
-
-      - name: Authenticate release-readiness package
-        run: node scripts/run_pinned_release_readiness.mjs --check-pins
 
       - name: Verify published dependency metadata
         shell: bash
@@ -328,7 +330,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: 4221096d62e0a92cfb517045be9f2d0b31949a18
           path: .release-readiness
           persist-credentials: false
 
