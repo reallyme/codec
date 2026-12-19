@@ -119,6 +119,60 @@ fn generated_document_wipes_success_and_late_failure() {
 }
 
 #[test]
+fn multi_element_containers_wipe_secret_buffers_across_vec_reallocation() {
+    let _case = CASE_LOCK.lock().unwrap();
+    use reallyme_codec::json;
+
+    // 24 elements force multiple Vec reallocations for CodecJsonValue and
+    // CodecJsonMember (beyond initial small capacity of 4) on both success
+    // and late failure paths.
+    let ok_array = format!(
+        "[{}]",
+        (0..24)
+            .map(|i| format!(r#""{MARKER}-item-{i}""#))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
+    let fail_array = format!(
+        "[{},\"\\uD800\"]",
+        (0..20)
+            .map(|i| format!(r#""{MARKER}-item-{i}""#))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
+    let ok_object = format!(
+        "{{{}}}",
+        (0..24)
+            .map(|i| format!(r#""{MARKER}-k-{i}":"{MARKER}-v-{i}""#))
+            .collect::<Vec<_>>()
+            .join(",")
+    );
+    let fail_object_dup = format!(
+        r#"{{{members},"{MARKER}-k-0":"dup"}}"#,
+        members = (0..20)
+            .map(|i| format!(r#""{MARKER}-k-{i}":"{MARKER}-v-{i}""#))
+            .collect::<Vec<_>>()
+            .join(","),
+    );
+
+    for (input, accepted) in [
+        (ok_array, true),
+        (fail_array, false),
+        (ok_object, true),
+        (fail_object_dup, false),
+    ] {
+        assert_eq!(
+            releases(|| {
+                let result = json::decode(input.as_bytes(), None);
+                assert_eq!(result.is_ok(), accepted);
+                drop(result);
+            }),
+            0
+        );
+    }
+}
+
+#[test]
 #[cfg(feature = "base64")]
 fn bounded_base64_owner_wipes_success_and_late_alphabet_failure() {
     let _case = CASE_LOCK.lock().unwrap();

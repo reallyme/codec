@@ -13,6 +13,7 @@ import java.nio.file.attribute.PosixFilePermissions
 import java.nio.file.attribute.UserPrincipal
 import java.nio.file.attribute.UserPrincipalLookupService
 import java.nio.file.attribute.UserPrincipalNotFoundException
+import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -350,6 +351,78 @@ class NativeProviderSafetyTest {
         )
         val extracted = assertNotNull(NativeLibraryRuntime.createPrivateExtractionDirectory())
         Files.delete(extracted)
+    }
+
+    @Test
+    fun nonEnglishLocalePreservesPlatformResolutionAndWindowsNormalization() {
+        val previous = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("tr-TR"))
+            assertEquals("windows", NativeLibraryRuntime.normalizedOs("WINDOWS 11"))
+            assertEquals("linux", NativeLibraryRuntime.normalizedOs("LINUX"))
+            assertEquals(
+                NativeLibraryRuntime.NativeResource(
+                    fileName = "reallyme_codec_ffi.dll",
+                    path = "/me/really/codec/native/windows-x86_64/reallyme_codec_ffi.dll",
+                    digestPath = "/me/really/codec/native/windows-x86_64/reallyme_codec_ffi.dll.sha256",
+                ),
+                NativeLibraryRuntime.platformNativeResource(
+                    osName = "WINDOWS 11",
+                    osArch = "AMD64",
+                    androidRuntime = false,
+                ),
+            )
+        } finally {
+            Locale.setDefault(previous)
+        }
+    }
+
+    @Test
+    fun crossLaneEdgeCasesMatchTypedErrorsAndOutcomes() {
+        val codec = configuredCodec()
+        val dupMap =
+            ReallyMeDeterministicCborValue.Map(
+                listOf(
+                    ReallyMeDeterministicCborMapEntry(
+                        ReallyMeDeterministicCborMapKey.Text("dup"),
+                        ReallyMeDeterministicCborValue.Null,
+                    ),
+                    ReallyMeDeterministicCborMapEntry(
+                        ReallyMeDeterministicCborMapKey.Text("dup"),
+                        ReallyMeDeterministicCborValue.Bool(true),
+                    ),
+                ),
+            )
+        assertFailsWith<ReallyMeCodecException> { codec.dagCborEncode(dupMap) }
+        assertFailsWith<ReallyMeCodecException> { codec.deterministicCborEncode(dupMap) }
+
+        assertFalse(codec.bindingTypeMatchesCodec("", "ed25519-pub"))
+        assertFalse(codec.bindingTypeMatchesCodec("Ed25519VerificationKey2020", ""))
+        assertFailsWith<ReallyMeCodecException> { codec.multicodecPrefixForName("") }
+        assertFailsWith<ReallyMeCodecException> { codec.requireSupportedMulticodec("") }
+        assertFailsWith<ReallyMeCodecException> { codec.multikeyEncode("", ByteArray(32)) }
+        assertFailsWith<ReallyMeCodecException> {
+            codec.validateKeyBinding("Ed25519VerificationKey2020", null, "z6Mkunknownprefix")
+        }
+
+        val oversizedCid = "b" + "a".repeat(MAX_FFI_REQUEST_BYTES + 16)
+        assertFailsWith<ReallyMeCodecException.InvalidInput> { codec.tryParseCid(oversizedCid) }
+
+        val encodedPem =
+            codec.encodePem(
+                ReallyMePemLabel.PUBLIC_KEY,
+                byteArrayOf(1, 2, 3),
+                ReallyMePemEncodeOptions(maxDerLen = 2 * 1024 * 1024),
+            )
+        val decodedPem =
+            codec.decodePem(
+                encodedPem,
+                ReallyMePemDecodeOptions(
+                    maxInputLen = 2 * 1024 * 1024,
+                    maxDerLen = 2 * 1024 * 1024,
+                ),
+            )
+        assertContentEquals(byteArrayOf(1, 2, 3), decodedPem.der())
     }
 
     private fun configuredCodec(): ReallyMeCodec {

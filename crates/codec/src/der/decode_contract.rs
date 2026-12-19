@@ -154,15 +154,16 @@ fn count_children(reader: &DerReader<'_>) -> Result<usize, DerError> {
             .map_err(map_backend)?;
     let maximum = reader.contract_remaining_elements()?;
     let mut count = 0_usize;
-    while !contents.is_finished() {
+    while !contents.is_finished() && count < maximum {
+        let Ok(header) = Header::decode(&mut contents) else {
+            break;
+        };
+        if contents.read_slice(header.length()).is_err() {
+            break;
+        }
         count = count
             .checked_add(1)
             .ok_or(DerError::new(DerErrorReason::ArithmeticOverflow))?;
-        if count > maximum {
-            return Err(DerError::new(DerErrorReason::TooManyElements));
-        }
-        let header = Header::decode(&mut contents).map_err(map_backend)?;
-        contents.read_slice(header.length()).map_err(map_backend)?;
     }
     Ok(count)
 }

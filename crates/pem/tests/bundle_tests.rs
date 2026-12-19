@@ -296,4 +296,26 @@ fn streaming_pem_encode_and_ascii_bundle_decode_preserve_exact_semantics() {
         decode_pem_bundle(&padded_mid, &CodecPemBundleDecodeOptions::default()).err(),
         Some(PemError::InvalidBase64)
     );
+
+    // Blank lines and trailing form-feed (\x0c):
+    // In COMPATIBLE mode, an unheadered blank line triggers legacy RFC 1421 header splitting
+    // (matching `pem::parse_many`), whereas STRICT treats '\n' as body line-folding whitespace.
+    let blank_line_pem = b"-----BEGIN CERT-----\nAQID\n\nBAUG\n-----END CERT-----\n";
+    parity(blank_line_pem);
+    assert_eq!(
+        decode_pem_bundle(blank_line_pem, &compatible()).err(),
+        Some(PemError::InvalidBody)
+    );
+    let strict_blank =
+        decode_pem_bundle(blank_line_pem, &CodecPemBundleDecodeOptions::default()).unwrap();
+    assert_eq!(strict_blank.blocks[0].der.as_ref(), &[1, 2, 3, 4, 5, 6]);
+
+    let trailing_ff = b"-----BEGIN CERT-----\nAQID\n-----END CERT-----\n\x0c";
+    parity(trailing_ff);
+    let compat_ff = decode_pem_bundle(trailing_ff, &compatible()).unwrap();
+    assert_eq!(compat_ff.blocks[0].der.as_ref(), &[1, 2, 3]);
+    assert_eq!(
+        decode_pem_bundle(trailing_ff, &CodecPemBundleDecodeOptions::default()).err(),
+        Some(PemError::MissingBegin)
+    );
 }

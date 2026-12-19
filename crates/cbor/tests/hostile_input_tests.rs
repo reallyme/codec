@@ -316,3 +316,38 @@ fn dag_non_text_map_keys_are_rejected_before_decoding_key_body() {
         assert_eq!(decode_dag_cbor(input), Err(CborError::MapKeyMustBeString));
     }
 }
+
+#[test]
+fn dag_cbor_integer_range_and_exact_depth_boundaries() {
+    // Unsigned > i64::MAX and negative < i64::MIN fail with IntegerOutOfRange.
+    assert_eq!(
+        decode_dag_cbor(&[0x1b, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]),
+        Err(CborError::IntegerOutOfRange)
+    );
+    assert_eq!(
+        decode_dag_cbor(&[0x1b, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]),
+        Err(CborError::IntegerOutOfRange)
+    );
+    assert_eq!(
+        decode_dag_cbor(&[0x3b, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]),
+        Err(CborError::IntegerOutOfRange)
+    );
+
+    // Exact MAX_NESTING_DEPTH nested arrays succeed; +1 fails with DepthExceeded.
+    let mut exact = vec![0x81_u8; codec_cbor::MAX_NESTING_DEPTH];
+    exact.push(0xf6);
+    assert!(decode_dag_cbor(&exact).is_ok());
+
+    let mut over = vec![0x81_u8; codec_cbor::MAX_NESTING_DEPTH + 1];
+    over.push(0xf6);
+    assert_eq!(decode_dag_cbor(&over), Err(CborError::DepthExceeded));
+
+    // Large valid byte-string map key is rejected by major type before reading payload.
+    let mut large_bstr_key = vec![0xa1, 0x59, 0x04, 0x00];
+    large_bstr_key.extend(std::iter::repeat_n(0xaa_u8, 1024));
+    large_bstr_key.push(0xf6);
+    assert_eq!(
+        decode_dag_cbor(&large_bstr_key),
+        Err(CborError::MapKeyMustBeString)
+    );
+}

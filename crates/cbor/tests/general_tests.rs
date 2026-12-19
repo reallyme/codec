@@ -7,8 +7,9 @@
 use codec_cbor::general::{
     encode, frame_exact, frame_prefix, read_header_prefix, validate_exact, validate_prefix,
     ArgumentWidth, CborError, Cursor, ErrorReason, Float, FloatPolicy, FloatWidth, LengthPolicy,
-    Limits, MajorType, MapEntry, MapOrdering, Profile, Serialization, ValueRef, DEFAULT_BYTES,
-    DEFAULT_ENTRIES, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, MAX_NODES, MAX_TEXT_BYTES, MAX_WORK,
+    Limits, MajorType, MapEntry, MapKeyEquality, MapOrdering, Profile, Serialization, ValueRef,
+    DEFAULT_BYTES, DEFAULT_ENTRIES, MAX_BYTES, MAX_DEPTH, MAX_ENTRIES, MAX_NODES, MAX_TEXT_BYTES,
+    MAX_WORK,
 };
 
 fn bytes(hex: &str) -> Vec<u8> {
@@ -441,16 +442,62 @@ fn reserved_and_truncated_headers_reject_for_every_major_type() {
             ErrorReason::InvalidSimpleValue,
         );
     }
-    for hex in ["4100", "6100", "8100", "a10000", "d81800"] {
+    let encoded_scalars = Profile::preferred()
+        .with_map_key_equality(MapKeyEquality::EncodedScalars)
+        .unwrap();
+    for (hex, expected_by_len) in [
+        ("4100", &[ErrorReason::Truncated][..]),
+        ("6100", &[ErrorReason::Truncated][..]),
+        ("8100", &[ErrorReason::ContainerExceedsInput][..]),
+        (
+            "a10000",
+            &[
+                ErrorReason::ContainerExceedsInput,
+                ErrorReason::ContainerExceedsInput,
+            ][..],
+        ),
+        (
+            "d81800",
+            &[ErrorReason::Truncated, ErrorReason::Truncated][..],
+        ),
+    ] {
         let input = bytes(hex);
-        for length in 1..input.len() {
-            assert!(frame_exact(
-                &input[..length],
-                Limits::default(),
-                LengthPolicy::AllowIndefinite
-            )
-            .is_err());
+        for (idx, &expected) in expected_by_len.iter().enumerate() {
+            let length = idx + 1;
+            reason(
+                frame_exact(
+                    &input[..length],
+                    Limits::default(),
+                    LengthPolicy::AllowIndefinite,
+                ),
+                expected,
+            );
+            reason(
+                validate_exact(&input[..length], Profile::received(), Limits::default()),
+                expected,
+            );
         }
+    }
+    for (truncated, expected) in [
+        (&[0xc0][..], ErrorReason::Truncated),
+        (&[0xbf, 0x01], ErrorReason::Truncated),
+        (&[0x81], ErrorReason::ContainerExceedsInput),
+        (&[0xa1, 0x01], ErrorReason::ContainerExceedsInput),
+    ] {
+        reason(
+            frame_exact(truncated, Limits::default(), LengthPolicy::AllowIndefinite),
+            expected,
+        );
+        reason(
+            validate_exact(truncated, Profile::received(), Limits::default()),
+            expected,
+        );
+    }
+    for truncated in [&[0xc0][..], &[0x81], &[0xa1, 0x01]] {
+        reason(
+            validate_exact(truncated, encoded_scalars, Limits::default()),
+            ErrorReason::Truncated,
+        );
     }
 }
 

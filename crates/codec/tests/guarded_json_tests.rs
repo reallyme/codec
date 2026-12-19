@@ -290,6 +290,62 @@ fn common_prefix_keys_consume_the_validation_work_budget() {
     );
 }
 
+#[test]
+fn hard_entry_ceiling_and_deep_nesting_work_budget_are_enforced() {
+    // 65,536 array elements hit the exact hard entry ceiling; 65,537 fail closed.
+    let mut exact = String::with_capacity(65_536 * 2 + 2);
+    exact.push('[');
+    for i in 0..65_536_usize {
+        if i > 0 {
+            exact.push(',');
+        }
+        exact.push('0');
+    }
+    exact.push(']');
+    let hard_limits = Limits {
+        container_entries: Some(65_536),
+        nodes: Some(65_537),
+        ..Default::default()
+    };
+    assert!(decode(exact.as_bytes(), Some(&hard_limits)).is_ok());
+
+    let mut over = String::with_capacity(65_537 * 2 + 2);
+    over.push('[');
+    for i in 0..65_537_usize {
+        if i > 0 {
+            over.push(',');
+        }
+        over.push('0');
+    }
+    over.push(']');
+    assert_eq!(
+        reason(over.as_bytes(), &hard_limits),
+        R::CODEC_ERROR_REASON_CANONICAL_JSON_ENTRY_LIMIT
+    );
+
+    // Depth-64 nested object containing a 32 KiB string stays within default work budget
+    // when decoded with depth=64, and fails cleanly when work_bytes is tightened below its cost.
+    let payload = "a".repeat(32 * 1024);
+    let mut deep = format!(r#""{payload}""#);
+    for _ in 0..64 {
+        deep = format!(r#"{{"k":{deep}}}"#);
+    }
+    let deep_ok = Limits {
+        nesting_depth: Some(64),
+        ..Default::default()
+    };
+    assert!(decode(deep.as_bytes(), Some(&deep_ok)).is_ok());
+    let deep_tight_work = Limits {
+        nesting_depth: Some(64),
+        work_bytes: Some(u64::try_from(deep.len()).unwrap()),
+        ..Default::default()
+    };
+    assert_eq!(
+        reason(deep.as_bytes(), &deep_tight_work),
+        R::CODEC_ERROR_REASON_CANONICAL_JSON_WORK_LIMIT
+    );
+}
+
 fn scalar_text(input: &[u8]) -> String {
     let result = decode(input, None).unwrap();
     let kind = result.value.as_option().unwrap().kind.as_ref().unwrap();
