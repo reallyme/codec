@@ -31,6 +31,41 @@ class NativeProviderSafetyTest {
     }
 
     @Test
+    fun onlyAbsentProcStatusAllowsNameFallback() {
+        val directory = Files.createTempDirectory("codec-identity-")
+        val status = directory.resolve("status")
+        try {
+            assertEquals(PosixIdentity.Unavailable, readPosixIdentity(status))
+            Files.writeString(status, "Uid:\t1000\t2000\t1000\t2000\n")
+            val verified = readPosixIdentity(status)
+            assertTrue(verified is PosixIdentity.Verified)
+            assertEquals(2000, verified.uid)
+            val valid = "Uid: 1 1 1 1\n"
+            for (invalid in listOf(
+                "",
+                "Name: java\n",
+                "Uid: 0 0 0 1\n",
+                "Uid: 1 2 1 1\n",
+                "Uid: bad 1 1 1\n",
+                "Uid: 1 1 -1 1\n",
+                "Uid: 1 1 1 1 1\n",
+                "Uid: 1 4294967296 1 4294967296\n",
+                valid + valid,
+                valid + "x".repeat(65_536),
+            )) {
+                Files.writeString(status, invalid)
+                assertEquals(PosixIdentity.Invalid, readPosixIdentity(status))
+            }
+            assertFalse(isTrustedNativePosixTempRootOwner(1000, "root", null, "root"))
+            assertFalse(isTrustedNativePosixTempRootOwner(1000, "0", null, "0"))
+            assertTrue(isTrustedNativePosixTempRootOwner(1000, "codec", null, "codec"))
+        } finally {
+            Files.deleteIfExists(status)
+            Files.deleteIfExists(directory)
+        }
+    }
+
+    @Test
     fun providerLoadingFailsClosed() {
         assertFailsWith<ReallyMeCodecException.InvalidInput> {
             ReallyMeCodecRustNativeProvider.loadLibrary("")
@@ -175,6 +210,52 @@ class NativeProviderSafetyTest {
         assertTrue(NativeLibraryRuntime.isTrustedPosixTempOwner("codec", "codec"))
         assertFalse(NativeLibraryRuntime.isTrustedPosixTempOwner("?", "?"))
         assertFalse(NativeLibraryRuntime.isTrustedPosixTempOwner("attacker", "codec"))
+        assertEquals(
+            1000830000,
+            NativeLibraryRuntime.parsePosixProcStatusEffectiveUid(
+                "Name:\tjava\nUid:\t1000830000\t1000830000\t1000830000\t1000830000\nGid:\t0\t0\t0\t0\n",
+            ),
+        )
+        assertNull(
+            NativeLibraryRuntime.parsePosixProcStatusEffectiveUid(
+                "Name:\tjava\nUid:\t1000\t2000\t1000\t1000\n",
+            ),
+        )
+        assertNull(NativeLibraryRuntime.parsePosixProcStatusEffectiveUid("Name:\tjava\nUid:\t-1\t-1\t-1\t-1\n"))
+        assertNull(NativeLibraryRuntime.parsePosixProcStatusEffectiveUid("Name:\tjava\nUid:\t1000\n"))
+        assertNull(NativeLibraryRuntime.parsePosixProcStatusEffectiveUid("Name:\tjava\n"))
+        assertTrue(
+            NativeLibraryRuntime.isTrustedPosixTempRootOwner(
+                ownerUid = 0,
+                ownerName = "root",
+                currentEffectiveUid = 1000830000,
+                currentUser = "?",
+            ),
+        )
+        assertTrue(
+            NativeLibraryRuntime.isTrustedPosixTempRootOwner(
+                ownerUid = 1000830000,
+                ownerName = "1000830000",
+                currentEffectiveUid = 1000830000,
+                currentUser = "?",
+            ),
+        )
+        assertFalse(
+            NativeLibraryRuntime.isTrustedPosixTempRootOwner(
+                ownerUid = 2000,
+                ownerName = "attacker",
+                currentEffectiveUid = 1000830000,
+                currentUser = "attacker",
+            ),
+        )
+        assertFalse(
+            NativeLibraryRuntime.isTrustedPosixTempRootOwner(
+                ownerUid = 1000830000,
+                ownerName = "?",
+                currentEffectiveUid = null,
+                currentUser = "?",
+            ),
+        )
         val current =
             java.nio.file.attribute
                 .UserPrincipal { "DOMAIN\\codec" }
@@ -245,6 +326,26 @@ class NativeProviderSafetyTest {
                     symlinkRoot.toString(),
                 )
             assertNotNull(symlinkExtracted)
+
+            // An insecure ancestor (world-writable without sticky bit) must
+            // fail closed before creating any child directory inside the leaf.
+            val privateChild =
+                Files.createDirectory(
+                    root.resolve("private-child"),
+                    PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------")),
+                )
+            try {
+                Files.setPosixFilePermissions(root, PosixFilePermissions.fromString("rwxrwxrwx"))
+                assertNull(
+                    NativeLibraryRuntime.createPrivateExtractionDirectory(privateChild.toString()),
+                )
+                Files.list(privateChild).use { entries ->
+                    assertEquals(0L, entries.count())
+                }
+            } finally {
+                Files.setPosixFilePermissions(root, PosixFilePermissions.fromString("rwx------"))
+                Files.deleteIfExists(privateChild)
+            }
         } finally {
             symlinkExtracted?.let { Files.deleteIfExists(it) }
             symlinkRoot?.let { Files.deleteIfExists(it) }

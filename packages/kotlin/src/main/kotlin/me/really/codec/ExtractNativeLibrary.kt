@@ -7,9 +7,10 @@ package me.really.codec
 import me.really.codec.NativeLibraryRuntime.ExpectedNativeDigest
 import me.really.codec.NativeLibraryRuntime.NativeResource
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
 import java.nio.charset.StandardCharsets
 import java.nio.file.FileSystems
 import java.nio.file.Files
@@ -20,6 +21,7 @@ import java.nio.file.attribute.AclEntry
 import java.nio.file.attribute.AclEntryPermission
 import java.nio.file.attribute.AclEntryType
 import java.nio.file.attribute.AclFileAttributeView
+import java.nio.file.attribute.BasicFileAttributes
 import java.nio.file.attribute.PosixFileAttributeView
 import java.nio.file.attribute.PosixFilePermissions
 import java.nio.file.attribute.UserPrincipal
@@ -32,9 +34,6 @@ private const val MAX_NATIVE_LIBRARY_BYTES: Long = 134_217_728L
 private const val DIGEST_BYTE_LENGTH: Int = 32
 private const val DIGEST_METADATA_MAX_BYTES: Int = 96
 private const val COPY_BUFFER_BYTES: Int = 8_192
-private const val POSIX_GROUP_WRITE: Int = 0x10
-private const val POSIX_OTHER_WRITE: Int = 0x02
-private const val POSIX_STICKY: Int = 0x200
 private const val WINDOWS_SYSTEM_SID: String = "S-1-5-18"
 private const val WINDOWS_SYSTEM_ACCOUNT: String = "NT AUTHORITY\\SYSTEM"
 private const val WINDOWS_ADMINISTRATORS_SID: String = "S-1-5-32-544"
@@ -86,7 +85,7 @@ internal fun extractVerifiedLibrary(resource: NativeResource, expected: Expected
         val digest = MessageDigest.getInstance("SHA-256")
         var copied = 0L
         source.use { input ->
-            FileOutputStream(target.toFile()).use { output ->
+            FileChannel.open(target, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use { output ->
                 while (true) {
                     val read = input.read(buffer)
                     if (read < 0) {
@@ -99,11 +98,14 @@ internal fun extractVerifiedLibrary(resource: NativeResource, expected: Expected
                     if (read.toLong() > remaining) {
                         return null
                     }
-                    output.write(buffer, 0, read)
+                    val chunk = ByteBuffer.wrap(buffer, 0, read)
+                    while (chunk.hasRemaining()) {
+                        output.write(chunk)
+                    }
                     digest.update(buffer, 0, read)
                     copied += read.toLong()
                 }
-                output.fd.sync()
+                output.force(true)
             }
         }
         if (
@@ -146,49 +148,7 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
                 LinkOption.NOFOLLOW_LINKS,
             )
         if (posixView != null) {
-            val attributes = posixView.readAttributes()
-            val mode =
-                Files.getAttribute(
-                    root,
-                    "unix:mode",
-                    LinkOption.NOFOLLOW_LINKS,
-                ) as? Int ?: return null
-            val ownerUid =
-                Files.getAttribute(
-                    root,
-                    "unix:uid",
-                    LinkOption.NOFOLLOW_LINKS,
-                ) as? Int
-            if (!isSecureNativePosixTempMode(mode)) {
-                return null
-            }
-            val currentUser = System.getProperty("user.name") ?: ""
-            val trustedOwner =
-                ownerUid == 0 ||
-                    isTrustedNativePosixTempOwner(attributes.owner().name, currentUser)
-            val created =
-                Files.createTempDirectory(
-                    root,
-                    "reallyme-codec-native-",
-                    PosixFilePermissions.asFileAttribute(
-                        PosixFilePermissions.fromString("rwx------"),
-                    ),
-                )
-            if (!trustedOwner) {
-                // In UID-less containers (e.g. arbitrary OpenShift UIDs absent from /etc/passwd),
-                // compare root's numeric unix:uid against the newly created directory's effective UID.
-                val createdUid =
-                    Files.getAttribute(
-                        created,
-                        "unix:uid",
-                        LinkOption.NOFOLLOW_LINKS,
-                    ) as? Int
-                if (ownerUid == null || createdUid == null || ownerUid != createdUid) {
-                    Files.deleteIfExists(created)
-                    return null
-                }
-            }
-            created
+            createVerifiedPosixExtractionDirectory(root)
         } else {
             val aclView =
                 Files.getFileAttributeView(
@@ -217,17 +177,6 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
         null
     }
 }
-
-internal fun isSecureNativePosixTempMode(mode: Int): Boolean {
-    val writableByAnotherPrincipal =
-        (mode and (POSIX_GROUP_WRITE or POSIX_OTHER_WRITE)) != 0
-    return !writableByAnotherPrincipal || (mode and POSIX_STICKY) != 0
-}
-
-internal fun isTrustedNativePosixTempOwner(owner: String, currentUser: String): Boolean =
-    owner == "root" ||
-        owner == "0" ||
-        (currentUser.isNotEmpty() && currentUser != "?" && owner == currentUser)
 
 private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String, userDomain: String?): Boolean {
     // Windows display names are not identities: another domain can have
@@ -396,14 +345,16 @@ private fun makeExtractedLibraryReadOnly(path: Path): Boolean =
 
 private fun verifyExtractedLibrary(path: Path, expected: ExpectedNativeDigest): Boolean {
     return try {
-        if (Files.size(path) != expected.size || Files.isSymbolicLink(path)) {
+        val attributes =
+            Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+        if (attributes.isSymbolicLink || !attributes.isRegularFile || attributes.size() != expected.size) {
             return false
         }
         val digest = MessageDigest.getInstance("SHA-256")
         val buffer = ByteArray(COPY_BUFFER_BYTES)
         var readTotal = 0L
         try {
-            Files.newInputStream(path, StandardOpenOption.READ).use { input ->
+            Files.newInputStream(path, StandardOpenOption.READ, LinkOption.NOFOLLOW_LINKS).use { input ->
                 while (true) {
                     val read = input.read(buffer)
                     if (read < 0) {
@@ -432,7 +383,7 @@ private fun verifyExtractedLibrary(path: Path, expected: ExpectedNativeDigest): 
     }
 }
 
-private fun readBounded(input: InputStream, maximum: Int): ByteArray? {
+internal fun readBounded(input: InputStream, maximum: Int): ByteArray? {
     val result = ByteArray(maximum + 1)
     var offset = 0
     while (offset < result.size) {

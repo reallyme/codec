@@ -181,6 +181,15 @@ internal object NativeLibraryRuntime {
     internal fun isTrustedPosixTempOwner(owner: String, currentUser: String): Boolean =
         isTrustedNativePosixTempOwner(owner, currentUser)
 
+    internal fun isTrustedPosixTempRootOwner(
+        ownerUid: Int,
+        ownerName: String,
+        currentEffectiveUid: Int?,
+        currentUser: String,
+    ): Boolean = isTrustedNativePosixTempRootOwner(ownerUid, ownerName, currentEffectiveUid, currentUser)
+
+    internal fun parsePosixProcStatusEffectiveUid(statusText: String): Int? = parseProcSelfEffectiveUid(statusText)
+
     internal fun lookupTrustedAclPrincipal(
         lookup: UserPrincipalLookupService,
         sid: String,
