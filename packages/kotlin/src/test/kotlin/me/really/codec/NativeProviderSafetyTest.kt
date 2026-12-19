@@ -4,6 +4,8 @@
 
 package me.really.codec
 
+import java.io.IOException
+import java.io.InputStream
 import java.nio.file.FileSystems
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -28,6 +30,31 @@ class NativeProviderSafetyTest {
         private const val MAX_FFI_REQUEST_BYTES = 1_048_576
         private const val MAX_PROTOBUF_REQUEST_BYTES = 16_781_312
         private const val MAX_PROTO_JSON_REQUEST_BYTES = 22_373_720
+    }
+
+    @Test
+    fun boundedNativeReadsWipePartialInputOnFailure() {
+        var observed: ByteArray? = null
+        val interrupted =
+            object : InputStream() {
+                override fun read(): Int = throw IOException()
+
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                    if (offset != 0) {
+                        throw IOException()
+                    }
+                    observed = buffer
+                    buffer[offset] = 1
+                    return 1
+                }
+            }
+        assertFailsWith<IOException> { readBounded(interrupted, 2) }
+        assertTrue(assertNotNull(observed).all { it == 0.toByte() })
+        val bytes = byteArrayOf(1, 2)
+        assertContentEquals(bytes, readBounded(bytes.inputStream(), bytes.size))
+        assertNull(readBounded(bytes.inputStream(), bytes.size - 1))
+        assertNull(readBounded(bytes.inputStream(), -1))
+        assertNull(readBounded(bytes.inputStream(), Int.MAX_VALUE))
     }
 
     @Test

@@ -384,21 +384,28 @@ private fun verifyExtractedLibrary(path: Path, expected: ExpectedNativeDigest): 
 }
 
 internal fun readBounded(input: InputStream, maximum: Int): ByteArray? {
-    val result = ByteArray(maximum + 1)
-    var offset = 0
-    while (offset < result.size) {
-        val read = input.read(result, offset, result.size - offset)
-        if (read < 0) {
-            return result.copyOf(offset).also { result.fill(0) }
-        }
-        if (read == 0) {
-            result.fill(0)
-            return null
-        }
-        offset += read
+    if (maximum < 0 || maximum == Int.MAX_VALUE) {
+        return null
     }
-    result.fill(0)
-    return null
+    // The extra byte distinguishes a complete maximum-size record from truncation.
+    val result = ByteArray(maximum + 1)
+    try {
+        var offset = 0
+        while (offset < result.size) {
+            val remaining = result.size - offset
+            val read = input.read(result, offset, remaining)
+            if (read == -1) {
+                return result.copyOf(offset)
+            }
+            if (read !in 1..remaining) {
+                return null
+            }
+            offset += read
+        }
+        return null
+    } finally {
+        result.fill(0)
+    }
 }
 
 private fun decodeLowerHex(value: String): ByteArray? {
