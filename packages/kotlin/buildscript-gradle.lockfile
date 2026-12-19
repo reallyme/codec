@@ -2,7 +2,7 @@
 # Manual edits can break the build and are not advised.
 # This file is expected to be part of source control.
 com.google.code.gson:gson:2.15.0=classpath
-com.google.errorprone:error_prone_annotations:2.53.0=classpath
+com.google.errorprone:error_prone_annotations:2.54.0=classpath
 org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.5.0=classpath
 org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.5.0=classpath
 org.jetbrains.kotlin:kotlin-build-statistics:2.5.0=classpath
