@@ -81,7 +81,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/codec_proto_schema.mjs", "0912cd6fa8bc2aadee6368ca4f62e17c5f7696b0f4b292509a0a547bf5a977e4"],
   ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
   ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
-  ["scripts/generate_codec_proto.mjs", "c7535b709c668c8dcaa6e568b163e5ca1f9a2cd3222a078b9ad12e98a9fc818a"],
+  ["scripts/generate_codec_proto.mjs", "790f7a2f8ab21b4c059376edb5452d2c47f6f7417f129d7b4f2f17952ea8cdac"],
   ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
   ["scripts/harden_codec_sdk_proto.mjs", "da3af7da6923f2fcb461fe3e088953a68b9be92af37adaadaad65a016195afc4"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
@@ -353,7 +353,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.23" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.24" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -371,7 +371,7 @@ assertCargoMetadataPolicy({
     name: "reallyme-codec-proto",
     dependencies: [{
       name: "reallyme-buffa", rename: "buffa", source: "registry",
-      requirement: "^0.1.4", features: ["json", "zeroize"],
+      requirement: "^0.1.5", features: ["json", "zeroize"],
     }],
   }],
 });
@@ -405,8 +405,8 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.5.0";
-const codecProtoPackageVersion = "0.5.0";
+const codecPackageVersion = "0.5.1";
+const codecProtoPackageVersion = "0.5.1";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -899,7 +899,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "4221096d62e0a92cfb517045be9f2d0b31949a18"',
+  'const RELEASE_READINESS_COMMIT = "bbc691f2c24b5356796f7f6dde605376b3c783ce"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))

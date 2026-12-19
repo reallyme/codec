@@ -123,7 +123,7 @@ fn scalar_contract_matches_independent_literals() {
             result.package_minor,
             result.package_patch
         ),
-        (0, 5, 0)
+        (0, 5, 1)
     );
 }
 

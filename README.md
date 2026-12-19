@@ -92,7 +92,7 @@ strict DER reader or the borrowed `tlv` framing surface separately and select
 only the families they use:
 
 ```toml
-reallyme-codec = { version = "0.5.0", default-features = false, features = [
+reallyme-codec = { version = "0.5.1", default-features = false, features = [
   "base64url",
   "multikey",
 ] }
@@ -116,7 +116,7 @@ Swift 6.3 or newer is required.
 ```swift
 .package(
     url: "https://github.com/reallyme/codec",
-    from: "0.5.0"
+    from: "0.5.1"
 )
 ```
 
@@ -128,7 +128,7 @@ Swift 6.3 or newer is required.
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec:0.5.0")
+    implementation("me.really:codec:0.5.1")
 }
 ```
 
@@ -136,7 +136,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec-android:0.5.0")
+    implementation("me.really:codec-android:0.5.1")
 }
 ```
 
@@ -160,7 +160,7 @@ compatible fixes increment the patch version, such as `0.4.0` to `0.4.1`.
 
 For Rust consumers, pin to the minor line you have reviewed, for example
 `reallyme-codec = "0.5"`. A full version written by `cargo add`, such as
-`reallyme-codec = "0.5.0"`, uses Cargo caret semantics and remains on the same
+`reallyme-codec = "0.5.1"`, uses Cargo caret semantics and remains on the same
 `0.5.x` compatibility line. For npm, Maven, SwiftPM, and release artifacts used
 in production, prefer exact versions or locked dependency files so every
 language lane runs the same reviewed codec release.
@@ -408,8 +408,8 @@ Rust and Swift available. Install the pinned local tools and run:
 
 ```sh
 npm ci --prefix packages/ts
-cargo install reallyme-protoc-gen-buffa --version '=0.1.4' --locked
-cargo install reallyme-protoc-gen-buffa-packaging --version '=0.1.4' --locked
+cargo install reallyme-protoc-gen-buffa --version '=0.1.5' --locked
+cargo install reallyme-protoc-gen-buffa-packaging --version '=0.1.5' --locked
 scripts/install_local_proto_tools.sh
 PATH="$PWD/.build/codec-proto-tools/bin:$PATH" node scripts/generate_codec_proto.mjs
 ```

@@ -4,7 +4,7 @@
 
 [package]
 name = "reallyme-codec-ffi"
-version = "0.5.0"
+version = "0.5.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -20,8 +20,8 @@ default = ["jni"]
 jni = ["dep:jni"]
 
 [dependencies]
-codec-proto = { package = "reallyme-codec-proto", version = "^0.5.0", path = "../proto", features = ["generated"] }
-codec-runtime = { package = "reallyme-codec", version = "^0.5.0", path = "../codec", default-features = false, features = ["operation-contract"] }
+codec-proto = { package = "reallyme-codec-proto", version = "^0.5.1", path = "../proto", features = ["generated"] }
+codec-runtime = { package = "reallyme-codec", version = "^0.5.1", path = "../codec", default-features = false, features = ["operation-contract"] }
 jni = { workspace = true, optional = true }
 zeroize = { workspace = true }
 

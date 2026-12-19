@@ -85,9 +85,9 @@ dependencies = [
 
 [[package]]
 name = "reallyme-buffa"
-version = "0.1.4"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c5e45e55d3f8599af0154c54e45deffb6ffafd137f7278ee549175012ba49a9"
+checksum = "71477678c0152bf02a0441bc32a02cee22ed69dc2574e2407b334c305bf4057b"
 dependencies = [
  "base64",
  "bytes",
@@ -104,7 +104,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "der",
  "reallyme-codec-proto",
@@ -113,7 +113,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-proto"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "base64",
  "reallyme-buffa",
@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-der-feature-unification-probe"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "der",
  "reallyme-codec",
