@@ -24,7 +24,7 @@ extension ReallyMeCodec {
         }
         operationResult.result = nil
         defer {
-            ReallyMeCodecMemory.clearOwned(&result.encoded)
+            ReallyMeCodecMemory.clearDataField(&result, \.encoded)
         }
         guard result.unknownFields.data.isEmpty else {
             throw ReallyMeCodecError.providerFailure
@@ -37,7 +37,7 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecDeterministicCborDecodeRequest()
         request.encoded = Data(bytes)
         defer {
-            ReallyMeCodecMemory.clearOwned(&request.encoded)
+            ReallyMeCodecMemory.clearDataField(&request, \.encoded)
         }
         var operationResult = try withOwnedBytes(
             deterministicCborOperationRequest(.deterministicCborDecode(request))
@@ -81,7 +81,7 @@ extension ReallyMeCodec {
         }
         operationResult.result = nil
         defer {
-            ReallyMeCodecMemory.clearOwned(&result.encoded)
+            ReallyMeCodecMemory.clearDataField(&result, \.encoded)
         }
         guard result.unknownFields.data.isEmpty else {
             throw ReallyMeCodecError.providerFailure
@@ -94,7 +94,7 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecDagCborDecodeRequest()
         request.encoded = Data(bytes)
         defer {
-            ReallyMeCodecMemory.clearOwned(&request.encoded)
+            ReallyMeCodecMemory.clearDataField(&request, \.encoded)
         }
         var operationResult = try withOwnedBytes(
             deterministicCborOperationRequest(.dagCborDecode(request))
@@ -154,19 +154,17 @@ func clearProtoValue(_ value: inout ReallyMeProtoCodecDeterministicCborValue) {
     switch detachedValue {
     case .bytesValue(var bytes):
         detachedValue = nil
-        ReallyMeCodecMemory.clearOwned(&bytes.value)
+        ReallyMeCodecMemory.clearDataField(&bytes, \.value)
     case .arrayValue(var array):
         detachedValue = nil
-        for index in array.values.indices {
-            clearProtoValue(&array.values[index])
+        while var child = array.values.popLast() {
+            clearProtoValue(&child)
         }
-        array.values.removeAll(keepingCapacity: false)
     case .mapValue(var map):
         detachedValue = nil
-        for index in map.entries.indices {
-            clearProtoMapEntry(&map.entries[index])
+        while var entry = map.entries.popLast() {
+            clearProtoMapEntry(&entry)
         }
-        map.entries.removeAll(keepingCapacity: false)
     case .integerValue, .textValue, .boolValue, .nullValue, nil:
         break
     }

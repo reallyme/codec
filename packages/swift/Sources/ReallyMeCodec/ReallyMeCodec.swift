@@ -61,7 +61,7 @@ extension ReallyMeCodec {
         }
         operationResult.result = nil
         defer {
-            ReallyMeCodecMemory.clearOwned(&result.publicKey)
+            ReallyMeCodecMemory.clearDataField(&result, \.publicKey)
         }
         return try sdkParsedMultikey(from: result)
     }
@@ -170,7 +170,7 @@ extension ReallyMeCodec {
         }
         operationResult.result = nil
         defer {
-            ReallyMeCodecMemory.clearOwned(&result.der)
+            ReallyMeCodecMemory.clearDataField(&result, \.der)
         }
         return try ReallyMePemDocument(from: result)
     }
@@ -197,7 +197,7 @@ extension ReallyMeCodec {
         }
         operationResult.result = nil
         defer {
-            ReallyMeCodecMemory.clearOwned(&result.pem)
+            ReallyMeCodecMemory.clearDataField(&result, \.pem)
         }
         try requireNoStructuredProviderUnknownFields(result.unknownFields)
         return Array(result.pem)
@@ -212,16 +212,16 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
     switch detached {
     case .pemDecode(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.der)
+        ReallyMeCodecMemory.clearDataField(&result, \.der)
     case .pemEncode(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.pem)
+        ReallyMeCodecMemory.clearDataField(&result, \.pem)
     case .multikeyParse(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.publicKey)
+        ReallyMeCodecMemory.clearDataField(&result, \.publicKey)
     case .deterministicCborEncode(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.encoded)
+        ReallyMeCodecMemory.clearDataField(&result, \.encoded)
     case .deterministicCborDecode(var result):
         detached = nil
         if result.hasValue {
@@ -231,7 +231,7 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
         }
     case .dagCborEncode(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.encoded)
+        ReallyMeCodecMemory.clearDataField(&result, \.encoded)
     case .dagCborDecode(var result):
         detached = nil
         if result.hasValue {
@@ -241,8 +241,8 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
         }
     case .pemBundleDecode(var result):
         detached = nil
-        for index in result.blocks.indices {
-            ReallyMeCodecMemory.clearOwned(&result.blocks[index].der)
+        while var block = result.blocks.popLast() {
+            ReallyMeCodecMemory.clearDataField(&block, \.der)
         }
     case .multicodecStripPrefix(var result),
         .dagCborMultihash(var result),
@@ -256,11 +256,11 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
         .base58BtcDecode(var result),
         .multibaseDecode(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.value)
+        ReallyMeCodecMemory.clearDataField(&result, \.value)
     case .derDecodeUnsignedIntegerPair(var result):
         detached = nil
-        ReallyMeCodecMemory.clearOwned(&result.first)
-        ReallyMeCodecMemory.clearOwned(&result.second)
+        ReallyMeCodecMemory.clearDataField(&result, \.first)
+        ReallyMeCodecMemory.clearDataField(&result, \.second)
     case .derDecode(var result):
         detached = nil
         clearProtoDerValue(&result)
@@ -275,7 +275,7 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
         detached = nil
         if case .bytesValue(var bytesResult)? = result.value {
             result.value = nil
-            ReallyMeCodecMemory.clearOwned(&bytesResult.value)
+            ReallyMeCodecMemory.clearDataField(&bytesResult, \.value)
         }
     default:
         break
@@ -283,8 +283,8 @@ func clearUnexpectedOperationResult(_ operationResult: inout ReallyMeProtoCodecA
 }
 
 private func clearProtoDerValue(_ value: inout ReallyMeProtoCodecDerValue) {
-    ReallyMeCodecMemory.clearOwned(&value.bytesValue)
-    for index in value.children.indices {
-        clearProtoDerValue(&value.children[index])
+    ReallyMeCodecMemory.clearDataField(&value, \.bytesValue)
+    while var child = value.children.popLast() {
+        clearProtoDerValue(&child)
     }
 }

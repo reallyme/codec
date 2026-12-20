@@ -32,7 +32,7 @@ function argument(field, lowerCamel) {
       'if algorithm == "" { throw ReallyMeCodecError.invalidInput }',
       "if let algorithm { request.algorithm = algorithm }",
     ] : text ? [assignment + value] : [assignment + "Data(" + value + ")",
-      "defer { ReallyMeCodecMemory.clearOwned(&request." + property + ") }"],
+      "defer { ReallyMeCodecMemory.clearDataField(&request, \\." + property + ") }"],
   };
 }
 
@@ -68,7 +68,7 @@ export function swiftScalars(messages, lowerCamel, visit) {
       "            clearUnexpectedOperationResult(&response)",
       "            throw ReallyMeCodecError.providerFailure", "        }");
     if (type === "[UInt8]") lines.push("        response.result = nil",
-      "        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }");
+      "        defer { ReallyMeCodecMemory.clearDataField(&payload, \\.value) }");
     lines.push("        guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }");
     if (type === "String?") lines.push("        if payload.hasValue && !payload.value.unknownFields.data.isEmpty {",
       "            throw ReallyMeCodecError.providerFailure", "        }");

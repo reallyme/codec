@@ -12,7 +12,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.multicodecStripPrefix(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -23,7 +23,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -33,7 +33,7 @@ extension ReallyMeCodec {
         var request = ReallyMeProtoCodecMultikeyEncodeRequest()
         request.codecName = codecName
         request.publicKey = Data(publicKey)
-        defer { ReallyMeCodecMemory.clearOwned(&request.publicKey) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.publicKey) }
         var response = try withOwnedBytes(
             operationRequest(.multikeyEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -106,7 +106,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.dagCborComputeCid(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -124,7 +124,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.dagCborMultihash(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -135,7 +135,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -144,7 +144,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.dagCborSha256ContentHash(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -155,7 +155,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -216,7 +216,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.base64Encode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -244,7 +244,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -253,7 +253,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.base64URLEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -281,7 +281,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -290,7 +290,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.base64URLDecodeBytes(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -301,7 +301,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -310,7 +310,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.lowerHexEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -338,7 +338,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -347,7 +347,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.base58BtcEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -375,7 +375,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }
@@ -384,7 +384,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.multibaseBase58BtcEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -402,7 +402,7 @@ extension ReallyMeCodec {
         try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecBytesRequest()
         request.value = Data(bytes)
-        defer { ReallyMeCodecMemory.clearOwned(&request.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
         var response = try withOwnedBytes(
             operationRequest(.multibaseBase64URLEncode(request), maxFfiInputLength: maxOperationRequestBytes)
         ) { (bytes) throws(ReallyMeCodecError) in
@@ -430,7 +430,7 @@ extension ReallyMeCodec {
             throw ReallyMeCodecError.providerFailure
         }
         response.result = nil
-        defer { ReallyMeCodecMemory.clearOwned(&payload.value) }
+        defer { ReallyMeCodecMemory.clearDataField(&payload, \.value) }
         guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
         return Array(payload.value)
     }

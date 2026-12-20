@@ -182,6 +182,17 @@ extension ReallyMeCodecTests {
         XCTAssertEqual(Array(source), [0x11, 0x22, 0x33, 0x44])
     }
 
+    func testGeneratedFieldCleanupDetachesStorageAndPreservesCallerData() {
+        let caller = Data(repeating: 0xA5, count: 128)
+        var request = ReallyMeProtoCodecPemEncodeRequest()
+        request.der = caller
+        ReallyMeCodecMemory.clearDataField(&request, \.der)
+        XCTAssertTrue(request.der.isEmpty)
+        XCTAssertEqual(caller, Data(repeating: 0xA5, count: 128))
+        ReallyMeCodecMemory.clearDataField(&request, \.der)
+        XCTAssertTrue(request.der.isEmpty)
+    }
+
     func testAbiVersionMismatchFailsClosed() throws {
         try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(7)
         Self.assertCodecError(

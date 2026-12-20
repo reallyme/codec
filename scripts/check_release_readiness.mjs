@@ -62,7 +62,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_cbor_api.mjs", "2738d34b5d895524b5d3cc5d273a3fec1e7ddc20af7404197bdb2202935c895e"],
   ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
   ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
-  ["scripts/generate_swift_scalars.mjs", "205341e5e80e3d33f21cd36db6b9f2a1d4854e6ccd9d011c205d57f693fbda69"],
+  ["scripts/generate_swift_scalars.mjs", "382a895a14d78a4c72ba0dc5b3e49c37c99e7986cf92284254eb1c28d87a9a4e"],
   ["scripts/generate_kotlin_api.mjs", "b911c6e7a3c9243b142f2765b07f9af249b0017aebc4c1314200ff76b46f0c77"],
   ["scripts/generate_result_owners.mjs", "6fadc8dbce09c9e238a914f3b66b6285709ff5dad6372de406fcc265adf488ca"],
   ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
