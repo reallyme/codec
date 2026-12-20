@@ -88,6 +88,17 @@ ${entry.map(([name, type]) => `
     pub const fn ${name}(&self) -> &${type.slice(5)} {
         &self.${name}
     }`).join("\n")}
+
+    /// Transfer ownership of the key and value without copying.
+    #[must_use]
+    pub fn into_parts(mut self) -> (DeterministicCborMapKey, DeterministicCborValue) {
+        let key = core::mem::replace(
+            &mut self.key,
+            DeterministicCborMapKey::Integer(DeterministicCborInteger::unsigned(0)),
+        );
+        let value = core::mem::replace(&mut self.value, DeterministicCborValue::Null);
+        (key, value)
+    }
 }
 
 mod limits {

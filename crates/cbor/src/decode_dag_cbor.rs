@@ -324,6 +324,11 @@ fn decode_map_entry(
     ) -> Result<(CborValue, usize), CborError>,
     admit_key: impl FnOnce(core::ops::Range<usize>) -> Result<(), CborError>,
 ) -> Result<((String, CborValue), usize), CborError> {
+    // Reject non-text keys before decoding or allocating their payload.
+    let first = *bytes.get(start).ok_or(CborError::UnexpectedEnd)?;
+    if (first >> 5) != MT_STRING {
+        return Err(CborError::MapKeyMustBeString);
+    }
     let (decoded_key, end) = decode_child(bytes, start, depth, budget)?;
     let mut decoded_key = Zeroizing::new(decoded_key);
     let mut key = Zeroizing::new(core::mem::take(require_text_key(&mut decoded_key)?));

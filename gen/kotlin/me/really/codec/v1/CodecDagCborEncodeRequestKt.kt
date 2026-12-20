@@ -38,7 +38,7 @@ public object CodecDagCborEncodeRequestKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborValue value = 1 [json_name = "value"];`
@@ -52,7 +52,7 @@ public object CodecDagCborEncodeRequestKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborValue value = 1 [json_name = "value"];`
@@ -62,7 +62,7 @@ public object CodecDagCborEncodeRequestKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborValue value = 1 [json_name = "value"];`

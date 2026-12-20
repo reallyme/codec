@@ -5,7 +5,7 @@
 use super::error::{overflow, size};
 use super::read_header::{identifier_length, measure_length, span};
 use super::validate_options::ValidatedOptions;
-use super::{Options, TlvError};
+use super::{ErrorReason, Options, TlvError};
 use codec_proto::generated::proto::reallyme::codec::v1::{CodecTlvIdentifier, CodecTlvLength};
 
 /// Read a complete wire identifier without reading a subsequent length.
@@ -25,6 +25,9 @@ pub fn read_identifier<'a>(input: &'a [u8], options: &Options) -> Result<Identif
 /// Read a complete definite length without requiring any value bytes.
 pub fn read_length<'a>(input: &'a [u8], options: &Options) -> Result<Length<'a>, TlvError> {
     let options = ValidatedOptions::for_input(input, options)?;
+    if input.is_empty() {
+        return Err(TlvError::new(ErrorReason::EmptyInput));
+    }
     let (end, declared) = measure_length(input, &options)?;
     Ok(Length {
         bytes: input.get(..end).ok_or_else(overflow)?,

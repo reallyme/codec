@@ -12,7 +12,7 @@ public interface CodecGeneralCborUnsignedOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 1 [json_name = "argument"];</code>

@@ -94,6 +94,73 @@ extension ReallyMeCodecTests {
             let library = try ReallyMeCodecRustCAbiLibrary(path: path, expectedSHA256: digest)
             _ = try ReallyMeCodec(rustCAbiLibrary: library)
         }
+
+        func testLoaderRefusesDyldRootPathEmptySegmentAndMultiSuffix() throws {
+            let path = try Self.libraryPath()
+            let resolvedPath = URL(fileURLWithPath: path).resolvingSymlinksInPath()
+            let contents = try XCTUnwrap(FileManager.default.contents(atPath: resolvedPath.path))
+            let digest = Array(SHA256.hash(data: contents))
+
+            let tempRoot = FileManager.default.temporaryDirectory
+                .appendingPathComponent("reallyme-codec-dyld-edge-\(UUID().uuidString)", isDirectory: true)
+            try FileManager.default.createDirectory(at: tempRoot, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: tempRoot) }
+
+            let copiedLib = tempRoot.appendingPathComponent(resolvedPath.lastPathComponent)
+            try FileManager.default.copyItem(at: resolvedPath, to: copiedLib)
+            let copiedResolved = copiedLib.resolvingSymlinksInPath()
+
+            // 1. DYLD_ROOT_PATH with a decoy file at <root><resolvedPath>.
+            let rootDir = tempRoot.appendingPathComponent("root", isDirectory: true)
+            let relativeResolved =
+                copiedResolved.path.hasPrefix("/")
+                ? String(copiedResolved.path.dropFirst())
+                : copiedResolved.path
+            let rootDecoy = rootDir.appendingPathComponent(relativeResolved)
+            try FileManager.default.createDirectory(
+                at: rootDecoy.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            XCTAssertTrue(FileManager.default.createFile(atPath: rootDecoy.path, contents: Data([0x00])))
+
+            // 2. DYLD_LIBRARY_PATH with an empty leading segment (":<nonexistent>") resolves "." (CWD).
+            let cwdDir = tempRoot.appendingPathComponent("cwd", isDirectory: true)
+            try FileManager.default.createDirectory(at: cwdDir, withIntermediateDirectories: true)
+            let cwdDecoy = cwdDir.appendingPathComponent(copiedResolved.lastPathComponent)
+            XCTAssertTrue(FileManager.default.createFile(atPath: cwdDecoy.path, contents: Data([0x00])))
+
+            // 3. Multi-value DYLD_IMAGE_SUFFIX ("_debug:_asan") with decoy matching second suffix.
+            let stem = copiedResolved.deletingPathExtension().lastPathComponent
+            let ext = copiedResolved.pathExtension
+            let suffixDecoy = copiedResolved.deletingLastPathComponent()
+                .appendingPathComponent("\(stem)_asan.\(ext)")
+            XCTAssertTrue(FileManager.default.createFile(atPath: suffixDecoy.path, contents: Data([0x00])))
+
+            let previousCwd = FileManager.default.currentDirectoryPath
+            XCTAssertTrue(FileManager.default.changeCurrentDirectoryPath(cwdDir.path))
+            defer { _ = FileManager.default.changeCurrentDirectoryPath(previousCwd) }
+
+            for (envName, envValue) in [
+                ("DYLD_ROOT_PATH", rootDir.path),
+                ("DYLD_LIBRARY_PATH", ":/tmp/reallyme-codec-nonexistent-\(UUID().uuidString)"),
+                ("DYLD_IMAGE_SUFFIX", "_debug:_asan"),
+            ] {
+                let previous = ProcessInfo.processInfo.environment[envName]
+                setenv(envName, envValue, 1)
+                defer {
+                    if let previous {
+                        setenv(envName, previous, 1)
+                    } else {
+                        unsetenv(envName)
+                    }
+                }
+                XCTAssertThrowsError(
+                    try ReallyMeCodecRustCAbiLibrary(path: copiedLib.path, expectedSHA256: digest)
+                ) { error in
+                    XCTAssertEqual(error as? ReallyMeCodecError, .dynamicLibraryLoadFailed)
+                }
+            }
+        }
     #endif
 
     func testProviderLoadingFailsClosed() throws {
@@ -115,6 +182,17 @@ extension ReallyMeCodecTests {
         XCTAssertEqual(Array(source), [0x11, 0x22, 0x33, 0x44])
     }
 
+    func testGeneratedFieldCleanupDetachesStorageAndPreservesCallerData() {
+        let caller = Data(repeating: 0xA5, count: 128)
+        var request = ReallyMeProtoCodecPemEncodeRequest()
+        request.der = caller
+        ReallyMeCodecMemory.clearDataField(&request, \.der)
+        XCTAssertTrue(request.der.isEmpty)
+        XCTAssertEqual(caller, Data(repeating: 0xA5, count: 128))
+        ReallyMeCodecMemory.clearDataField(&request, \.der)
+        XCTAssertTrue(request.der.isEmpty)
+    }
+
     func testAbiVersionMismatchFailsClosed() throws {
         try ReallyMeCodecRustCAbiProvider.requireCompatibleAbiVersion(7)
         Self.assertCodecError(
@@ -131,11 +209,11 @@ extension ReallyMeCodecTests {
         try ReallyMeCodecRustCAbiProvider.requireCompatiblePackageVersion(
             major: 0,
             minor: 5,
-            patch: 0
+            patch: 1
         )
         let rejectedVersions: [(UInt32, UInt32, UInt32)] = [
             (0, 3, 0), (0, 4, 0), (0, 4, 1), (0, 4, 2), (0, 4, 3), (0, 4, 4), (0, 4, 5), (1, 4, 4),
-            (0, 3, 6), (0, 4, 6), (0, 4, 7), (0, 4, 8), (0, 4, 9), (0, 5, 1),
+            (0, 3, 6), (0, 4, 6), (0, 4, 7), (0, 4, 8), (0, 4, 9), (0, 5, 0), (0, 5, 2),
         ]
         for version in rejectedVersions {
             Self.assertCodecError(
@@ -289,5 +367,164 @@ extension ReallyMeCodecTests {
         var otherHasher = Hasher()
         otherRequest.hash(into: &otherHasher)
         XCTAssertEqual(redactedHash, otherHasher.finalize())
+    }
+
+    func testPemExplicitZeroBoundsAreRejectedAsInvalidInput() {
+        XCTAssertThrowsError(
+            try pemDecodeOperationRequestBytes(
+                pem: Array("-----BEGIN PUBLIC KEY-----\nAA==\n-----END PUBLIC KEY-----\n".utf8),
+                options: ReallyMePemDecodeOptions(maxInputLen: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+        XCTAssertThrowsError(
+            try pemDecodeOperationRequestBytes(
+                pem: Array("-----BEGIN PUBLIC KEY-----\nAA==\n-----END PUBLIC KEY-----\n".utf8),
+                options: ReallyMePemDecodeOptions(maxDerLen: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+        XCTAssertThrowsError(
+            try pemEncodeOperationRequestBytes(
+                label: .publicKey,
+                der: [1, 2, 3],
+                options: ReallyMePemEncodeOptions(maxDerLen: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+        XCTAssertThrowsError(
+            try pemEncodeOperationRequestBytes(
+                label: .publicKey,
+                der: [1, 2, 3],
+                options: ReallyMePemEncodeOptions(lineWidth: 0),
+                maxFfiInputLength: maxOperationRequestBytes
+            )
+        ) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+    }
+
+    func testValidateProviderDagCborRejectsOutOfRangeUnsignedAndIntegerMapKeys() {
+        var unsigned = ReallyMeProtoCodecDeterministicCborUnsignedInteger()
+        unsigned.value = UInt64(Int64.max) + 1
+        var integer = ReallyMeProtoCodecDeterministicCborInteger()
+        integer.unsignedValue = unsigned
+        var largeUnsignedValue = ReallyMeProtoCodecDeterministicCborValue()
+        largeUnsignedValue.integerValue = integer
+        XCTAssertNoThrow(try validateProviderDeterministicCborValue(largeUnsignedValue))
+        XCTAssertThrowsError(try validateProviderDagCborValue(largeUnsignedValue)) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .providerFailure)
+        }
+
+        var smallUnsigned = ReallyMeProtoCodecDeterministicCborUnsignedInteger()
+        smallUnsigned.value = 1
+        var intKeyInteger = ReallyMeProtoCodecDeterministicCborInteger()
+        intKeyInteger.unsignedValue = smallUnsigned
+        var key = ReallyMeProtoCodecDeterministicCborMapKey()
+        key.integerKey = intKeyInteger
+        var nullValue = ReallyMeProtoCodecDeterministicCborValue()
+        nullValue.nullValue = ReallyMeProtoCodecDeterministicCborNull()
+        var entry = ReallyMeProtoCodecDeterministicCborMapEntry()
+        entry.key = key
+        entry.value = nullValue
+        var map = ReallyMeProtoCodecDeterministicCborMap()
+        map.entries = [entry]
+        var intKeyMapValue = ReallyMeProtoCodecDeterministicCborValue()
+        intKeyMapValue.mapValue = map
+        XCTAssertNoThrow(try validateProviderDeterministicCborValue(intKeyMapValue))
+        XCTAssertThrowsError(try validateProviderDagCborValue(intKeyMapValue)) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .providerFailure)
+        }
+    }
+
+    #if canImport(Darwin)
+        func testVerifiedLibraryLoadRejectsFifoWithoutBlocking() throws {
+            let temporaryDirectory = FileManager.default.temporaryDirectory
+                .appendingPathComponent("reallyme-codec-fifo-\(UUID().uuidString)")
+            try FileManager.default.createDirectory(
+                at: temporaryDirectory,
+                withIntermediateDirectories: true
+            )
+            defer {
+                try? FileManager.default.removeItem(at: temporaryDirectory)
+            }
+            let fifoPath = temporaryDirectory.appendingPathComponent("libfake.dylib").path
+            XCTAssertEqual(mkfifo(fifoPath, 0o600), 0)
+            XCTAssertThrowsError(
+                try ReallyMeCodecRustCAbiLibrary(
+                    path: fifoPath,
+                    expectedSHA256: [UInt8](repeating: 0, count: 32)
+                )
+            ) { error in
+                XCTAssertEqual(error as? ReallyMeCodecError, .dynamicLibraryNotFound)
+            }
+        }
+    #endif
+
+    func testCrossLaneEdgeCasesMatchTypedErrorsAndOutcomes() throws {
+        let codec = try Self.configuredCodec()
+        let dupMap = ReallyMeDeterministicCborValue.map([
+            ReallyMeDeterministicCborMapEntry(key: .text("dup"), value: .null),
+            ReallyMeDeterministicCborMapEntry(key: .text("dup"), value: .bool(true)),
+        ])
+        XCTAssertThrowsError(try codec.dagCborEncode(dupMap)) { error in
+            XCTAssertNotNil(error as? ReallyMeCodecError)
+        }
+        XCTAssertThrowsError(try codec.deterministicCborEncode(dupMap)) { error in
+            XCTAssertNotNil(error as? ReallyMeCodecError)
+        }
+
+        XCTAssertEqual(
+            try codec.bindingTypeMatchesCodec(bindingType: "", codecName: "ed25519-pub"),
+            false
+        )
+        XCTAssertEqual(
+            try codec.bindingTypeMatchesCodec(bindingType: "Ed25519VerificationKey2020", codecName: ""),
+            false
+        )
+        XCTAssertThrowsError(try codec.multicodecPrefixForName("")) { error in
+            XCTAssertNotNil(error as? ReallyMeCodecError)
+        }
+        XCTAssertThrowsError(try codec.requireSupportedMulticodec("")) { error in
+            XCTAssertNotNil(error as? ReallyMeCodecError)
+        }
+        XCTAssertThrowsError(try codec.multikeyEncode(codecName: "", publicKey: [UInt8](repeating: 0, count: 32))) {
+            error in
+            XCTAssertNotNil(error as? ReallyMeCodecError)
+        }
+        XCTAssertThrowsError(
+            try codec.validateKeyBinding(
+                bindingType: "Ed25519VerificationKey2020",
+                algorithm: nil,
+                multikey: "z6Mkunknownprefix"
+            )
+        ) { error in
+            XCTAssertNotNil(error as? ReallyMeCodecError)
+        }
+
+        let oversizedCid = "b" + String(repeating: "a", count: 1_048_576 + 16)
+        XCTAssertThrowsError(try codec.tryParseCid(oversizedCid)) { error in
+            XCTAssertEqual(error as? ReallyMeCodecError, .invalidInput)
+        }
+
+        let encodedPem = try codec.encodePem(
+            label: .publicKey,
+            der: [1, 2, 3],
+            options: ReallyMePemEncodeOptions(maxDerLen: 2 * 1024 * 1024)
+        )
+        let decodedPem = try codec.decodePem(
+            encodedPem,
+            options: ReallyMePemDecodeOptions(
+                maxInputLen: 2 * 1024 * 1024,
+                maxDerLen: 2 * 1024 * 1024
+            )
+        )
+        XCTAssertEqual(decodedPem.der, [1, 2, 3])
     }
 }

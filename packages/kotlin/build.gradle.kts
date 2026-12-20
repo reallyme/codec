@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
+import groovy.json.JsonSlurper
 import org.gradle.api.publish.maven.tasks.PublishToMavenLocal
 import org.gradle.api.publish.maven.tasks.PublishToMavenRepository
 import org.gradle.external.javadoc.StandardJavadocDocletOptions
@@ -41,7 +42,7 @@ ktlint {
 }
 
 group = "me.really"
-version = "0.5.0"
+version = "0.5.1"
 
 // The JVM jar and Android AAR expose the same me.really.codec classes.
 // The shared capability makes Gradle reject a graph containing both.
@@ -323,6 +324,54 @@ tasks.withType<Javadoc>().configureEach {
     standardOptions.addStringOption("Xdoclint:none", "-quiet")
 }
 
+fun verifyNativeManifestJson(manifestText: String, expectedEntries: Map<String, Pair<String, Long>>, context: String) {
+    val parsed =
+        try {
+            JsonSlurper().parseText(manifestText) as? Map<*, *>
+        } catch (error: Exception) {
+            throw GradleException("$context native-manifest.json is not valid JSON", error)
+        } ?: throw GradleException("$context native-manifest.json must be a JSON object")
+    if (
+        (parsed["schemaVersion"] as? Number)?.toInt() != 1 ||
+        parsed["package"] != "reallyme-codec-native"
+    ) {
+        throw GradleException("$context native-manifest.json is missing required metadata")
+    }
+    val commitSha = parsed["commitSha"] as? String ?: ""
+    if (!Regex("^[0-9a-f]{40}$").matches(commitSha)) {
+        throw GradleException("$context native-manifest.json has invalid commitSha")
+    }
+    val entries =
+        parsed["entries"] as? List<*>
+            ?: throw GradleException("$context native-manifest.json is missing entries array")
+    val byPath = linkedMapOf<String, Pair<String, Long>>()
+    for (item in entries) {
+        val obj =
+            item as? Map<*, *>
+                ?: throw GradleException("$context native-manifest.json has invalid entry")
+        val path =
+            obj["path"] as? String
+                ?: throw GradleException("$context native-manifest.json entry missing path")
+        val sha256 =
+            obj["sha256"] as? String
+                ?: throw GradleException("$context native-manifest.json entry missing sha256")
+        val size =
+            (obj["size"] as? Number)?.toLong()
+                ?: throw GradleException("$context native-manifest.json entry missing size")
+        if (byPath.put(path, sha256 to size) != null) {
+            throw GradleException("$context native-manifest.json has duplicate path $path")
+        }
+    }
+    if (byPath.size != expectedEntries.size) {
+        throw GradleException("$context native-manifest.json entry count does not match bundled libraries")
+    }
+    for ((relativePath, expectedPair) in expectedEntries) {
+        if (byPath[relativePath] != expectedPair) {
+            throw GradleException("$context native-manifest.json does not match $relativePath")
+        }
+    }
+}
+
 val verifyBundledNativeResources =
     tasks.register("verifyBundledNativeResources") {
         group = "verification"
@@ -339,6 +388,8 @@ val verifyBundledNativeResources =
                     "missing ReallyMe codec native resources: ${missing.joinToString(", ")}",
                 )
             }
+            val manifestText = root.resolve("me/really/codec/native/native-manifest.json").readText()
+            val expectedManifestEntries = linkedMapOf<String, Pair<String, Long>>()
             for (relativePath in requiredNativeResources.filter {
                 it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll")
             }) {
@@ -350,7 +401,10 @@ val verifyBundledNativeResources =
                         "ReallyMe codec native digest does not match $relativePath",
                     )
                 }
+                val expectedSha = expected.substringBefore(" ")
+                expectedManifestEntries[relativePath] = expectedSha to library.length()
             }
+            verifyNativeManifestJson(manifestText, expectedManifestEntries, "ReallyMe codec")
         }
     }
 
@@ -417,6 +471,16 @@ val verifyJarContainsNativeResources =
                     requiredResources.filter {
                         it.endsWith(".so") || it.endsWith(".dylib") || it.endsWith(".dll")
                     }
+                val manifestText =
+                    if (requireFullNativeResources.get()) {
+                        val manifestEntry =
+                            archive.getEntry("me/really/codec/native/native-manifest.json")
+                                ?: throw GradleException("JVM JAR is missing native-manifest.json")
+                        archive.getInputStream(manifestEntry).bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    } else {
+                        null
+                    }
+                val expectedManifestEntries = linkedMapOf<String, Pair<String, Long>>()
                 for (relativePath in nativeLibraries) {
                     val libraryEntry =
                         archive.getEntry(relativePath)
@@ -431,12 +495,20 @@ val verifyJarContainsNativeResources =
                                 .getInputStream(sidecarEntry)
                                 .bufferedReader(Charsets.US_ASCII)
                                 .use { it.readText() }
-                        if (sidecarText != expectedNativeDigestMetadata(bytes)) {
+                        val expected = expectedNativeDigestMetadata(bytes)
+                        if (sidecarText != expected) {
                             throw GradleException("JVM JAR native digest does not match $relativePath")
+                        }
+                        if (manifestText != null) {
+                            val expectedSha = expected.substringBefore(" ")
+                            expectedManifestEntries[relativePath] = expectedSha to bytes.size.toLong()
                         }
                     } finally {
                         bytes.fill(0)
                     }
+                }
+                if (manifestText != null) {
+                    verifyNativeManifestJson(manifestText, expectedManifestEntries, "JVM JAR")
                 }
             }
         }

@@ -77,9 +77,9 @@ dependencies = [
 
 [[package]]
 name = "block-buffer"
-version = "0.12.2"
+version = "0.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
+checksum = "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88"
 dependencies = [
  "hybrid-array",
 ]
@@ -473,9 +473,9 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "reallyme-buffa"
-version = "0.1.3"
+version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68ea3931b565a10693d123041299ccd1ff3bd0ceb3ab76281a377242d24b0e71"
+checksum = "71477678c0152bf02a0441bc32a02cee22ed69dc2574e2407b334c305bf4057b"
 dependencies = [
  "base64",
  "bytes",
@@ -492,7 +492,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "der",
  "reallyme-buffa",
@@ -514,7 +514,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-base64"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "base64",
  "reallyme-codec-proto",
@@ -524,7 +524,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-base64url"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "base64",
  "thiserror",
@@ -533,7 +533,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-cbor"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "cid",
  "half",
@@ -548,7 +548,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-hex"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "thiserror",
  "zeroize",
@@ -556,7 +556,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-jcs"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "itoa",
  "ryu-js",
@@ -566,7 +566,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-multibase"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "base64",
  "bs58",
@@ -577,14 +577,14 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-multicodec"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "thiserror",
 ]
 
 [[package]]
 name = "reallyme-codec-multikey"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "reallyme-codec-multibase",
  "reallyme-codec-multicodec",
@@ -594,7 +594,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-pem"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "base64",
  "reallyme-codec-proto",
@@ -604,7 +604,7 @@ dependencies = [
 
 [[package]]
 name = "reallyme-codec-proto"
-version = "0.5.0"
+version = "0.5.1"
 dependencies = [
  "base64",
  "reallyme-buffa",

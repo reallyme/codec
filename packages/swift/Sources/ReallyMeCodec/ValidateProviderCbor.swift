@@ -9,12 +9,30 @@ func validateProviderDeterministicCborValue(
     _ value: ReallyMeProtoCodecDeterministicCborValue
 ) throws(ReallyMeCodecError) {
     var state = DeterministicCborValidationState()
-    try validateProviderDeterministicCborValue(value, depth: 0, state: &state)
+    try validateProviderDeterministicCborValue(
+        value,
+        depth: 0,
+        requireDagCborRules: false,
+        state: &state
+    )
+}
+
+func validateProviderDagCborValue(
+    _ value: ReallyMeProtoCodecDeterministicCborValue
+) throws(ReallyMeCodecError) {
+    var state = DeterministicCborValidationState()
+    try validateProviderDeterministicCborValue(
+        value,
+        depth: 0,
+        requireDagCborRules: true,
+        state: &state
+    )
 }
 
 private func validateProviderDeterministicCborValue(
     _ value: ReallyMeProtoCodecDeterministicCborValue,
     depth: Int,
+    requireDagCborRules: Bool,
     state: inout DeterministicCborValidationState
 ) throws(ReallyMeCodecError) {
     try requireNoProviderUnknownFields(value.unknownFields)
@@ -29,7 +47,10 @@ private func validateProviderDeterministicCborValue(
     case .boolValue(let value):
         try requireNoProviderUnknownFields(value.unknownFields)
     case .integerValue(let value):
-        try validateProviderDeterministicCborInteger(value)
+        try validateProviderDeterministicCborInteger(
+            value,
+            requireSignedInt64Range: requireDagCborRules
+        )
     case .textValue(let value):
         try requireNoProviderUnknownFields(value.unknownFields)
         try addProviderDeterministicCborTextBytes(value.value, state: &state)
@@ -48,6 +69,7 @@ private func validateProviderDeterministicCborValue(
             try validateProviderDeterministicCborValue(
                 child,
                 depth: childDepth,
+                requireDagCborRules: requireDagCborRules,
                 state: &state
             )
         }
@@ -65,13 +87,18 @@ private func validateProviderDeterministicCborValue(
                 1,
                 maximum: maxDeterministicCborNodes
             )
-            try validateProviderDeterministicCborKey(entry.key, state: &state)
+            try validateProviderDeterministicCborKey(
+                entry.key,
+                requireTextKeyOnly: requireDagCborRules,
+                state: &state
+            )
         }
         try rejectDuplicateProviderDeterministicCborMapKeys(value.entries)
         for entry in value.entries {
             try validateProviderDeterministicCborValue(
                 entry.value,
                 depth: childDepth,
+                requireDagCborRules: requireDagCborRules,
                 state: &state
             )
         }
@@ -189,12 +216,16 @@ private func compareDeterministicCborUtf8(_ left: String, _ right: String) -> In
 }
 
 private func validateProviderDeterministicCborInteger(
-    _ integer: ReallyMeProtoCodecDeterministicCborInteger
+    _ integer: ReallyMeProtoCodecDeterministicCborInteger,
+    requireSignedInt64Range: Bool
 ) throws(ReallyMeCodecError) {
     try requireNoProviderUnknownFields(integer.unknownFields)
     switch integer.value {
     case .unsignedValue(let value):
         try requireNoProviderUnknownFields(value.unknownFields)
+        if requireSignedInt64Range, value.value > UInt64(Int64.max) {
+            throw ReallyMeCodecError.providerFailure
+        }
     case .negativeValue(let value):
         try requireNoProviderUnknownFields(value.unknownFields)
         guard value.value < 0 else {
@@ -207,12 +238,19 @@ private func validateProviderDeterministicCborInteger(
 
 private func validateProviderDeterministicCborKey(
     _ key: ReallyMeProtoCodecDeterministicCborMapKey,
+    requireTextKeyOnly: Bool,
     state: inout DeterministicCborValidationState
 ) throws(ReallyMeCodecError) {
     try requireNoProviderUnknownFields(key.unknownFields)
     switch key.key {
     case .integerKey(let value):
-        try validateProviderDeterministicCborInteger(value)
+        if requireTextKeyOnly {
+            throw ReallyMeCodecError.providerFailure
+        }
+        try validateProviderDeterministicCborInteger(
+            value,
+            requireSignedInt64Range: false
+        )
     case .textKey(let value):
         try requireNoProviderUnknownFields(value.unknownFields)
         try addProviderDeterministicCborTextBytes(value.value, state: &state)

@@ -68,52 +68,110 @@ fn scalar(bytes: &[u8], offset: &mut usize) -> Result<Zeroizing<char>, JsonError
         .ok_or_else(unicode_error)
 }
 
-/// Decode only an already framed string token. Reserve its bounded capacity
-/// before writing: growth must never retire an unwiped copy of a prefix.
+fn alloc_error() -> JsonError {
+    JsonError::new(R::CODEC_ERROR_REASON_CANONICAL_JSON_ALLOCATION_FAILURE)
+}
+
+fn simple_escape(escape: u8) -> Result<u8, JsonError> {
+    match escape {
+        b'"' => Ok(b'"'),
+        b'\\' => Ok(b'\\'),
+        b'/' => Ok(b'/'),
+        b'b' => Ok(8),
+        b'f' => Ok(12),
+        b'n' => Ok(b'\n'),
+        b'r' => Ok(b'\r'),
+        b't' => Ok(b'\t'),
+        _ => Err(unicode_error()),
+    }
+}
+
+fn measure_escaped(bytes: &[u8], budget: &Budget) -> Result<usize, JsonError> {
+    let mut offset = 0usize;
+    let mut decoded_len = 0usize;
+    while let Some(byte) = bytes.get(offset) {
+        if *byte == b'\\' {
+            advance(&mut offset, 1)?;
+            let escape = *bytes.get(offset).ok_or_else(unicode_error)?;
+            advance(&mut offset, 1)?;
+            let step = if escape == b'u' {
+                scalar(bytes, &mut offset)?.len_utf8()
+            } else {
+                let _ = simple_escape(escape)?;
+                1
+            };
+            budget.check_text(decoded_len, step)?;
+            decoded_len = decoded_len.checked_add(step).ok_or_else(overflow)?;
+            continue;
+        }
+        let start = offset;
+        while let Some(next) = bytes.get(offset) {
+            if *next == b'\\' {
+                break;
+            }
+            if *next < 0x20 || *next == b'"' {
+                return Err(unicode_error());
+            }
+            advance(&mut offset, 1)?;
+        }
+        let run_len = offset.checked_sub(start).ok_or_else(overflow)?;
+        budget.check_text(decoded_len, run_len)?;
+        decoded_len = decoded_len.checked_add(run_len).ok_or_else(overflow)?;
+    }
+    Ok(decoded_len)
+}
+
+/// Decode only an already framed string token. Reserve its exact bounded
+/// decoded capacity before writing: growth must never retire an unwiped prefix.
 pub(super) fn decode(raw: &str, budget: &mut Budget) -> Result<SecretString, JsonError> {
     let content = raw
         .strip_prefix('"')
         .and_then(|s| s.strip_suffix('"'))
         .ok_or_else(unicode_error)?;
+    let bytes = content.as_bytes();
+    let has_escape = bytes.contains(&b'\\');
+    let decoded_len = if has_escape {
+        measure_escaped(bytes, budget)?
+    } else {
+        if bytes.iter().any(|&byte| byte < 0x20 || byte == b'"') {
+            return Err(unicode_error());
+        }
+        budget.check_text(0, bytes.len())?;
+        bytes.len()
+    };
+    budget.text(0, decoded_len)?;
     let mut output = Zeroizing::new(Vec::new());
     output
-        .try_reserve_exact(budget.string_capacity(content.len())?)
-        .map_err(|_| JsonError::new(R::CODEC_ERROR_REASON_CANONICAL_JSON_ALLOCATION_FAILURE))?;
-    let bytes = content.as_bytes();
-    let mut offset = 0usize;
-    while let Some(byte) = bytes.get(offset) {
+        .try_reserve_exact(decoded_len)
+        .map_err(|_| alloc_error())?;
+    if !has_escape {
+        output.extend_from_slice(bytes);
+    } else {
+        let mut offset = 0usize;
         let mut encoded = Zeroizing::new([0u8; 4]);
-        let length;
-        advance(&mut offset, 1)?;
-        if *byte == b'\\' {
-            let escape = *bytes.get(offset).ok_or_else(unicode_error)?;
-            advance(&mut offset, 1)?;
-            if escape == b'u' {
-                let value = scalar(bytes, &mut offset)?;
-                length = value.encode_utf8(&mut *encoded).len();
-            } else {
-                encoded[0] = match escape {
-                    b'"' => b'"',
-                    b'\\' => b'\\',
-                    b'/' => b'/',
-                    b'b' => 8,
-                    b'f' => 12,
-                    b'n' => b'\n',
-                    b'r' => b'\r',
-                    b't' => b'\t',
-                    _ => return Err(unicode_error()),
-                };
-                length = 1;
+        while let Some(byte) = bytes.get(offset) {
+            if *byte == b'\\' {
+                advance(&mut offset, 1)?;
+                let escape = *bytes.get(offset).ok_or_else(unicode_error)?;
+                advance(&mut offset, 1)?;
+                if escape == b'u' {
+                    let value = scalar(bytes, &mut offset)?;
+                    let length = value.encode_utf8(&mut *encoded).len();
+                    output.extend_from_slice(encoded.get(..length).ok_or_else(overflow)?);
+                } else {
+                    output.push(simple_escape(escape)?);
+                }
+                continue;
             }
-        } else {
-            if *byte < 0x20 || *byte == b'"' {
-                return Err(unicode_error());
+            let start = offset;
+            while let Some(next) = bytes.get(offset) {
+                if *next == b'\\' {
+                    break;
+                }
+                advance(&mut offset, 1)?;
             }
-            encoded[0] = *byte;
-            length = 1;
+            output.extend_from_slice(bytes.get(start..offset).ok_or_else(overflow)?);
         }
-        budget.text(output.len(), length)?;
-        output.extend_from_slice(encoded.get(..length).ok_or_else(overflow)?);
     }
     match String::from_utf8(core::mem::take(&mut *output)) {
         Ok(text) => Ok(text.into()),
@@ -129,7 +187,7 @@ pub(super) fn number_text(raw: &str, budget: &mut Budget) -> Result<SecretString
     let mut output = Zeroizing::new(String::new());
     output
         .try_reserve_exact(raw.len())
-        .map_err(|_| JsonError::new(R::CODEC_ERROR_REASON_CANONICAL_JSON_ALLOCATION_FAILURE))?;
+        .map_err(|_| alloc_error())?;
     output.push_str(raw);
     Ok(core::mem::take(&mut *output).into())
 }

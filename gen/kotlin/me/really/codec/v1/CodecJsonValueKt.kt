@@ -55,7 +55,7 @@ public object CodecJsonValueKt {
 
     /**
      * ```
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * ```
      *
      * `bool bool_value = 2 [json_name = "boolValue"];`
@@ -69,7 +69,7 @@ public object CodecJsonValueKt {
       }
     /**
      * ```
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * ```
      *
      * `bool bool_value = 2 [json_name = "boolValue"];`
@@ -79,7 +79,7 @@ public object CodecJsonValueKt {
     }
     /**
      * ```
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * ```
      *
      * `bool bool_value = 2 [json_name = "boolValue"];`

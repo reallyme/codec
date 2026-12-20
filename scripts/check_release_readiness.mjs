@@ -50,7 +50,7 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_mobile_providers.mjs", "0bfcdd9d897f0502e00e807da6d8664da9ec39bde7729adf6d07f8f21d24df65"],
   ["scripts/generate_cbor_factories.mjs", "b6a10e3a83b50ed5d3e6f6b11a5c7bedf1adf44ad63d46c2349cc48bb0cc64f2"],
   ["scripts/generate_tlv_views.mjs", "5440ce3b1aac62da84a2118b6e07772e23176d4e1df689f181d2ef7b2f29151a"],
-  ["scripts/generate_reader_views.mjs", "3bdf89b93d93763887eb8a18790b6da10a25877dc181e9db17198aec63207e3b"],
+  ["scripts/generate_reader_views.mjs", "2ff53f5a78c3ea21516f5e98365babfba4bd8267e852d80deb9628d5b39fa952"],
   ["scripts/generate_general_views.mjs", "42a8786adf0d82d98a43770bb857180419549576b47c881544058abb3485d41a"],
   ["scripts/generate_parser_views.mjs", "def7e94d9cbf94a95ea073363552b364131d10d2e5683f0f264c71c3495b05c0"],
   ["scripts/generate_multikey_api.mjs", "b7dc1913caaadaaff6b01b7dcd8cacf035184226e34f210084a0d3ef68fe144e"],
@@ -59,16 +59,16 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_native_failures.mjs", "5a895d1091eebe8d8103619a6456f2c0605852e4f923d22d154b3dbfd0420a06"],
   ["scripts/generate_wire_errors.mjs", "da782e4def28722919c042d8b24332204a8a9dcf6c35439b8a24161c22f4e58a"],
   ["scripts/generate_rust_bindings.mjs", "60d68081c3b326a69cc53fa0b99631fbab8fd61cf7e0265d78e82e65145dd6a9"],
-  ["scripts/generate_cbor_api.mjs", "c09ce6322029daa7f4adf6aeb856bf2e44d827d6cc2b14761b0fa25749ee3c9f"],
+  ["scripts/generate_cbor_api.mjs", "2738d34b5d895524b5d3cc5d273a3fec1e7ddc20af7404197bdb2202935c895e"],
   ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
   ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
-  ["scripts/generate_swift_scalars.mjs", "aee8b5a4c867947d2ec85b63476c384e2e47e6837944c4676966802c14de08f1"],
+  ["scripts/generate_swift_scalars.mjs", "382a895a14d78a4c72ba0dc5b3e49c37c99e7986cf92284254eb1c28d87a9a4e"],
   ["scripts/generate_kotlin_api.mjs", "b911c6e7a3c9243b142f2765b07f9af249b0017aebc4c1314200ff76b46f0c77"],
   ["scripts/generate_result_owners.mjs", "6fadc8dbce09c9e238a914f3b66b6285709ff5dad6372de406fcc265adf488ca"],
   ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
   ["scripts/generate_jni_views.mjs", "994149039eff3880bc4aa29fc63d10b1bd85c6180641f3acdd68b0152522b100"],
   ["scripts/generate_c_api.mjs", "48819339899b32bda2b2ead10591f30d9e240039269507102881946bbe2822a4"],
-  ["scripts/generate_wire_views.mjs", "47d369d04d96b13998bb6ce2fc9a02260392314e6521a86f6f56e71cabd7ae57"],
+  ["scripts/generate_wire_views.mjs", "90f046c815ce576350d59b5d0af846b07d7facc5a47e2d12a5725c6f277d0ac2"],
   ["scripts/generate_encoding_views.mjs", "603537b0a128d140214f2e4a91fc0884764effc3181a3d29ba68a8b44a3b040e"],
   ["scripts/generate_cbor_views.mjs", "47d6bd57efda5e5419324190646b25c360c89f474900f1c5091222add8286640"],
   ["scripts/read_codec_descriptors.mjs", "1abeb476a1555e88069d73efa88fd5f02f0557c49c6dc6315bc9a93e17f3eaa2"],
@@ -76,17 +76,17 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_native_views.mjs", "dc4320d335a05f04fd244015344f28b92183e5fb3e25773eacb83a41107aeefe"],
   ["packages/ts/scripts/lint-typescript.mjs", "86448da30797288801cb68b4b74b4785e3503c8330a188c9b3c600023711bc41"],
   ["scripts/check_swift_source_style.mjs", "24a53cb703ea5763ace64a7c6e43a96ec721235cfe6efec6b0bec134b43d0455"],
-  ["scripts/release-readiness/sdk-source-policy.mjs", "119e198986d03cbde6ab3e71fdb03442e8df9fc3d3eec84063e55b2ef5561f71"],
+  ["scripts/release-readiness/sdk-source-policy.mjs", "a8d4056df926b272c176a9e322420718f8f9fa0982d0a94fe8e70f929e73892e"],
   ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
-  ["scripts/codec_proto_schema.mjs", "4ee81a8a3c896d70a871bfb4a0724c007d709891a88580c3eed777bb80ddcbc9"],
+  ["scripts/codec_proto_schema.mjs", "0912cd6fa8bc2aadee6368ca4f62e17c5f7696b0f4b292509a0a547bf5a977e4"],
   ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
   ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
-  ["scripts/generate_codec_proto.mjs", "07979a127107e964eb5c1cf1727e1d7f117fe17dd15e97afd101d683d03cf11b"],
+  ["scripts/generate_codec_proto.mjs", "790f7a2f8ab21b4c059376edb5452d2c47f6f7417f129d7b4f2f17952ea8cdac"],
   ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
-  ["scripts/harden_codec_sdk_proto.mjs", "4bf1c51dcb1f1a29f0d31d9d7dc4c8c01fd61208ead65cc26a997858c60d3255"],
+  ["scripts/harden_codec_sdk_proto.mjs", "da3af7da6923f2fcb461fe3e088953a68b9be92af37adaadaad65a016195afc4"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
   ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
-  ["scripts/codec_proto_sensitivity.mjs", "c2f14b6f472c8c148ce3058135707afa342b4d2a0751b1534569d9ad519dca76"],
+  ["scripts/codec_proto_sensitivity.mjs", "45132292d02c1a8f35f58cbde59a3e930e5605b35df655eeb93840c97d86ffc0"],
   ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
   ["scripts/generate_codec_limits.mjs", "756ef83dade25c562063b88b1a03d1e00fcb33c78bf313168188c0718831c7f3"],
 ]);
@@ -353,7 +353,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.22" });
+assertReallyMeReleasePackagePolicy({ version: "0.9.24" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -371,7 +371,7 @@ assertCargoMetadataPolicy({
     name: "reallyme-codec-proto",
     dependencies: [{
       name: "reallyme-buffa", rename: "buffa", source: "registry",
-      requirement: "^0.1.3", features: ["json", "zeroize"],
+      requirement: "^0.1.5", features: ["json", "zeroize"],
     }],
   }],
 });
@@ -405,8 +405,8 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.5.0";
-const codecProtoPackageVersion = "0.5.0";
+const codecPackageVersion = "0.5.1";
+const codecProtoPackageVersion = "0.5.1";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -680,7 +680,7 @@ assertContains("crates/ffi/src/guard.rs", "with_redacted_panic_hook");
 assertContains("crates/ffi/src/guard.rs", "INSIDE_NATIVE_BOUNDARY");
 assertContains("crates/ffi/src/kotlin_codec.rs", "with_redacted_panic_hook");
 assertContains("crates/pem/src/encode.rs", "String::with_capacity(output_length)");
-assertContains("crates/pem/src/decode.rs", "String::with_capacity(body_capacity)");
+assertContains("crates/pem/src/decode.rs", "body.try_reserve_exact(body_capacity)");
 assertNotContains("crates/pem/src/decode.rs", '.replace("\\r\\n"');
 assertContains("crates/codec/src/jcs.rs", "canonicalize_json_text");
 assertNotContains("crates/codec/src/jcs.rs", "canonicalize_trusted_json_value");
@@ -899,7 +899,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "2344e518ce662c371cb030d64c1d7615d47c873b"',
+  'const RELEASE_READINESS_COMMIT = "bbc691f2c24b5356796f7f6dde605376b3c783ce"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
@@ -1746,8 +1746,10 @@ assertContains(
 );
 for (const [conversionPath, conversionNeedle] of [
   [codecContractCopyLimitsPath, "try_deterministic_vec"],
-  [codecContractCopyLimitsPath, "try_copy_deterministic_bytes"],
-  [codecContractCopyLimitsPath, "try_copy_deterministic_text"],
+  [codecContractDecodeDocumentsPath, "take_secret_bytes"],
+  [codecContractDecodeDocumentsPath, "take_secret_string"],
+  ["crates/codec/src/operation_contract/encode_documents.rs", "entry.into_parts()"],
+  ["crates/codec/src/operation_contract/execute_general_cbor.rs", ".into_zeroizing()"],
   ["crates/codec/src/operation_contract/map_errors.rs", "DeterministicCborError::AllocationFailure"],
   [
     "crates/codec/src/operation_contract/tests/deterministic_cbor.rs",
@@ -1996,6 +1998,10 @@ for (const path of packagePreflightWorkflows) {
 assertContains(".github/workflows/kotlin-android-package-preflight.yml", "Write native checksum manifest");
 assertContains(".github/workflows/kotlin-android-package-preflight.yml", "Test host native loader");
 assertContains("scripts/stage_maven_central_bundle.mjs", "verify_linux_glibc_floor.sh");
+assertContains(
+  ".github/workflows/kotlin-android-package-preflight.yml",
+  "bash scripts/verify_linux_glibc_floor.sh build/kotlin-native-resources",
+);
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/swift-package-release.yml",
   workflow: { contents: "read" },
@@ -2061,7 +2067,11 @@ for (const path of packagePreflightWorkflows) {
 }
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/dependency-security.yml",
-  workflow: { actions: "read", contents: "read", "security-events": "write" },
+  workflow: { actions: "read", contents: "read" },
+  jobs: {
+    scan: { actions: "read", contents: "read", "security-events": "write" },
+    "scan-build-tooling": { actions: "read", contents: "read", "security-events": "write" },
+  },
 });
 assertWorkflowPermissionsPolicy({
   path: ".github/workflows/codeql.yml",
@@ -2159,7 +2169,7 @@ assertNotContains(".github/workflows/codeql.yml", "- language: swift");
 assertNotContains(".github/workflows/codeql.yml", "matrix.language == 'swift'");
 assertContains(".github/workflows/release-readiness.yml", "runs-on: macos-26");
 assertContains(".github/workflows/release-readiness.yml", 'test "$(uname -m)" = arm64');
-assertContains("scripts/release-readiness/sdk-source-policy.mjs", '"test", "--arch", "arm64"');
+assertContains("scripts/release-readiness/sdk-source-policy.mjs", '"test", "--arch", process.arch === "arm64" ? "arm64" : "x86_64"');
 assertContains(".github/workflows/release-readiness.yml", 'REALLYME_CODEC_SWIFTPM_RUNTIME_FFI: "1"');
 assertContains(".github/workflows/code-checks.yml", "npm audit --prefix packages/ts --omit=dev --audit-level=high");
 assertContains("scripts/verify_release_dependency_security.mjs", "DEPENDENCY_SECURITY_WORKFLOW");
@@ -2823,7 +2833,7 @@ assertTypescriptExport({
 const serializerExceptionPath = "packages/ts/src/serializeExactBinary.ts";
 const serializerExceptionDigest = createHash("sha256")
   .update(readFileSync(new URL(`../${serializerExceptionPath}`, import.meta.url))).digest("hex");
-if (serializerExceptionDigest !== "e9f644b3c10200cf1db04434d1fcec0197c83f68e81199eb7ec61407acc861be") {
+if (serializerExceptionDigest !== "92e9001d138c7075df5cbd27a0d9393719734a8bc635618e818afc8bc68a8a25") {
   fail("the temporary TypeScript serializer exception requires review");
 }
 assertContains(serializerExceptionPath, "reflect(schema, message, false)");

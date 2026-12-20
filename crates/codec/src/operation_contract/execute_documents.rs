@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 fn process_dag_cbor_encode<P: buffa::ProtoBox<CodecDeterministicCborValue>>(
-    value: &buffa::MessageField<CodecDeterministicCborValue, P>,
+    value: &mut buffa::MessageField<CodecDeterministicCborValue, P>,
 ) -> Result<CodecDagCborEncodeResult, CodecWireError> {
     let Some(proto_value) = value.as_option() else {
         return Err(malformed_request_wire_error());
@@ -11,19 +11,38 @@ fn process_dag_cbor_encode<P: buffa::ProtoBox<CodecDeterministicCborValue>>(
     let mut limits = DeterministicProtoLimits::default();
     validate_dag_cbor_proto_value(proto_value, 0, &mut limits)?;
     let value = Zeroizing::new(dag_cbor_value_from_field(value)?);
-    let encoded = encode_dag_cbor_value(&value).map_err(dag_cbor_cbor_wire_error)?;
+    let mut encoded = encode_dag_cbor_value(&value).map_err(dag_cbor_cbor_wire_error)?;
     Ok(CodecDagCborEncodeResult {
-        encoded: try_copy_deterministic_bytes(encoded.as_slice())?.into(),
-
+        encoded: core::mem::take(&mut *encoded).into(),
     })
 }
 
 fn process_dag_cbor_decode(encoded: &[u8]) -> Result<CodecDagCborDecodeResult, CodecWireError> {
-    let value = decode_dag_cbor_value(encoded).map_err(dag_cbor_cbor_wire_error)?;
+    let mut value = decode_dag_cbor_value(encoded).map_err(dag_cbor_cbor_wire_error)?;
     Ok(CodecDagCborDecodeResult {
-        value: buffa::MessageField::some(dag_cbor_value_proto(&value)?),
-
+        value: buffa::MessageField::some(dag_cbor_value_proto(core::mem::replace(
+            &mut *value,
+            CborValue::Null,
+        ))?),
     })
+}
+
+const HARD_MAX_WIRE_PEM_INPUT_LEN: usize = 16 * 1024 * 1024;
+const HARD_MAX_WIRE_PEM_DER_LEN: usize = 16 * 1024 * 1024;
+
+fn bounded_pem_option_limit(
+    value: u32,
+    default: usize,
+    hard_max: usize,
+) -> Result<usize, CodecWireError> {
+    let limit = option_limit(value, default)?;
+    if limit > hard_max {
+        return Err(wire_error(
+            CodecWireErrorBranch::Pem,
+            CodecErrorReason::CODEC_ERROR_REASON_PEM_INVALID_OPTIONS,
+        ));
+    }
+    Ok(limit)
 }
 
 fn process_pem_decode(
@@ -54,13 +73,15 @@ fn process_pem_decode(
     } else {
         labels.as_slice()
     };
-    let max_input_len = option_limit(
+    let max_input_len = bounded_pem_option_limit(
         options.map_or(0, |value| value.max_input_len),
         defaults.max_input_len,
+        HARD_MAX_WIRE_PEM_INPUT_LEN,
     )?;
-    let max_der_len = option_limit(
+    let max_der_len = bounded_pem_option_limit(
         options.map_or(0, |value| value.max_der_len),
         defaults.max_der_len,
+        HARD_MAX_WIRE_PEM_DER_LEN,
     )?;
     let decoded = decode_pem(
         input,
@@ -80,9 +101,10 @@ fn process_pem_encode(
     options: Option<&CodecPemEncodeOptions>,
 ) -> Result<CodecPemEncodeResult, CodecWireError> {
     let defaults = PemEncodeOptions::default();
-    let max_der_len = option_limit(
+    let max_der_len = bounded_pem_option_limit(
         options.map_or(0, |value| value.max_der_len),
         defaults.max_der_len,
+        HARD_MAX_WIRE_PEM_DER_LEN,
     )?;
     let line_width = option_limit(options.map_or(0, |value| value.line_width), defaults.line_width)?;
     if !(1..=76).contains(&line_width) {
@@ -135,7 +157,7 @@ fn pem_encode_result_proto(encoded: EncodedPem) -> CodecPemEncodeResult {
 }
 
 fn process_deterministic_cbor_encode<P: buffa::ProtoBox<CodecDeterministicCborValue>>(
-    value: &buffa::MessageField<CodecDeterministicCborValue, P>,
+    value: &mut buffa::MessageField<CodecDeterministicCborValue, P>,
 ) -> Result<CodecDeterministicCborEncodeResult, CodecWireError> {
     let Some(proto_value) = value.as_option() else {
         return Err(malformed_request_wire_error());
@@ -143,9 +165,9 @@ fn process_deterministic_cbor_encode<P: buffa::ProtoBox<CodecDeterministicCborVa
     let mut limits = DeterministicProtoLimits::default();
     validate_deterministic_value(proto_value, 0, &mut limits)?;
     let value = deterministic_value_from_field(value)?;
-    let encoded = encode_deterministic_cbor_value(&value).map_err(deterministic_cbor_wire_error)?;
+    let mut encoded =
+        encode_deterministic_cbor_value(&value).map_err(deterministic_cbor_wire_error)?;
     Ok(CodecDeterministicCborEncodeResult {
-        encoded: try_copy_deterministic_bytes(encoded.as_slice())?.into(),
-
+        encoded: core::mem::take(&mut *encoded).into(),
     })
 }

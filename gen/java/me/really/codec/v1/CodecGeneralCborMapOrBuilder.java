@@ -12,7 +12,7 @@ public interface CodecGeneralCborMapOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -21,7 +21,7 @@ public interface CodecGeneralCborMapOrBuilder extends
       getEntriesList();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -29,7 +29,7 @@ public interface CodecGeneralCborMapOrBuilder extends
   me.really.codec.v1.CodecGeneralCborMapEntry getEntries(int index);
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>

@@ -40,9 +40,9 @@ pub(super) fn execute_api_request(
         Operation::DagCborVerifyCid(request) => ApiResult::DagCborVerifyCid(Box::new(
             super::process_dag_cbor_verify_cid(&request.cid, &request.payload)?,
         )),
-        Operation::DagCborEncode(request) => {
-            ApiResult::DagCborEncode(Box::new(super::process_dag_cbor_encode(&request.value)?))
-        }
+        Operation::DagCborEncode(request) => ApiResult::DagCborEncode(Box::new(
+            super::process_dag_cbor_encode(&mut request.value)?,
+        )),
         Operation::DagCborDecode(request) => {
             ApiResult::DagCborDecode(Box::new(super::process_dag_cbor_decode(&request.encoded)?))
         }
@@ -64,9 +64,11 @@ pub(super) fn execute_api_request(
             &request.der,
             request.options.as_option(),
         )?)),
-        Operation::DeterministicCborEncode(request) => ApiResult::DeterministicCborEncode(
-            Box::new(super::process_deterministic_cbor_encode(&request.value)?),
-        ),
+        Operation::DeterministicCborEncode(request) => {
+            ApiResult::DeterministicCborEncode(Box::new(super::process_deterministic_cbor_encode(
+                &mut request.value,
+            )?))
+        }
         Operation::DeterministicCborDecode(request) => ApiResult::DeterministicCborDecode(
             Box::new(super::process_deterministic_cbor_decode(&request.encoded)?),
         ),
@@ -137,14 +139,29 @@ pub(super) fn api_response_from_result(
 }
 
 pub(super) fn encode_api_operation_response(response: &ApiResponse) -> zeroize::Zeroizing<Vec<u8>> {
+    let is_error = matches!(
+        response.outcome.as_ref(),
+        Some(proto::codec_api_operation_response::Outcome::Error(_))
+    );
+    let Ok(wire_length) = buffa::Message::try_encoded_len(response) else {
+        return zeroize::Zeroizing::new(super::INTERNAL_ERROR_OPERATION_RESPONSE.to_vec());
+    };
+    let Ok(length) = usize::try_from(wire_length) else {
+        return zeroize::Zeroizing::new(super::INTERNAL_ERROR_OPERATION_RESPONSE.to_vec());
+    };
+    if is_error && length > codec_proto::MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES {
+        return zeroize::Zeroizing::new(super::INTERNAL_ERROR_OPERATION_RESPONSE.to_vec());
+    }
+    if !is_error && length > codec_proto::MAX_CODEC_PROTO_MESSAGE_BYTES {
+        return super::resource_limit_operation_response();
+    }
     match codec_proto::encode_protobuf(response) {
         Ok(bytes) => {
-            if matches!(
-                response.outcome.as_ref(),
-                Some(proto::codec_api_operation_response::Outcome::Error(_))
-            ) && bytes.len() > codec_proto::MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES
-            {
+            if is_error && bytes.len() > codec_proto::MAX_CODEC_PROTO_ERROR_ENVELOPE_BYTES {
                 return zeroize::Zeroizing::new(super::INTERNAL_ERROR_OPERATION_RESPONSE.to_vec());
+            }
+            if !is_error && bytes.len() > codec_proto::MAX_CODEC_PROTO_MESSAGE_BYTES {
+                return super::resource_limit_operation_response();
             }
             bytes
         }

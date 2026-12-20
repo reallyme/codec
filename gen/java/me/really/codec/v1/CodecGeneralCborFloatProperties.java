@@ -136,7 +136,7 @@ public  final class CodecGeneralCborFloatProperties extends
   private boolean finite_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -148,7 +148,7 @@ public  final class CodecGeneralCborFloatProperties extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -160,7 +160,7 @@ public  final class CodecGeneralCborFloatProperties extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -174,7 +174,7 @@ public  final class CodecGeneralCborFloatProperties extends
   private boolean nan_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -186,7 +186,7 @@ public  final class CodecGeneralCborFloatProperties extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -198,7 +198,7 @@ public  final class CodecGeneralCborFloatProperties extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -212,7 +212,7 @@ public  final class CodecGeneralCborFloatProperties extends
   private long widenedBinary64Bits_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>
@@ -224,7 +224,7 @@ public  final class CodecGeneralCborFloatProperties extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>
@@ -236,7 +236,7 @@ public  final class CodecGeneralCborFloatProperties extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>
@@ -439,7 +439,7 @@ public  final class CodecGeneralCborFloatProperties extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -451,7 +451,7 @@ public  final class CodecGeneralCborFloatProperties extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -465,7 +465,7 @@ public  final class CodecGeneralCborFloatProperties extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool finite = 3 [json_name = "finite"];</code>
@@ -479,7 +479,7 @@ public  final class CodecGeneralCborFloatProperties extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -491,7 +491,7 @@ public  final class CodecGeneralCborFloatProperties extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -505,7 +505,7 @@ public  final class CodecGeneralCborFloatProperties extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool nan = 4 [json_name = "nan"];</code>
@@ -519,7 +519,7 @@ public  final class CodecGeneralCborFloatProperties extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>
@@ -531,7 +531,7 @@ public  final class CodecGeneralCborFloatProperties extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>
@@ -545,7 +545,7 @@ public  final class CodecGeneralCborFloatProperties extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];</code>

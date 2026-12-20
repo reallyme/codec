@@ -12,7 +12,7 @@ public interface CodecPemBundleDecodeResultOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -21,7 +21,7 @@ public interface CodecPemBundleDecodeResultOrBuilder extends
       getBlocksList();
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -29,7 +29,7 @@ public interface CodecPemBundleDecodeResultOrBuilder extends
   me.really.codec.v1.CodecPemBundleBlock getBlocks(int index);
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>

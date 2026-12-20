@@ -45,7 +45,7 @@ public  final class CodecUint32Result extends
   private int value_;
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint32 value = 1 [json_name = "value"];</code>
@@ -57,7 +57,7 @@ public  final class CodecUint32Result extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint32 value = 1 [json_name = "value"];</code>
@@ -69,7 +69,7 @@ public  final class CodecUint32Result extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint32 value = 1 [json_name = "value"];</code>
@@ -178,7 +178,7 @@ public  final class CodecUint32Result extends
 
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>uint32 value = 1 [json_name = "value"];</code>
@@ -190,7 +190,7 @@ public  final class CodecUint32Result extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>uint32 value = 1 [json_name = "value"];</code>
@@ -204,7 +204,7 @@ public  final class CodecUint32Result extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>uint32 value = 1 [json_name = "value"];</code>

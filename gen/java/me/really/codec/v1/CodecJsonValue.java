@@ -146,7 +146,7 @@ public  final class CodecJsonValue extends
   public static final int BOOL_VALUE_FIELD_NUMBER = 2;
   /**
    * <pre>
-   * SENSITIVE: scalar observations may identify a person.
+   * SENSITIVE_NON_TEXT: scalar observations may identify a person.
    * </pre>
    *
    * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -158,7 +158,7 @@ public  final class CodecJsonValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: scalar observations may identify a person.
+   * SENSITIVE_NON_TEXT: scalar observations may identify a person.
    * </pre>
    *
    * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -173,7 +173,7 @@ public  final class CodecJsonValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: scalar observations may identify a person.
+   * SENSITIVE_NON_TEXT: scalar observations may identify a person.
    * </pre>
    *
    * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -185,7 +185,7 @@ public  final class CodecJsonValue extends
   }
   /**
    * <pre>
-   * SENSITIVE: scalar observations may identify a person.
+   * SENSITIVE_NON_TEXT: scalar observations may identify a person.
    * </pre>
    *
    * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -632,7 +632,7 @@ public  final class CodecJsonValue extends
 
     /**
      * <pre>
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * </pre>
      *
      * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -644,7 +644,7 @@ public  final class CodecJsonValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * </pre>
      *
      * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -656,7 +656,7 @@ public  final class CodecJsonValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * </pre>
      *
      * <code>bool bool_value = 2 [json_name = "boolValue"];</code>
@@ -670,7 +670,7 @@ public  final class CodecJsonValue extends
     }
     /**
      * <pre>
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      * </pre>
      *
      * <code>bool bool_value = 2 [json_name = "boolValue"];</code>

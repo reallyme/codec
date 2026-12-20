@@ -18,7 +18,7 @@ internal object NativeLibraryRuntime {
     private const val EXPECTED_CODEC_ABI_VERSION: Int = 7
     private const val EXPECTED_CODEC_PACKAGE_MAJOR: Int = 0
     private const val EXPECTED_CODEC_PACKAGE_MINOR: Int = 5
-    private const val EXPECTED_CODEC_PACKAGE_PATCH: Int = 0
+    private const val EXPECTED_CODEC_PACKAGE_PATCH: Int = 1
     private const val MAX_MANAGED_FFI_LIMIT_BYTES: Long = Int.MAX_VALUE.toLong()
     private const val ALLOW_UNVERIFIED_NATIVE_PROPERTY: String = "reallyme.codec.allowUnverifiedNative"
 
@@ -181,17 +181,32 @@ internal object NativeLibraryRuntime {
     internal fun isTrustedPosixTempOwner(owner: String, currentUser: String): Boolean =
         isTrustedNativePosixTempOwner(owner, currentUser)
 
+    internal fun isTrustedPosixTempRootOwner(
+        ownerUid: Int,
+        ownerName: String,
+        currentEffectiveUid: Int?,
+        currentUser: String,
+    ): Boolean = isTrustedNativePosixTempRootOwner(ownerUid, ownerName, currentEffectiveUid, currentUser)
+
+    internal fun parsePosixProcStatusEffectiveUid(statusText: String): Int? = parseProcSelfEffectiveUid(statusText)
+
     internal fun lookupTrustedAclPrincipal(
         lookup: UserPrincipalLookupService,
         sid: String,
         account: String,
     ): UserPrincipal? = lookupTrustedNativeAclPrincipal(lookup, sid, account)
 
+    internal fun resolveCurrentAclPrincipal(
+        lookup: UserPrincipalLookupService,
+        currentUser: String,
+        userDomain: String?,
+    ): UserPrincipal = resolveCurrentWindowsPrincipal(lookup, currentUser, userDomain)
+
     internal fun isTrustedAclPrincipal(
         owner: UserPrincipal,
         current: UserPrincipal,
-        system: UserPrincipal,
-        administrators: UserPrincipal,
+        system: UserPrincipal?,
+        administrators: UserPrincipal?,
     ): Boolean = isTrustedNativeAclPrincipal(owner, current, system, administrators)
 
     private fun loadExtractedLibrary(path: File): Boolean =

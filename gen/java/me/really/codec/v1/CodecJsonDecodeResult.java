@@ -46,7 +46,7 @@ public  final class CodecJsonDecodeResult extends
   private me.really.codec.v1.CodecJsonValue value_;
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -57,7 +57,7 @@ public  final class CodecJsonDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -68,7 +68,7 @@ public  final class CodecJsonDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -80,7 +80,7 @@ public  final class CodecJsonDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -99,7 +99,7 @@ public  final class CodecJsonDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    * </pre>
    *
    * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -208,7 +208,7 @@ public  final class CodecJsonDecodeResult extends
 
     /**
      * <pre>
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -219,7 +219,7 @@ public  final class CodecJsonDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -230,7 +230,7 @@ public  final class CodecJsonDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -242,7 +242,7 @@ public  final class CodecJsonDecodeResult extends
       }
     /**
      * <pre>
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -255,7 +255,7 @@ public  final class CodecJsonDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>
@@ -267,7 +267,7 @@ public  final class CodecJsonDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * </pre>
      *
      * <code>.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];</code>

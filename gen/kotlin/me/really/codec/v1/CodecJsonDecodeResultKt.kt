@@ -31,7 +31,7 @@ public object CodecJsonDecodeResultKt {
 
     /**
      * ```
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * ```
      *
      * `.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];`
@@ -45,7 +45,7 @@ public object CodecJsonDecodeResultKt {
       }
     /**
      * ```
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * ```
      *
      * `.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];`
@@ -55,7 +55,7 @@ public object CodecJsonDecodeResultKt {
     }
     /**
      * ```
-     * SENSITIVE: complete decoded document with recursive cleanup ownership.
+     * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
      * ```
      *
      * `.reallyme.codec.v1.CodecJsonValue value = 1 [json_name = "value"];`

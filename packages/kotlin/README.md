@@ -5,7 +5,7 @@ JNI libraries as platform resources. The matching library loads on first use.
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec:0.5.0")
+    implementation("me.really:codec:0.5.1")
 }
 ```
 
@@ -69,6 +69,8 @@ explicit resource tree:
 
 ```sh
 scripts/build_kotlin_native_resource.sh build/kotlin-native-resources
+node scripts/write_native_manifest.mjs build/kotlin-native-resources \
+  build/kotlin-native-resources/me/really/codec/native/native-manifest.json
 packages/kotlin/gradlew -p packages/kotlin check \
   -Preallyme.codec.nativeResourcesDir="$PWD/build/kotlin-native-resources"
 ```

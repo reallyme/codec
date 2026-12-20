@@ -13,7 +13,7 @@ import Foundation
 private let expectedCodecAbiVersion: UInt32 = 7
 private let expectedCodecPackageMajor: UInt32 = 0
 private let expectedCodecPackageMinor: UInt32 = 5
-private let expectedCodecPackagePatch: UInt32 = 0
+private let expectedCodecPackagePatch: UInt32 = 1
 // Shared transport cap includes JSON expansion and operation framing. Its value
 // is derived and checked by scripts/generate_codec_limits.mjs.
 private let maxProtoJsonRequestLength = 22_373_720
@@ -66,7 +66,8 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             "rm_codec_abi_version",
             as: CodecAbiVersionFunction.self
         )
-        try Self.requireCompatibleAbiVersion(abiVersionFunction())
+        let abiVersion = withExtendedLifetime(library) { abiVersionFunction() }
+        try Self.requireCompatibleAbiVersion(abiVersion)
         let packageMajorFunction = try library.loadFunction(
             "rm_codec_package_version_major",
             as: CodecAbiVersionFunction.self
@@ -79,10 +80,13 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             "rm_codec_package_version_patch",
             as: CodecAbiVersionFunction.self
         )
+        let (major, minor, patch) = withExtendedLifetime(library) {
+            (packageMajorFunction(), packageMinorFunction(), packagePatchFunction())
+        }
         try Self.requireCompatiblePackageVersion(
-            major: packageMajorFunction(),
-            minor: packageMinorFunction(),
-            patch: packagePatchFunction()
+            major: major,
+            minor: minor,
+            patch: patch
         )
         let inputLimitFunction = try library.loadFunction(
             "rm_codec_max_ffi_input_bytes",
@@ -92,14 +96,20 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
             "rm_codec_max_ffi_output_bytes",
             as: CodecSizeLimitFunction.self
         )
-        maxFfiInputLength = try Self.requireValidFfiLimit(inputLimitFunction())
-        maxFfiOutputLength = try Self.requireValidFfiLimit(outputLimitFunction())
+        let (rawInputLimit, rawOutputLimit) = withExtendedLifetime(library) {
+            (inputLimitFunction(), outputLimitFunction())
+        }
+        maxFfiInputLength = try Self.requireValidFfiLimit(rawInputLimit)
+        maxFfiOutputLength = try Self.requireValidFfiLimit(rawOutputLimit)
         let operationResponseLimitFunction = try library.loadFunction(
             "rm_codec_max_operation_response_bytes",
             as: CodecSizeLimitFunction.self
         )
+        let rawOperationResponseLimit = withExtendedLifetime(library) {
+            operationResponseLimitFunction()
+        }
         maxOperationResponseLength = try Self.requireValidOperationResponseLimit(
-            operationResponseLimitFunction(),
+            rawOperationResponseLimit,
             maxFfiOutputLength: maxFfiOutputLength
         )
         processOperationFunction = try library.loadFunction(
@@ -189,16 +199,37 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
                 throw .providerFailure
             }
         }
+        let (doubledRequest, overflow) = request.count.multipliedReportingOverflow(by: 2)
+        let initialTarget = overflow ? maxOperationResponseLength : max(512, doubledRequest)
+        let initialCapacity = min(initialTarget, maxOperationResponseLength)
+        var initialOutput = [UInt8](repeating: 0, count: initialCapacity)
         var producedLength = 0
-        let firstStatus = request.withUnsafeBufferPointer { requestBuffer in
-            function(
-                requestBuffer.baseAddress,
-                request.count,
-                nil,
-                0,
-                &producedLength
-            )
+        let firstStatus = withExtendedLifetime(library) {
+            request.withUnsafeBufferPointer { requestBuffer in
+                initialOutput.withUnsafeMutableBufferPointer { outputBuffer in
+                    function(
+                        requestBuffer.baseAddress,
+                        request.count,
+                        outputBuffer.baseAddress,
+                        initialCapacity,
+                        &producedLength
+                    )
+                }
+            }
         }
+        if firstStatus == ReallyMeCodecRustCAbiStatus.ok {
+            guard producedLength > 0, producedLength <= initialCapacity else {
+                ReallyMeCodecMemory.clearOwned(&initialOutput)
+                throw ReallyMeCodecError.providerFailure
+            }
+            if producedLength == initialOutput.count {
+                return initialOutput
+            }
+            let exactOutput = Array(initialOutput[..<producedLength])
+            ReallyMeCodecMemory.clearOwned(&initialOutput)
+            return exactOutput
+        }
+        ReallyMeCodecMemory.clearOwned(&initialOutput)
         guard firstStatus == ReallyMeCodecRustCAbiStatus.bufferTooSmall else {
             try ReallyMeCodecRustCAbiStatus.throwIfError(firstStatus)
             throw ReallyMeCodecError.providerFailure
@@ -209,15 +240,18 @@ struct ReallyMeCodecRustCAbiProvider: Sendable {
 
         var output = [UInt8](repeating: 0, count: producedLength)
         let outputCapacity = output.count
-        let status = request.withUnsafeBufferPointer { requestBuffer in
-            output.withUnsafeMutableBufferPointer { outputBuffer in
-                function(
-                    requestBuffer.baseAddress,
-                    request.count,
-                    outputBuffer.baseAddress,
-                    outputCapacity,
-                    &producedLength
-                )
+        producedLength = 0
+        let status = withExtendedLifetime(library) {
+            request.withUnsafeBufferPointer { requestBuffer in
+                output.withUnsafeMutableBufferPointer { outputBuffer in
+                    function(
+                        requestBuffer.baseAddress,
+                        request.count,
+                        outputBuffer.baseAddress,
+                        outputCapacity,
+                        &producedLength
+                    )
+                }
             }
         }
         do {

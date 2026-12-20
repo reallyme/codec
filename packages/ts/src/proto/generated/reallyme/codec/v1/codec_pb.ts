@@ -118,7 +118,7 @@ export const CodecDagCborVerifyCidRequestSchema: GenMessage<CodecDagCborVerifyCi
  */
 export type CodecDagCborEncodeRequest = Message<"reallyme.codec.v1.CodecDagCborEncodeRequest"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: reallyme.codec.v1.CodecDeterministicCborValue value = 1;
    */
@@ -177,7 +177,7 @@ export const CodecDagCborDecodeRequestSchema: GenMessage<CodecDagCborDecodeReque
  */
 export type CodecDagCborDecodeResult = Message<"reallyme.codec.v1.CodecDagCborDecodeResult"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: reallyme.codec.v1.CodecDeterministicCborValue value = 1;
    */
@@ -345,7 +345,7 @@ export const CodecPemBundleBlockSchema: GenMessage<CodecPemBundleBlock> = /*@__P
  */
 export type CodecPemBundleDecodeResult = Message<"reallyme.codec.v1.CodecPemBundleDecodeResult"> & {
   /**
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecPemBundleBlock blocks = 1;
    */
@@ -462,7 +462,7 @@ export const CodecDeterministicCborNullSchema: GenMessage<CodecDeterministicCbor
  */
 export type CodecDeterministicCborBool = Message<"reallyme.codec.v1.CodecDeterministicCborBool"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: bool value = 1;
    */
@@ -481,7 +481,7 @@ export const CodecDeterministicCborBoolSchema: GenMessage<CodecDeterministicCbor
  */
 export type CodecDeterministicCborUnsignedInteger = Message<"reallyme.codec.v1.CodecDeterministicCborUnsignedInteger"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 value = 1;
    */
@@ -500,7 +500,7 @@ export const CodecDeterministicCborUnsignedIntegerSchema: GenMessage<CodecDeterm
  */
 export type CodecDeterministicCborNegativeInteger = Message<"reallyme.codec.v1.CodecDeterministicCborNegativeInteger"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: sint64 value = 1;
    */
@@ -623,14 +623,14 @@ export const CodecDeterministicCborMapKeySchema: GenMessage<CodecDeterministicCb
  */
 export type CodecDeterministicCborMapEntry = Message<"reallyme.codec.v1.CodecDeterministicCborMapEntry"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: reallyme.codec.v1.CodecDeterministicCborMapKey key = 1;
    */
   key?: CodecDeterministicCborMapKey | undefined;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: reallyme.codec.v1.CodecDeterministicCborValue value = 2;
    */
@@ -649,7 +649,7 @@ export const CodecDeterministicCborMapEntrySchema: GenMessage<CodecDeterministic
  */
 export type CodecDeterministicCborArray = Message<"reallyme.codec.v1.CodecDeterministicCborArray"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecDeterministicCborValue values = 1;
    */
@@ -668,7 +668,7 @@ export const CodecDeterministicCborArraySchema: GenMessage<CodecDeterministicCbo
  */
 export type CodecDeterministicCborMap = Message<"reallyme.codec.v1.CodecDeterministicCborMap"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecDeterministicCborMapEntry entries = 1;
    */
@@ -750,7 +750,7 @@ export const CodecDeterministicCborValueSchema: GenMessage<CodecDeterministicCbo
  */
 export type CodecDeterministicCborEncodeRequest = Message<"reallyme.codec.v1.CodecDeterministicCborEncodeRequest"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: reallyme.codec.v1.CodecDeterministicCborValue value = 1;
    */
@@ -809,7 +809,7 @@ export const CodecDeterministicCborDecodeRequestSchema: GenMessage<CodecDetermin
  */
 export type CodecDeterministicCborDecodeResult = Message<"reallyme.codec.v1.CodecDeterministicCborDecodeResult"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: reallyme.codec.v1.CodecDeterministicCborValue value = 1;
    */
@@ -1321,7 +1321,7 @@ export const CodecTextResultSchema: GenMessage<CodecTextResult> = /*@__PURE__*/
  */
 export type CodecBoolResult = Message<"reallyme.codec.v1.CodecBoolResult"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: bool value = 1;
    */
@@ -1340,7 +1340,7 @@ export const CodecBoolResultSchema: GenMessage<CodecBoolResult> = /*@__PURE__*/
  */
 export type CodecUint32Result = Message<"reallyme.codec.v1.CodecUint32Result"> & {
   /**
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    *
    * @generated from field: uint32 value = 1;
    */
@@ -1595,7 +1595,7 @@ export type CodecGeneralCborFloat = Message<"reallyme.codec.v1.CodecGeneralCborF
   width: CodecGeneralCborFloatWidth;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 bits = 2;
    */
@@ -1616,14 +1616,14 @@ export const CodecGeneralCborFloatSchema: GenMessage<CodecGeneralCborFloat> = /*
  */
 export type CodecGeneralCborInteger = Message<"reallyme.codec.v1.CodecGeneralCborInteger"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: bool negative = 1;
    */
   negative: boolean;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 argument = 2;
    */
@@ -1652,7 +1652,7 @@ export type CodecGeneralCborHeader = Message<"reallyme.codec.v1.CodecGeneralCbor
   width: CodecGeneralCborArgumentWidth;
 
   /**
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    *
    * @generated from field: optional uint64 argument = 3;
    */
@@ -1738,7 +1738,7 @@ export const CodecGeneralCborFrameSchema: GenMessage<CodecGeneralCborFrame> = /*
  */
 export type CodecGeneralCborFrames = Message<"reallyme.codec.v1.CodecGeneralCborFrames"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecGeneralCborFrame values = 1;
    */
@@ -1769,7 +1769,7 @@ export const CodecGeneralCborFramesSchema: GenMessage<CodecGeneralCborFrames> = 
  */
 export type CodecGeneralCborChunks = Message<"reallyme.codec.v1.CodecGeneralCborChunks"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecByteSpan values = 1;
    */
@@ -1788,7 +1788,7 @@ export const CodecGeneralCborChunksSchema: GenMessage<CodecGeneralCborChunks> = 
  */
 export type CodecGeneralCborTaggedBytes = Message<"reallyme.codec.v1.CodecGeneralCborTaggedBytes"> & {
   /**
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    *
    * @generated from field: uint64 tag = 1;
    */
@@ -1977,7 +1977,7 @@ export const CodecGeneralCborInspectionResultSchema: GenMessage<CodecGeneralCbor
  */
 export type CodecGeneralCborUnsigned = Message<"reallyme.codec.v1.CodecGeneralCborUnsigned"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 argument = 1;
    */
@@ -1996,7 +1996,7 @@ export const CodecGeneralCborUnsignedSchema: GenMessage<CodecGeneralCborUnsigned
  */
 export type CodecGeneralCborNegative = Message<"reallyme.codec.v1.CodecGeneralCborNegative"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 argument = 1;
    */
@@ -2015,7 +2015,7 @@ export const CodecGeneralCborNegativeSchema: GenMessage<CodecGeneralCborNegative
  */
 export type CodecGeneralCborSimple = Message<"reallyme.codec.v1.CodecGeneralCborSimple"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint32 value = 1;
    */
@@ -2034,7 +2034,7 @@ export const CodecGeneralCborSimpleSchema: GenMessage<CodecGeneralCborSimple> = 
  */
 export type CodecGeneralCborArray = Message<"reallyme.codec.v1.CodecGeneralCborArray"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecGeneralCborValue values = 1;
    */
@@ -2075,7 +2075,7 @@ export const CodecGeneralCborMapEntrySchema: GenMessage<CodecGeneralCborMapEntry
  */
 export type CodecGeneralCborMap = Message<"reallyme.codec.v1.CodecGeneralCborMap"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1;
    */
@@ -2094,7 +2094,7 @@ export const CodecGeneralCborMapSchema: GenMessage<CodecGeneralCborMap> = /*@__P
  */
 export type CodecGeneralCborTag = Message<"reallyme.codec.v1.CodecGeneralCborTag"> & {
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 tag = 1;
    */
@@ -2298,7 +2298,7 @@ export type CodecDerSchema = Message<"reallyme.codec.v1.CodecDerSchema"> & {
   kind: CodecDerType;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecDerSchema children = 2;
    */
@@ -2425,21 +2425,21 @@ export type CodecDerValue = Message<"reallyme.codec.v1.CodecDerValue"> & {
   bytesValue: Uint8Array;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: optional bool bool_value = 5;
    */
   boolValue?: boolean | undefined;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: optional uint32 unused_bits = 6;
    */
   unusedBits?: number | undefined;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecDerValue children = 7;
    */
@@ -2640,7 +2640,7 @@ export type CodecTlvLength = Message<"reallyme.codec.v1.CodecTlvLength"> & {
   lengthOctets?: CodecByteSpan | undefined;
 
   /**
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    *
    * @generated from field: uint64 declared_value_length = 2;
    */
@@ -2683,7 +2683,7 @@ export type CodecTlvHeader = Message<"reallyme.codec.v1.CodecTlvHeader"> & {
   headerBytes?: CodecByteSpan | undefined;
 
   /**
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    *
    * @generated from field: uint64 declared_value_length = 4;
    */
@@ -2864,7 +2864,7 @@ export const CodecJsonNullSchema: GenMessage<CodecJsonNull> = /*@__PURE__*/
  */
 export type CodecJsonArray = Message<"reallyme.codec.v1.CodecJsonArray"> & {
   /**
-   * SENSITIVE: children retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: children retain caller-controlled payloads.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecJsonValue values = 1;
    */
@@ -2890,7 +2890,7 @@ export type CodecJsonMember = Message<"reallyme.codec.v1.CodecJsonMember"> & {
   name: string;
 
   /**
-   * SENSITIVE: a member retains caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: a member retains caller-controlled payloads.
    *
    * @generated from field: reallyme.codec.v1.CodecJsonValue value = 2;
    */
@@ -2909,7 +2909,7 @@ export const CodecJsonMemberSchema: GenMessage<CodecJsonMember> = /*@__PURE__*/
  */
 export type CodecJsonObject = Message<"reallyme.codec.v1.CodecJsonObject"> & {
   /**
-   * SENSITIVE: ordered members retain caller-controlled payloads.
+   * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
    *
    * @generated from field: repeated reallyme.codec.v1.CodecJsonMember members = 1;
    */
@@ -2938,7 +2938,7 @@ export type CodecJsonValue = Message<"reallyme.codec.v1.CodecJsonValue"> & {
     case: "nullValue";
   } | {
     /**
-     * SENSITIVE: scalar observations may identify a person.
+     * SENSITIVE_NON_TEXT: scalar observations may identify a person.
      *
      * @generated from field: bool bool_value = 2;
      */
@@ -2987,7 +2987,7 @@ export const CodecJsonValueSchema: GenMessage<CodecJsonValue> = /*@__PURE__*/
  */
 export type CodecJsonDecodeResult = Message<"reallyme.codec.v1.CodecJsonDecodeResult"> & {
   /**
-   * SENSITIVE: complete decoded document with recursive cleanup ownership.
+   * SENSITIVE_NON_TEXT: complete decoded document with recursive cleanup ownership.
    *
    * @generated from field: reallyme.codec.v1.CodecJsonValue value = 1;
    */
@@ -3309,21 +3309,21 @@ export type CodecGeneralCborFloatProperties = Message<"reallyme.codec.v1.CodecGe
   shortestWidth: CodecGeneralCborFloatWidth;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: bool finite = 3;
    */
   finite: boolean;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: bool nan = 4;
    */
   nan: boolean;
 
   /**
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    *
    * @generated from field: uint64 widened_binary64_bits = 5;
    */

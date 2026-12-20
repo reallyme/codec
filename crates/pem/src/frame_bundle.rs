@@ -15,21 +15,62 @@ pub(super) struct Frame<'a> {
     pub(super) remaining: &'a [u8],
 }
 
+fn find_marker(input: &[u8], marker: &[u8]) -> Option<usize> {
+    let (&first, rest) = marker.split_first()?;
+    let limit = input.len().checked_sub(marker.len())?;
+    let mut offset = 0_usize;
+    while offset <= limit {
+        let relative = input
+            .get(offset..=limit)?
+            .iter()
+            .position(|&b| b == first)?;
+        let candidate = offset.checked_add(relative)?;
+        let tail_start = candidate.checked_add(1)?;
+        let tail_end = candidate.checked_add(marker.len())?;
+        if input.get(tail_start..tail_end) == Some(rest) {
+            return Some(candidate);
+        }
+        offset = tail_start;
+    }
+    None
+}
+
 fn split_marker<'a>(input: &'a [u8], marker: &[u8]) -> Option<(&'a [u8], &'a [u8])> {
     // A partial prefix can overlap a complete delimiter. Strict mode still
     // validates all bytes before the delimiter independently.
-    if marker.is_empty() {
-        return None;
-    }
-    let offset = input
-        .windows(marker.len())
-        .position(|part| part == marker)?;
+    let offset = find_marker(input, marker)?;
     let end = offset.checked_add(marker.len())?;
     Some((input.get(..offset)?, input.get(end..)?))
 }
 
+fn split_earliest_header_separator(input: &[u8]) -> Option<(&[u8], &[u8])> {
+    let lf = find_marker(input, b"\n\n");
+    let crlf = find_marker(input, b"\r\n\r\n");
+    let (offset, width) = match (lf, crlf) {
+        (Some(lf_pos), Some(crlf_pos)) => {
+            if crlf_pos < lf_pos {
+                (crlf_pos, 4)
+            } else {
+                (lf_pos, 2)
+            }
+        }
+        (Some(lf_pos), None) => (lf_pos, 2),
+        (None, Some(crlf_pos)) => (crlf_pos, 4),
+        (None, None) => return None,
+    };
+    let end = offset.checked_add(width)?;
+    Some((input.get(..offset)?, input.get(end..)?))
+}
+
 pub(super) fn next(input: &[u8], compatible: bool) -> Result<Option<Frame<'_>>, PemError> {
-    if input.iter().all(u8::is_ascii_whitespace) {
+    let all_whitespace = if compatible {
+        input.iter().all(u8::is_ascii_whitespace)
+    } else {
+        input
+            .iter()
+            .all(|byte| matches!(byte, b' ' | b'\t' | b'\r' | b'\n'))
+    };
+    if all_whitespace {
         return Ok(None);
     }
     let Some((prefix, tail)) = split_marker(input, BEGIN) else {
@@ -71,7 +112,10 @@ pub(super) fn next(input: &[u8], compatible: bool) -> Result<Option<Frame<'_>>, 
         };
     };
     let label = core::str::from_utf8(label).map_err(|_| PemError::InvalidBoundary)?;
-    if label.is_empty() || end_label.is_empty() {
+    if label.is_empty()
+        || end_label.is_empty()
+        || label.bytes().any(|byte| byte < 0x20 || byte == 0x7f)
+    {
         return Err(PemError::InvalidBoundary);
     }
     if label.as_bytes() != end_label {
@@ -83,9 +127,7 @@ pub(super) fn next(input: &[u8], compatible: bool) -> Result<Option<Frame<'_>>, 
         // block. Headers are syntax-checked while still borrowed, before DER
         // decoding, so malformed headers never abandon a decoded allocation.
         body = body.trim_start_matches([' ', '\t', '\r', '\n']);
-        let header = split_marker(body.as_bytes(), b"\n\n")
-            .or_else(|| split_marker(body.as_bytes(), b"\r\n\r\n"));
-        if let Some((headers, payload)) = header {
+        if let Some((headers, payload)) = split_earliest_header_separator(body.as_bytes()) {
             let headers = core::str::from_utf8(headers).map_err(|_| PemError::InvalidBody)?;
             if headers.lines().any(|line| !line.contains(':')) {
                 return Err(PemError::InvalidBody);

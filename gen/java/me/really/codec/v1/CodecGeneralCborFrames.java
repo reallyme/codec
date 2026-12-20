@@ -47,7 +47,7 @@ public  final class CodecGeneralCborFrames extends
   private com.google.protobuf.Internal.ProtobufList<me.really.codec.v1.CodecGeneralCborFrame> values_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -58,7 +58,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -69,7 +69,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -80,7 +80,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -91,7 +91,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -110,7 +110,7 @@ public  final class CodecGeneralCborFrames extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -123,7 +123,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -135,7 +135,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -148,7 +148,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -161,7 +161,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -171,7 +171,7 @@ public  final class CodecGeneralCborFrames extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -373,7 +373,7 @@ public  final class CodecGeneralCborFrames extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -385,7 +385,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -395,7 +395,7 @@ public  final class CodecGeneralCborFrames extends
       return instance.getValuesCount();
     }/**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -406,7 +406,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -419,7 +419,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -433,7 +433,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -445,7 +445,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -458,7 +458,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -471,7 +471,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -485,7 +485,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -498,7 +498,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>
@@ -510,7 +510,7 @@ public  final class CodecGeneralCborFrames extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborFrame values = 1 [json_name = "values"];</code>

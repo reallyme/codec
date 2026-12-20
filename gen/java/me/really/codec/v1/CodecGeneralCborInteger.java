@@ -49,7 +49,7 @@ public  final class CodecGeneralCborInteger extends
   private boolean negative_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool negative = 1 [json_name = "negative"];</code>
@@ -61,7 +61,7 @@ public  final class CodecGeneralCborInteger extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool negative = 1 [json_name = "negative"];</code>
@@ -73,7 +73,7 @@ public  final class CodecGeneralCborInteger extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>bool negative = 1 [json_name = "negative"];</code>
@@ -87,7 +87,7 @@ public  final class CodecGeneralCborInteger extends
   private long argument_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 2 [json_name = "argument"];</code>
@@ -99,7 +99,7 @@ public  final class CodecGeneralCborInteger extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 2 [json_name = "argument"];</code>
@@ -111,7 +111,7 @@ public  final class CodecGeneralCborInteger extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 2 [json_name = "argument"];</code>
@@ -224,7 +224,7 @@ public  final class CodecGeneralCborInteger extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool negative = 1 [json_name = "negative"];</code>
@@ -236,7 +236,7 @@ public  final class CodecGeneralCborInteger extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool negative = 1 [json_name = "negative"];</code>
@@ -250,7 +250,7 @@ public  final class CodecGeneralCborInteger extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>bool negative = 1 [json_name = "negative"];</code>
@@ -264,7 +264,7 @@ public  final class CodecGeneralCborInteger extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 argument = 2 [json_name = "argument"];</code>
@@ -276,7 +276,7 @@ public  final class CodecGeneralCborInteger extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 argument = 2 [json_name = "argument"];</code>
@@ -290,7 +290,7 @@ public  final class CodecGeneralCborInteger extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 argument = 2 [json_name = "argument"];</code>

@@ -21,11 +21,6 @@ pub(super) enum Container {
 
 impl<'a> DerReader<'a> {
     #[cfg(feature = "operation-contract")]
-    pub(super) fn contract_element_limit(&self) -> usize {
-        self.limits.elements
-    }
-
-    #[cfg(feature = "operation-contract")]
     pub(super) fn contract_remaining_elements(&self) -> Result<usize, DerError> {
         self.limits
             .elements

@@ -223,6 +223,54 @@ fn every_resource_budget_has_a_closed_failure() {
 }
 
 #[test]
+fn large_objects_reach_configured_entry_ceiling_and_still_reject_duplicates() {
+    let mut encoded = String::from("{");
+    for index in 0..4_096 {
+        if index > 0 {
+            encoded.push(',');
+        }
+        encoded.push_str(&format!("\"k{index}\":0"));
+    }
+    encoded.push('}');
+    let limits = Limits {
+        container_entries: Some(4_096),
+        ..Default::default()
+    };
+    let decoded = decode(encoded.as_bytes(), Some(&limits)).unwrap();
+    let member_count = match decoded.value.as_option().and_then(|v| v.kind.as_ref()) {
+        Some(Kind::ObjectValue(object)) => object.members.len(),
+        _ => 0,
+    };
+    assert_eq!(member_count, 4_096);
+
+    let mut duplicate = encoded;
+    duplicate.pop();
+    duplicate.push_str(r#","\u006b0":1}"#);
+    assert_eq!(
+        reason(
+            duplicate.as_bytes(),
+            &Limits {
+                container_entries: Some(4_097),
+                ..Default::default()
+            }
+        ),
+        R::CODEC_ERROR_REASON_CANONICAL_JSON_DUPLICATE_PROPERTY
+    );
+}
+
+#[test]
+fn escaped_strings_reserve_exact_decoded_capacity() {
+    let escaped = format!("\"{}\"", "\\u0041".repeat(4_096));
+    let decoded = decode(escaped.as_bytes(), None).unwrap();
+    let text = match decoded.value.as_option().and_then(|v| v.kind.as_ref()) {
+        Some(Kind::StringValue(text)) => text.as_str(),
+        _ => "",
+    };
+    assert_eq!(text.len(), 4_096);
+    assert!(text.bytes().all(|byte| byte == b'A'));
+}
+
+#[test]
 fn common_prefix_keys_consume_the_validation_work_budget() {
     let entries: BTreeMap<String, u8> = (0..100)
         .map(|index| (format!("{}-{index}", "a".repeat(64)), 1))
@@ -238,6 +286,62 @@ fn common_prefix_keys_consume_the_validation_work_budget() {
                 ..Default::default()
             }
         ),
+        R::CODEC_ERROR_REASON_CANONICAL_JSON_WORK_LIMIT
+    );
+}
+
+#[test]
+fn hard_entry_ceiling_and_deep_nesting_work_budget_are_enforced() {
+    // 65,536 array elements hit the exact hard entry ceiling; 65,537 fail closed.
+    let mut exact = String::with_capacity(65_536 * 2 + 2);
+    exact.push('[');
+    for i in 0..65_536_usize {
+        if i > 0 {
+            exact.push(',');
+        }
+        exact.push('0');
+    }
+    exact.push(']');
+    let hard_limits = Limits {
+        container_entries: Some(65_536),
+        nodes: Some(65_537),
+        ..Default::default()
+    };
+    assert!(decode(exact.as_bytes(), Some(&hard_limits)).is_ok());
+
+    let mut over = String::with_capacity(65_537 * 2 + 2);
+    over.push('[');
+    for i in 0..65_537_usize {
+        if i > 0 {
+            over.push(',');
+        }
+        over.push('0');
+    }
+    over.push(']');
+    assert_eq!(
+        reason(over.as_bytes(), &hard_limits),
+        R::CODEC_ERROR_REASON_CANONICAL_JSON_ENTRY_LIMIT
+    );
+
+    // Depth-64 nested object containing a 32 KiB string stays within default work budget
+    // when decoded with depth=64, and fails cleanly when work_bytes is tightened below its cost.
+    let payload = "a".repeat(32 * 1024);
+    let mut deep = format!(r#""{payload}""#);
+    for _ in 0..64 {
+        deep = format!(r#"{{"k":{deep}}}"#);
+    }
+    let deep_ok = Limits {
+        nesting_depth: Some(64),
+        ..Default::default()
+    };
+    assert!(decode(deep.as_bytes(), Some(&deep_ok)).is_ok());
+    let deep_tight_work = Limits {
+        nesting_depth: Some(64),
+        work_bytes: Some(u64::try_from(deep.len()).unwrap()),
+        ..Default::default()
+    };
+    assert_eq!(
+        reason(deep.as_bytes(), &deep_tight_work),
         R::CODEC_ERROR_REASON_CANONICAL_JSON_WORK_LIMIT
     );
 }

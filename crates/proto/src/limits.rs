@@ -23,7 +23,6 @@ pub(crate) const MAX_CODEC_PROTO_JSON_TOKENS: usize = max_codec_proto_json_token
 // It is not a total decoded-heap limit: boxed oneof payloads, vector capacity
 // growth, and caller-owned input need separate accounting. Keep the semantic
 // node allowance intact; SECURITY_MEMORY_MODEL.md records this runtime gap.
-pub(crate) const MAX_CODEC_PROTO_ELEMENT_MEMORY_BYTES: usize = codec_proto_element_memory_bytes();
 // Covers the generated repeated-element representation at the semantic node
 // ceiling. This factor does not estimate every nested allocation or process RSS.
 const CODEC_PROTO_ELEMENT_MEMORY_BYTES_PER_NODE: usize = 224;

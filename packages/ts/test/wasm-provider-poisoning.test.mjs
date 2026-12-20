@@ -88,6 +88,7 @@ test("a WASM trap is recovered before the next call", () => {
   const callsBeforeTrap = calls;
   assertCode("provider-failure");
   assert.equal(calls, callsBeforeTrap + 1);
+  assert.equal(wasm.recoveryCount(), recoveriesBefore + 1);
 
   wasm.setOperationHandler(() => {
     calls += 1;
@@ -99,12 +100,13 @@ test("a WASM trap is recovered before the next call", () => {
 });
 
 test("failed recovery stays closed and can retry when an instance is available", () => {
+  const recoveriesBefore = wasm.recoveryCount();
   wasm.setOperationHandler(() => {
+    wasm.setInitialized(false);
     throw new RangeError("stack overflow");
   });
   assertCode("provider-failure");
-  const recoveriesBefore = wasm.recoveryCount();
-  wasm.setInitialized(false);
+  assert.equal(wasm.recoveryCount(), recoveriesBefore);
   assertCode("provider-failure");
   assert.equal(wasm.recoveryCount(), recoveriesBefore);
   wasm.setInitialized(true);

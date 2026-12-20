@@ -65,7 +65,8 @@
       "manifests": [
         "packages/kotlin/build.gradle.kts",
         "packages/kotlin-android/build.gradle.kts"
-      ]
+      ],
+      "maxGlibcVersion": "2.34"
     }
   }
 }

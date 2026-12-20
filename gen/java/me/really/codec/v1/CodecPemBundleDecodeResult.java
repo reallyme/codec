@@ -46,7 +46,7 @@ public  final class CodecPemBundleDecodeResult extends
   private com.google.protobuf.Internal.ProtobufList<me.really.codec.v1.CodecPemBundleBlock> blocks_;
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -57,7 +57,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -68,7 +68,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -79,7 +79,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -90,7 +90,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -109,7 +109,7 @@ public  final class CodecPemBundleDecodeResult extends
 
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -122,7 +122,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -134,7 +134,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -147,7 +147,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -160,7 +160,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -170,7 +170,7 @@ public  final class CodecPemBundleDecodeResult extends
   }
   /**
    * <pre>
-   * SENSITIVE: every returned block retains protected labels and DER.
+   * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -279,7 +279,7 @@ public  final class CodecPemBundleDecodeResult extends
 
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -291,7 +291,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -301,7 +301,7 @@ public  final class CodecPemBundleDecodeResult extends
       return instance.getBlocksCount();
     }/**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -312,7 +312,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -325,7 +325,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -339,7 +339,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -351,7 +351,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -364,7 +364,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -377,7 +377,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -391,7 +391,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -404,7 +404,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>
@@ -416,7 +416,7 @@ public  final class CodecPemBundleDecodeResult extends
     }
     /**
      * <pre>
-     * SENSITIVE: every returned block retains protected labels and DER.
+     * SENSITIVE_NON_TEXT: every returned block retains protected labels and DER.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecPemBundleBlock blocks = 1 [json_name = "blocks"];</code>

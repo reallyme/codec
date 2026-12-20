@@ -13,7 +13,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.5.0
+        default: 0.5.1
       source_sha:
         description: Full commit SHA on main used for this release
         required: true
@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
           path: .release-readiness
           persist-credentials: false
 
@@ -81,7 +81,7 @@ jobs:
           toolchain: 1.100.1
 
       - name: Install dependency maintenance tools
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@17db32337b3715288dea8304bf85edea507ed2df # v2.91.4
         with:
           tool: cargo-audit@0.23.0
           fallback: none
@@ -159,7 +159,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
           path: .release-readiness
           persist-credentials: false
 
@@ -223,7 +223,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
           path: .release-readiness
           persist-credentials: false
 
@@ -246,6 +246,14 @@ jobs:
           path: build/kotlin-native-resources
           merge-multiple: true
 
+      - name: Authenticate release-readiness package
+        run: node scripts/run_pinned_release_readiness.mjs --check-pins
+
+      - name: Verify Linux glibc compatibility floor
+        run: |
+          bash scripts/verify_linux_glibc_floor.sh build/kotlin-native-resources
+          node .release-readiness/scripts/run-consumer-check.mjs --check-jni-glibc build/kotlin-native-resources 2.34
+
       - name: Write native checksum manifest
         run: node scripts/write_native_manifest.mjs build/kotlin-native-resources build/kotlin-native-resources/me/really/codec/native/native-manifest.json
 
@@ -254,9 +262,6 @@ jobs:
         run: ./gradlew check publishAllPublicationsToLocalReleaseRepository -Preallyme.maven.localReleaseRepositoryDir="$MAVEN_REPOSITORY" -Preallyme.codec.nativeResourcesDir=${{ github.workspace }}/build/kotlin-native-resources -Preallyme.codec.requireFullNativeResources=true
         env:
           MAVEN_REPOSITORY: ${{ runner.temp }}/maven-jvm
-
-      - name: Authenticate release-readiness package
-        run: node scripts/run_pinned_release_readiness.mjs --check-pins
 
       - name: Verify published dependency metadata
         shell: bash
@@ -325,7 +330,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
           path: .release-readiness
           persist-credentials: false
 

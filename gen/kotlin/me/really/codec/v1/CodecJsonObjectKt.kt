@@ -37,7 +37,7 @@ public object CodecJsonObjectKt {
     public class MembersProxy private constructor() : com.google.protobuf.kotlin.DslProxy()
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`
@@ -49,7 +49,7 @@ public object CodecJsonObjectKt {
       )
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`
@@ -62,7 +62,7 @@ public object CodecJsonObjectKt {
     }
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`
@@ -76,7 +76,7 @@ public object CodecJsonObjectKt {
     }
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`
@@ -89,7 +89,7 @@ public object CodecJsonObjectKt {
     }
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`
@@ -103,7 +103,7 @@ public object CodecJsonObjectKt {
     }
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`
@@ -117,7 +117,7 @@ public object CodecJsonObjectKt {
     }
     /**
      * ```
-     * SENSITIVE: ordered members retain caller-controlled payloads.
+     * SENSITIVE_NON_TEXT: ordered members retain caller-controlled payloads.
      * ```
      *
      * `repeated .reallyme.codec.v1.CodecJsonMember members = 1 [json_name = "members"];`

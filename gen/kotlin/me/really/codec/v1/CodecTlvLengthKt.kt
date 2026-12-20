@@ -62,7 +62,7 @@ public object CodecTlvLengthKt {
 
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint64 declared_value_length = 2 [json_name = "declaredValueLength"];`
@@ -76,7 +76,7 @@ public object CodecTlvLengthKt {
       }
     /**
      * ```
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * ```
      *
      * `uint64 declared_value_length = 2 [json_name = "declaredValueLength"];`

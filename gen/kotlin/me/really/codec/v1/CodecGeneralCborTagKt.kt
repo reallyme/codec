@@ -31,7 +31,7 @@ public object CodecGeneralCborTagKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 tag = 1 [json_name = "tag"];`
@@ -45,7 +45,7 @@ public object CodecGeneralCborTagKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 tag = 1 [json_name = "tag"];`

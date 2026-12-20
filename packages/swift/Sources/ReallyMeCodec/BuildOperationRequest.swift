@@ -44,7 +44,7 @@ func multicodecLookupPrefixOperationRequestBytes(
     var request = ReallyMeProtoCodecMulticodecLookupPrefixRequest()
     request.value = Data(bytes)
     defer {
-        ReallyMeCodecMemory.clearOwned(&request.value)
+        ReallyMeCodecMemory.clearDataField(&request, \.value)
     }
     return try operationRequest(.multicodecLookupPrefix(request), maxFfiInputLength: maxFfiInputLength)
 }
@@ -76,7 +76,7 @@ func dagCborVerifyCidOperationRequestBytes(
     request.cid = cid
     request.payload = Data(payload)
     defer {
-        ReallyMeCodecMemory.clearOwned(&request.payload)
+        ReallyMeCodecMemory.clearDataField(&request, \.payload)
     }
     return try operationRequest(.dagCborVerifyCid(request), maxFfiInputLength: maxFfiInputLength)
 }
@@ -86,11 +86,17 @@ func pemDecodeOperationRequestBytes(
     options: ReallyMePemDecodeOptions,
     maxFfiInputLength: Int
 ) throws(ReallyMeCodecError) -> [UInt8] {
+    if let maxInputLen = options.maxInputLen, maxInputLen == 0 {
+        throw ReallyMeCodecError.invalidInput
+    }
+    if let maxDerLen = options.maxDerLen, maxDerLen == 0 {
+        throw ReallyMeCodecError.invalidInput
+    }
     try requireBoundaryAggregate([pem.count], maxFfiInputLength: maxFfiInputLength)
     var request = ReallyMeProtoCodecPemDecodeRequest()
     request.pem = Data(pem)
     defer {
-        ReallyMeCodecMemory.clearOwned(&request.pem)
+        ReallyMeCodecMemory.clearDataField(&request, \.pem)
     }
     var protoOptions = ReallyMeProtoCodecPemDecodeOptions()
     protoOptions.allowedLabels = options.allowedLabels.map { protoPemLabel(from: $0) }
@@ -106,7 +112,10 @@ func pemEncodeOperationRequestBytes(
     options: ReallyMePemEncodeOptions,
     maxFfiInputLength: Int
 ) throws(ReallyMeCodecError) -> [UInt8] {
-    if let lineWidth = options.lineWidth, lineWidth > 76 {
+    if let maxDerLen = options.maxDerLen, maxDerLen == 0 {
+        throw ReallyMeCodecError.invalidInput
+    }
+    if let lineWidth = options.lineWidth, lineWidth == 0 || lineWidth > 76 {
         throw ReallyMeCodecError.invalidInput
     }
     try requireBoundaryAggregate([der.count], maxFfiInputLength: maxFfiInputLength)
@@ -114,7 +123,7 @@ func pemEncodeOperationRequestBytes(
     request.label = protoPemLabel(from: label)
     request.der = Data(der)
     defer {
-        ReallyMeCodecMemory.clearOwned(&request.der)
+        ReallyMeCodecMemory.clearDataField(&request, \.der)
     }
     var protoOptions = ReallyMeProtoCodecPemEncodeOptions()
     protoOptions.maxDerLen = options.maxDerLen ?? 0

@@ -132,7 +132,7 @@ public  final class CodecGeneralCborHeader extends
   private long argument_;
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -144,7 +144,7 @@ public  final class CodecGeneralCborHeader extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -156,7 +156,7 @@ public  final class CodecGeneralCborHeader extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -168,7 +168,7 @@ public  final class CodecGeneralCborHeader extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -512,7 +512,7 @@ public  final class CodecGeneralCborHeader extends
 
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -524,7 +524,7 @@ public  final class CodecGeneralCborHeader extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -536,7 +536,7 @@ public  final class CodecGeneralCborHeader extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>optional uint64 argument = 3 [json_name = "argument"];</code>
@@ -550,7 +550,7 @@ public  final class CodecGeneralCborHeader extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>optional uint64 argument = 3 [json_name = "argument"];</code>

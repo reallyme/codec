@@ -31,6 +31,15 @@ enum ReallyMeCodecMemory {
         }
     }
 
+    /// Release the generated property's reference before mutating the bytes.
+    /// A computed SwiftProtobuf setter can retain the original storage until
+    /// an inout access ends, forcing Data to wipe a copy instead.
+    static func clearDataField<Message>(_ message: inout Message, _ field: WritableKeyPath<Message, Data>) {
+        var bytes = Data()
+        swap(&message[keyPath: field], &bytes)
+        clearOwned(&bytes)
+    }
+
     private static func clear(_ buffer: UnsafeMutableRawBufferPointer) {
         guard let baseAddress = buffer.baseAddress, !buffer.isEmpty else {
             return

@@ -46,7 +46,7 @@ public  final class CodecGeneralCborTag extends
   private long tag_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -58,7 +58,7 @@ public  final class CodecGeneralCborTag extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -70,7 +70,7 @@ public  final class CodecGeneralCborTag extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -226,7 +226,7 @@ public  final class CodecGeneralCborTag extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -238,7 +238,7 @@ public  final class CodecGeneralCborTag extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -252,7 +252,7 @@ public  final class CodecGeneralCborTag extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 tag = 1 [json_name = "tag"];</code>

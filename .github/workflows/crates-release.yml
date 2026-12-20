@@ -11,7 +11,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.5.0
+        default: 0.5.1
       source_sha:
         description: Copy the full source SHA from the successful Crates Package Preflight summary
         required: true
@@ -71,7 +71,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
           path: .release-readiness
           persist-credentials: false
 
@@ -118,7 +118,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: 2344e518ce662c371cb030d64c1d7615d47c873b
+          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
           path: .release-readiness
           persist-credentials: false
 

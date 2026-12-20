@@ -5,7 +5,7 @@ PEM, DER and definite TLV framing.
 
 ```toml
 [dependencies]
-reallyme-codec = "0.5.0"
+reallyme-codec = "0.5.1"
 ```
 
 ```rust

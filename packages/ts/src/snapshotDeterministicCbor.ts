@@ -10,6 +10,7 @@ import {
   MAX_DETERMINISTIC_CBOR_NESTING_DEPTH,
 } from "./proto/generated/limits.js";
 import { ReallyMeCodecError } from "./errors.js";
+import { ensureBytesInput } from "./readOutput.js";
 import { invalidCborInput, isRecord } from "./validateDagCbor.js";
 
 export type DeterministicCborValidationState = {
@@ -195,6 +196,7 @@ export const snapshotDeterministicCborBytes = (
   value: Uint8Array,
   maximum: number,
 ): Uint8Array => {
+  ensureBytesInput(value);
   const expectedLength = value.length;
   if (expectedLength > maximum) {
     return invalidCborInput();

@@ -198,4 +198,77 @@ fn sets_reserve_actual_children_with_bounded_document_allocations() {
         ),
         proto::CodecDerErrorReason::SetOrdering,
     );
+
+    // An oversized SEQUENCE schema against an empty payload must not
+    // preallocate for unparsed schema children before reading the body.
+    // Decoding the 4,095-child protobuf request itself uses ~262 KiB; pre-fix
+    // result.children preallocation added >500 KiB on top.
+    let bloated_sequence = schema(
+        proto::CodecDerType::CODEC_DER_TYPE_SEQUENCE,
+        vec![null(); 4_095],
+    );
+    rejected(
+        execute(vec![0x30, 0x00], bloated_sequence, None, 384 * 1024),
+        proto::CodecDerErrorReason::TruncatedInput,
+    );
+
+    // Element-budget exhaustion takes precedence over decoding an invalid child header,
+    // matching borrowed DerReader error precedence.
+    let two_nulls = schema(
+        proto::CodecDerType::CODEC_DER_TYPE_SEQUENCE,
+        vec![null(), null()],
+    );
+    let truncated_second_input = vec![0x30, 0x03, 0x05, 0x00, 0x05];
+    let limit_two = proto::CodecDerLimits {
+        elements: Some(2),
+        ..Default::default()
+    };
+    rejected(
+        execute(
+            truncated_second_input.clone(),
+            two_nulls,
+            Some(limit_two.clone()),
+            SMALL_ALLOCATION_CEILING,
+        ),
+        proto::CodecDerErrorReason::TooManyElements,
+    );
+    let reader_limits = reallyme_codec::der::DerLimits::try_from(&limit_two).unwrap();
+    let reader_err = reallyme_codec::der::decode_der(&truncated_second_input, reader_limits, |r| {
+        r.read_sequence(|seq| {
+            seq.read_null()?;
+            seq.read_null()
+        })
+    })
+    .unwrap_err();
+    assert_eq!(
+        reader_err.reason(),
+        reallyme_codec::der::DerErrorReason::TooManyElements
+    );
+
+    // SET_OF containing an invalid child (non-canonical BOOLEAN 0x01) followed by a
+    // truncated child must report the earlier invalid-child error in both contract and reader.
+    let set_of_booleans = schema(
+        proto::CodecDerType::CODEC_DER_TYPE_SET_OF,
+        vec![schema(proto::CodecDerType::CODEC_DER_TYPE_BOOLEAN, vec![])],
+    );
+    let invalid_then_truncated = vec![0x31, 0x04, 0x01, 0x01, 0x01, 0x01];
+    rejected(
+        execute(
+            invalid_then_truncated.clone(),
+            set_of_booleans,
+            None,
+            SMALL_ALLOCATION_CEILING,
+        ),
+        proto::CodecDerErrorReason::NonCanonicalEncoding,
+    );
+    let set_reader_err = reallyme_codec::der::decode_der(
+        &invalid_then_truncated,
+        reallyme_codec::der::DerLimits::default(),
+        |r| r.read_set_of(|item| item.read_boolean().map(|_| ())),
+    )
+    .unwrap_err();
+    assert_eq!(
+        set_reader_err.reason(),
+        reallyme_codec::der::DerErrorReason::NonCanonicalEncoding
+    );
 }

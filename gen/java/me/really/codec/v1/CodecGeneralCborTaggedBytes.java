@@ -46,7 +46,7 @@ public  final class CodecGeneralCborTaggedBytes extends
   private long tag_;
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -58,7 +58,7 @@ public  final class CodecGeneralCborTaggedBytes extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -70,7 +70,7 @@ public  final class CodecGeneralCborTaggedBytes extends
   }
   /**
    * <pre>
-   * SENSITIVE: observations retain caller-controlled scalar payloads.
+   * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
    * </pre>
    *
    * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -273,7 +273,7 @@ public  final class CodecGeneralCborTaggedBytes extends
 
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -285,7 +285,7 @@ public  final class CodecGeneralCborTaggedBytes extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>uint64 tag = 1 [json_name = "tag"];</code>
@@ -299,7 +299,7 @@ public  final class CodecGeneralCborTaggedBytes extends
     }
     /**
      * <pre>
-     * SENSITIVE: observations retain caller-controlled scalar payloads.
+     * SENSITIVE_NON_TEXT: observations retain caller-controlled scalar payloads.
      * </pre>
      *
      * <code>uint64 tag = 1 [json_name = "tag"];</code>

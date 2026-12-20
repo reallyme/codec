@@ -50,14 +50,16 @@ fn compatibility_matches_established_pem_admission_and_exact_der() {
                     parity(format!("-----BEGIN {label}-----{newline}{spaced}{newline}-----END {label}-----").as_bytes());
                 }
             }
-            for headers in [
-                "Name: Value\n\n",
-                "Name: Value\r\n\r\n",
-                "Broken header\n\n",
+            for (headers, body_newline) in [
+                ("Name: Value\n\n", "\n"),
+                ("Name: Value\r\n\r\n", "\r\n"),
+                ("Broken header\n\n", "\n"),
             ] {
                 parity(
-                    format!("-----BEGIN {label}-----\n{headers}{encoded}\n-----END {label}-----")
-                        .as_bytes(),
+                    format!(
+                        "-----BEGIN {label}-----\n{headers}{encoded}{body_newline}-----END {label}-----"
+                    )
+                    .as_bytes(),
                 );
             }
         }
@@ -217,4 +219,103 @@ fn strict_armor_boundaries_occupy_separate_lines() {
             2
         );
     }
+    assert!(decode_pem_bundle(format!("{block}\n\u{000c}").as_bytes(), &options).is_err());
+}
+
+#[test]
+fn bundle_options_enforce_hard_ceilings() {
+    let block = b"-----BEGIN CERTIFICATE-----\nAQID\n-----END CERTIFICATE-----\n";
+    let over_16_mib = 16 * 1024 * 1024 + 1;
+    for options in [
+        CodecPemBundleDecodeOptions::default().with_max_input_len(over_16_mib),
+        CodecPemBundleDecodeOptions::default().with_max_input_len(u32::MAX),
+        CodecPemBundleDecodeOptions::default().with_max_der_len(over_16_mib),
+        CodecPemBundleDecodeOptions::default().with_max_der_len(u32::MAX),
+        CodecPemBundleDecodeOptions::default().with_max_blocks(4_097),
+        CodecPemBundleDecodeOptions::default().with_max_blocks(u32::MAX),
+    ] {
+        assert_eq!(
+            decode_pem_bundle(block, &options).err(),
+            Some(PemError::InvalidOptions)
+        );
+    }
+}
+
+#[test]
+fn compatible_mode_splits_earliest_header_separator_and_rejects_control_labels() {
+    let crlf_header_lf_gap =
+        b"-----BEGIN CERTIFICATE-----\r\nProc-Type: 4,ENCRYPTED\r\n\r\nAQID\n\nBAUG\n-----END CERTIFICATE-----\n";
+    let decoded = decode_pem_bundle(crlf_header_lf_gap, &compatible()).unwrap();
+    assert_eq!(decoded.blocks.len(), 1);
+    assert_eq!(decoded.blocks[0].der.as_ref(), &[1, 2, 3, 4, 5, 6]);
+
+    for control in [b'\0', b'\n', b'\r', 0x1b, 0x7f] {
+        let mut crafted = b"-----BEGIN A".to_vec();
+        crafted.push(control);
+        crafted.extend_from_slice(b"B-----\nAQID\n-----END A");
+        crafted.push(control);
+        crafted.extend_from_slice(b"B-----\n");
+        assert_eq!(
+            decode_pem_bundle(&crafted, &compatible()).err(),
+            Some(PemError::InvalidBoundary)
+        );
+    }
+}
+
+#[test]
+fn streaming_pem_encode_and_ascii_bundle_decode_preserve_exact_semantics() {
+    use codec_pem::{encode_pem, PemEncodeOptions, PemLabel, PemLineEnding};
+
+    let der: Vec<u8> = (0..257).map(|i| u8::try_from(i % 251).unwrap()).collect();
+    for line_width in [1_usize, 4, 13, 63, 64, 75, 76] {
+        for line_ending in [PemLineEnding::Lf, PemLineEnding::Crlf] {
+            let options = PemEncodeOptions {
+                line_width,
+                line_ending,
+                ..PemEncodeOptions::default()
+            };
+            let armored = encode_pem(PemLabel::PrivateKey, &der, options).unwrap();
+            let decoded =
+                decode_pem_bundle(armored.as_bytes(), &CodecPemBundleDecodeOptions::default())
+                    .unwrap();
+            assert_eq!(decoded.blocks.len(), 1);
+            assert_eq!(decoded.blocks[0].der.as_ref(), der.as_slice());
+        }
+    }
+
+    // ASCII vertical tab (0x0b) and form feed (0x0c) are Unicode whitespace in COMPATIBLE mode.
+    let vt_ff = b"-----BEGIN CERT-----\nAQ\x0bID\x0c\n-----END CERT-----\n";
+    let decoded = decode_pem_bundle(vt_ff, &compatible()).unwrap();
+    assert_eq!(decoded.blocks[0].der.as_ref(), &[1, 2, 3]);
+
+    // Mid-stream '=' padding at a 256-byte chunk boundary must still fail closed.
+    let mut padded_mid = b"-----BEGIN CERT-----\n".to_vec();
+    padded_mid.extend_from_slice(&b"A".repeat(254));
+    padded_mid.extend_from_slice(b"==\nAAAA\n-----END CERT-----\n");
+    assert_eq!(
+        decode_pem_bundle(&padded_mid, &CodecPemBundleDecodeOptions::default()).err(),
+        Some(PemError::InvalidBase64)
+    );
+
+    // Blank lines and trailing form-feed (\x0c):
+    // In COMPATIBLE mode, an unheadered blank line triggers legacy RFC 1421 header splitting
+    // (matching `pem::parse_many`), whereas STRICT treats '\n' as body line-folding whitespace.
+    let blank_line_pem = b"-----BEGIN CERT-----\nAQID\n\nBAUG\n-----END CERT-----\n";
+    parity(blank_line_pem);
+    assert_eq!(
+        decode_pem_bundle(blank_line_pem, &compatible()).err(),
+        Some(PemError::InvalidBody)
+    );
+    let strict_blank =
+        decode_pem_bundle(blank_line_pem, &CodecPemBundleDecodeOptions::default()).unwrap();
+    assert_eq!(strict_blank.blocks[0].der.as_ref(), &[1, 2, 3, 4, 5, 6]);
+
+    let trailing_ff = b"-----BEGIN CERT-----\nAQID\n-----END CERT-----\n\x0c";
+    parity(trailing_ff);
+    let compat_ff = decode_pem_bundle(trailing_ff, &compatible()).unwrap();
+    assert_eq!(compat_ff.blocks[0].der.as_ref(), &[1, 2, 3]);
+    assert_eq!(
+        decode_pem_bundle(trailing_ff, &CodecPemBundleDecodeOptions::default()).err(),
+        Some(PemError::MissingBegin)
+    );
 }

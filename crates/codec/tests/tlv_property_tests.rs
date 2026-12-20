@@ -30,7 +30,23 @@ fn end_of_contents_and_zero_initial_high_tag_groups_are_not_definite_values() {
         for input in [&[0, 0][..], &[0x5f, 0, 0], &[0x5f, 0x80, 1, 0]] {
             assert!(tlv::read_header(input, &options).is_err());
         }
+        assert_eq!(
+            tlv::read_length(&[], &options).err().unwrap().reason(),
+            ErrorReason::EmptyInput
+        );
     }
+    let der = options(Profile::CODEC_TLV_PROFILE_ASN1_DER_FRAMING);
+    assert_eq!(
+        tlv::read_header(&[0x20, 0x00], &der)
+            .err()
+            .unwrap()
+            .reason(),
+        ErrorReason::InvalidIdentifier
+    );
+    assert_eq!(
+        tlv::read_identifier(&[0x20], &der).err().unwrap().reason(),
+        ErrorReason::InvalidIdentifier
+    );
 }
 
 #[test]

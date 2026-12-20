@@ -35,7 +35,7 @@ public object CodecGeneralCborIntegerKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool negative = 1 [json_name = "negative"];`
@@ -49,7 +49,7 @@ public object CodecGeneralCborIntegerKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool negative = 1 [json_name = "negative"];`
@@ -60,7 +60,7 @@ public object CodecGeneralCborIntegerKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 argument = 2 [json_name = "argument"];`
@@ -74,7 +74,7 @@ public object CodecGeneralCborIntegerKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 argument = 2 [json_name = "argument"];`

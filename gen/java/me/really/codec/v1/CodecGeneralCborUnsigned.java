@@ -45,7 +45,7 @@ public  final class CodecGeneralCborUnsigned extends
   private long argument_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 1 [json_name = "argument"];</code>
@@ -57,7 +57,7 @@ public  final class CodecGeneralCborUnsigned extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 1 [json_name = "argument"];</code>
@@ -69,7 +69,7 @@ public  final class CodecGeneralCborUnsigned extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 argument = 1 [json_name = "argument"];</code>
@@ -178,7 +178,7 @@ public  final class CodecGeneralCborUnsigned extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 argument = 1 [json_name = "argument"];</code>
@@ -190,7 +190,7 @@ public  final class CodecGeneralCborUnsigned extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 argument = 1 [json_name = "argument"];</code>
@@ -204,7 +204,7 @@ public  final class CodecGeneralCborUnsigned extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 argument = 1 [json_name = "argument"];</code>

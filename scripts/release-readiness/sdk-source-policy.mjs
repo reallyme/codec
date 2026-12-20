@@ -37,7 +37,7 @@ export function assertSdkSourcePolicies(context) {
     auditedConcurrencyBridges: [
       {
         path: "packages/swift/Sources/ReallyMeCodec/RustCAbiLibrary.swift",
-        digest: "f605bd21e689082925217746e1603fe82307346eeabd007184c72d2678246770",
+        digest: "60a35c57a872c0da7228c009a7f15024bba89677f1f0141bd5d25ed9129c634d",
         reason: "The immutable dlopen handle is retained for every function call and closed only after the last owning reference ends.",
         tokens: ["@unchecked Sendable"],
       },
@@ -51,7 +51,7 @@ export function assertSdkSourcePolicies(context) {
     verification: [
       { roles: ["format"], command: process.execPath, args: ["scripts/check_swift_source_style.mjs", "format"] },
       { roles: ["lint"], command: process.execPath, args: ["scripts/check_swift_source_style.mjs", "lint"] },
-      { roles: ["build", "test"], command: "swift", args: ["test", "--arch", "arm64",
+      { roles: ["build", "test"], command: "swift", args: ["test", "--arch", process.arch === "arm64" ? "arm64" : "x86_64",
         "-Xswiftc", "-warnings-as-errors", "-Xswiftc", "-strict-concurrency=complete"] },
     ],
   });

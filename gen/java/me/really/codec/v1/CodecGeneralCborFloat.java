@@ -92,7 +92,7 @@ public  final class CodecGeneralCborFloat extends
   private long bits_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 bits = 2 [json_name = "bits"];</code>
@@ -104,7 +104,7 @@ public  final class CodecGeneralCborFloat extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 bits = 2 [json_name = "bits"];</code>
@@ -116,7 +116,7 @@ public  final class CodecGeneralCborFloat extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>uint64 bits = 2 [json_name = "bits"];</code>
@@ -276,7 +276,7 @@ public  final class CodecGeneralCborFloat extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 bits = 2 [json_name = "bits"];</code>
@@ -288,7 +288,7 @@ public  final class CodecGeneralCborFloat extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 bits = 2 [json_name = "bits"];</code>
@@ -302,7 +302,7 @@ public  final class CodecGeneralCborFloat extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>uint64 bits = 2 [json_name = "bits"];</code>

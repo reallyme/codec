@@ -82,7 +82,7 @@ public object CodecGeneralCborFloatPropertiesKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool finite = 3 [json_name = "finite"];`
@@ -96,7 +96,7 @@ public object CodecGeneralCborFloatPropertiesKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool finite = 3 [json_name = "finite"];`
@@ -107,7 +107,7 @@ public object CodecGeneralCborFloatPropertiesKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool nan = 4 [json_name = "nan"];`
@@ -121,7 +121,7 @@ public object CodecGeneralCborFloatPropertiesKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `bool nan = 4 [json_name = "nan"];`
@@ -132,7 +132,7 @@ public object CodecGeneralCborFloatPropertiesKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];`
@@ -146,7 +146,7 @@ public object CodecGeneralCborFloatPropertiesKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 widened_binary64_bits = 5 [json_name = "widenedBinary64Bits"];`

@@ -35,7 +35,7 @@ ktlint {
 }
 
 group = "me.really"
-version = "0.5.0"
+version = "0.5.1"
 
 // AGP's publication component reads these generated configurations, rather
 // than releaseApiElements/releaseRuntimeElements. Keep the implicit identity
@@ -227,7 +227,10 @@ dependencies {
         version { strictly("[4.37.0,5.0.0)") }
     }
     api("org.jetbrains.kotlin:kotlin-stdlib") {
-        version { strictly("[2.4.21,3.0.0)") }
+        version {
+            strictly("[2.4.21,3.0.0)")
+            prefer("2.4.21")
+        }
     }
     constraints {
         api("org.jetbrains:annotations") {

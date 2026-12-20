@@ -67,6 +67,25 @@ fn verify_rejects_invalid_uppercase_base32_payload() {
     assert_eq!(verification.status(), CidVerificationStatus::NonCanonical);
     assert_eq!(verification.expected_cid(), cid);
     assert_eq!(verification.actual_cid(), cid);
+    assert!(!is_valid_cid_string(&invalid_upper_payload));
+    assert!(try_parse_cid(&invalid_upper_payload).is_none());
+
+    // Identity multibase ('\0' + raw binary) must never be admitted as CID text.
+    let raw_binary = format!(
+        "\0{}",
+        String::from_utf8_lossy(&Cid::try_from(cid.as_str()).unwrap().to_bytes())
+    );
+    assert!(!is_valid_cid_string(&raw_binary));
+    assert!(try_parse_cid(&raw_binary).is_none());
+    let mut identity_ascii = vec![0x00, 0x01, 0x71, 0x12, 0x04];
+    identity_ascii.extend_from_slice(b"abcd");
+    let identity_str = core::str::from_utf8(&identity_ascii).unwrap();
+    assert!(!is_valid_cid_string(identity_str));
+    assert!(try_parse_cid(identity_str).is_none());
+    assert_eq!(
+        verify_dag_cbor_cid(identity_str, &bytes).unwrap().status(),
+        CidVerificationStatus::InvalidCid
+    );
 }
 
 #[test]

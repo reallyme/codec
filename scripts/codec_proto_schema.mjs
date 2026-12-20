@@ -217,6 +217,70 @@ function validateScalarFieldClassifications() {
       fail(`sensitive protobuf owner ${messageName} does not name a schema message`);
     }
   }
+  // Verify every `// SENSITIVE_NON_TEXT:` comment on a non-bytes/string field
+  // is covered by `codecProtoSensitiveNonTextFieldClassifications`.
+  // Locate brace bounds on structuralProtoSource (1:1 character offsets with
+  // protoSource) so braces inside comments or string literals never corrupt
+  // block slicing.
+  for (const messageMatch of structuralProtoSource.matchAll(
+    /^message\s+([A-Z][A-Za-z0-9]*)\s*\{/gmu,
+  )) {
+    const message = messageMatch[1];
+    const openIndex = messageMatch.index + messageMatch[0].lastIndexOf("{");
+    const closeIndex = findMatchingBrace(structuralProtoSource, openIndex);
+    const rawBody = protoSource.slice(openIndex + 1, closeIndex);
+    const sensitiveCommentedField =
+      /\/\/\s*SENSITIVE_NON_TEXT:[^\n]*(?:\n\s*\/\/[^\n]*)*\n\s*(?:(optional|required|repeated)\s+)?(\w+)\s+([a-z][a-z0-9_]*)\s*=\s*\d+/gu;
+    for (const fieldMatch of rawBody.matchAll(sensitiveCommentedField)) {
+      const label = fieldMatch[1];
+      const typeName = fieldMatch[2];
+      const fieldName = fieldMatch[3];
+      if (typeName === "bytes" || typeName === "string") {
+        continue;
+      }
+      let expectedKind = typeName;
+      if (label === "repeated" && typeName.startsWith("Codec")) {
+        expectedKind = "repeated-message";
+      } else if (
+        label !== "repeated" &&
+        typeName.startsWith("Codec") &&
+        !codecEnumTypeNames.has(typeName)
+      ) {
+        expectedKind = "message-field";
+      }
+      const key = `${message}.${fieldName}:${expectedKind}`;
+      if (!nonTextClassificationKeys.has(key)) {
+        fail(`unclassified SENSITIVE non-text protobuf field ${key}`);
+      }
+    }
+  }
+  // Verify transitive sensitive-owner closure: any schema message embedding a
+  // sensitive message (directly or transitively) must be redacted too.
+  const sensitiveSet = new Set(sensitiveMessageNames);
+  const directChildren = new Map();
+  for (const message of schemaMessageNames) {
+    const childMessages = messageFields(message)
+      .map((field) => field.typeName)
+      .filter((typeName) => schemaMessageNames.has(typeName));
+    directChildren.set(message, childMessages);
+  }
+  const transitiveSensitive = new Set(sensitiveSet);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [message, children] of directChildren) {
+      if (transitiveSensitive.has(message)) continue;
+      if (children.some((child) => transitiveSensitive.has(child))) {
+        transitiveSensitive.add(message);
+        changed = true;
+      }
+    }
+  }
+  for (const message of transitiveSensitive) {
+    if (!sensitiveSet.has(message)) {
+      fail(`protobuf message ${message} transitively contains a sensitive message and must be listed in codecProtoSensitiveOwnerMessages`);
+    }
+  }
 }
 
 

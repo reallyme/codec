@@ -143,7 +143,7 @@ pub(crate) fn validate_key_binding_wasm(
         algorithm.as_ref().map(|value| value.as_str()),
         &multikey,
     )
-    .map_err(|_| invalid_input())?;
+    .map_err(map_multikey_boundary_error)?;
     Ok(())
 }
 

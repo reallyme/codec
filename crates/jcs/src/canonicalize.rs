@@ -33,6 +33,9 @@ fn descend(depth: usize) -> Result<usize, JcsError> {
 /// Compares two strings by their UTF-16 code units, as RFC 8785 requires
 /// for object member ordering.
 fn utf16_cmp(left: &str, right: &str) -> Ordering {
+    if left.is_ascii() && right.is_ascii() {
+        return left.as_bytes().cmp(right.as_bytes());
+    }
     left.encode_utf16().cmp(right.encode_utf16())
 }
 
@@ -91,18 +94,32 @@ fn write_sensitive_canonical(
         }
         SensitiveJsonValue::Object(values) => {
             let child_depth = descend(depth)?;
-            let mut keys: Vec<&String> = values.keys().collect();
-            keys.sort_by(|left, right| utf16_cmp(left, right));
-
             output.push('{');
-            for (index, key) in keys.iter().enumerate() {
-                if index > 0 {
-                    output.push(',');
+            if values.keys().all(|key| key.is_ascii()) {
+                // BTreeMap iterates in UTF-8 byte order, which equals UTF-16
+                // code-unit order when every key in the object is ASCII.
+                for (index, (key, value)) in values.iter().enumerate() {
+                    if index > 0 {
+                        output.push(',');
+                    }
+                    write_escaped_string(key, output);
+                    output.push(':');
+                    write_sensitive_canonical(value, child_depth, output)?;
                 }
-                write_escaped_string(key, output);
-                output.push(':');
-                let value = values.get(*key).ok_or(JcsError::SerializationError)?;
-                write_sensitive_canonical(value, child_depth, output)?;
+            } else {
+                let mut entries: Vec<(&String, &SensitiveJsonValue)> = values
+                    .iter()
+                    .map(|(key, value)| (key, value.as_ref()))
+                    .collect();
+                entries.sort_by(|left, right| utf16_cmp(left.0, right.0));
+                for (index, (key, value)) in entries.iter().enumerate() {
+                    if index > 0 {
+                        output.push(',');
+                    }
+                    write_escaped_string(key, output);
+                    output.push(':');
+                    write_sensitive_canonical(value, child_depth, output)?;
+                }
             }
             output.push('}');
         }
@@ -152,20 +169,16 @@ fn canonical_sensitive_object_len(
     depth: usize,
 ) -> Result<usize, JcsError> {
     let child_depth = descend(depth)?;
-    let mut keys: Vec<&String> = values.keys().collect();
-    keys.sort_by(|left, right| utf16_cmp(left, right));
-
     let mut length = "{"
         .len()
         .checked_add("}".len())
         .ok_or(JcsError::SerializationError)?;
-    for (index, key) in keys.iter().enumerate() {
+    for (index, (key, value)) in values.iter().enumerate() {
         if index > 0 {
             length = length
                 .checked_add(",".len())
                 .ok_or(JcsError::SerializationError)?;
         }
-        let value = values.get(*key).ok_or(JcsError::SerializationError)?;
         let value_length = canonicalized_sensitive_len(value, child_depth)?;
         length = length
             .checked_add(escaped_string_len(key)?)
@@ -229,6 +242,24 @@ fn escaped_string_len(value: &str) -> Result<usize, JcsError> {
         .len()
         .checked_add("\"".len())
         .ok_or(JcsError::SerializationError)?;
+    if value.is_ascii() {
+        // ASCII bytes cannot encode Unicode noncharacters (0xFDD0..=0xFDEF,
+        // 0xFFFE, 0xFFFF), so byte scanning computes the exact escaped length.
+        let mut extra = 0_usize;
+        for &byte in value.as_bytes() {
+            extra = match byte {
+                b'"' | b'\\' | 0x08 | b'\t' | b'\n' | 0x0c | b'\r' => {
+                    extra.checked_add(1).ok_or(JcsError::SerializationError)?
+                }
+                0x00..=0x1f => extra.checked_add(5).ok_or(JcsError::SerializationError)?,
+                _ => extra,
+            };
+        }
+        return length
+            .checked_add(value.len())
+            .and_then(|total| total.checked_add(extra))
+            .ok_or(JcsError::SerializationError);
+    }
     for character in value.chars() {
         let scalar = u32::from(character);
         if (0xfdd0..=0xfdef).contains(&scalar) || scalar & 0xfffe == 0xfffe {
@@ -253,23 +284,34 @@ fn write_escaped_string(value: &str, output: &mut String) {
     const HEX: &[u8; 16] = b"0123456789abcdef";
 
     output.push('"');
-    for character in value.chars() {
-        match character {
-            '"' => output.push_str("\\\""),
-            '\\' => output.push_str("\\\\"),
-            '\u{08}' => output.push_str("\\b"),
-            '\t' => output.push_str("\\t"),
-            '\n' => output.push_str("\\n"),
-            '\u{0c}' => output.push_str("\\f"),
-            '\r' => output.push_str("\\r"),
-            '\u{00}'..='\u{1f}' => {
-                let byte = character as u8;
+    // Every character requiring JSON escaping is a single-byte ASCII byte
+    // (< 0x80), which never occurs inside a multi-byte UTF-8 sequence.
+    let mut run_start = 0_usize;
+    for (index, &byte) in value.as_bytes().iter().enumerate() {
+        if byte > 0x1f && byte != b'"' && byte != b'\\' {
+            continue;
+        }
+        if let Some(unescaped) = value.get(run_start..index) {
+            output.push_str(unescaped);
+        }
+        match byte {
+            b'"' => output.push_str("\\\""),
+            b'\\' => output.push_str("\\\\"),
+            0x08 => output.push_str("\\b"),
+            b'\t' => output.push_str("\\t"),
+            b'\n' => output.push_str("\\n"),
+            0x0c => output.push_str("\\f"),
+            b'\r' => output.push_str("\\r"),
+            _ => {
                 output.push_str("\\u00");
                 output.push(char::from(HEX[usize::from(byte >> 4)]));
                 output.push(char::from(HEX[usize::from(byte & 0x0f)]));
             }
-            _ => output.push(character),
         }
+        run_start = index.saturating_add(1);
+    }
+    if let Some(tail) = value.get(run_start..) {
+        output.push_str(tail);
     }
     output.push('"');
 }

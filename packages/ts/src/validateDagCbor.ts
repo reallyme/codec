@@ -6,6 +6,8 @@ import { MAX_CODEC_BOUNDARY_NODES } from "./boundary.js";
 import type { ReallyMeCborMapEntry, ReallyMeCborValue } from "./cborValues.js";
 import {
   MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES,
+  MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
+  MAX_DETERMINISTIC_CBOR_NESTING_DEPTH,
   MAX_DETERMINISTIC_CBOR_NODES,
   i64Max,
   i64Min,
@@ -64,7 +66,8 @@ const snapshotArray = (
 };
 
 const decimalIntegerPattern = /^-?(0|[1-9][0-9]*)$/u;
-const maxCborContainerDepth = 128;
+const maxI64DecimalLength = 20;
+const maxCborContainerDepth = MAX_DETERMINISTIC_CBOR_NESTING_DEPTH;
 
 export { i64Max, i64Min, maxDagCborInputLength } from "./proto/generated/limits.js";
 
@@ -121,7 +124,12 @@ export const validateCborInteger = (value: unknown): number | bigint => {
     return value;
   }
   if (typeof value === "string") {
-    if (!decimalIntegerPattern.test(value)) {
+    if (
+      value.length === 0 ||
+      value.length > maxI64DecimalLength ||
+      value === "-0" ||
+      !decimalIntegerPattern.test(value)
+    ) {
       throw new ReallyMeCodecError("invalid-input");
     }
     const parsed = BigInt(value);
@@ -183,25 +191,27 @@ export const validateCborValue = (
           throw new ReallyMeCodecError("invalid-input");
         }
         ensureBytesInput(child);
-        if (
-          child.length >
-          MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES - state.byteStringBytes
-        ) {
-          throw new ReallyMeCodecError("invalid-input");
-        }
-        state.byteStringBytes += child.length;
-        return { type: "bytes", value: snapshotBoundedBytesInput(child) };
+        const remainingBytes =
+          MAX_DETERMINISTIC_CBOR_AGGREGATE_BYTE_STRING_BYTES -
+          state.byteStringBytes;
+        const snapshot = snapshotBoundedBytesInput(child, remainingBytes);
+        state.byteStringBytes += snapshot.length;
+        return { type: "bytes", value: snapshot };
       }
       case "array": {
+        const nextDepth = childContainerDepth(depth);
         const children = snapshotArray(
           readDataProperty(value, "value"),
-          MAX_DETERMINISTIC_CBOR_NODES - state.nodes,
+          Math.min(
+            MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
+            MAX_DETERMINISTIC_CBOR_NODES - state.nodes,
+          ),
         );
         const normalizedChildren: ReallyMeCborValue[] = [];
         try {
           for (const entry of children) {
             normalizedChildren.push(
-              validateCborValue(entry, childContainerDepth(depth), seen, state),
+              validateCborValue(entry, nextDepth, seen, state),
             );
           }
           return {
@@ -216,9 +226,13 @@ export const validateCborValue = (
         }
       }
       case "map": {
+        const nextDepth = childContainerDepth(depth);
         const entries = snapshotArray(
           readDataProperty(value, "value"),
-          MAX_DETERMINISTIC_CBOR_NODES - state.nodes,
+          Math.min(
+            MAX_DETERMINISTIC_CBOR_CONTAINER_ENTRIES,
+            MAX_DETERMINISTIC_CBOR_NODES - state.nodes,
+          ),
         );
         state.nodes += entries.length;
         const keys = new Set<string>();
@@ -237,7 +251,7 @@ export const validateCborValue = (
               key,
               value: validateCborValue(
                 readDataProperty(entry, "value"),
-                childContainerDepth(depth),
+                nextDepth,
                 seen,
                 state,
               ),

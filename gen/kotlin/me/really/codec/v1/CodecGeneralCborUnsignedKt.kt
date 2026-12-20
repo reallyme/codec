@@ -31,7 +31,7 @@ public object CodecGeneralCborUnsignedKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 argument = 1 [json_name = "argument"];`
@@ -45,7 +45,7 @@ public object CodecGeneralCborUnsignedKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `uint64 argument = 1 [json_name = "argument"];`

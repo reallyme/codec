@@ -31,7 +31,7 @@ public object CodecDeterministicCborMapEntryKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];`
@@ -45,7 +45,7 @@ public object CodecDeterministicCborMapEntryKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];`
@@ -55,7 +55,7 @@ public object CodecDeterministicCborMapEntryKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborMapKey key = 1 [json_name = "key"];`
@@ -70,7 +70,7 @@ public object CodecDeterministicCborMapEntryKt {
 
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];`
@@ -84,7 +84,7 @@ public object CodecDeterministicCborMapEntryKt {
       }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];`
@@ -94,7 +94,7 @@ public object CodecDeterministicCborMapEntryKt {
     }
     /**
      * ```
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * ```
      *
      * `.reallyme.codec.v1.CodecDeterministicCborValue value = 2 [json_name = "value"];`

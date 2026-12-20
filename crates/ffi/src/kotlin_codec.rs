@@ -19,12 +19,15 @@ use crate::codec::{
 };
 use crate::guard::with_redacted_panic_hook;
 use crate::jni_capacity::{probed_output_capacity, validate_output_copy};
+use crate::status::CODEC_OK;
 use codec_proto::{MAX_CODEC_PROTO_JSON_BYTES, MAX_CODEC_PROTO_MESSAGE_BYTES};
 use codec_runtime::operation_contract::resource_limit_operation_response;
 use jni::objects::{JByteArray, JObject};
 use jni::sys::{jbyteArray, jint, jlong};
 use jni::{EnvUnowned, Outcome};
 use std::ptr;
+
+const INITIAL_OPERATION_OUTPUT_CAPACITY: usize = 512;
 
 #[path = "kotlin_codec/map_error.rs"]
 mod map_error;
@@ -80,28 +83,56 @@ fn process_operation_output<'local>(
     }
 }
 
+fn initial_operation_output_capacity(request_len: usize) -> usize {
+    request_len.saturating_mul(2).clamp(
+        INITIAL_OPERATION_OUTPUT_CAPACITY,
+        MAX_CODEC_PROTO_MESSAGE_BYTES,
+    )
+}
+
+fn try_allocate_zeroizing(capacity: usize) -> Option<Zeroizing<Vec<u8>>> {
+    let mut output = Zeroizing::new(Vec::new());
+    output.try_reserve_exact(capacity).ok()?;
+    output.resize(capacity, 0);
+    Some(output)
+}
+
 fn call_operation_boundary<'local>(
     env: &mut jni::Env<'local>,
     request_bytes: &[u8],
     process: ProcessEnvelope,
 ) -> jni::errors::Result<Zeroizing<Vec<u8>>> {
+    let initial_capacity = initial_operation_output_capacity(request_bytes.len());
+    let Some(mut initial_output) = try_allocate_zeroizing(initial_capacity) else {
+        return throw_provider_failure(env);
+    };
     let mut produced_len = 0_usize;
-    // SAFETY: The request vector and produced-length output are owned by this
-    // JNI frame and remain valid for the duration of the call.
+    // SAFETY: The request and initial output vectors are distinct
+    // JNI-frame-owned allocations and `produced_len` is writable stack storage.
     let probe_status = unsafe {
         process(
             request_bytes.as_ptr(),
             request_bytes.len(),
-            ptr::null_mut(),
-            0,
+            initial_output.as_mut_ptr(),
+            initial_output.len(),
             &mut produced_len,
         )
     };
+    if probe_status == CODEC_OK {
+        if !(1..=initial_output.len()).contains(&produced_len) {
+            return throw_provider_failure(env);
+        }
+        initial_output.truncate(produced_len);
+        return Ok(initial_output);
+    }
+    drop(initial_output);
+
     let Some(capacity) = probed_output_capacity(probe_status, produced_len) else {
         return throw_provider_failure(env);
     };
-
-    let mut output = Zeroizing::new(vec![0_u8; capacity]);
+    let Some(mut output) = try_allocate_zeroizing(capacity) else {
+        return throw_provider_failure(env);
+    };
     // The second call must report its own length. The probe's length is
     // already captured as capacity and cannot serve as a copy receipt.
     let mut copied_len = 0_usize;

@@ -7,9 +7,10 @@ package me.really.codec
 import me.really.codec.NativeLibraryRuntime.ExpectedNativeDigest
 import me.really.codec.NativeLibraryRuntime.NativeResource
 import java.io.File
-import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.nio.ByteBuffer
+import java.nio.channels.FileChannel
 import java.nio.charset.StandardCharsets
 import java.nio.file.FileSystems
 import java.nio.file.Files
@@ -20,6 +21,7 @@ import java.nio.file.attribute.AclEntry
 import java.nio.file.attribute.AclEntryPermission
 import java.nio.file.attribute.AclEntryType
 import java.nio.file.attribute.AclFileAttributeView
+import java.nio.file.attribute.BasicFileAttributes
 import java.nio.file.attribute.PosixFileAttributeView
 import java.nio.file.attribute.PosixFilePermissions
 import java.nio.file.attribute.UserPrincipal
@@ -32,9 +34,6 @@ private const val MAX_NATIVE_LIBRARY_BYTES: Long = 134_217_728L
 private const val DIGEST_BYTE_LENGTH: Int = 32
 private const val DIGEST_METADATA_MAX_BYTES: Int = 96
 private const val COPY_BUFFER_BYTES: Int = 8_192
-private const val POSIX_GROUP_WRITE: Int = 0x10
-private const val POSIX_OTHER_WRITE: Int = 0x02
-private const val POSIX_STICKY: Int = 0x200
 private const val WINDOWS_SYSTEM_SID: String = "S-1-5-18"
 private const val WINDOWS_SYSTEM_ACCOUNT: String = "NT AUTHORITY\\SYSTEM"
 private const val WINDOWS_ADMINISTRATORS_SID: String = "S-1-5-32-544"
@@ -86,7 +85,7 @@ internal fun extractVerifiedLibrary(resource: NativeResource, expected: Expected
         val digest = MessageDigest.getInstance("SHA-256")
         var copied = 0L
         source.use { input ->
-            FileOutputStream(target.toFile()).use { output ->
+            FileChannel.open(target, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE).use { output ->
                 while (true) {
                     val read = input.read(buffer)
                     if (read < 0) {
@@ -99,11 +98,14 @@ internal fun extractVerifiedLibrary(resource: NativeResource, expected: Expected
                     if (read.toLong() > remaining) {
                         return null
                     }
-                    output.write(buffer, 0, read)
+                    val chunk = ByteBuffer.wrap(buffer, 0, read)
+                    while (chunk.hasRemaining()) {
+                        output.write(chunk)
+                    }
                     digest.update(buffer, 0, read)
                     copied += read.toLong()
                 }
-                output.fd.sync()
+                output.force(true)
             }
         }
         if (
@@ -135,7 +137,7 @@ internal fun extractVerifiedLibrary(resource: NativeResource, expected: Expected
 internal fun createNativeExtractionDirectory(configuredRoot: String? = System.getProperty("java.io.tmpdir")): Path? {
     return try {
         val rootValue = configuredRoot ?: return null
-        val root = Path.of(rootValue).toRealPath(LinkOption.NOFOLLOW_LINKS)
+        val root = Path.of(rootValue).toRealPath()
         if (!Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS)) {
             return null
         }
@@ -146,27 +148,7 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
                 LinkOption.NOFOLLOW_LINKS,
             )
         if (posixView != null) {
-            val attributes = posixView.readAttributes()
-            val mode =
-                Files.getAttribute(
-                    root,
-                    "unix:mode",
-                    LinkOption.NOFOLLOW_LINKS,
-                ) as? Int ?: return null
-            val currentUser = System.getProperty("user.name") ?: return null
-            if (
-                !isSecureNativePosixTempMode(mode) ||
-                !isTrustedNativePosixTempOwner(attributes.owner().name, currentUser)
-            ) {
-                return null
-            }
-            Files.createTempDirectory(
-                root,
-                "reallyme-codec-native-",
-                PosixFilePermissions.asFileAttribute(
-                    PosixFilePermissions.fromString("rwx------"),
-                ),
-            )
+            createVerifiedPosixExtractionDirectory(root)
         } else {
             val aclView =
                 Files.getFileAttributeView(
@@ -175,7 +157,7 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
                     LinkOption.NOFOLLOW_LINKS,
                 ) ?: return null
             val currentUser = System.getProperty("user.name") ?: return null
-            if (!isSecureAclTempRoot(aclView, currentUser)) {
+            if (!isSecureAclTempRoot(aclView, currentUser, System.getenv("USERDOMAIN"))) {
                 return null
             }
             val directory = Files.createTempDirectory(root, "reallyme-codec-native-")
@@ -196,30 +178,21 @@ internal fun createNativeExtractionDirectory(configuredRoot: String? = System.ge
     }
 }
 
-internal fun isSecureNativePosixTempMode(mode: Int): Boolean {
-    val writableByAnotherPrincipal =
-        (mode and (POSIX_GROUP_WRITE or POSIX_OTHER_WRITE)) != 0
-    return !writableByAnotherPrincipal || (mode and POSIX_STICKY) != 0
-}
-
-internal fun isTrustedNativePosixTempOwner(owner: String, currentUser: String): Boolean =
-    owner == currentUser || owner == "root" || owner == "0"
-
-private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String): Boolean {
+private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String, userDomain: String?): Boolean {
     // Windows display names are not identities: another domain can have
     // the same final username, and a name may contain a SID as text.
     // Resolve principals through the filesystem provider and compare the
     // returned identities, which Windows backs with account SIDs.
     val lookup = FileSystems.getDefault().userPrincipalLookupService
-    val currentPrincipal = lookup.lookupPrincipalByName(currentUser)
+    val currentPrincipal = resolveCurrentWindowsPrincipal(lookup, currentUser, userDomain)
     val systemPrincipal =
-        lookupTrustedNativeAclPrincipal(
+        tryLookupTrustedNativeAclPrincipal(
             lookup,
             WINDOWS_SYSTEM_SID,
             WINDOWS_SYSTEM_ACCOUNT,
         )
     val administratorsPrincipal =
-        lookupTrustedNativeAclPrincipal(
+        tryLookupTrustedNativeAclPrincipal(
             lookup,
             WINDOWS_ADMINISTRATORS_SID,
             WINDOWS_ADMINISTRATORS_ACCOUNT,
@@ -253,6 +226,23 @@ private fun isSecureAclTempRoot(view: AclFileAttributeView, currentUser: String)
     }
 }
 
+internal fun resolveCurrentWindowsPrincipal(
+    lookup: UserPrincipalLookupService,
+    currentUser: String,
+    userDomain: String?,
+): UserPrincipal {
+    val domain = userDomain?.trim().orEmpty()
+    if (domain.isNotEmpty() && !currentUser.contains('\\') && !currentUser.contains('@')) {
+        try {
+            return lookup.lookupPrincipalByName("$domain\\$currentUser")
+        } catch (_: UserPrincipalNotFoundException) {
+            // Fall through to the unqualified principal lookup when USERDOMAIN
+            // is absent from the active account database.
+        }
+    }
+    return lookup.lookupPrincipalByName(currentUser)
+}
+
 internal fun lookupTrustedNativeAclPrincipal(
     lookup: UserPrincipalLookupService,
     sid: String,
@@ -265,15 +255,33 @@ internal fun lookupTrustedNativeAclPrincipal(
         // LookupAccountName. Some hosts do not accept textual SIDs there.
         // The fully qualified fallback is still resolved to a principal and
         // compared by identity, never by its display name.
-        lookup.lookupPrincipalByName(qualifiedAccountName)
+        try {
+            lookup.lookupPrincipalByName(qualifiedAccountName)
+        } catch (_: UserPrincipalNotFoundException) {
+            lookup.lookupPrincipalByGroupName(qualifiedAccountName)
+        }
+    }
+
+private fun tryLookupTrustedNativeAclPrincipal(
+    lookup: UserPrincipalLookupService,
+    sid: String,
+    qualifiedAccountName: String,
+): UserPrincipal? =
+    try {
+        lookupTrustedNativeAclPrincipal(lookup, sid, qualifiedAccountName)
+    } catch (_: UserPrincipalNotFoundException) {
+        null
     }
 
 internal fun isTrustedNativeAclPrincipal(
     principal: UserPrincipal,
     currentUser: UserPrincipal,
-    system: UserPrincipal,
-    administrators: UserPrincipal,
-): Boolean = principal == currentUser || principal == system || principal == administrators
+    system: UserPrincipal?,
+    administrators: UserPrincipal?,
+): Boolean =
+    principal == currentUser ||
+        (system != null && principal == system) ||
+        (administrators != null && principal == administrators)
 
 private fun restrictAclToOwner(path: Path, writable: Boolean): Boolean {
     return try {
@@ -337,14 +345,16 @@ private fun makeExtractedLibraryReadOnly(path: Path): Boolean =
 
 private fun verifyExtractedLibrary(path: Path, expected: ExpectedNativeDigest): Boolean {
     return try {
-        if (Files.size(path) != expected.size || Files.isSymbolicLink(path)) {
+        val attributes =
+            Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+        if (attributes.isSymbolicLink || !attributes.isRegularFile || attributes.size() != expected.size) {
             return false
         }
         val digest = MessageDigest.getInstance("SHA-256")
         val buffer = ByteArray(COPY_BUFFER_BYTES)
         var readTotal = 0L
         try {
-            Files.newInputStream(path, StandardOpenOption.READ).use { input ->
+            Files.newInputStream(path, StandardOpenOption.READ, LinkOption.NOFOLLOW_LINKS).use { input ->
                 while (true) {
                     val read = input.read(buffer)
                     if (read < 0) {
@@ -373,22 +383,29 @@ private fun verifyExtractedLibrary(path: Path, expected: ExpectedNativeDigest): 
     }
 }
 
-private fun readBounded(input: InputStream, maximum: Int): ByteArray? {
-    val result = ByteArray(maximum + 1)
-    var offset = 0
-    while (offset < result.size) {
-        val read = input.read(result, offset, result.size - offset)
-        if (read < 0) {
-            return result.copyOf(offset).also { result.fill(0) }
-        }
-        if (read == 0) {
-            result.fill(0)
-            return null
-        }
-        offset += read
+internal fun readBounded(input: InputStream, maximum: Int): ByteArray? {
+    if (maximum < 0 || maximum == Int.MAX_VALUE) {
+        return null
     }
-    result.fill(0)
-    return null
+    // The extra byte distinguishes a complete maximum-size record from truncation.
+    val result = ByteArray(maximum + 1)
+    try {
+        var offset = 0
+        while (offset < result.size) {
+            val remaining = result.size - offset
+            val read = input.read(result, offset, remaining)
+            if (read == -1) {
+                return result.copyOf(offset)
+            }
+            if (read !in 1..remaining) {
+                return null
+            }
+            offset += read
+        }
+        return null
+    } finally {
+        result.fill(0)
+    }
 }
 
 private fun decodeLowerHex(value: String): ByteArray? {

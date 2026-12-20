@@ -446,32 +446,50 @@ fn oversized_string_declarations_have_architecture_independent_reasons() {
 
 #[test]
 fn cose_has_independent_scan_and_comparison_budgets() {
-    // A large previous value exhausts scan nodes while the short keys stay
-    // well below the comparison-byte ceiling.
-    let mut scans = vec![0xb8, 0xf8, 0, 0x84];
+    // Large values must not be rescanned when comparing later map keys.
+    let mut large_value_map = vec![0xb8, 0xf8, 0, 0x84];
     for _ in 0..4 {
-        scans.extend_from_slice(&[0x99, 0x04, 0]);
-        scans.extend_from_slice(&[0; 1_024]);
+        large_value_map.extend_from_slice(&[0x99, 0x04, 0]);
+        large_value_map.extend_from_slice(&[0; 1_024]);
     }
     for key in 1_u8..248 {
         if key <= 23 {
-            scans.push(key);
+            large_value_map.push(key);
         } else {
-            scans.extend_from_slice(&[0x18, key]);
+            large_value_map.extend_from_slice(&[0x18, key]);
         }
-        scans.push(0);
+        large_value_map.push(0);
     }
-    let limit = Limits::default();
-    // Use a shorter large value for the accepted boundary fixture.
-    let final_member = 4 + 3 * 1_027;
-    let mut within = scans.clone();
-    within[3] = 0x83;
-    within.drain(final_member..final_member + 1_027);
-    assert!(validate_exact(&within, cose(), limit).is_ok());
+    assert!(validate_exact(&large_value_map, cose(), Limits::default()).is_ok());
+
+    // Large compound keys still consume the scan-node budget during pairwise
+    // key comparison so adversarial compound keys remain strictly bounded.
+    let mut compound_keys = vec![0xb8, 0xf8, 0x84];
+    for _ in 0..4 {
+        compound_keys.extend_from_slice(&[0x99, 0x04, 0]);
+        compound_keys.extend_from_slice(&[0; 1_024]);
+    }
+    compound_keys.push(0);
+    for key in 1_u8..248 {
+        if key <= 23 {
+            compound_keys.push(key);
+        } else {
+            compound_keys.extend_from_slice(&[0x18, key]);
+        }
+        compound_keys.push(0);
+    }
     assert_reason(
-        validate_exact(&scans, cose(), limit),
+        validate_exact(&compound_keys, cose(), Limits::default()),
         ErrorReason::WorkLimit,
     );
+
+    // Truncated nested items report Truncated rather than EmptyInput.
+    for truncated in [&[0xc0][..], &[0xa1, 0x01][..], &[0xa1][..]] {
+        assert_reason(
+            validate_exact(truncated, cose(), Limits::default()),
+            ErrorReason::Truncated,
+        );
+    }
 
     // Three pair comparisons between 180,000-byte keys exceed the
     // comparison-byte ceiling while remaining within the input limit.

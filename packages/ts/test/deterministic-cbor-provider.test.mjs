@@ -284,3 +284,24 @@ test("deterministic CBOR rejects an impossible empty encode result", () => {
   currentResult = create(CodecDeterministicCborDecodeResultSchema);
   assertProviderFailure(() => deterministicCborEncode({ type: "null" }));
 });
+
+test("deterministic CBOR rejects proxied or subclassed byte inputs and empty over-depth containers", () => {
+  class SubUint8Array extends Uint8Array {}
+  for (const hostileBytes of [
+    new Proxy(Uint8Array.of(1, 2, 3), {}),
+    new SubUint8Array([1, 2, 3]),
+  ]) {
+    assert.throws(
+      () => deterministicCborEncode({ type: "bytes", value: hostileBytes }),
+      (error) => error instanceof ReallyMeCodecError && error.code === "invalid-input",
+    );
+  }
+  let nested = { type: "array", value: [] };
+  for (let depth = 0; depth < 64; depth += 1) {
+    nested = { type: "array", value: [nested] };
+  }
+  assert.throws(
+    () => deterministicCborEncode(nested),
+    (error) => error instanceof ReallyMeCodecError && error.code === "invalid-input",
+  );
+});

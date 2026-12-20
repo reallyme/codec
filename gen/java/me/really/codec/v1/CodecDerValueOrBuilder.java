@@ -55,7 +55,7 @@ public interface CodecDerValueOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -64,7 +64,7 @@ public interface CodecDerValueOrBuilder extends
   boolean hasBoolValue();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional bool bool_value = 5 [json_name = "boolValue"];</code>
@@ -74,7 +74,7 @@ public interface CodecDerValueOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -83,7 +83,7 @@ public interface CodecDerValueOrBuilder extends
   boolean hasUnusedBits();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>optional uint32 unused_bits = 6 [json_name = "unusedBits"];</code>
@@ -93,7 +93,7 @@ public interface CodecDerValueOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -102,7 +102,7 @@ public interface CodecDerValueOrBuilder extends
       getChildrenList();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>
@@ -110,7 +110,7 @@ public interface CodecDerValueOrBuilder extends
   me.really.codec.v1.CodecDerValue getChildren(int index);
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerValue children = 7 [json_name = "children"];</code>

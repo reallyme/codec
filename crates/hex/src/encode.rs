@@ -3,8 +3,11 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 use crate::HexError;
+use zeroize::Zeroizing;
 
 const LOWER_HEX: &[u8; 16] = b"0123456789abcdef";
+const HEX_CHUNK_INPUT_BYTES: usize = 32;
+const HEX_CHUNK_OUTPUT_BYTES: usize = HEX_CHUNK_INPUT_BYTES * 2;
 
 /// Encode bytes as canonical lowercase hexadecimal.
 pub fn bytes_to_lower_hex(bytes: &[u8]) -> String {
@@ -39,10 +42,18 @@ pub fn write_lower_hex(bytes: &[u8], output: &mut String) -> Result<(), HexError
 }
 
 fn append_lower_hex(bytes: &[u8], output: &mut String) {
-    for byte in bytes {
-        let high = usize::from(byte >> 4);
-        let low = usize::from(byte & 0x0f);
-        output.push(char::from(LOWER_HEX[high]));
-        output.push(char::from(LOWER_HEX[low]));
+    let mut chunk_buf = Zeroizing::new([0_u8; HEX_CHUNK_OUTPUT_BYTES]);
+    for chunk in bytes.chunks(HEX_CHUNK_INPUT_BYTES) {
+        let mut cursor = 0_usize;
+        for &byte in chunk {
+            chunk_buf[cursor] = LOWER_HEX[usize::from(byte >> 4)];
+            chunk_buf[cursor + 1] = LOWER_HEX[usize::from(byte & 0x0f)];
+            cursor += 2;
+        }
+        if let Some(encoded) = chunk_buf.get(..cursor) {
+            if let Ok(text) = core::str::from_utf8(encoded) {
+                output.push_str(text);
+            }
+        }
     }
 }

@@ -46,7 +46,7 @@ public  final class CodecGeneralCborMap extends
   private com.google.protobuf.Internal.ProtobufList<me.really.codec.v1.CodecGeneralCborMapEntry> entries_;
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -57,7 +57,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -68,7 +68,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -79,7 +79,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -90,7 +90,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -109,7 +109,7 @@ public  final class CodecGeneralCborMap extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -122,7 +122,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -134,7 +134,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -147,7 +147,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -160,7 +160,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -170,7 +170,7 @@ public  final class CodecGeneralCborMap extends
   }
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -279,7 +279,7 @@ public  final class CodecGeneralCborMap extends
 
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -291,7 +291,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -301,7 +301,7 @@ public  final class CodecGeneralCborMap extends
       return instance.getEntriesCount();
     }/**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -312,7 +312,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -325,7 +325,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -339,7 +339,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -351,7 +351,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -364,7 +364,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -377,7 +377,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -391,7 +391,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -404,7 +404,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>
@@ -416,7 +416,7 @@ public  final class CodecGeneralCborMap extends
     }
     /**
      * <pre>
-     * SENSITIVE: payload ownership requires redaction and zeroization.
+     * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
      * </pre>
      *
      * <code>repeated .reallyme.codec.v1.CodecGeneralCborMapEntry entries = 1 [json_name = "entries"];</code>

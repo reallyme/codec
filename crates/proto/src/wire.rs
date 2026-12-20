@@ -105,8 +105,11 @@ fn validate_json_input(bytes: &[u8]) -> CodecWireResult<()> {
 }
 
 fn validate_binary_size<M: Message>(message: &M) -> CodecWireResult<()> {
-    let encoded = encode_bounded(message)?;
-    if encoded.len() > MAX_CODEC_PROTO_MESSAGE_BYTES {
+    let wire_length = message
+        .try_encoded_len()
+        .map_err(|_| resource_limit_error())?;
+    let length = usize::try_from(wire_length).map_err(|_| resource_limit_error())?;
+    if length > MAX_CODEC_PROTO_MESSAGE_BYTES {
         return Err(resource_limit_error());
     }
     Ok(())

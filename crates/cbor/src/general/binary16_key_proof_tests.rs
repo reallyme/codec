@@ -309,7 +309,8 @@ fn check_encoded_scalars(wire: &[u8; MAP_LENGTH]) -> Result<(), CborError> {
     // The previous entry contains a key and its value. The second value is
     // outside the comparator's inputs, including on the duplicate path.
     check_previous_keys(
-        &wire[FIRST_KEY..SECOND_KEY],
+        &wire[..SECOND_KEY],
+        &[FIRST_KEY],
         &key,
         &mut Budget::for_profile(limits, profile),
     )

@@ -92,7 +92,7 @@ strict DER reader or the borrowed `tlv` framing surface separately and select
 only the families they use:
 
 ```toml
-reallyme-codec = { version = "0.5.0", default-features = false, features = [
+reallyme-codec = { version = "0.5.1", default-features = false, features = [
   "base64url",
   "multikey",
 ] }
@@ -116,7 +116,7 @@ Swift 6.3 or newer is required.
 ```swift
 .package(
     url: "https://github.com/reallyme/codec",
-    from: "0.5.0"
+    from: "0.5.1"
 )
 ```
 
@@ -128,7 +128,7 @@ Swift 6.3 or newer is required.
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec:0.5.0")
+    implementation("me.really:codec:0.5.1")
 }
 ```
 
@@ -136,7 +136,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec-android:0.5.0")
+    implementation("me.really:codec-android:0.5.1")
 }
 ```
 
@@ -160,7 +160,7 @@ compatible fixes increment the patch version, such as `0.4.0` to `0.4.1`.
 
 For Rust consumers, pin to the minor line you have reviewed, for example
 `reallyme-codec = "0.5"`. A full version written by `cargo add`, such as
-`reallyme-codec = "0.5.0"`, uses Cargo caret semantics and remains on the same
+`reallyme-codec = "0.5.1"`, uses Cargo caret semantics and remains on the same
 `0.5.x` compatibility line. For npm, Maven, SwiftPM, and release artifacts used
 in production, prefer exact versions or locked dependency files so every
 language lane runs the same reviewed codec release.
@@ -298,9 +298,10 @@ rejects those bytes rather than normalizing them. Its output zeroizes on drop.
 `Limits` lets callers configure input/output bytes, depth, nodes, container entries,
 aggregate byte/text contents, and work. Entries default to 4,096 per container;
 `Limits::with_entries(65_536)` explicitly permits larger arrays, maps, or chunked
-strings. Hard ceilings are 1 MiB per input/output, 64 open containers/tags,
-65,536 total nodes, 65,536 entries per container, 1 MiB per aggregate string
-category, and 64 Mi work credits (16 Mi by default). Every container and child
+strings. Hard ceilings are 2 MiB per input/output (1 MiB default), 64 open
+containers/tags, 65,536 total nodes, 65,536 entries per container, 2 MiB for
+aggregate byte strings (1 MiB default), 1 MiB for aggregate UTF-8 text, and
+64 Mi work credits (16 Mi by default). Every container and child
 counts toward the node budget, so a flat array can contain at most 65,535 scalar
 elements. Raising the entry limit leaves all other budgets unchanged. Complex
 keys can exhaust the work budget before other limits.
@@ -402,13 +403,13 @@ SDK build/test commands are in their package READMEs. See
 Kani 0.68.0 and `jq`, then run `bash scripts/check-formal.sh` for the bounded proof
 suite.
 
-To regenerate protobuf bindings, make Buf CLI 1.75.0, Node.js 20.19 or newer,
+To regenerate protobuf bindings, make Buf CLI 1.76.0, Node.js 20.19 or newer,
 Rust and Swift available. Install the pinned local tools and run:
 
 ```sh
 npm ci --prefix packages/ts
-cargo install reallyme-protoc-gen-buffa --version '=0.1.3' --locked
-cargo install reallyme-protoc-gen-buffa-packaging --version '=0.1.3' --locked
+cargo install reallyme-protoc-gen-buffa --version '=0.1.5' --locked
+cargo install reallyme-protoc-gen-buffa-packaging --version '=0.1.5' --locked
 scripts/install_local_proto_tools.sh
 PATH="$PWD/.build/codec-proto-tools/bin:$PATH" node scripts/generate_codec_proto.mjs
 ```

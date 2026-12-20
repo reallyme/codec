@@ -20,7 +20,32 @@ struct LoadedFileIdentity: Equatable, Sendable {
     init?(path: String) {
         #if canImport(Darwin)
             var status = stat()
-            guard stat(path, &status) == 0, (status.st_mode & S_IFMT) == S_IFREG,
+            guard stat(path, &status) == 0 else {
+                return nil
+            }
+            self.init(status: status)
+        #else
+            _ = path
+            return nil
+        #endif
+    }
+
+    init?(fileDescriptor: Int32) {
+        #if canImport(Darwin)
+            var status = stat()
+            guard fstat(fileDescriptor, &status) == 0 else {
+                return nil
+            }
+            self.init(status: status)
+        #else
+            _ = fileDescriptor
+            return nil
+        #endif
+    }
+
+    #if canImport(Darwin)
+        private init?(status: stat) {
+            guard (status.st_mode & S_IFMT) == S_IFREG,
                 let device = Int64(exactly: status.st_dev),
                 let inode = UInt64(exactly: status.st_ino),
                 let size = Int64(exactly: status.st_size),
@@ -38,9 +63,6 @@ struct LoadedFileIdentity: Equatable, Sendable {
             self.modifiedNanoseconds = modifiedNanoseconds
             self.changedSeconds = changedSeconds
             self.changedNanoseconds = changedNanoseconds
-        #else
-            _ = path
-            return nil
-        #endif
-    }
+        }
+    #endif
 }

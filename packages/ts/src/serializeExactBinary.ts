@@ -25,6 +25,8 @@ const UINT64_MAX = 0xffff_ffff_ffff_ffffn;
 const FIXED32_BYTES = 4;
 const FIXED64_BYTES = 8;
 const BOOL_BYTES = 1;
+const PROTO_FIELD_NUMBER_MIN = 1;
+const PROTO_FIELD_NUMBER_MAX = 536_870_911;
 
 const providerFailure = (): never => {
   throw new ReallyMeCodecError("provider-failure");
@@ -70,6 +72,32 @@ const requireFloat = (value: unknown): number => {
     return providerFailure();
   }
   return value;
+};
+
+const requireFloat32 = (value: unknown): number => {
+  const number = requireFloat(value);
+  if (Number.isFinite(number) && !Number.isFinite(Math.fround(number))) {
+    return providerFailure();
+  }
+  return number;
+};
+
+const requireUnknownField = (fieldNumber: number, wireType: WireType, data: unknown): Uint8Array => {
+  requireInteger(fieldNumber, PROTO_FIELD_NUMBER_MIN, PROTO_FIELD_NUMBER_MAX);
+  if (
+    wireType !== WireType.Varint &&
+    wireType !== WireType.Bit64 &&
+    wireType !== WireType.LengthDelimited &&
+    wireType !== WireType.StartGroup &&
+    wireType !== WireType.EndGroup &&
+    wireType !== WireType.Bit32
+  ) {
+    return providerFailure();
+  }
+  if (!(data instanceof Uint8Array)) {
+    return providerFailure();
+  }
+  return data;
 };
 
 /** Wire type used for one scalar or enum value, matching protobuf-es. */
@@ -137,12 +165,22 @@ const scalarLength = (scalar: ScalarType, value: unknown): number => {
       }
       return addLength(varintLength(BigInt(value.length)), value.length);
     case ScalarType.DOUBLE:
+      requireFloat(value);
+      return FIXED64_BYTES;
     case ScalarType.FIXED64:
+      requireBigint(value, 0n, UINT64_MAX);
+      return FIXED64_BYTES;
     case ScalarType.SFIXED64:
+      requireBigint(value, INT64_MIN, INT64_MAX);
       return FIXED64_BYTES;
     case ScalarType.FLOAT:
+      requireFloat32(value);
+      return FIXED32_BYTES;
     case ScalarType.FIXED32:
+      requireInteger(value, 0, UINT32_MAX);
+      return FIXED32_BYTES;
     case ScalarType.SFIXED32:
+      requireInteger(value, INT32_MIN, INT32_MAX);
       return FIXED32_BYTES;
     case ScalarType.BOOL:
       return BOOL_BYTES;
@@ -197,9 +235,10 @@ class SizePlan {
       }
     }
     for (const unknown of message.getUnknown() ?? []) {
+      const data = requireUnknownField(unknown.no, unknown.wireType, unknown.data);
       size = addLength(
         size,
-        addLength(varintLength(tagValue(unknown.no, unknown.wireType)), unknown.data.length),
+        addLength(varintLength(tagValue(unknown.no, unknown.wireType)), data.length),
       );
     }
     this.sizes.set(message.message, size);
@@ -322,7 +361,7 @@ class ExactWriter {
         this.offset += FIXED64_BYTES;
         return;
       case ScalarType.FLOAT:
-        this.view.setFloat32(this.offset, requireFloat(value), true);
+        this.view.setFloat32(this.offset, requireFloat32(value), true);
         this.offset += FIXED32_BYTES;
         return;
       case ScalarType.FIXED64:

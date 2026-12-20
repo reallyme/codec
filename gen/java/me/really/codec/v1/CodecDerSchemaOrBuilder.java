@@ -23,7 +23,7 @@ public interface CodecDerSchemaOrBuilder extends
 
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerSchema children = 2 [json_name = "children"];</code>
@@ -32,7 +32,7 @@ public interface CodecDerSchemaOrBuilder extends
       getChildrenList();
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerSchema children = 2 [json_name = "children"];</code>
@@ -40,7 +40,7 @@ public interface CodecDerSchemaOrBuilder extends
   me.really.codec.v1.CodecDerSchema getChildren(int index);
   /**
    * <pre>
-   * SENSITIVE: payload ownership requires redaction and zeroization.
+   * SENSITIVE_NON_TEXT: payload ownership requires redaction and zeroization.
    * </pre>
    *
    * <code>repeated .reallyme.codec.v1.CodecDerSchema children = 2 [json_name = "children"];</code>

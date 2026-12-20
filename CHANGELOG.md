@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+- Tighten input validation and resource limits for PEM, CID and JSON operations.
+- Improve cleanup of sensitive buffers and validate temporary directories before loading the Kotlin native library.
+- Update ReallyMe Buffa to 0.1.5.
+
 ## 0.5.0
 
 - Remove the `CodecOperation*` and `CodecError` envelopes. Use

@@ -22,6 +22,8 @@ class ProvenanceTests(unittest.TestCase):
              "clikt-core-jvm-5.2.1.jar"),
             ("one.util", "streamex", "0.7.2", "streamex-0.7.2.multi-release-jar",
              "streamex-0.7.2.jar"),
+            ("one.util", "streamex", "0.7.3", "streamex-0.7.3.multi-release-jar",
+             "streamex-0.7.3.jar"),
         )
         for group, artifact, version, variant, published in cases:
             with self.subTest(variant=variant):

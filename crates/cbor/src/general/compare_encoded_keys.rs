@@ -9,20 +9,20 @@ use super::read_header::MajorType;
 use super::receipt::Frame;
 use super::scan::{scan, tail};
 
-/// Compare each key with its predecessors before reading its value. The scan
-/// and comparison costs follow the COSE preflight, including skipping an
-/// earlier value only after its key has been compared.
+/// Compare each key with its recorded predecessors before reading its value.
+/// Reading directly from recorded key offsets avoids rescanning prior values.
 pub(super) fn check_previous_keys(
-    mut previous: &[u8],
+    input: &[u8],
+    previous_key_starts: &[usize],
     key: &Frame<'_>,
     budget: &mut Budget,
 ) -> Result<(), CborError> {
-    while !previous.is_empty() {
-        let candidate = next(&mut previous, budget)?;
+    for &start in previous_key_starts {
+        let mut remaining = tail(input, start)?;
+        let candidate = next(&mut remaining, budget)?;
         if equivalent(&candidate, key, budget)? {
             return Err(error(ErrorReason::DuplicateMapKey));
         }
-        next(&mut previous, budget)?;
     }
     Ok(())
 }

@@ -6,7 +6,7 @@ Building from source requires Swift 6.3.
 ## Install
 
 ```swift
-.package(url: "https://github.com/reallyme/codec", from: "0.5.0")
+.package(url: "https://github.com/reallyme/codec", from: "0.5.1")
 ```
 
 Add `.product(name: "ReallyMeCodec", package: "codec")` to your target.

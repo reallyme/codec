@@ -26,11 +26,13 @@ pub(crate) fn read_json_string(
         return Err(JcsError::InvalidJson);
     }
     let start = cursor;
+    let mut has_escape = false;
     let end = loop {
         let position = cursor;
         match take(bytes, &mut cursor)? {
             b'"' => break position,
             b'\\' => {
+                has_escape = true;
                 take(bytes, &mut cursor)?;
             }
             0..=0x1f => return Err(JcsError::InvalidJson),
@@ -42,6 +44,11 @@ pub(crate) fn read_json_string(
     output
         .try_reserve_exact(source.len())
         .map_err(|_| JcsError::SerializationError)?;
+    if !has_escape {
+        output.push_str(source);
+        *offset = end.checked_add(1).ok_or(JcsError::InvalidJson)?;
+        return Ok(output);
+    }
     cursor = start;
     let mut chunk = start;
     while cursor < end {

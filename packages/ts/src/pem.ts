@@ -134,20 +134,35 @@ const snapshotDecodePolicy = (
   const labelsValue = readSnapshotProperty(snapshot, "allowedLabels");
   let allowedLabels: ReallyMePemLabel[] | undefined;
   if (labelsValue !== undefined) {
-    if (
-      !Array.isArray(labelsValue) ||
-      Object.getPrototypeOf(labelsValue) !== Array.prototype ||
-      labelsValue.length > MAX_PEM_ALLOWED_LABELS
-    ) {
-      throw new ReallyMeCodecError("invalid-input");
-    }
-    allowedLabels = [];
-    for (let index = 0; index < labelsValue.length; index += 1) {
-      const label = readSnapshotProperty(labelsValue, String(index));
-      if (typeof label !== "string") {
+    try {
+      if (
+        !Array.isArray(labelsValue) ||
+        Object.getPrototypeOf(labelsValue) !== Array.prototype
+      ) {
         throw new ReallyMeCodecError("invalid-input");
       }
-      allowedLabels.push(requirePemLabel(label));
+      const rawLength = readSnapshotProperty(labelsValue, "length");
+      if (
+        typeof rawLength !== "number" ||
+        !Number.isSafeInteger(rawLength) ||
+        rawLength < 0 ||
+        rawLength > MAX_PEM_ALLOWED_LABELS
+      ) {
+        throw new ReallyMeCodecError("invalid-input");
+      }
+      allowedLabels = [];
+      for (let index = 0; index < rawLength; index += 1) {
+        const label = readSnapshotProperty(labelsValue, String(index));
+        if (typeof label !== "string") {
+          throw new ReallyMeCodecError("invalid-input");
+        }
+        allowedLabels.push(requirePemLabel(label));
+      }
+    } catch (error: unknown) {
+      if (error instanceof ReallyMeCodecError) {
+        throw error;
+      }
+      throw new ReallyMeCodecError("invalid-input");
     }
   }
   const maxInputLen = readPositiveIntegerOption(snapshot, "maxInputLen");

@@ -78,7 +78,9 @@ pub(super) fn scan<'a>(
         budget.node()?;
     }
     let header = read_header_prefix(input).map_err(|failure| {
-        if encoded_keys && failure.reason() == ErrorReason::InvalidIndefiniteArgument {
+        if depth > 0 && failure.reason() == ErrorReason::EmptyInput {
+            error(ErrorReason::Truncated)
+        } else if encoded_keys && failure.reason() == ErrorReason::InvalidIndefiniteArgument {
             error(ErrorReason::IndefiniteNotAllowed)
         } else {
             failure
@@ -229,10 +231,8 @@ pub(super) fn scan<'a>(
                 end = add(end, child.received_bytes().len())?;
                 if map {
                     if profile.is_some_and(Profile::has_encoded_scalar_keys) {
-                        let previous_entries = input
-                            .get(start..key_start)
-                            .ok_or(error(ErrorReason::Truncated))?;
-                        check_previous_keys(previous_entries, &child, budget)?;
+                        check_previous_keys(input, key_starts.as_slice()?, &child, budget)?;
+                        key_starts.push(key_start)?;
                     }
                     if let Some(profile) = profile {
                         // Offsets only: the bound comes from the entry limit.
@@ -264,7 +264,9 @@ pub(super) fn scan<'a>(
                     end = add(end, value.received_bytes().len())?;
                 }
             }
-            check_unique(input, &key_starts, budget)?;
+            if !encoded_keys {
+                check_unique(input, &key_starts, budget)?;
+            }
             if out_of_order {
                 return Err(error(ErrorReason::MapKeyOrder));
             }
