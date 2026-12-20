@@ -13,96 +13,6 @@
   ],
   "exceptions": [
     {
-      "kind": "crate",
-      "path": "Cargo.lock",
-      "name": "base-x",
-      "current": "0.2.11",
-      "latest": "0.3.0",
-      "reason": "multibase 0.9.3 requires base-x ^0.2.7; Cargo rejects 0.3.0. Revisit when multibase publishes support for base-x 0.3.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "Cargo.lock",
-      "name": "const-str",
-      "current": "0.4.3",
-      "latest": "1.1.0",
-      "reason": "base256emoji 1.0.2 requires const-str ^0.4.3; Cargo rejects 1.1.0. Revisit after its multibase dependency chain supports const-str 1.x.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "Cargo.lock",
-      "name": "sha3",
-      "current": "0.11.0",
-      "latest": "0.12.0",
-      "reason": "multihash-codetable 0.2.2 requires optional sha3 ^0.11; Cargo rejects 0.12.0. Revisit when multihash-codetable supports sha3 0.12.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "Cargo.lock",
-      "name": "syn",
-      "current": "2.0.119",
-      "latest": "3.0.10",
-      "reason": "match-lookup 0.1.3, multihash-derive-impl 0.1.3 and zerocopy-derive 0.8.66 require syn 2.x. Syn 3 is already selected for compatible parents; revisit after remaining parents migrate.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "Cargo.lock",
-      "name": "synstructure",
-      "current": "0.13.2",
-      "latest": "0.14.0",
-      "reason": "multihash-derive-impl 0.1.3 requires synstructure ^0.13.1; Cargo rejects 0.14.0. Revisit when multihash-derive supports synstructure 0.14.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "fuzz/Cargo.lock",
-      "name": "base-x",
-      "current": "0.2.11",
-      "latest": "0.3.0",
-      "reason": "multibase 0.9.3 requires base-x ^0.2.7; Cargo rejects 0.3.0. Revisit when multibase publishes support for base-x 0.3.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "fuzz/Cargo.lock",
-      "name": "const-str",
-      "current": "0.4.3",
-      "latest": "1.1.0",
-      "reason": "base256emoji 1.0.2 requires const-str ^0.4.3; Cargo rejects 1.1.0. Revisit after its multibase dependency chain supports const-str 1.x.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "fuzz/Cargo.lock",
-      "name": "sha3",
-      "current": "0.11.0",
-      "latest": "0.12.0",
-      "reason": "multihash-codetable 0.2.2 requires optional sha3 ^0.11; Cargo rejects 0.12.0. Revisit when multihash-codetable supports sha3 0.12.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "fuzz/Cargo.lock",
-      "name": "syn",
-      "current": "2.0.119",
-      "latest": "3.0.10",
-      "reason": "match-lookup 0.1.3, multihash-derive-impl 0.1.3 and zerocopy-derive 0.8.66 require syn 2.x. Syn 3 is already selected for compatible parents; revisit after remaining parents migrate.",
-      "expires": "2026-12-20"
-    },
-    {
-      "kind": "crate",
-      "path": "fuzz/Cargo.lock",
-      "name": "synstructure",
-      "current": "0.13.2",
-      "latest": "0.14.0",
-      "reason": "multihash-derive-impl 0.1.3 requires synstructure ^0.13.1; Cargo rejects 0.14.0. Revisit when multihash-derive supports synstructure 0.14.",
-      "expires": "2026-12-20"
-    },
-    {
       "kind": "maven",
       "path": "packages/kotlin-android/buildscript-gradle.lockfile",
       "name": "org.jetbrains.kotlin:fus-statistics-gradle-plugin",
@@ -520,27 +430,9 @@
       "kind": "maven",
       "path": "packages/kotlin/gradle.lockfile",
       "name": "org.jetbrains.kotlin:kotlin-build-tools-api",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-build-tools-api",
       "current": "2.4.21",
       "latest": "2.5.0",
       "reason": "Align compiler, plugin and runtime dependencies with Kotlin 2.4.21 for CodeQL extraction. Revisit when CodeQL supports Kotlin 2.5.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-build-tools-cri-impl",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
       "expires": "2027-01-18"
     },
     {
@@ -556,27 +448,9 @@
       "kind": "maven",
       "path": "packages/kotlin/gradle.lockfile",
       "name": "org.jetbrains.kotlin:kotlin-build-tools-impl",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-build-tools-impl",
       "current": "2.4.21",
       "latest": "2.5.0",
       "reason": "Align compiler, plugin and runtime dependencies with Kotlin 2.4.21 for CodeQL extraction. Revisit when CodeQL supports Kotlin 2.5.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-compiler-embeddable",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
       "expires": "2027-01-18"
     },
     {
@@ -592,15 +466,6 @@
       "kind": "maven",
       "path": "packages/kotlin/gradle.lockfile",
       "name": "org.jetbrains.kotlin:kotlin-compiler-runner",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-compiler-runner",
       "current": "2.4.21",
       "latest": "2.5.0",
       "reason": "Align compiler, plugin and runtime dependencies with Kotlin 2.4.21 for CodeQL extraction. Revisit when CodeQL supports Kotlin 2.5.",
@@ -610,27 +475,9 @@
       "kind": "maven",
       "path": "packages/kotlin/gradle.lockfile",
       "name": "org.jetbrains.kotlin:kotlin-daemon-client",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-daemon-client",
       "current": "2.4.21",
       "latest": "2.5.0",
       "reason": "Align compiler, plugin and runtime dependencies with Kotlin 2.4.21 for CodeQL extraction. Revisit when CodeQL supports Kotlin 2.5.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-daemon-embeddable",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
       "expires": "2027-01-18"
     },
     {
@@ -655,27 +502,9 @@
       "kind": "maven",
       "path": "packages/kotlin/gradle.lockfile",
       "name": "org.jetbrains.kotlin:kotlin-script-runtime",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-script-runtime",
       "current": "2.4.21",
       "latest": "2.5.0",
       "reason": "Align compiler, plugin and runtime dependencies with Kotlin 2.4.21 for CodeQL extraction. Revisit when CodeQL supports Kotlin 2.5.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "maven",
-      "path": "packages/kotlin/gradle.lockfile",
-      "name": "org.jetbrains.kotlin:kotlin-stdlib",
-      "current": "2.4.0",
-      "latest": "2.5.0",
-      "reason": "The Kotlin plugin selects 2.4.0 for its ABI validation compatibility classpath. Revisit with the Kotlin 2.5 compiler migration after CodeQL support.",
       "expires": "2027-01-18"
     },
     {
@@ -712,15 +541,6 @@
       "current": "2.4.21",
       "latest": "2.5.0",
       "reason": "Align compiler, plugin and runtime dependencies with Kotlin 2.4.21 for CodeQL extraction. Revisit when CodeQL supports Kotlin 2.5.",
-      "expires": "2027-01-18"
-    },
-    {
-      "kind": "npm",
-      "path": "packages/ts/package-lock.json",
-      "name": "typescript",
-      "current": "5.4.5",
-      "latest": "5.9.3",
-      "reason": "@bufbuild/protoplugin 2.17.0 pins TypeScript 5.4.5. Overriding it conflicts with the TypeScript peer for @typescript/vfs. Remove when Buf updates the pin.",
       "expires": "2027-01-18"
     }
   ]
