@@ -21,7 +21,7 @@ import Foundation
 let ffiArtifactChecksumPlaceholder =
     "0000000000000000000000000000000000000000000000000000000000000000"
 // Keep the binary dependency disabled until preflight binds the matching archive.
-let ffiArtifactChecksum = "0000000000000000000000000000000000000000000000000000000000000000"
+let ffiArtifactChecksum = "90eb6169f674096b54ab1b141bff63a18303464c9dd7596028e118ee4fe31c00"
 let ffiArtifactVersion = "0.5.1"
 let ffiArtifactLocalPathOverride = ""
 let packageVersion = "0.5.1"
