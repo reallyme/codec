@@ -5,6 +5,7 @@
 
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readCargoMetadata } from "../packages/ts/scripts/release-metadata.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("..", import.meta.url));
 const VERSION_PATTERN = /^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/u;
@@ -107,7 +108,7 @@ if (isMain) {
       ["metadata", "--format-version", "1", "--no-deps", "--locked"],
       { cwd: repositoryRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
     );
-    const metadata = JSON.parse(encoded);
+    const metadata = readCargoMetadata(encoded);
     const members = new Set(metadata.workspace_members);
     const publishable = metadata.packages.filter(
       (pkg) => members.has(pkg.id) && !(Array.isArray(pkg.publish) && pkg.publish.length === 0),

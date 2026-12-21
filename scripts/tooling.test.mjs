@@ -55,6 +55,10 @@ function localPublisherEnvironment(root) {
 
 function copyPublisher(root) {
   copy(root, "scripts/verify_release_version.mjs");
+  copy(root, "packages/ts/package.json");
+  copy(root, "packages/ts/scripts/release-metadata.mjs");
+  copy(root, "packages/ts/scripts/generated");
+  symlinkSync(join(repositoryRoot, "packages/ts/node_modules"), join(root, "packages/ts/node_modules"), "dir");
   return copy(root, "scripts/publish_crates_in_order.mjs");
 }
 
@@ -362,7 +366,7 @@ for (const matches of [false, true]) {
     const checksum = createHash("sha256").update("package fixture").digest("hex");
     const registryChecksum = matches ? checksum : "0".repeat(64);
     const preload = join(root, "registry.mjs");
-    writeFileSync(preload, `globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ version: { checksum: "${registryChecksum}" } }) });\n`);
+    writeFileSync(preload, `globalThis.fetch = async () => Response.json({ version: { checksum: "${registryChecksum}" } });\n`);
     command(root, "cargo", `
       const fs = require("node:fs");
       const path = require("node:path");
@@ -408,7 +412,7 @@ for (const scenario of [
         const count = Number(readFileSync(counter, "utf8")) + 1;
         writeFileSync(counter, String(count));
         if (count < 3 || ${scenario.registryChecksum === "missing"}) return { status: 404 };
-        return { ok: true, status: 200, json: async () => ({ version: { checksum: "${registryChecksum}" } }) };
+        return Response.json({ version: { checksum: "${registryChecksum}" } });
       };
     `);
     writeFileSync(join(root, "queries"), "0");

@@ -73,6 +73,9 @@ jobs:
         with:
           node-version: '26'
 
+      - name: Install locked protobuf runtime for release tools
+        run: npm ci --prefix packages/ts --omit=dev --ignore-scripts --no-audit --no-fund
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
@@ -156,6 +159,9 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+
+      - name: Install locked protobuf runtime for release tools
+        run: npm ci --prefix packages/ts --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Check Swift Build toolchain
         run: |

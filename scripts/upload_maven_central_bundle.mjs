@@ -8,6 +8,7 @@ import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { withReviewedPublicationBundle } from "./review_publication_bundle.mjs";
 import { FileSnapshotError } from "./open_regular_file_snapshot.mjs";
+import { readMavenDeployment } from "../packages/ts/scripts/release-metadata.mjs";
 
 const PORTAL = "https://central.sonatype.com/api/v1/publisher";
 const repositoryDirectory = fileURLToPath(new URL("../", import.meta.url));
@@ -95,7 +96,7 @@ const main = async () => {
     if (!response.ok) {
       fail(`portal-status-failed-${response.status}`);
     }
-    const deployment = await response.json();
+    const deployment = await readMavenDeployment(response);
     if (deployment === null || typeof deployment !== "object" || Array.isArray(deployment) ||
         deployment.deploymentId !== deploymentId || typeof deployment.deploymentState !== "string") {
       fail("portal-status-invalid");

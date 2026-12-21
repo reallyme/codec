@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { MavenPublicationError, publicationLayout, stageMavenPublications } from "./stage_maven_publications.mjs";
+import { readRetainedArtifact } from "../packages/ts/scripts/release-metadata.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 const repository = "reallyme/codec";
@@ -70,7 +71,7 @@ function readArtifact(id) {
   const metadata = run("gh", ["api", "--hostname", "github.com", `repos/${repository}/actions/artifacts/${id}`],
     "could not read the retained preflight artifact metadata");
   try {
-    return JSON.parse(metadata);
+    return readRetainedArtifact(metadata);
   } catch {
     fail("GitHub returned invalid preflight artifact metadata");
   }

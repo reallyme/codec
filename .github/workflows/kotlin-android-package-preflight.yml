@@ -75,6 +75,9 @@ jobs:
         with:
           node-version: '26'
 
+      - name: Install locked protobuf runtime for release tools
+        run: npm ci --prefix packages/ts --omit=dev --ignore-scripts --no-audit --no-fund
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:

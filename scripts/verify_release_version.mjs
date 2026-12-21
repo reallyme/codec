@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readCargoMetadata, readNpmMetadata } from "../packages/ts/scripts/release-metadata.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const versionPattern = /^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$/u;
@@ -70,16 +71,10 @@ export const verifyReleaseVersion = (expected, sources, workspaceVersions) => {
       fail("kotlin-ffi-version-mismatch");
     }
   }
-  for (const [source, code] of [
-    [sources.npm, "npm-version-mismatch"],
-    [sources.npmLock, "npm-lock-version-mismatch"],
-  ]) {
-    const manifest = JSON.parse(source);
-    if (manifest.version !== expected) {
-      fail(code);
-    }
-  }
-  const lock = JSON.parse(sources.npmLock);
+  const manifest = readNpmMetadata(sources.npm);
+  if (manifest.version !== expected) fail("npm-version-mismatch");
+  const lock = readNpmMetadata(sources.npmLock);
+  if (lock.version !== expected) fail("npm-lock-version-mismatch");
   if (lock.packages?.[""]?.version !== expected) {
     fail("npm-lock-root-version-mismatch");
   }
@@ -119,7 +114,7 @@ export const verifyCheckedOutReleaseVersion = (expected, cwd = root) => {
     ["metadata", "--format-version", "1", "--no-deps", "--locked"],
     { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
   );
-  const metadata = JSON.parse(encoded);
+  const metadata = readCargoMetadata(encoded);
   const members = new Set(metadata.workspace_members);
   verifyWorkspacePathRequirements(expected, metadata.packages, metadata.workspace_members);
   const versions = metadata.packages

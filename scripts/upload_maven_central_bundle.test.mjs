@@ -51,10 +51,10 @@ for (const [state, expectedStatus] of [
           if (options.method !== 'POST' || !String(options.headers.Authorization).startsWith('Bearer ')) throw Error('wrong upload request');
           return { status: 201, text: async () => '${deploymentId}' };
         }
-        return { ok: true, json: async () => ({
+        return Response.json({
           deploymentId: '${deploymentId}', deploymentState: '${state}',
           purls: ['pkg:maven/me.really/codec@0.3.1', 'pkg:maven/me.really/codec-android@0.3.1'],
-        }) };
+        });
       };
     `);
     const result = spawnSync(process.execPath, ["--import", pathToFileURL(preload).href, script, archive, "0.3.1"], {
