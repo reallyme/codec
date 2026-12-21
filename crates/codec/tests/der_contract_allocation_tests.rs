@@ -7,12 +7,12 @@
 #![cfg(feature = "operation-contract")]
 #![allow(clippy::unwrap_used, clippy::panic, reason = "bounded test fixtures")]
 
-#[path = "der/support/mod.rs"]
-#[allow(dead_code, reason = "shared fixtures also provide integer helpers")]
-mod support;
+#[path = "der/support/encode_tlv.rs"]
+mod encode_tlv;
 
 use codec_proto::generated::proto::reallyme::codec::v1 as proto;
 use codec_proto::{decode_protobuf, encode_protobuf};
+use encode_tlv::tlv;
 use proto::codec_api_operation_request::Operation;
 use proto::codec_api_operation_response::Outcome;
 use proto::codec_api_operation_result::Result as Output;
@@ -20,7 +20,6 @@ use reallyme_codec::der::{MAX_DER_ELEMENTS, MAX_DER_INPUT_LEN, MAX_DER_NESTING_D
 use reallyme_codec::operation_contract::process_operation_response;
 use stats_alloc::{Region, StatsAlloc, INSTRUMENTED_SYSTEM};
 use std::alloc::System;
-use support::tlv;
 
 #[global_allocator]
 static ALLOCATOR: &StatsAlloc<System> = &INSTRUMENTED_SYSTEM;
