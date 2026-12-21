@@ -5,9 +5,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { readVectorManifest } from "../packages/ts/scripts/release-metadata.mjs";
 
 const manifestPath = resolve(process.cwd(), "vectors/codec-vectors.json");
-const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const manifest = readVectorManifest(readFileSync(manifestPath, "utf8"));
 const deterministic = manifest?.deterministicCbor;
 const deterministicMinimumCounts = Object.freeze({
   positive: 30,

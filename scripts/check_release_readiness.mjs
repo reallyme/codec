@@ -45,6 +45,10 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 // is itself pinned by the runner, so changing any policy module requires
 // updating this table, which in turn trips the checker pin for review.
 const POLICY_MODULE_SHA256 = new Map([
+  ["scripts/proto/reallyme/release/v1/metadata.proto", "eb550aaa413527701fbc239f4ced08667ee992fa2b5c3950775bd0de14334d10"],
+  ["buf.gen.tools.yaml", "5ffcf3717ba24bb9b3fe2b39b55dd2f1a00262e35cc0b0f3540b1ffe3e3dde99"],
+  ["packages/ts/scripts/generated/reallyme/release/v1/metadata_pb.js", "f87d7bf93cac83c06185a360eca1dedb8b051bfb6b3ae151ffcc99ee9bdc8352"],
+  ["packages/ts/scripts/release-metadata.mjs", "5de6f26b7480d9d8331538bb44588e8167aaeb2b6f7c11f55ae0f6b95d8d9c22"],
   ["scripts/check_codec_generation.mjs", "c0259b4600445f173b84d1566d4b2dd4d41983c9599201eada6ac9298a35b767"],
   ["scripts/open_regular_file_snapshot.mjs", "dc7dc8dfcd2b36afc5e98100cb5388c62433143a393cd8ee62fb0d457f3da079"],
   ["scripts/generate_typescript_operations.mjs", "812cfa75b3bd6dcf7ed563b10f231a8001cc01b28647dd25c102ffb8b39df80d"],
@@ -81,15 +85,15 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/release-readiness/sdk-source-policy.mjs", "a8d4056df926b272c176a9e322420718f8f9fa0982d0a94fe8e70f929e73892e"],
   ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
   ["scripts/codec_proto_schema.mjs", "0912cd6fa8bc2aadee6368ca4f62e17c5f7696b0f4b292509a0a547bf5a977e4"],
-  ["scripts/release-readiness/native-proto-policy.mjs", "755524e5ce910d1ad8945ddb71f485c780e2975acd12241166778a0659fc8bbe"],
-  ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
-  ["scripts/generate_codec_proto.mjs", "96545cd743cef5378276d6edf4a51032f11fe35043d6392f8e43549637ad8bc8"],
+  ["scripts/release-readiness/native-proto-policy.mjs", "ef6622b650b3e4d5afe55fe86abb9d35a70b3dd306fe0ed996b7d6fe8d483ac2"],
+  ["scripts/check_local_proto_tools.mjs", "2a3dbcf730c381764e8d4923057d077ecc6e5a58954fd7c6c40b25d5a725003f"],
+  ["scripts/generate_codec_proto.mjs", "254a4ebcf52bb3741f02ab923485aff37235023fac9c4834e227a141cee32845"],
   ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
   ["scripts/harden_codec_sdk_proto.mjs", "da3af7da6923f2fcb461fe3e088953a68b9be92af37adaadaad65a016195afc4"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
   ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
   ["scripts/codec_proto_sensitivity.mjs", "45132292d02c1a8f35f58cbde59a3e930e5605b35df655eeb93840c97d86ffc0"],
-  ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
+  ["scripts/validate_codec_vectors.mjs", "9c2dc3c762a3661ac1de0739ce3928308b6f236094604ca6f634e33d78cdb81f"],
   ["scripts/generate_codec_limits.mjs", "4c9384590833e4c20e8ed07ea373a48d3f62527ad501aeda779350ea134cb9c6"],
 ]);
 for (const [path, expected] of POLICY_MODULE_SHA256) {
@@ -3158,7 +3162,7 @@ assertReallyMeProtobufReleasePolicy({
   generatedFreshnessStepRun: "node .release-readiness/scripts/run-consumer-check.mjs",
   protobufFirst: {
     contractPath: "CONTRACT.md",
-    schemaPaths: [codecProtoSchemaPath],
+    schemaPaths: [codecProtoSchemaPath, "scripts/proto/reallyme/release/v1/metadata.proto"],
     verification: {
       workflow: ".github/workflows/release-readiness.yml",
       job: "protobuf",

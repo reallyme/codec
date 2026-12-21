@@ -47,6 +47,10 @@ try {
     ["buf", ["lint"]],
     ["buf", ["build", "--output", descriptor]],
     ["buf", ["generate", descriptor]],
+    // Build the private tooling schema separately so the public descriptor
+    // set, language bindings and SDK packages never contain release types.
+    ["buf", ["lint", "scripts/proto"]],
+    ["buf", ["generate", "scripts/proto", "--template", "buf.gen.tools.yaml"]],
     [process.execPath, ["scripts/generate_codec_proto_support.mjs"]],
     [process.execPath, ["scripts/generate_codec_sdk_contract.mjs"]],
     [process.execPath, ["scripts/generate_codec_sdk_contract.mjs", "--check"]],

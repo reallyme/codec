@@ -326,6 +326,9 @@ jobs:
         with:
           node-version: '26'
 
+      - name: Install locked protobuf runtime for release tools
+        run: npm ci --prefix packages/ts --omit=dev --ignore-scripts --no-audit --no-fund
+
       - name: Build and stage Linux JNI library
         run: |
           scripts/build_kotlin_native_resource.sh build/sdk-native-resources

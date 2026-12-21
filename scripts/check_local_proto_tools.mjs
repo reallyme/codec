@@ -12,8 +12,10 @@ const fail = () => {
   process.stderr.write("codec protocol generation requires its pinned local tools and local plugins\n");
   process.exit(1);
 };
-const config = readFileSync(new URL("../buf.gen.yaml", import.meta.url), "utf8");
-if (/^\s*-?\s*remote\s*:/mu.test(config)) fail();
+for (const file of ["buf.gen.yaml", "buf.gen.tools.yaml"]) {
+  const config = readFileSync(new URL("../" + file, import.meta.url), "utf8");
+  if (/^\s*-?\s*remote\s*:/mu.test(config)) fail();
+}
 for (const [command, arguments_, expected] of [
   ["protoc", ["--version"], "libprotoc 37.0"],
   ["protoc-gen-swift", ["--version"], "protoc-gen-swift 1.44.0"],

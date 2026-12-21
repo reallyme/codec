@@ -39,6 +39,9 @@ jobs:
         with:
           node-version: "26"
 
+      - name: Install locked protobuf runtime for release tools
+        run: npm ci --prefix packages/ts --omit=dev --ignore-scripts --no-audit --no-fund
+
       - name: Authenticate release-readiness package
         run: node scripts/run_pinned_release_readiness.mjs --check-pins
 

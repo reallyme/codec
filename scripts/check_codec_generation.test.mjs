@@ -110,5 +110,8 @@ test("the shared freshness check and the clean build use the same output roots a
   assert.deepEqual(args.filter(arg => !arg.startsWith("--input=")), generatedPaths);
   assert.ok(args.includes("--input=" + generator));
   assert.ok(args.includes("--input=" + schema));
+  assert.ok(args.includes("--input=scripts/proto/reallyme/release/v1/metadata.proto"));
+  assert.ok(args.includes("--input=buf.gen.tools.yaml"));
+  assert.ok(generatedPaths.includes("packages/ts/scripts/generated"));
   assert.ok(!args.includes("--input=" + unrelated));
 });

@@ -71,6 +71,7 @@ export function codecGenerationPolicy(schema, modules) {
   const generatedPaths = [
     "crates/proto/src/generated",
     "packages/ts/src/proto/generated",
+    "packages/ts/scripts/generated",
     "gen",
     "crates/wasm/src/generated",
     "crates/base64/src/generated",
@@ -88,6 +89,7 @@ export function codecGenerationPolicy(schema, modules) {
     "packages/kotlin/src/main/kotlin/me/really/codec/generated",
   ];
   const inputs = [
+    "scripts/proto/reallyme/release/v1/metadata.proto", "buf.gen.tools.yaml",
     schema, "buf.yaml", "buf.gen.yaml", "rust-toolchain.toml", "packages/ts/package.json",
     ...[...modules].filter(path =>
       /^scripts\/(?:generate_|read_codec_|codec_proto_|check_local_proto_tools\.|harden_codec_sdk_proto\.)/u.test(path)),
