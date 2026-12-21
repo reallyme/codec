@@ -4,21 +4,23 @@
 
 package me.really.codec
 
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
 
-private val jsonStringPattern =
-    Regex(
-        """"([A-Za-z0-9]+)"\s*:\s*"((?:\\.|[^"\\])*)"""",
-    )
-private val jsonNumberPattern =
-    Regex(
-        """"([A-Za-z0-9]+)"\s*:\s*([0-9]+)""",
-    )
+internal class CodecVectors private constructor(private val values: JsonObject) {
+    fun string(key: String): String {
+        val field = assertNotNull(values[key], "missing codec vector string")
+        assertTrue(field.isJsonPrimitive && field.asJsonPrimitive.isString, "expected a string vector")
+        return field.asString
+    }
 
-internal class CodecVectors(private val strings: Map<String, String>, private val numbers: Map<String, Int>) {
-    fun string(key: String): String = strings[key] ?: error("missing codec vector string: $key")
-
-    fun int(key: String): Int = numbers[key] ?: error("missing codec vector number: $key")
+    fun int(key: String): Int = integer(values, key)
 
     fun hexBytes(key: String): ByteArray = string(key).hexToBytes()
 
@@ -30,28 +32,31 @@ internal class CodecVectors(private val strings: Map<String, String>, private va
                     File(root, "vectors/codec-vectors.json"),
                     File(root, "../../vectors/codec-vectors.json"),
                 )
-            val file =
-                candidates.firstOrNull { it.isFile }
-                    ?: error("missing codec vector manifest")
-            val text = file.readText(Charsets.UTF_8)
-            val strings =
-                jsonStringPattern.findAll(text).associate { match ->
-                    match.groupValues[1] to match.groupValues[2].jsonUnescaped()
-                }
-            val numbers =
-                jsonNumberPattern.findAll(text).associate { match ->
-                    match.groupValues[1] to match.groupValues[2].toInt()
-                }
-            require(numbers["schemaVersion"] == 2) {
-                "unsupported codec vector manifest schema"
-            }
-            return CodecVectors(strings, numbers)
+            val file = assertNotNull(candidates.firstOrNull { it.isFile }, "missing codec vector manifest")
+            return parse(file.readText(Charsets.UTF_8))
+        }
+
+        // Other suites use the same property names with independent expected values.
+        fun parse(text: String): CodecVectors {
+            val manifest = JsonParser.parseString(text)
+            assertTrue(manifest.isJsonObject, "expected codec vector manifest")
+            val root = manifest.asJsonObject
+            assertEquals(2, integer(root, "schemaVersion"), "unsupported codec vector schema")
+            val vectors = assertNotNull(root["vectors"], "missing codec vectors")
+            assertTrue(vectors.isJsonObject, "expected codec vector object")
+            return CodecVectors(vectors.asJsonObject)
+        }
+
+        private fun integer(values: JsonObject, key: String): Int {
+            val field = assertNotNull(values[key], "missing codec vector number")
+            assertTrue(field.isJsonPrimitive && field.asJsonPrimitive.isNumber, "expected a numeric vector")
+            return assertNotNull(field.asString.toIntOrNull(), "expected an exact integer vector")
         }
     }
 }
 
 internal fun String.hexToBytes(): ByteArray {
-    require(length % 2 == 0)
+    assertEquals(0, length % 2, "hex vector must have even length")
     return ByteArray(length / 2) { index ->
         substring(index * 2, index * 2 + 2).toInt(16).toByte()
     }
@@ -60,63 +65,28 @@ internal fun String.hexToBytes(): ByteArray {
 internal fun ByteArray.toLowerHex(): String =
     joinToString(separator = "") { byte -> "%02x".format(byte.toInt() and 0xff) }
 
-private fun String.jsonUnescaped(): String {
-    val output = StringBuilder(length)
-    var index = 0
-    while (index < length) {
-        val ch = this[index]
-        if (ch != '\\') {
-            output.append(ch)
-            index += 1
-            continue
-        }
-        index += 1
-        require(index < length)
-        when (val escaped = this[index]) {
-            '"' -> {
-                output.append('"')
-            }
-
-            '\\' -> {
-                output.append('\\')
-            }
-
-            '/' -> {
-                output.append('/')
-            }
-
-            'b' -> {
-                output.append('\b')
-            }
-
-            'f' -> {
-                output.append('\u000C')
-            }
-
-            'n' -> {
-                output.append('\n')
-            }
-
-            'r' -> {
-                output.append('\r')
-            }
-
-            't' -> {
-                output.append('\t')
-            }
-
-            'u' -> {
-                require(index + 4 < length)
-                val codePoint = substring(index + 1, index + 5).toInt(16)
-                output.append(codePoint.toChar())
-                index += 4
-            }
-
-            else -> {
-                error("unsupported JSON escape: $escaped")
-            }
-        }
-        index += 1
+class CodecVectorFixtureTest {
+    @Test
+    fun vectorsAreScopedToTheirOwnSection() {
+        val vectors =
+            CodecVectors.parse(
+                """{"schemaVersion":2,"vectors":{"text":"a\nb","size":0},"other":{"text":"wrong","size":9}}""",
+            )
+        assertEquals("a\nb", vectors.string("text"))
+        assertEquals(0, vectors.int("size"))
+        assertFailsWith<AssertionError> { vectors.int("text") }
+        assertFailsWith<AssertionError> { vectors.string("size") }
+        assertFailsWith<AssertionError> { vectors.string("missing") }
     }
-    return output.toString()
+
+    @Test
+    fun invalidSchemaAndInexactNumbersCannotSupplyExpectedValues() {
+        for (input in listOf("""{"schemaVersion":"2","vectors":{}}""", """{"schemaVersion":2,"vectors":[]}""")) {
+            assertFailsWith<AssertionError> { CodecVectors.parse(input) }
+        }
+        val vectors = CodecVectors.parse("""{"schemaVersion":2,"vectors":{"wide":2147483648,"fraction":1.5}}""")
+        assertFailsWith<AssertionError> { vectors.int("wide") }
+        assertFailsWith<AssertionError> { vectors.int("fraction") }
+        assertFailsWith<AssertionError> { "abc".hexToBytes() }
+    }
 }
