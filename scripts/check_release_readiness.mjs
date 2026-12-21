@@ -45,6 +45,8 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 // is itself pinned by the runner, so changing any policy module requires
 // updating this table, which in turn trips the checker pin for review.
 const POLICY_MODULE_SHA256 = new Map([
+  ["scripts/check_codec_generation.mjs", "c0259b4600445f173b84d1566d4b2dd4d41983c9599201eada6ac9298a35b767"],
+  ["scripts/open_regular_file_snapshot.mjs", "dc7dc8dfcd2b36afc5e98100cb5388c62433143a393cd8ee62fb0d457f3da079"],
   ["scripts/generate_typescript_operations.mjs", "812cfa75b3bd6dcf7ed563b10f231a8001cc01b28647dd25c102ffb8b39df80d"],
   ["scripts/generate_swift_facade.mjs", "80405359766069090a31e622e06cb4a35dcd486e486a9516176b6c3696d5d46d"],
   ["scripts/generate_mobile_providers.mjs", "0bfcdd9d897f0502e00e807da6d8664da9ec39bde7729adf6d07f8f21d24df65"],
@@ -79,16 +81,16 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/release-readiness/sdk-source-policy.mjs", "a8d4056df926b272c176a9e322420718f8f9fa0982d0a94fe8e70f929e73892e"],
   ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
   ["scripts/codec_proto_schema.mjs", "0912cd6fa8bc2aadee6368ca4f62e17c5f7696b0f4b292509a0a547bf5a977e4"],
-  ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
+  ["scripts/release-readiness/native-proto-policy.mjs", "755524e5ce910d1ad8945ddb71f485c780e2975acd12241166778a0659fc8bbe"],
   ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
-  ["scripts/generate_codec_proto.mjs", "790f7a2f8ab21b4c059376edb5452d2c47f6f7417f129d7b4f2f17952ea8cdac"],
+  ["scripts/generate_codec_proto.mjs", "96545cd743cef5378276d6edf4a51032f11fe35043d6392f8e43549637ad8bc8"],
   ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
   ["scripts/harden_codec_sdk_proto.mjs", "da3af7da6923f2fcb461fe3e088953a68b9be92af37adaadaad65a016195afc4"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
   ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
   ["scripts/codec_proto_sensitivity.mjs", "45132292d02c1a8f35f58cbde59a3e930e5605b35df655eeb93840c97d86ffc0"],
   ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
-  ["scripts/generate_codec_limits.mjs", "756ef83dade25c562063b88b1a03d1e00fcb33c78bf313168188c0718831c7f3"],
+  ["scripts/generate_codec_limits.mjs", "4c9384590833e4c20e8ed07ea373a48d3f62527ad501aeda779350ea134cb9c6"],
 ]);
 for (const [path, expected] of POLICY_MODULE_SHA256) {
   let actual;
@@ -3142,7 +3144,7 @@ for (const message of codecProtoSensitiveMessageNames) {
   }
 }
 
-const { assertNativeProtoPolicy } = await import("./release-readiness/native-proto-policy.mjs");
+const { assertNativeProtoPolicy, codecGenerationPolicy } = await import("./release-readiness/native-proto-policy.mjs");
 // Projection files also live beside the primitives that own their borrowed
 // types. Check them before regeneration can overwrite a stale projection.
 assertNativeProtoPolicy(readinessContext, {
@@ -3170,16 +3172,7 @@ assertReallyMeProtobufReleasePolicy({
     scalarFieldClassifications: codecProtoScalarFieldClassifications,
   },
   generatedFreshnessMode,
-  generatedFreshness: {
-    generatedPaths: [
-      "crates/proto/src/generated", "packages/ts/src/proto/generated", "gen",
-      "crates/wasm/src/generated", "crates/base64/src/generated", "crates/base64url/src/generated", "crates/hex/src/generated", "crates/cbor/src/generated", "crates/multibase/src/generated", "crates/multikey/src/generated", "crates/jcs/src/generated", "crates/ffi/src/generated",
-      "crates/codec/src/generated", "crates/multicodec/src/generated", "crates/pem/src/generated",
-      "packages/swift/Sources/ReallyMeCodec/Generated",
-      "packages/kotlin/src/main/kotlin/me/really/codec/generated",
-    ],
-    commands: [["node", ["scripts/generate_codec_proto.mjs"]]],
-  },
+  generatedFreshness: codecGenerationPolicy(codecProtoSchemaPath, POLICY_MODULE_SHA256.keys()),
 });
 
 

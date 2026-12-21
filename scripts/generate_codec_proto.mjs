@@ -52,7 +52,9 @@ try {
     [process.execPath, ["scripts/generate_codec_sdk_contract.mjs", "--check"]],
     [process.execPath, ["scripts/harden_codec_sdk_proto.mjs"]],
     [process.execPath, ["scripts/harden_codec_sdk_proto.mjs", "--check-idempotent"]],
-    ["cargo", ["fmt", "--package", "reallyme-codec-proto"]],
+    // Only the Buffa module root needs formatting. Never rewrite authored Rust
+    // or require a complete Cargo workspace to reproduce generated sources.
+    ["rustfmt", ["--edition", "2021", "crates/proto/src/generated/buffa/mod.rs"]],
   ]) {
     const result = spawnSync(command, arguments_, { cwd: root, stdio: "inherit" });
     if (result.error !== undefined || result.status !== 0) {

@@ -64,3 +64,40 @@ export function assertNativeProtoPolicy(context, { sensitiveMessages }) {
   run(process.execPath, ["scripts/generate_codec_proto_support.mjs", "--check"]);
   run(process.execPath, ["scripts/generate_codec_sdk_contract.mjs", "--check"]);
 }
+
+// Source checks and clean regeneration share the approved set of modules.
+// Only generator inputs can enter the scratch tree, never checked-in outputs.
+export function codecGenerationPolicy(schema, modules) {
+  const generatedPaths = [
+    "crates/proto/src/generated",
+    "packages/ts/src/proto/generated",
+    "gen",
+    "crates/wasm/src/generated",
+    "crates/base64/src/generated",
+    "crates/base64url/src/generated",
+    "crates/hex/src/generated",
+    "crates/cbor/src/generated",
+    "crates/multibase/src/generated",
+    "crates/multikey/src/generated",
+    "crates/jcs/src/generated",
+    "crates/ffi/src/generated",
+    "crates/codec/src/generated",
+    "crates/multicodec/src/generated",
+    "crates/pem/src/generated",
+    "packages/swift/Sources/ReallyMeCodec/Generated",
+    "packages/kotlin/src/main/kotlin/me/really/codec/generated",
+  ];
+  const inputs = [
+    schema, "buf.yaml", "buf.gen.yaml", "rust-toolchain.toml", "packages/ts/package.json",
+    ...[...modules].filter(path =>
+      /^scripts\/(?:generate_|read_codec_|codec_proto_|check_local_proto_tools\.|harden_codec_sdk_proto\.)/u.test(path)),
+  ];
+  return {
+    generatedPaths,
+    commands: [[process.execPath, [
+      "scripts/check_codec_generation.mjs",
+      ...inputs.map(path => "--input=" + path),
+      ...generatedPaths,
+    ]]],
+  };
+}

@@ -5,19 +5,18 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { execFileSync } from "node:child_process";
+import { readCodecDescriptors } from "./read_codec_descriptors.mjs";
 import { codecLimits } from "./read_codec_limits.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const descriptor = JSON.parse(execFileSync("buf", ["build", "--as-file-descriptor-set", "-o", "-#format=json"], {
-  cwd: root, encoding: "utf8", maxBuffer: 4 * 1024 * 1024,
-}));
-const limits = codecLimits(descriptor.file.find((file) => file.name === "reallyme/codec/v1/codec.proto"));
 const write = process.argv.length === 3 && process.argv[2] === "--write";
 if (!write && !(process.argv.length === 3 && process.argv[2] === "--check")) {
   throw new Error("use --check or --write");
 }
+
+// Use the same binary descriptor and package check as the SDK generators.
+const limits = codecLimits(readCodecDescriptors(root));
 
 const decimal = (value) => {
   if (!Number.isSafeInteger(value) || value <= 0) {
