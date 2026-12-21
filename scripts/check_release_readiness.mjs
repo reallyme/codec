@@ -45,10 +45,10 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 // is itself pinned by the runner, so changing any policy module requires
 // updating this table, which in turn trips the checker pin for review.
 const POLICY_MODULE_SHA256 = new Map([
-  ["scripts/proto/reallyme/release/v1/metadata.proto", "eb550aaa413527701fbc239f4ced08667ee992fa2b5c3950775bd0de14334d10"],
+  ["scripts/proto/reallyme/release/v1/metadata.proto", "79a070c0bee1d71103bd0a20eff892e6a373b69d7ab55d4eeabbc282a261561d"],
   ["buf.gen.tools.yaml", "5ffcf3717ba24bb9b3fe2b39b55dd2f1a00262e35cc0b0f3540b1ffe3e3dde99"],
-  ["packages/ts/scripts/generated/reallyme/release/v1/metadata_pb.js", "f87d7bf93cac83c06185a360eca1dedb8b051bfb6b3ae151ffcc99ee9bdc8352"],
-  ["packages/ts/scripts/release-metadata.mjs", "65d9d52c01da591b777bf01863e4128345b00f6e9c1cbed540bcdbc1a33b73b2"],
+  ["packages/ts/scripts/generated/reallyme/release/v1/metadata_pb.js", "244033804dc18a9b2094ae30095202c08a2f8b02c5744fc7c7e4ce753aa7ddea"],
+  ["packages/ts/scripts/release-metadata.mjs", "b9c6a75955340a9ce947ecd833e15d176cb77e94717043eff13a5ae8f192b877"],
   ["scripts/check_codec_generation.mjs", "c0259b4600445f173b84d1566d4b2dd4d41983c9599201eada6ac9298a35b767"],
   ["scripts/open_regular_file_snapshot.mjs", "dc7dc8dfcd2b36afc5e98100cb5388c62433143a393cd8ee62fb0d457f3da079"],
   ["scripts/generate_typescript_operations.mjs", "812cfa75b3bd6dcf7ed563b10f231a8001cc01b28647dd25c102ffb8b39df80d"],

@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { browserImports, BrowserGateError, debuggerEndpoint, runPage } from "./chrome-protocol.mjs";
 import { startStaticServer } from "./browser-test-server.mjs";
 import { readDevToolsActivePort, readDevToolsListeningPort } from "./chrome-devtools-port.mjs";
 
@@ -43,23 +44,18 @@ if (typeof WebSocket !== "function") {
   fail("Node.js with a global WebSocket implementation is required.");
 }
 
+const importMap = browserImports({
+  "@bufbuild/protobuf": "/node_modules/@bufbuild/protobuf/dist/esm/index.js",
+  "@bufbuild/protobuf/codegenv2": "/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/index.js",
+  "@bufbuild/protobuf/reflect": "/node_modules/@bufbuild/protobuf/dist/esm/reflect/index.js",
+  "@bufbuild/protobuf/wire": "/node_modules/@bufbuild/protobuf/dist/esm/wire/index.js",
+});
+
 const browserTestPage = () => `<!doctype html>
 <meta charset="utf-8">
-<script type="importmap">
-{
-  "imports": {
-    "@bufbuild/protobuf": "/node_modules/@bufbuild/protobuf/dist/esm/index.js",
-    "@bufbuild/protobuf/codegenv2": "/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/index.js",
-    "@bufbuild/protobuf/reflect": "/node_modules/@bufbuild/protobuf/dist/esm/reflect/index.js",
-    "@bufbuild/protobuf/wire": "/node_modules/@bufbuild/protobuf/dist/esm/wire/index.js"
-  }
-}
-</script>
+<script type="importmap">${importMap}</script>
 <script type="module">
-const resultPrefix = ${JSON.stringify(browserResultPrefix)};
-const report = (result) => {
-  console.log(resultPrefix + JSON.stringify(result));
-};
+const report = (passed) => console.log("${browserResultPrefix}", passed);
 const assert = (condition, code) => {
   if (!condition) {
     throw new Error(code);
@@ -108,99 +104,29 @@ try {
   }
   assert(rejected, "deterministic-invalid-browser-rejection");
 
-  report({ ok: true });
-} catch (error) {
-  report({
-    ok: false,
-    message: error instanceof Error ? error.message : "browser wasm test failed",
-  });
+  report(true);
+} catch {
+  report(false);
 }
 </script>`;
-
-const fetchJson = async (url) => {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error("Chrome DevTools endpoint was not ready");
-  }
-  return response.json();
-};
 
 const waitForPageDebuggerUrl = async (port) => {
   const deadline = Date.now() + chromeStartupTimeoutMs;
   while (Date.now() < deadline) {
     try {
-      const targets = await fetchJson(`http://127.0.0.1:${port}/json/list`);
-      if (Array.isArray(targets)) {
-        const page = targets.find(
-          (target) =>
-            target?.type === "page" &&
-            typeof target.webSocketDebuggerUrl === "string",
-        );
-        if (page !== undefined) {
-          return page.webSocketDebuggerUrl;
-        }
-      }
-    } catch {
-      await new Promise((resolveTimer) => setTimeout(resolveTimer, 100));
+      const response = await fetch(`http://127.0.0.1:${port}/json/list`, {
+        redirect: "error", signal: AbortSignal.timeout(2_000),
+      });
+      const address = await debuggerEndpoint(response, port);
+      if (address) return address;
+    } catch (error) {
+      // Chrome can publish the port before its HTTP endpoint is listening.
+      if (error instanceof BrowserGateError && error.code !== "debugger-not-ready") throw error;
     }
+    await new Promise(resolveTimer => setTimeout(resolveTimer, 100));
   }
-  throw new Error("Chrome page DevTools endpoint did not become ready");
+  throw new BrowserGateError("debugger-startup-timeout");
 };
-
-class ChromeSession {
-  constructor(socket) {
-    this.nextId = 1;
-    this.pending = new Map();
-    this.handlers = new Map();
-    this.socket = socket;
-    this.socket.addEventListener("message", (event) => this.handleMessage(event));
-  }
-
-  command(method, params = {}) {
-    const id = this.nextId;
-    this.nextId += 1;
-    const message = JSON.stringify({ id, method, params });
-    return new Promise((resolveCommand, rejectCommand) => {
-      this.pending.set(id, { resolveCommand, rejectCommand });
-      this.socket.send(message);
-    });
-  }
-
-  on(method, handler) {
-    this.handlers.set(method, handler);
-  }
-
-  handleMessage(event) {
-    const message = JSON.parse(event.data);
-    if (typeof message.id === "number") {
-      const pending = this.pending.get(message.id);
-      if (pending !== undefined) {
-        this.pending.delete(message.id);
-        if (message.error !== undefined) {
-          pending.rejectCommand(new Error(message.error.message));
-        } else {
-          pending.resolveCommand(message.result);
-        }
-      }
-      return;
-    }
-    const handler = this.handlers.get(message.method);
-    if (handler !== undefined) {
-      handler(message.params);
-    }
-  }
-}
-
-const connectChrome = (url) =>
-  new Promise((resolveSocket, rejectSocket) => {
-    const socket = new WebSocket(url);
-    socket.addEventListener("open", () => resolveSocket(socket), { once: true });
-    socket.addEventListener(
-      "error",
-      () => rejectSocket(new Error("Chrome DevTools WebSocket failed")),
-      { once: true },
-    );
-  });
 
 const waitForChromeExit = (chrome) =>
   new Promise((resolveClose) => {
@@ -217,47 +143,12 @@ const waitForChromeExit = (chrome) =>
 
 const runBrowserTest = async ({ serverPort, debuggerPort }) => {
   const debuggerUrl = await waitForPageDebuggerUrl(debuggerPort);
-  const socket = await connectChrome(debuggerUrl);
-  const session = new ChromeSession(socket);
-  const failures = [];
-  let browserResult;
-
-  session.on("Runtime.consoleAPICalled", (event) => {
-    const text = event.args
-      .map((argument) => argument.value)
-      .filter((value) => typeof value === "string")
-      .join(" ");
-    if (text.startsWith(browserResultPrefix)) {
-      browserResult = JSON.parse(text.slice(browserResultPrefix.length));
-    }
-    if (event.type === "error") {
-      failures.push(text);
-    }
-  });
-  session.on("Runtime.exceptionThrown", (event) => {
-    failures.push(event.exceptionDetails?.text ?? "browser exception");
-  });
-
-  await session.command("Runtime.enable");
-  await session.command("Page.enable");
-  await session.command("Page.navigate", {
-    url: `http://127.0.0.1:${serverPort}/browser-wasm-test.html`,
-  });
-
-  const deadline = Date.now() + browserTestTimeoutMs;
-  while (browserResult === undefined && Date.now() < deadline) {
-    await new Promise((resolveTimer) => setTimeout(resolveTimer, 100));
-  }
-  socket.close();
-
-  if (browserResult === undefined) {
-    throw new Error("browser WASM test timed out");
-  }
-  if (browserResult.ok !== true) {
-    throw new Error(browserResult.message ?? "browser WASM test failed");
-  }
-  if (failures.length > 0) {
-    throw new Error("browser console reported an error");
+  const socket = new WebSocket(debuggerUrl);
+  try {
+    const url = `http://127.0.0.1:${serverPort}/browser-wasm-test.html`;
+    await runPage(socket, url, browserResultPrefix, browserTestTimeoutMs);
+  } finally {
+    socket.close();
   }
 };
 

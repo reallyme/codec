@@ -128,6 +128,11 @@ message BrowserEvent {
   google.protobuf.Struct error = 2;
   optional string method = 3;
   BrowserEventParameters params = 4;
+  BrowserResult result = 5;
+}
+
+message BrowserResult {
+  optional string error_text = 1;
 }
 
 message BrowserEventParameters {

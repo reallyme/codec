@@ -5,7 +5,7 @@
 import { create, fromJson, fromJsonString, toJson, toJsonString } from "@bufbuild/protobuf";
 import { ListValueSchema, StructSchema } from "@bufbuild/protobuf/wkt";
 import {
-  CargoMetadataSchema, MavenDeploymentSchema, NativeManifestSchema, NpmMetadataSchema,
+  BrowserEventSchema, PageTargetSchema, CargoMetadataSchema, MavenDeploymentSchema, NativeManifestSchema, NpmMetadataSchema,
   RegistryReleaseSchema, RetainedArtifactSchema, VectorManifestSchema, WorkflowRunSchema,
 } from "./generated/reallyme/release/v1/metadata_pb.js";
 
@@ -114,4 +114,17 @@ export async function readRegistryRelease(response) {
 
 export async function readMavenDeployment(response) {
   return project(MavenDeploymentSchema, await readBody(response));
+}
+
+export async function readPageTargets(response) {
+  const targets = project(ListValueSchema, await readBody(response));
+  try {
+    return targets.map(page => fromJson(PageTargetSchema, page, readOptions));
+  } catch {
+    throw new ReleaseMetadataError("invalid-debugger-targets");
+  }
+}
+
+export function readBrowserEvent(text) {
+  return project(BrowserEventSchema, text);
 }
