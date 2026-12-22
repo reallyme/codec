@@ -71,7 +71,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
+          ref: 5948aa9ef6927dd1f3c3e546a0c23b72fe5f252e
           path: .release-readiness
           persist-credentials: false
 
@@ -83,7 +83,7 @@ jobs:
       - name: Prepare approved Codec generators
         shell: bash
         run: |
-          printf '%s  %s\n' '893ee3c3818c3cc8251fc14b773f5ed4af71dbe78535fe0d75463f40997ba371' scripts/setup_codec_generation.sh | shasum -a 256 -c -
+          printf '%s  %s\n' '70d0d1ea3235e80df375b0d3ad1bc5b8d041661d786c406f71222d34ef1e456c' scripts/setup_codec_generation.sh | shasum -a 256 -c -
           scripts/setup_codec_generation.sh --ci
 
       - name: Install Rust toolchain
@@ -125,7 +125,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
+          ref: 5948aa9ef6927dd1f3c3e546a0c23b72fe5f252e
           path: .release-readiness
           persist-credentials: false
 

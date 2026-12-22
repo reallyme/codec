@@ -12,7 +12,7 @@ revision=69dba9a0681daabf1aba97b288a18fe9d7ae137c
 case "$1" in
   --ci)
     : "${RUNNER_TEMP:?}" "${GITHUB_ENV:?}"
-    test "$(git -C .release-readiness rev-parse HEAD)" = c77261f6ef3e59caa493cdc4707ad08ecede4df9
+    test "$(git -C .release-readiness rev-parse HEAD)" = 5948aa9ef6927dd1f3c3e546a0c23b72fe5f252e
     work="$(mktemp -d "$RUNNER_TEMP/codec-tools.XXXXXXXX")"
     mode=--provision
     ;;

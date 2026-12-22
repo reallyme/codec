@@ -905,7 +905,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "c77261f6ef3e59caa493cdc4707ad08ecede4df9"',
+  'const RELEASE_READINESS_COMMIT = "5948aa9ef6927dd1f3c3e546a0c23b72fe5f252e"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
