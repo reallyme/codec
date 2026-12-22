@@ -41,6 +41,7 @@ public enum CodecErrorReason
    * rust-failure: Base58Error DecodeFailed base58btc decode failed
    * rust-failure: Base58Error InvalidCharacter invalid base58btc character
    * rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
+   * rust-failure: MultibaseError Base32Lower invalid lowercase unpadded base32
    * </pre>
    *
    * <code>CODEC_ERROR_REASON_BASE_INVALID_ENCODING = 101;</code>
@@ -523,6 +524,7 @@ public enum CodecErrorReason
    * rust-failure: Base58Error DecodeFailed base58btc decode failed
    * rust-failure: Base58Error InvalidCharacter invalid base58btc character
    * rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
+   * rust-failure: MultibaseError Base32Lower invalid lowercase unpadded base32
    * </pre>
    *
    * <code>CODEC_ERROR_REASON_BASE_INVALID_ENCODING = 101;</code>

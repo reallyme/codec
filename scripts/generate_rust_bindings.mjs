@@ -21,6 +21,7 @@ const scalars = new Map([
   ["base58btc_decode", ["decode_base58btc", "Base58Error"]],
   ["multibase_base58btc_encode", ["encode_multibase_base58btc", "Base58Error"]],
   ["multibase_base64url_encode", ["encode_multibase_base64url", "MultibaseError"]],
+  ["multibase_base32lower_encode", ["encode_multibase_base32lower", "MultibaseError"]],
   ["multibase_decode", ["decode_multibase", "MultibaseError"]],
   ["multikey_encode", ["encode_multikey", "MultikeyError"]],
   ["multikey_parse", ["parse_multikey_value", "MultikeyError"]],

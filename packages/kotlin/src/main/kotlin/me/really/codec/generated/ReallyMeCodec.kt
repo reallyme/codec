@@ -438,6 +438,22 @@ public object ReallyMeCodec {
     }
 
     @JvmStatic
+    public fun multibaseBase32lowerEncode(bytes: ByteArray): String {
+        requireBoundaryAggregate(bytes.size)
+        val builder = CodecBytesRequest.newBuilder()
+        builder.setValue(borrowedByteString(bytes))
+        val request = CodecApiOperationRequest.newBuilder().setMultibaseBase32LowerEncode(builder).build()
+        return processOperation(request) { result ->
+            if (result.resultCase != CodecApiOperationResult.ResultCase.MULTIBASE_BASE32LOWER_ENCODE) {
+                throw ReallyMeCodecException.ProviderFailure()
+            }
+            val payload = result.getMultibaseBase32LowerEncode()
+            if (payload.reallyMeHasUnknownFieldsForValidation()) throw ReallyMeCodecException.ProviderFailure()
+            payload.value
+        }
+    }
+
+    @JvmStatic
     public fun canonicalizeJson(json: String): String {
         requireBoundaryAggregate(utf8Length(json))
         val builder = CodecTextRequest.newBuilder()

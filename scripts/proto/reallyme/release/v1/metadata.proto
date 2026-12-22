@@ -1,0 +1,145 @@
+// SPDX-FileCopyrightText: 2026 ReallyMe Technologies Limited
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
+syntax = "proto3";
+
+package reallyme.release.v1;
+
+import "google/protobuf/struct.proto";
+
+// This file is private to build and verification commands. The SDK generator
+// uses a different Buf module, so no release metadata enters the Codec API.
+message NativeManifest {
+  optional uint32 schema_version = 1;
+  optional string package = 2;
+  optional string commit_sha = 3;
+  repeated NativeFile entries = 4;
+}
+
+message NativeFile {
+  optional string path = 1;
+  optional string sha256 = 2;
+  // The published manifest uses an unquoted number, including for empty files.
+  optional double size = 3;
+}
+
+// Project only the fields used by the release gates. Upstream tools own
+// additional fields. Preserve the distinction between null and absent keys.
+message CargoMetadata {
+  repeated CargoPackage packages = 1;
+  repeated string workspace_members = 2 [json_name = "workspace_members"];
+  optional string target_directory = 3 [json_name = "target_directory"];
+}
+
+message CargoPackage {
+  optional string id = 1;
+  optional string name = 2;
+  optional string version = 3;
+  google.protobuf.ListValue publish = 4;
+  repeated CargoDependency dependencies = 5;
+}
+
+message CargoDependency {
+  optional string name = 1;
+  optional string package = 2;
+  optional string req = 3;
+  optional string path = 4;
+  google.protobuf.Value source = 5;
+}
+
+message NpmMetadata {
+  optional string version = 1;
+  map<string, NpmPackage> packages = 2;
+}
+
+message NpmPackage {
+  optional string version = 1;
+}
+
+message RegistryRelease {
+  RegistryVersion version = 1;
+}
+
+message RegistryVersion {
+  optional string checksum = 1;
+}
+
+message MavenDeployment {
+  optional string deployment_id = 1;
+  optional string deployment_state = 2;
+  repeated string purls = 3;
+}
+
+message RetainedArtifact {
+  google.protobuf.Value id = 1;
+  optional string name = 2;
+  optional bool expired = 3;
+  google.protobuf.Value size_in_bytes = 4 [json_name = "size_in_bytes"];
+  optional string digest = 5;
+  ArtifactRun workflow_run = 6 [json_name = "workflow_run"];
+}
+
+message ArtifactRun {
+  google.protobuf.Value id = 1;
+  optional string head_sha = 2 [json_name = "head_sha"];
+  optional string head_branch = 3 [json_name = "head_branch"];
+}
+
+message WorkflowRun {
+  google.protobuf.Value attempt = 1;
+  google.protobuf.Value conclusion = 2;
+  google.protobuf.Value database_id = 3;
+  optional string event = 4;
+  optional string head_branch = 5;
+  optional string head_sha = 6;
+  optional string status = 7;
+}
+
+message VectorManifest {
+  google.protobuf.Value schema_version = 1;
+  google.protobuf.Struct deterministic_cbor = 2;
+  google.protobuf.Struct pem_bundle_decode = 3;
+  google.protobuf.Struct json_decode = 4;
+  google.protobuf.Struct base64_decode_with_limits = 5;
+}
+
+message BrowserImportMap {
+  map<string, string> imports = 1;
+}
+
+message PageTarget {
+  optional string type = 1;
+  optional string web_socket_debugger_url = 2;
+}
+
+message BrowserCommand {
+  uint32 id = 1;
+  string method = 2;
+  BrowserParameters params = 3;
+}
+
+message BrowserParameters {
+  optional string url = 1;
+}
+
+message BrowserEvent {
+  google.protobuf.Value id = 1;
+  google.protobuf.Struct error = 2;
+  optional string method = 3;
+  BrowserEventParameters params = 4;
+  BrowserResult result = 5;
+}
+
+message BrowserResult {
+  optional string error_text = 1;
+}
+
+message BrowserEventParameters {
+  optional string type = 1;
+  repeated ConsoleArgument args = 2;
+}
+
+message ConsoleArgument {
+  google.protobuf.Value value = 1;
+}

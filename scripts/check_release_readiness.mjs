@@ -45,6 +45,12 @@ if (pinCheck.error !== undefined || pinCheck.status !== 0) {
 // is itself pinned by the runner, so changing any policy module requires
 // updating this table, which in turn trips the checker pin for review.
 const POLICY_MODULE_SHA256 = new Map([
+  ["scripts/proto/reallyme/release/v1/metadata.proto", "79a070c0bee1d71103bd0a20eff892e6a373b69d7ab55d4eeabbc282a261561d"],
+  ["buf.gen.tools.yaml", "5ffcf3717ba24bb9b3fe2b39b55dd2f1a00262e35cc0b0f3540b1ffe3e3dde99"],
+  ["packages/ts/scripts/generated/reallyme/release/v1/metadata_pb.js", "244033804dc18a9b2094ae30095202c08a2f8b02c5744fc7c7e4ce753aa7ddea"],
+  ["packages/ts/scripts/release-metadata.mjs", "b9c6a75955340a9ce947ecd833e15d176cb77e94717043eff13a5ae8f192b877"],
+  ["scripts/check_codec_generation.mjs", "c0259b4600445f173b84d1566d4b2dd4d41983c9599201eada6ac9298a35b767"],
+  ["scripts/open_regular_file_snapshot.mjs", "dc7dc8dfcd2b36afc5e98100cb5388c62433143a393cd8ee62fb0d457f3da079"],
   ["scripts/generate_typescript_operations.mjs", "812cfa75b3bd6dcf7ed563b10f231a8001cc01b28647dd25c102ffb8b39df80d"],
   ["scripts/generate_swift_facade.mjs", "80405359766069090a31e622e06cb4a35dcd486e486a9516176b6c3696d5d46d"],
   ["scripts/generate_mobile_providers.mjs", "0bfcdd9d897f0502e00e807da6d8664da9ec39bde7729adf6d07f8f21d24df65"],
@@ -55,14 +61,14 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_parser_views.mjs", "def7e94d9cbf94a95ea073363552b364131d10d2e5683f0f264c71c3495b05c0"],
   ["scripts/generate_multikey_api.mjs", "b7dc1913caaadaaff6b01b7dcd8cacf035184226e34f210084a0d3ef68fe144e"],
   ["scripts/generate_pem_api.mjs", "daa6c2d1ee4371bd735406d043f6e0c2b4da7d5ccea9879921546ff3bbbbe76b"],
-  ["scripts/generate_multiformat.mjs", "351daedea37ec3b845ccfe3e447b0316f8eb73b1ba5793e4189a3cbd57d1a9fa"],
+  ["scripts/generate_multiformat.mjs", "01bafa35093517a32e456cc95d494c1319225b2af5cbc56974991e8a58266dcd"],
   ["scripts/generate_native_failures.mjs", "5a895d1091eebe8d8103619a6456f2c0605852e4f923d22d154b3dbfd0420a06"],
   ["scripts/generate_wire_errors.mjs", "da782e4def28722919c042d8b24332204a8a9dcf6c35439b8a24161c22f4e58a"],
-  ["scripts/generate_rust_bindings.mjs", "60d68081c3b326a69cc53fa0b99631fbab8fd61cf7e0265d78e82e65145dd6a9"],
+  ["scripts/generate_rust_bindings.mjs", "8b6b1fc30552d6c2f0c5de92b4f255b63eafe1cb1214e40f6d888773a965e735"],
   ["scripts/generate_cbor_api.mjs", "2738d34b5d895524b5d3cc5d273a3fec1e7ddc20af7404197bdb2202935c895e"],
   ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
   ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
-  ["scripts/generate_swift_scalars.mjs", "382a895a14d78a4c72ba0dc5b3e49c37c99e7986cf92284254eb1c28d87a9a4e"],
+  ["scripts/generate_swift_scalars.mjs", "a17dd33f3b6b2ad77dc39f7f2886e93af79c75c4046103b36f24741fd0a39921"],
   ["scripts/generate_kotlin_api.mjs", "b911c6e7a3c9243b142f2765b07f9af249b0017aebc4c1314200ff76b46f0c77"],
   ["scripts/generate_result_owners.mjs", "6fadc8dbce09c9e238a914f3b66b6285709ff5dad6372de406fcc265adf488ca"],
   ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
@@ -79,16 +85,16 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/release-readiness/sdk-source-policy.mjs", "a8d4056df926b272c176a9e322420718f8f9fa0982d0a94fe8e70f929e73892e"],
   ["scripts/generate_codec_sdk_contract.mjs", "0e69836c966c6e5f22f223bc8b605da779aa51304041a092be9829f9e9cacb3b"],
   ["scripts/codec_proto_schema.mjs", "0912cd6fa8bc2aadee6368ca4f62e17c5f7696b0f4b292509a0a547bf5a977e4"],
-  ["scripts/release-readiness/native-proto-policy.mjs", "cd434704f16db0de4e2a80db1a7fbfa1a6e86e7b04df9669da9b53cd18c4cdd9"],
-  ["scripts/check_local_proto_tools.mjs", "4171a44f95393e530661095c4921c55a147a8d29f09755579c645d0a338e5910"],
-  ["scripts/generate_codec_proto.mjs", "790f7a2f8ab21b4c059376edb5452d2c47f6f7417f129d7b4f2f17952ea8cdac"],
+  ["scripts/release-readiness/native-proto-policy.mjs", "ef6622b650b3e4d5afe55fe86abb9d35a70b3dd306fe0ed996b7d6fe8d483ac2"],
+  ["scripts/check_local_proto_tools.mjs", "2a3dbcf730c381764e8d4923057d077ecc6e5a58954fd7c6c40b25d5a725003f"],
+  ["scripts/generate_codec_proto.mjs", "254a4ebcf52bb3741f02ab923485aff37235023fac9c4834e227a141cee32845"],
   ["scripts/generate_codec_proto_support.mjs", "be50a68df8c6a0256fb172875a4b7b0ce126f6e6732cc3499810fa551fbcdd07"],
   ["scripts/harden_codec_sdk_proto.mjs", "da3af7da6923f2fcb461fe3e088953a68b9be92af37adaadaad65a016195afc4"],
   ["scripts/release-readiness/source-policy.mjs", "1bc1368be565bfb972ef68a7b3a532c5b1969f40ef9893cd660fb1c244a4202e"],
-  ["scripts/verify_release_version.mjs", "058b181ad2407a961eb38d58c2933a670ac83a44f1c820c6a7d79d7b2fbd1627"],
+  ["scripts/verify_release_version.mjs", "19423cd3856e839c821c6ae118bb25b1da75542285ed1be2aab6ce0081826fc8"],
   ["scripts/codec_proto_sensitivity.mjs", "45132292d02c1a8f35f58cbde59a3e930e5605b35df655eeb93840c97d86ffc0"],
-  ["scripts/validate_codec_vectors.mjs", "4953822f064dc2dc12533899f3e6f4cff219bcb6e1a41d11c5d661ca41b0af18"],
-  ["scripts/generate_codec_limits.mjs", "756ef83dade25c562063b88b1a03d1e00fcb33c78bf313168188c0718831c7f3"],
+  ["scripts/validate_codec_vectors.mjs", "9c2dc3c762a3661ac1de0739ce3928308b6f236094604ca6f634e33d78cdb81f"],
+  ["scripts/generate_codec_limits.mjs", "4c9384590833e4c20e8ed07ea373a48d3f62527ad501aeda779350ea134cb9c6"],
 ]);
 for (const [path, expected] of POLICY_MODULE_SHA256) {
   let actual;
@@ -353,7 +359,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.24" });
+assertReallyMeReleasePackagePolicy({ version: "0.10.0" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -405,8 +411,8 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.5.1";
-const codecProtoPackageVersion = "0.5.1";
+const codecPackageVersion = "0.5.2";
+const codecProtoPackageVersion = "0.5.2";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -899,7 +905,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "bbc691f2c24b5356796f7f6dde605376b3c783ce"',
+  'const RELEASE_READINESS_COMMIT = "c77261f6ef3e59caa493cdc4707ad08ecede4df9"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))
@@ -3142,7 +3148,7 @@ for (const message of codecProtoSensitiveMessageNames) {
   }
 }
 
-const { assertNativeProtoPolicy } = await import("./release-readiness/native-proto-policy.mjs");
+const { assertNativeProtoPolicy, codecGenerationPolicy } = await import("./release-readiness/native-proto-policy.mjs");
 // Projection files also live beside the primitives that own their borrowed
 // types. Check them before regeneration can overwrite a stale projection.
 assertNativeProtoPolicy(readinessContext, {
@@ -3156,7 +3162,7 @@ assertReallyMeProtobufReleasePolicy({
   generatedFreshnessStepRun: "node .release-readiness/scripts/run-consumer-check.mjs",
   protobufFirst: {
     contractPath: "CONTRACT.md",
-    schemaPaths: [codecProtoSchemaPath],
+    schemaPaths: [codecProtoSchemaPath, "scripts/proto/reallyme/release/v1/metadata.proto"],
     verification: {
       workflow: ".github/workflows/release-readiness.yml",
       job: "protobuf",
@@ -3170,16 +3176,7 @@ assertReallyMeProtobufReleasePolicy({
     scalarFieldClassifications: codecProtoScalarFieldClassifications,
   },
   generatedFreshnessMode,
-  generatedFreshness: {
-    generatedPaths: [
-      "crates/proto/src/generated", "packages/ts/src/proto/generated", "gen",
-      "crates/wasm/src/generated", "crates/base64/src/generated", "crates/base64url/src/generated", "crates/hex/src/generated", "crates/cbor/src/generated", "crates/multibase/src/generated", "crates/multikey/src/generated", "crates/jcs/src/generated", "crates/ffi/src/generated",
-      "crates/codec/src/generated", "crates/multicodec/src/generated", "crates/pem/src/generated",
-      "packages/swift/Sources/ReallyMeCodec/Generated",
-      "packages/kotlin/src/main/kotlin/me/really/codec/generated",
-    ],
-    commands: [["node", ["scripts/generate_codec_proto.mjs"]]],
-  },
+  generatedFreshness: codecGenerationPolicy(codecProtoSchemaPath, POLICY_MODULE_SHA256.keys()),
 });
 
 

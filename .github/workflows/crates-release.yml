@@ -11,7 +11,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.5.1
+        default: 0.5.2
       source_sha:
         description: Copy the full source SHA from the successful Crates Package Preflight summary
         required: true
@@ -28,7 +28,7 @@ jobs:
   verify-release-sha:
     name: Verify reviewed release SHA
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     permissions:
       actions: read
       contents: read
@@ -71,7 +71,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 
@@ -79,6 +79,12 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+
+      - name: Prepare approved Codec generators
+        shell: bash
+        run: |
+          printf '%s  %s\n' '893ee3c3818c3cc8251fc14b773f5ed4af71dbe78535fe0d75463f40997ba371' scripts/setup_codec_generation.sh | shasum -a 256 -c -
+          scripts/setup_codec_generation.sh --ci
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
@@ -118,7 +124,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 
@@ -131,6 +137,9 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+
+      - name: Install locked protobuf runtime for release tools
+        run: npm ci --prefix packages/ts --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Download verified package
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

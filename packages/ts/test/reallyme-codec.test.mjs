@@ -57,6 +57,7 @@ import {
   isValidCidString,
   lowerHexToBytes,
   multibaseBase58btcEncode,
+  multibaseBase32lowerEncode,
   multibaseBase64urlEncode,
   multibaseDecode,
   multicodecLookupPrefix,
@@ -538,6 +539,7 @@ test("ReallyMeCodec object exposes every codec family", () => {
       "isValidCidString",
       "lowerHexToBytes",
       "multibaseBase58btcEncode",
+      "multibaseBase32lowerEncode",
       "multibaseBase64urlEncode",
       "multibaseDecode",
       "multicodecLookupPrefix",
@@ -1242,6 +1244,15 @@ test("lowercase hex is canonical and rejects uppercase input", () => {
   assertCodecError(() => lowerHexToBytes("000AFF"), "non-canonical");
   assertCodecError(() => lowerHexToBytes("zz"), "invalid-input");
   assertCodecError(() => lowerHexToBytes("abc"), "invalid-input");
+});
+
+test("canonical lowercase Base32 rejects alternate wire spellings", () => {
+  assert.equal(multibaseBase32lowerEncode(bytes()), "b");
+  assert.equal(multibaseBase32lowerEncode(bytes(102, 111, 111)), "bmzxw6");
+  assert.deepEqual(multibaseDecode("bmzxw6"), bytes(102, 111, 111));
+  for (const invalid of ["bmzxw7", "bMZXW6", "bmzxw6===", "bmy ", "ba"]) {
+    assertCodecError(() => multibaseDecode(invalid), "invalid-input");
+  }
 });
 
 test("multibase, multicodec, and multikey round-trip through Rust WASM", () => {

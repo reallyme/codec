@@ -92,7 +92,7 @@ strict DER reader or the borrowed `tlv` framing surface separately and select
 only the families they use:
 
 ```toml
-reallyme-codec = { version = "0.5.1", default-features = false, features = [
+reallyme-codec = { version = "0.5.2", default-features = false, features = [
   "base64url",
   "multikey",
 ] }
@@ -116,7 +116,7 @@ Swift 6.3 or newer is required.
 ```swift
 .package(
     url: "https://github.com/reallyme/codec",
-    from: "0.5.1"
+    from: "0.5.2"
 )
 ```
 
@@ -128,7 +128,7 @@ Swift 6.3 or newer is required.
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec:0.5.1")
+    implementation("me.really:codec:0.5.2")
 }
 ```
 
@@ -136,7 +136,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("me.really:codec-android:0.5.1")
+    implementation("me.really:codec-android:0.5.2")
 }
 ```
 
@@ -160,7 +160,7 @@ compatible fixes increment the patch version, such as `0.4.0` to `0.4.1`.
 
 For Rust consumers, pin to the minor line you have reviewed, for example
 `reallyme-codec = "0.5"`. A full version written by `cargo add`, such as
-`reallyme-codec = "0.5.1"`, uses Cargo caret semantics and remains on the same
+`reallyme-codec = "0.5.2"`, uses Cargo caret semantics and remains on the same
 `0.5.x` compatibility line. For npm, Maven, SwiftPM, and release artifacts used
 in production, prefer exact versions or locked dependency files so every
 language lane runs the same reviewed codec release.

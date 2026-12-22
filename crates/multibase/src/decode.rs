@@ -24,6 +24,7 @@ pub fn multibase_to_bytes(multibase: &str) -> Result<Vec<u8>, MultibaseError> {
     // The remainder of the string after the prefix character.
     let data = chars.as_str();
     match prefix {
+        'b' => crate::base32lower::decode(data),
         'z' => Ok(base58btc_decode(data)?),
         'u' => base64url_to_bytes(data).map_err(|_| MultibaseError::Base64Url),
         _ => Err(MultibaseError::UnsupportedPrefix),

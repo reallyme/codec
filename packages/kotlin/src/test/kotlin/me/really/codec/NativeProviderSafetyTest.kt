@@ -108,9 +108,9 @@ class NativeProviderSafetyTest {
         assertFalse(NativeLibraryRuntime.isCompatibleAbiVersion(6))
         assertFalse(NativeLibraryRuntime.isCompatibleAbiVersion(0))
 
-        assertTrue(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 1))
-        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 0))
-        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 2))
+        assertTrue(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 2))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 1))
+        assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 5, 3))
         assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 9))
         assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 8))
         assertFalse(NativeLibraryRuntime.isCompatiblePackageVersion(0, 4, 7))

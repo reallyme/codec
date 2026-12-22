@@ -384,6 +384,9 @@ class ReallyMeCodecTest {
         assertTrue(multibase64url.startsWith("u"))
         assertContentEquals(publicKey, codec.multibaseDecode(multibase64url))
         assertEquals("u", codec.multibaseBase64urlEncode(byteArrayOf()))
+        assertEquals("bmzxw6", codec.multibaseBase32lowerEncode(byteArrayOf(102, 111, 111)))
+        assertContentEquals(byteArrayOf(102, 111, 111), codec.multibaseDecode("bmzxw6"))
+        assertFailsWith<ReallyMeCodecException.InvalidInput> { codec.multibaseDecode("bmzxw7") }
         assertContentEquals(byteArrayOf(), codec.multibaseDecode("u"))
         val oversizedBase58Input = ByteArray(8 * 1024 + 1)
         assertFailsWith<ReallyMeCodecException.InvalidInput> {

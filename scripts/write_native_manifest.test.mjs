@@ -42,6 +42,13 @@ test("native manifest writes matching bounded loader metadata", () => {
     );
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
     assert.equal(manifest.schemaVersion, 1);
+    assert.equal(manifest.package, "reallyme-codec-native");
+    assert.equal(readFileSync(manifestPath, "utf8"), JSON.stringify({
+      schemaVersion: 1,
+      package: "reallyme-codec-native",
+      commitSha: execFileSync("git", ["rev-parse", "HEAD"], { cwd: repositoryRoot, encoding: "utf8" }).trim(),
+      entries: [{ path: "linux-x86_64/libreallyme_codec_ffi.so", sha256: expectedDigest, size: libraryBytes.length }],
+    }, null, 2) + "\n");
     assert.match(manifest.commitSha, /^[0-9a-f]{40}$/u);
     assert.deepEqual(manifest.entries, [
       {

@@ -547,6 +547,17 @@ public interface CodecApiOperationResultOrBuilder extends
   me.really.codec.v1.CodecBytesResult getMultibaseDecode();
 
   /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   * @return Whether the multibaseBase32lowerEncode field is set.
+   */
+  boolean hasMultibaseBase32LowerEncode();
+  /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   * @return The multibaseBase32lowerEncode.
+   */
+  me.really.codec.v1.CodecTextResult getMultibaseBase32LowerEncode();
+
+  /**
    * <code>.reallyme.codec.v1.CodecTextResult canonicalize_json = 9000 [json_name = "canonicalizeJson"];</code>
    * @return Whether the canonicalizeJson field is set.
    */

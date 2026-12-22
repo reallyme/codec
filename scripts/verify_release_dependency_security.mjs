@@ -5,6 +5,7 @@
 
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { readWorkflowRuns } from "../packages/ts/scripts/release-metadata.mjs";
 
 const FULL_SHA_PATTERN = /^[0-9a-f]{40}$/u;
 const REPOSITORY_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u;
@@ -149,7 +150,7 @@ const queryWorkflowRuns = ({ cwd, env, releaseSha, repository }) => {
     { cwd, env, errorCode: `query-${DEPENDENCY_SECURITY_WORKFLOW}-failed` },
   );
   try {
-    return JSON.parse(encoded);
+    return readWorkflowRuns(encoded);
   } catch {
     fail("invalid-workflow-run-response");
   }

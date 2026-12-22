@@ -106,6 +106,7 @@ pub(super) fn execute_api_request(
         | Operation::Base58btcDecode(_)
         | Operation::MultibaseBase58btcEncode(_)
         | Operation::MultibaseBase64urlEncode(_)
+        | Operation::MultibaseBase32lowerEncode(_)
         | Operation::MultibaseDecode(_)
         | Operation::CanonicalizeJson(_)
         | Operation::DagCborComputeCid(_)

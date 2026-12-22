@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- Add lowercase, unpadded Base32 multibase encoding and accept canonical `b`-prefixed values when decoding.
+
 ## 0.5.1
 
 - Tighten input validation and resource limits for PEM, CID and JSON operations.

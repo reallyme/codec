@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 
@@ -42,6 +42,12 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+
+      - name: Prepare approved Codec generators
+        shell: bash
+        run: |
+          printf '%s  %s\n' '893ee3c3818c3cc8251fc14b773f5ed4af71dbe78535fe0d75463f40997ba371' scripts/setup_codec_generation.sh | shasum -a 256 -c -
+          scripts/setup_codec_generation.sh --ci
 
       - name: Authenticate release-readiness package
         run: node scripts/run_pinned_release_readiness.mjs --check-pins
@@ -88,12 +94,12 @@ jobs:
           java-version: '21'
 
       - name: Install wasm-pack
-        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: wasm-pack@0.15.2
 
       - name: Install wasm-bindgen-cli
-        uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: wasm-bindgen-cli@0.2.130
 

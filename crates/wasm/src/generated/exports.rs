@@ -146,6 +146,12 @@ pub fn multibase_decode(value: &JsString) -> Result<Uint8Array, JsValue> {
     multiformat::multibase_decode(value)
 }
 
+/// WebAssembly binding for `multibaseBase32lowerEncode`.
+#[wasm_bindgen(js_name = multibaseBase32lowerEncode)]
+pub fn multibase_base32lower_encode(value: &Uint8Array) -> Result<JsString, JsValue> {
+    multiformat::multibase_base32lower_encode(value)
+}
+
 /// WebAssembly binding for `canonicalizeJson`.
 #[wasm_bindgen(js_name = canonicalizeJson)]
 pub fn canonicalize_json_wasm(value: &JsString) -> Result<JsString, JsValue> {

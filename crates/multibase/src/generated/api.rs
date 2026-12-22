@@ -35,6 +35,9 @@ pub enum Base58Error {
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum MultibaseError {
+    /// CODEC_ERROR_REASON_BASE_INVALID_ENCODING.
+    #[error("invalid lowercase unpadded base32")]
+    Base32Lower,
     /// CODEC_ERROR_REASON_BASE_INPUT_TOO_LARGE.
     #[error("multibase input too large")]
     InputTooLarge,
@@ -66,6 +69,9 @@ const _: fn(&[u8]) -> Result<String, Base58Error> = encode::bytes_to_multibase58
 
 pub use encode::bytes_to_multibase_base64url;
 const _: fn(&[u8]) -> Result<String, MultibaseError> = encode::bytes_to_multibase_base64url;
+
+pub use base32lower::bytes_to_multibase_base32lower;
+const _: fn(&[u8]) -> String = base32lower::bytes_to_multibase_base32lower;
 
 pub use decode::multibase_to_bytes;
 const _: fn(&str) -> Result<Vec<u8>, MultibaseError> = decode::multibase_to_bytes;

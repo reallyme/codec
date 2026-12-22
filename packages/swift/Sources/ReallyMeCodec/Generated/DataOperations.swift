@@ -122,6 +122,12 @@ extension ReallyMeCodec {
         }
     }
 
+    public func multibaseBase32lowerEncode(_ data: Data) throws(ReallyMeCodecError) -> String {
+        try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
+            try multibaseBase32lowerEncode(bytes)
+        }
+    }
+
     public func multicodecLookupPrefix(_ data: Data) throws(ReallyMeCodecError) -> ReallyMeMulticodecLookupResult {
         try withReallyMeDataBytes(data) { (bytes) throws(ReallyMeCodecError) in
             try multicodecLookupPrefix(bytes)

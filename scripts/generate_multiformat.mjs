@@ -141,6 +141,7 @@ ${operations(messages, [
     ["base58btc_decode", "base58btc_decode", "&str", "Result<Vec<u8>, Base58Error>", "base58btc"],
     ["multibase_base58btc_encode", "bytes_to_multibase58btc", "&[u8]", "Result<String, Base58Error>", "encode"],
     ["multibase_base64url_encode", "bytes_to_multibase_base64url", "&[u8]", "Result<String, MultibaseError>", "encode"],
+    ["multibase_base32lower_encode", "bytes_to_multibase_base32lower", "&[u8]", "String", "base32lower"],
     ["multibase_decode", "multibase_to_bytes", "&str", "Result<Vec<u8>, MultibaseError>", "decode"],
   ])}`;
   const prefix = failures(file, "CodecPrefixError", { exhaustive: true, fields: new Map([

@@ -52,7 +52,7 @@ export function swiftScalars(messages, lowerCamel, visit) {
     const method = name === "lower_hex_encode" ? "bytesToLowerHex" :
       name === "lower_hex_decode" ? "lowerHexToBytes" : lowerCamel(name);
     visit?.(method, args.map((arg) => arg.parameter), type);
-    const branch = lowerCamel(name).replace("64url", "64URL").replace("58btc", "58Btc");
+    const branch = lowerCamel(name).replace("64url", "64URL").replace(/[0-9][a-z]/gu, pair => pair.toUpperCase());
     if (name === "require_supported_multicodec") lines.push("    @discardableResult");
     lines.push("    public func " + method + "(" + args.map((arg) => arg.parameter).join(", ") +
       ") throws(ReallyMeCodecError)" + (expression ? " -> " + type : "") + " {");

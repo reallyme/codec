@@ -93,6 +93,7 @@ public  final class CodecApiOperationResult extends
     MULTIBASE_BASE58BTC_ENCODE(8040),
     MULTIBASE_BASE64URL_ENCODE(8041),
     MULTIBASE_DECODE(8042),
+    MULTIBASE_BASE32LOWER_ENCODE(8043),
     CANONICALIZE_JSON(9000),
     PROVIDER_INFO(10000),
     GENERAL_CBOR_FLOAT_PROPERTIES(6009),
@@ -166,6 +167,7 @@ public  final class CodecApiOperationResult extends
         case 8040: return MULTIBASE_BASE58BTC_ENCODE;
         case 8041: return MULTIBASE_BASE64URL_ENCODE;
         case 8042: return MULTIBASE_DECODE;
+        case 8043: return MULTIBASE_BASE32LOWER_ENCODE;
         case 9000: return CANONICALIZE_JSON;
         case 10000: return PROVIDER_INFO;
         case 6009: return GENERAL_CBOR_FLOAT_PROPERTIES;
@@ -2612,6 +2614,56 @@ public  final class CodecApiOperationResult extends
    */
   private void clearMultibaseDecode() {
     if (resultCase_ == 8042) {
+      resultCase_ = 0;
+      result_ = null;
+    }
+  }
+
+  public static final int MULTIBASE_BASE32LOWER_ENCODE_FIELD_NUMBER = 8043;
+  /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  @java.lang.Override
+  public boolean hasMultibaseBase32LowerEncode() {
+    return resultCase_ == 8043;
+  }
+  /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  @java.lang.Override
+  public me.really.codec.v1.CodecTextResult getMultibaseBase32LowerEncode() {
+    if (resultCase_ == 8043) {
+       return (me.really.codec.v1.CodecTextResult) result_;
+    }
+    return me.really.codec.v1.CodecTextResult.getDefaultInstance();
+  }
+  /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  private void setMultibaseBase32LowerEncode(me.really.codec.v1.CodecTextResult value) {
+    java.util.Objects.requireNonNull(value);
+    result_ = value;
+    resultCase_ = 8043;
+  }
+  /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  private void mergeMultibaseBase32LowerEncode(me.really.codec.v1.CodecTextResult value) {
+    java.util.Objects.requireNonNull(value);
+    if (resultCase_ == 8043 &&
+        result_ != me.really.codec.v1.CodecTextResult.getDefaultInstance()) {
+      result_ = me.really.codec.v1.CodecTextResult.newBuilder((me.really.codec.v1.CodecTextResult) result_)
+          .mergeFrom(value).buildPartial();
+    } else {
+      result_ = value;
+    }
+    resultCase_ = 8043;
+  }
+  /**
+   * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  private void clearMultibaseBase32LowerEncode() {
+    if (resultCase_ == 8043) {
       resultCase_ = 0;
       result_ = null;
     }
@@ -5555,6 +5607,54 @@ public  final class CodecApiOperationResult extends
     }
 
     /**
+     * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    @java.lang.Override
+    public boolean hasMultibaseBase32LowerEncode() {
+      return instance.hasMultibaseBase32LowerEncode();
+    }
+    /**
+     * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    @java.lang.Override
+    public me.really.codec.v1.CodecTextResult getMultibaseBase32LowerEncode() {
+      return instance.getMultibaseBase32LowerEncode();
+    }
+    /**
+     * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder setMultibaseBase32LowerEncode(me.really.codec.v1.CodecTextResult value) {
+      copyOnWrite();
+      instance.setMultibaseBase32LowerEncode(value);
+      return this;
+    }
+    /**
+     * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder setMultibaseBase32LowerEncode(
+        me.really.codec.v1.CodecTextResult.Builder builderForValue) {
+      copyOnWrite();
+      instance.setMultibaseBase32LowerEncode(builderForValue.build());
+      return this;
+    }
+    /**
+     * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder mergeMultibaseBase32LowerEncode(me.really.codec.v1.CodecTextResult value) {
+      copyOnWrite();
+      instance.mergeMultibaseBase32LowerEncode(value);
+      return this;
+    }
+    /**
+     * <code>.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder clearMultibaseBase32LowerEncode() {
+      copyOnWrite();
+      instance.clearMultibaseBase32LowerEncode();
+      return this;
+    }
+
+    /**
      * <code>.reallyme.codec.v1.CodecTextResult canonicalize_json = 9000 [json_name = "canonicalizeJson"];</code>
      */
     @java.lang.Override
@@ -6103,6 +6203,7 @@ public  final class CodecApiOperationResult extends
             me.really.codec.v1.CodecTextResult.class,
             me.really.codec.v1.CodecBytesResult.class,
             me.really.codec.v1.CodecTextResult.class,
+            me.really.codec.v1.CodecTextResult.class,
             me.really.codec.v1.CodecProviderInfo.class,
             me.really.codec.v1.CodecTlvHeader.class,
             me.really.codec.v1.CodecTlvFrame.class,
@@ -6112,7 +6213,7 @@ public  final class CodecApiOperationResult extends
             me.really.codec.v1.CodecJsonDecodeResult.class,
           };
           java.lang.String info =
-              "\u0000:\u0001\u0000\u03e8\u2ee0:\u0000\u0000\u0000\u03e8<\u0000\u03e9<\u0000\u03ea" +
+              "\u0000;\u0001\u0000\u03e8\u2ee0;\u0000\u0000\u0000\u03e8<\u0000\u03e9<\u0000\u03ea" +
               "<\u0000\u03eb<\u0000\u07d0<\u0000\u07d1<\u0000\u07d2<\u0000\u07d3<\u0000\u07d4<\u0000" +
               "\u0bb8<\u0000\u0bb9<\u0000\u0bba<\u0000\u0bbb<\u0000\u0bbc<\u0000\u0bbd<\u0000\u0bbe" +
               "<\u0000\u0bbf<\u0000\u0bc0<\u0000\u0fa0<\u0000\u0fa1<\u0000\u0fa2<\u0000\u1388<\u0000" +
@@ -6120,8 +6221,8 @@ public  final class CodecApiOperationResult extends
               "<\u0000\u1776<\u0000\u1777<\u0000\u1778<\u0000\u1779<\u0000\u177a<\u0000\u1b58<\u0000" +
               "\u1b59<\u0000\u1b5a<\u0000\u1f40<\u0000\u1f41<\u0000\u1f42<\u0000\u1f4a<\u0000\u1f4b" +
               "<\u0000\u1f4c<\u0000\u1f54<\u0000\u1f55<\u0000\u1f5e<\u0000\u1f5f<\u0000\u1f68<\u0000" +
-              "\u1f69<\u0000\u1f6a<\u0000\u2328<\u0000\u2710<\u0000\u2af8<\u0000\u2af9<\u0000\u2afa" +
-              "<\u0000\u2afb<\u0000\u2afc<\u0000\u2ee0<\u0000";
+              "\u1f69<\u0000\u1f6a<\u0000\u1f6b<\u0000\u2328<\u0000\u2710<\u0000\u2af8<\u0000\u2af9" +
+              "<\u0000\u2afa<\u0000\u2afb<\u0000\u2afc<\u0000\u2ee0<\u0000";
           return newMessageInfo(DEFAULT_INSTANCE, info, objects);
       }
       case GET_DEFAULT_INSTANCE: {

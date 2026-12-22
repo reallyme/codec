@@ -28973,6 +28973,9 @@ impl<'a> ::buffa::sensitive::Zeroize for CodecApiOperationRequestView<'a> {
             super::super::__buffa::view::CodecTextRequestView<'a>,
         >();
         __requires_view_wipe_owner::<
+            super::super::__buffa::view::CodecBytesRequestView<'a>,
+        >();
+        __requires_view_wipe_owner::<
             super::super::__buffa::view::CodecTextRequestView<'a>,
         >();
         __requires_view_wipe_owner::<
@@ -30769,6 +30772,42 @@ impl<'a> ::buffa::MessageView<'a> for CodecApiOperationRequestView<'a> {
                     );
                 }
             }
+            8043u32 => {
+                ::buffa::encoding::check_wire_type(
+                    tag,
+                    ::buffa::encoding::WireType::LengthDelimited,
+                )?;
+                let __sub_ctx = ctx.descend()?;
+                let sub = ::buffa::types::borrow_bytes(&mut cur)?;
+                if let ::core::option::Option::Some(
+                    super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                        ref mut existing,
+                    ),
+                ) = view.operation
+                {
+                    ::buffa::MessageView::merge_into_view(
+                        &mut **existing,
+                        sub,
+                        __sub_ctx,
+                    )?;
+                } else {
+                    ctx.register_element_memory(
+                        ::core::mem::size_of::<
+                            super::super::__buffa::view::CodecBytesRequestView,
+                        >(),
+                    )?;
+                    view.operation = ::core::option::Option::Some(
+                        super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                            ::buffa::alloc::boxed::Box::new(
+                                <super::super::__buffa::view::CodecBytesRequestView as ::buffa::MessageView>::decode_view_ctx(
+                                    sub,
+                                    __sub_ctx,
+                                )?,
+                            ),
+                        ),
+                    );
+                }
+            }
             9000u32 => {
                 ::buffa::encoding::check_wire_type(
                     tag,
@@ -31595,6 +31634,15 @@ impl<'a> ::buffa::MessageView<'a> for CodecApiOperationRequestView<'a> {
                                 ),
                             )
                         }
+                        super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                            v,
+                        ) => {
+                            super::super::__buffa::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                                ::buffa::alloc::boxed::Box::new(
+                                    v.to_owned_from_source(__buffa_src)?,
+                                ),
+                            )
+                        }
                         super::super::__buffa::view::oneof::codec_api_operation_request::Operation::CanonicalizeJson(
                             v,
                         ) => {
@@ -32172,6 +32220,16 @@ impl<'a> ::buffa::ViewEncode<'a> for CodecApiOperationRequestView<'a> {
                             + inner as u64;
                 }
                 super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseDecode(
+                    x,
+                ) => {
+                    let __slot = __cache.reserve();
+                    let inner = x.compute_size(__cache);
+                    __cache.set(__slot, inner);
+                    size
+                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
+                            + inner as u64;
+                }
+                super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
                     x,
                 ) => {
                     let __slot = __cache.reserve();
@@ -32775,6 +32833,16 @@ impl<'a> ::buffa::ViewEncode<'a> for CodecApiOperationRequestView<'a> {
                     );
                     x.write_to(__cache, buf);
                 }
+                super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                    x,
+                ) => {
+                    ::buffa::types::put_len_delimited_header(
+                        8043u32,
+                        u64::from(__cache.consume_next()),
+                        buf,
+                    );
+                    x.write_to(__cache, buf);
+                }
                 super::super::__buffa::view::oneof::codec_api_operation_request::Operation::CanonicalizeJson(
                     x,
                 ) => {
@@ -33139,6 +33207,11 @@ impl<'__a> ::serde::Serialize for CodecApiOperationRequestView<'__a> {
                 ) => {
                     __map.serialize_entry("multibaseDecode", v)?;
                 }
+                super::super::__buffa::view::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                    v,
+                ) => {
+                    __map.serialize_entry("multibaseBase32lowerEncode", v)?;
+                }
                 super::super::__buffa::view::oneof::codec_api_operation_request::Operation::CanonicalizeJson(
                     v,
                 ) => {
@@ -33366,6 +33439,9 @@ impl<'a> ::buffa::sensitive::Zeroize for CodecApiOperationResultView<'a> {
         >();
         __requires_view_wipe_owner::<
             super::super::__buffa::view::CodecBytesResultView<'a>,
+        >();
+        __requires_view_wipe_owner::<
+            super::super::__buffa::view::CodecTextResultView<'a>,
         >();
         __requires_view_wipe_owner::<
             super::super::__buffa::view::CodecTextResultView<'a>,
@@ -35164,6 +35240,42 @@ impl<'a> ::buffa::MessageView<'a> for CodecApiOperationResultView<'a> {
                     );
                 }
             }
+            8043u32 => {
+                ::buffa::encoding::check_wire_type(
+                    tag,
+                    ::buffa::encoding::WireType::LengthDelimited,
+                )?;
+                let __sub_ctx = ctx.descend()?;
+                let sub = ::buffa::types::borrow_bytes(&mut cur)?;
+                if let ::core::option::Option::Some(
+                    super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                        ref mut existing,
+                    ),
+                ) = view.result
+                {
+                    ::buffa::MessageView::merge_into_view(
+                        &mut **existing,
+                        sub,
+                        __sub_ctx,
+                    )?;
+                } else {
+                    ctx.register_element_memory(
+                        ::core::mem::size_of::<
+                            super::super::__buffa::view::CodecTextResultView,
+                        >(),
+                    )?;
+                    view.result = ::core::option::Option::Some(
+                        super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                            ::buffa::alloc::boxed::Box::new(
+                                <super::super::__buffa::view::CodecTextResultView as ::buffa::MessageView>::decode_view_ctx(
+                                    sub,
+                                    __sub_ctx,
+                                )?,
+                            ),
+                        ),
+                    );
+                }
+            }
             9000u32 => {
                 ::buffa::encoding::check_wire_type(
                     tag,
@@ -35990,6 +36102,15 @@ impl<'a> ::buffa::MessageView<'a> for CodecApiOperationResultView<'a> {
                                 ),
                             )
                         }
+                        super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                            v,
+                        ) => {
+                            super::super::__buffa::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                                ::buffa::alloc::boxed::Box::new(
+                                    v.to_owned_from_source(__buffa_src)?,
+                                ),
+                            )
+                        }
                         super::super::__buffa::view::oneof::codec_api_operation_result::Result::CanonicalizeJson(
                             v,
                         ) => {
@@ -36567,6 +36688,16 @@ impl<'a> ::buffa::ViewEncode<'a> for CodecApiOperationResultView<'a> {
                             + inner as u64;
                 }
                 super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseDecode(
+                    x,
+                ) => {
+                    let __slot = __cache.reserve();
+                    let inner = x.compute_size(__cache);
+                    __cache.set(__slot, inner);
+                    size
+                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
+                            + inner as u64;
+                }
+                super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
                     x,
                 ) => {
                     let __slot = __cache.reserve();
@@ -37170,6 +37301,16 @@ impl<'a> ::buffa::ViewEncode<'a> for CodecApiOperationResultView<'a> {
                     );
                     x.write_to(__cache, buf);
                 }
+                super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                    x,
+                ) => {
+                    ::buffa::types::put_len_delimited_header(
+                        8043u32,
+                        u64::from(__cache.consume_next()),
+                        buf,
+                    );
+                    x.write_to(__cache, buf);
+                }
                 super::super::__buffa::view::oneof::codec_api_operation_result::Result::CanonicalizeJson(
                     x,
                 ) => {
@@ -37533,6 +37674,11 @@ impl<'__a> ::serde::Serialize for CodecApiOperationResultView<'__a> {
                     v,
                 ) => {
                     __map.serialize_entry("multibaseDecode", v)?;
+                }
+                super::super::__buffa::view::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                    v,
+                ) => {
+                    __map.serialize_entry("multibaseBase32lowerEncode", v)?;
                 }
                 super::super::__buffa::view::oneof::codec_api_operation_result::Result::CanonicalizeJson(
                     v,

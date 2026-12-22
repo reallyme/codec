@@ -24,6 +24,7 @@ const _: fn(&[u8]) -> Result<String, Base58Error> = self::encode_base58btc;
 const _: fn(&str) -> Result<Vec<u8>, Base58Error> = self::decode_base58btc;
 const _: fn(&[u8]) -> Result<String, Base58Error> = self::encode_multibase_base58btc;
 const _: fn(&[u8]) -> Result<String, MultibaseError> = self::encode_multibase_base64url;
+const _: fn(&[u8]) -> Result<String, MultibaseError> = self::encode_multibase_base32lower;
 const _: fn(&str) -> Result<Vec<u8>, MultibaseError> = self::decode_multibase;
 const _: fn(&str, &[u8]) -> Result<String, MultikeyError> = self::encode_multikey;
 const _: fn(&str) -> Result<ParsedMultikey, MultikeyError> = self::parse_multikey_value;

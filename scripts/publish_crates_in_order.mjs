@@ -8,6 +8,7 @@ import { copyFileSync, constants, mkdirSync, readFileSync } from "node:fs";
 import { isAbsolute, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { usesReleasePathRequirement } from "./verify_release_version.mjs";
+import { readCargoMetadata, readRegistryRelease } from "../packages/ts/scripts/release-metadata.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("..", import.meta.url));
 const MODE_INSPECT = "inspect";
@@ -80,7 +81,7 @@ if (metadataResult.status !== 0) {
   process.exit(metadataResult.status ?? 1);
 }
 
-const metadata = JSON.parse(metadataResult.stdout);
+const metadata = readCargoMetadata(metadataResult.stdout);
 
 function isPublishablePackage(pkg) {
   return !(Array.isArray(pkg.publish) && pkg.publish.length === 0);
@@ -287,7 +288,7 @@ async function publishedChecksum(pkg) {
   if (!response.ok) {
     throw new Error(`registry-version-query-failed: ${response.status}`);
   }
-  const body = await response.json();
+  const body = await readRegistryRelease(response);
   const checksum = body?.version?.checksum;
   if (typeof checksum !== "string" || !/^[0-9a-f]{64}$/u.test(checksum)) {
     throw new Error("registry-version-checksum-missing");
