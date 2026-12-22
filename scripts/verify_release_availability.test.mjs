@@ -55,7 +55,44 @@ test("registry errors and missing authentication fail closed", async () => {
     (error) => error instanceof ReleaseAvailabilityError && error.code === "github-authentication-unavailable",
   );
   await assert.rejects(
-    verifyReleaseAvailability({ ...request, fetchImpl: async () => ({ status: 429 }) }),
+    verifyReleaseAvailability({ ...request, fetchImpl: async () => ({ status: 403 }) }),
     (error) => error instanceof ReleaseAvailabilityError && error.code === "registry-response-invalid",
   );
+});
+
+test("transient failures retry the same slot and still reject an occupied version", async () => {
+  const delays = [];
+  const statuses = [429, 503, 200];
+  await assert.rejects(verifyReleaseAvailability({
+    ...request,
+    fetchImpl: async (url, options) => {
+      assert.ok(url.endsWith("/git/ref/tags/v0.3.1"));
+      assert.equal(options.redirect, "error");
+      return new Response(null, { status: statuses.shift() });
+    },
+    wait: async ms => delays.push(ms),
+  }), { code: "github-release-version-in-use" });
+  assert.deepEqual(delays, [30_000, 60_000]);
+});
+
+test("rate limits cannot authorize an unused slot or exceed the retry budget", async () => {
+  for (const retryAfter of ["1", "600", "invalid"]) {
+    const delays = [];
+    await assert.rejects(verifyReleaseAvailability({
+      ...request,
+      fetchImpl: async () => new Response(null, { status: 429, headers: { "Retry-After": retryAfter } }),
+      wait: async ms => delays.push(ms),
+    }), { code: "registry-response-invalid" });
+    assert.deepEqual(delays, retryAfter === "1" ? [30_000, 60_000] : []);
+  }
+});
+
+test("only a definitive missing response clears a transient registry error", async () => {
+  let attempts = 0;
+  await verifyReleaseAvailability({
+    ...request,
+    fetchImpl: async () => ({ status: ++attempts === 1 ? 502 : 404 }),
+    wait: async ms => assert.equal(ms, 30_000),
+  });
+  assert.equal(attempts, 8);
 });

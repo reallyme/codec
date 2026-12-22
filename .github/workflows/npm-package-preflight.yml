@@ -160,14 +160,14 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+          cache: npm
+          cache-dependency-path: packages/ts/package-lock.json
 
       - name: Prepare approved Codec generators
         shell: bash
         run: |
           printf '%s  %s\n' '70d0d1ea3235e80df375b0d3ad1bc5b8d041661d786c406f71222d34ef1e456c' scripts/setup_codec_generation.sh | shasum -a 256 -c -
           scripts/setup_codec_generation.sh --ci
-          cache: npm
-          cache-dependency-path: packages/ts/package-lock.json
 
       - name: Install TypeScript codec package dependencies
         run: npm ci --ignore-scripts
