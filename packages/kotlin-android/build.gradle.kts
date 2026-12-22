@@ -35,7 +35,7 @@ ktlint {
 }
 
 group = "me.really"
-version = "0.5.1"
+version = "0.5.2"
 
 // AGP's publication component reads these generated configurations, rather
 // than releaseApiElements/releaseRuntimeElements. Keep the implicit identity

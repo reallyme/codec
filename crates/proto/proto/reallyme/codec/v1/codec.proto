@@ -564,6 +564,7 @@ enum CodecErrorReason {
   // rust-failure: Base58Error DecodeFailed base58btc decode failed
   // rust-failure: Base58Error InvalidCharacter invalid base58btc character
   // rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
+  // rust-failure: MultibaseError Base32Lower invalid lowercase unpadded base32
   CODEC_ERROR_REASON_BASE_INVALID_ENCODING = 101;
   // rust-error: hex OddLength odd-length hex input
   CODEC_ERROR_REASON_BASE_INVALID_LENGTH = 102;
@@ -1749,8 +1750,11 @@ message CodecApiOperationRequest {
     CodecBytesRequest multibase_base58btc_encode = 8040;
     // wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
     CodecBytesRequest multibase_base64url_encode = 8041;
+    // Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
     // wasm: multiformat multibase_decode multibaseDecode
     CodecTextRequest multibase_decode = 8042;
+    // wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+    CodecBytesRequest multibase_base32lower_encode = 8043;
     // rust-api: jcs canonicalize_json_text depth=128
     // wasm: jcs canonicalize_json_wasm canonicalizeJson
     CodecTextRequest canonicalize_json = 9000;
@@ -1825,6 +1829,7 @@ message CodecApiOperationResult {
     CodecTextResult multibase_base58btc_encode = 8040;
     CodecTextResult multibase_base64url_encode = 8041;
     CodecBytesResult multibase_decode = 8042;
+    CodecTextResult multibase_base32lower_encode = 8043;
     CodecTextResult canonicalize_json = 9000;
     CodecProviderInfo provider_info = 10000;
     CodecGeneralCborFloatProperties general_cbor_float_properties = 6009;

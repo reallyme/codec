@@ -756,6 +756,9 @@ pub mod codec_api_operation_request {
                 Self::MultibaseDecode(value) => {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
+                Self::MultibaseBase32lowerEncode(value) => {
+                    ::buffa::sensitive::Zeroize::zeroize(&mut **value)
+                }
                 Self::CanonicalizeJson(value) => {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
@@ -1083,6 +1086,11 @@ pub mod codec_api_operation_request {
                 super::super::super::super::__buffa::view::CodecTextRequestView<'a>,
             >,
         ),
+        MultibaseBase32lowerEncode(
+            ::buffa::alloc::boxed::Box<
+                super::super::super::super::__buffa::view::CodecBytesRequestView<'a>,
+            >,
+        ),
         CanonicalizeJson(
             ::buffa::alloc::boxed::Box<
                 super::super::super::super::__buffa::view::CodecTextRequestView<'a>,
@@ -1294,6 +1302,9 @@ pub mod codec_api_operation_result {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
                 Self::MultibaseDecode(value) => {
+                    ::buffa::sensitive::Zeroize::zeroize(&mut **value)
+                }
+                Self::MultibaseBase32lowerEncode(value) => {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
                 Self::CanonicalizeJson(value) => {
@@ -1599,6 +1610,11 @@ pub mod codec_api_operation_result {
         MultibaseDecode(
             ::buffa::alloc::boxed::Box<
                 super::super::super::super::__buffa::view::CodecBytesResultView<'a>,
+            >,
+        ),
+        MultibaseBase32lowerEncode(
+            ::buffa::alloc::boxed::Box<
+                super::super::super::super::__buffa::view::CodecTextResultView<'a>,
             >,
         ),
         CanonicalizeJson(

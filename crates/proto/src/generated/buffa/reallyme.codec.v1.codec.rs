@@ -1856,6 +1856,7 @@ pub enum CodecErrorReason {
     /// rust-failure: Base58Error DecodeFailed base58btc decode failed
     /// rust-failure: Base58Error InvalidCharacter invalid base58btc character
     /// rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
+    /// rust-failure: MultibaseError Base32Lower invalid lowercase unpadded base32
     CODEC_ERROR_REASON_BASE_INVALID_ENCODING = 101i32,
     /// rust-error: hex OddLength odd-length hex input
     CODEC_ERROR_REASON_BASE_INVALID_LENGTH = 102i32,
@@ -49059,6 +49060,7 @@ const _: fn() = || {
     __requires_wipe_owner::<CodecBytesRequest>();
     __requires_wipe_owner::<CodecBytesRequest>();
     __requires_wipe_owner::<CodecTextRequest>();
+    __requires_wipe_owner::<CodecBytesRequest>();
     __requires_wipe_owner::<CodecTextRequest>();
     __requires_wipe_owner::<CodecProviderInfoRequest>();
     __requires_wipe_owner::<CodecGeneralCborFloatPropertiesRequest>();
@@ -49566,6 +49568,16 @@ impl ::buffa::Message for CodecApiOperationRequest {
                             + inner as u64;
                 }
                 __buffa::oneof::codec_api_operation_request::Operation::MultibaseDecode(
+                    x,
+                ) => {
+                    let __slot = __cache.reserve();
+                    let inner = x.compute_size(__cache);
+                    __cache.set(__slot, inner);
+                    size
+                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
+                            + inner as u64;
+                }
+                __buffa::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
                     x,
                 ) => {
                     let __slot = __cache.reserve();
@@ -50155,6 +50167,16 @@ impl ::buffa::Message for CodecApiOperationRequest {
                 ) => {
                     ::buffa::types::put_len_delimited_header(
                         8042u32,
+                        u64::from(__cache.consume_next()),
+                        buf,
+                    );
+                    x.write_to(__cache, buf);
+                }
+                __buffa::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                    x,
+                ) => {
+                    ::buffa::types::put_len_delimited_header(
+                        8043u32,
                         u64::from(__cache.consume_next()),
                         buf,
                     );
@@ -51378,6 +51400,29 @@ impl ::buffa::Message for CodecApiOperationRequest {
                     );
                 }
             }
+            8043u32 => {
+                ::buffa::encoding::check_wire_type(
+                    tag,
+                    ::buffa::encoding::WireType::LengthDelimited,
+                )?;
+                if let ::core::option::Option::Some(
+                    __buffa::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                        ref mut existing,
+                    ),
+                ) = self.operation
+                {
+                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
+                } else {
+                    let mut val = ::core::default::Default::default();
+                    ctx.register_element_memory(::core::mem::size_of_val(&val))?;
+                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
+                    self.operation = ::core::option::Option::Some(
+                        __buffa::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                            ::buffa::alloc::boxed::Box::new(val),
+                        ),
+                    );
+                }
+            }
             9000u32 => {
                 ::buffa::encoding::check_wire_type(
                     tag,
@@ -51742,20 +51787,22 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 46usize
                             }
                             "multibaseDecode" | "multibase_decode" => 47usize,
-                            "canonicalizeJson" | "canonicalize_json" => 48usize,
-                            "providerInfo" | "provider_info" => 49usize,
+                            "multibaseBase32lowerEncode"
+                            | "multibase_base32lower_encode" => 48usize,
+                            "canonicalizeJson" | "canonicalize_json" => 49usize,
+                            "providerInfo" | "provider_info" => 50usize,
                             "generalCborFloatProperties"
-                            | "general_cbor_float_properties" => 50usize,
+                            | "general_cbor_float_properties" => 51usize,
                             "generalCborFloatEquivalent"
-                            | "general_cbor_float_equivalent" => 51usize,
-                            "tlvReadHeader" | "tlv_read_header" => 52usize,
-                            "tlvFramePrefix" | "tlv_frame_prefix" => 53usize,
-                            "tlvFrameExact" | "tlv_frame_exact" => 54usize,
-                            "tlvReadIdentifier" | "tlv_read_identifier" => 55usize,
-                            "tlvReadLength" | "tlv_read_length" => 56usize,
-                            "jsonDecode" | "json_decode" => 57usize,
-                            ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY => 58usize,
-                            _ => 59usize,
+                            | "general_cbor_float_equivalent" => 52usize,
+                            "tlvReadHeader" | "tlv_read_header" => 53usize,
+                            "tlvFramePrefix" | "tlv_frame_prefix" => 54usize,
+                            "tlvFrameExact" | "tlv_frame_exact" => 55usize,
+                            "tlvReadIdentifier" | "tlv_read_identifier" => 56usize,
+                            "tlvReadLength" | "tlv_read_length" => 57usize,
+                            "jsonDecode" | "json_decode" => 58usize,
+                            ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY => 59usize,
+                            _ => 60usize,
                         }),
                     )?
                 {
@@ -52955,6 +53002,30 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                             }
                         }
                         48usize => {
+                            let v: ::core::option::Option<CodecBytesRequest> = map
+                                .next_value_seed(
+                                    ::buffa::json_helpers::NullableDeserializeSeed(
+                                        ::buffa::__private::NestedBoxedMessageSeed::<
+                                            CodecBytesRequest,
+                                            ::buffa::alloc::boxed::Box<CodecBytesRequest>,
+                                        >::new(),
+                                    ),
+                                )?;
+                            if let ::core::option::Option::Some(v) = v {
+                                let __variant = __buffa::oneof::codec_api_operation_request::Operation::MultibaseBase32lowerEncode(
+                                    ::buffa::alloc::boxed::Box::new(v),
+                                );
+                                if __r.operation.is_some() {
+                                    return ::core::result::Result::Err(
+                                        ::serde::de::Error::custom(
+                                            "multiple oneof fields set for 'operation'",
+                                        ),
+                                    );
+                                }
+                                __r.operation = ::core::option::Option::Some(__variant);
+                            }
+                        }
+                        49usize => {
                             let v: ::core::option::Option<CodecTextRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -52978,7 +53049,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        49usize => {
+                        50usize => {
                             let v: ::core::option::Option<CodecProviderInfoRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53002,7 +53073,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        50usize => {
+                        51usize => {
                             let v: ::core::option::Option<
                                 CodecGeneralCborFloatPropertiesRequest,
                             > = map
@@ -53030,7 +53101,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        51usize => {
+                        52usize => {
                             let v: ::core::option::Option<
                                 CodecGeneralCborFloatCompareRequest,
                             > = map
@@ -53058,7 +53129,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        52usize => {
+                        53usize => {
                             let v: ::core::option::Option<CodecTlvSourceRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53082,7 +53153,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        53usize => {
+                        54usize => {
                             let v: ::core::option::Option<CodecTlvSourceRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53106,7 +53177,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        54usize => {
+                        55usize => {
                             let v: ::core::option::Option<CodecTlvSourceRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53130,7 +53201,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        55usize => {
+                        56usize => {
                             let v: ::core::option::Option<CodecTlvSourceRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53154,7 +53225,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        56usize => {
+                        57usize => {
                             let v: ::core::option::Option<CodecTlvSourceRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53178,7 +53249,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        57usize => {
+                        58usize => {
                             let v: ::core::option::Option<CodecJsonDecodeRequest> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -53202,7 +53273,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationRequest {
                                 __r.operation = ::core::option::Option::Some(__variant);
                             }
                         }
-                        58usize => {
+                        59usize => {
                             return ::core::result::Result::Err(
                                 <__A::Error as ::serde::de::Error>::invalid_type(
                                     ::serde::de::Unexpected::Other("number"),
@@ -53344,6 +53415,7 @@ const _: fn() = || {
     __requires_wipe_owner::<CodecTextResult>();
     __requires_wipe_owner::<CodecTextResult>();
     __requires_wipe_owner::<CodecBytesResult>();
+    __requires_wipe_owner::<CodecTextResult>();
     __requires_wipe_owner::<CodecTextResult>();
     __requires_wipe_owner::<CodecProviderInfo>();
     __requires_wipe_owner::<CodecGeneralCborFloatProperties>();
@@ -53839,6 +53911,16 @@ impl ::buffa::Message for CodecApiOperationResult {
                             + inner as u64;
                 }
                 __buffa::oneof::codec_api_operation_result::Result::MultibaseDecode(
+                    x,
+                ) => {
+                    let __slot = __cache.reserve();
+                    let inner = x.compute_size(__cache);
+                    __cache.set(__slot, inner);
+                    size
+                        += 3u64 + ::buffa::encoding::varint_len(inner as u64) as u64
+                            + inner as u64;
+                }
+                __buffa::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
                     x,
                 ) => {
                     let __slot = __cache.reserve();
@@ -54406,6 +54488,16 @@ impl ::buffa::Message for CodecApiOperationResult {
                 ) => {
                     ::buffa::types::put_len_delimited_header(
                         8042u32,
+                        u64::from(__cache.consume_next()),
+                        buf,
+                    );
+                    x.write_to(__cache, buf);
+                }
+                __buffa::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                    x,
+                ) => {
+                    ::buffa::types::put_len_delimited_header(
+                        8043u32,
                         u64::from(__cache.consume_next()),
                         buf,
                     );
@@ -55619,6 +55711,29 @@ impl ::buffa::Message for CodecApiOperationResult {
                     );
                 }
             }
+            8043u32 => {
+                ::buffa::encoding::check_wire_type(
+                    tag,
+                    ::buffa::encoding::WireType::LengthDelimited,
+                )?;
+                if let ::core::option::Option::Some(
+                    __buffa::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                        ref mut existing,
+                    ),
+                ) = self.result
+                {
+                    ::buffa::Message::merge_length_delimited(&mut **existing, buf, ctx)?;
+                } else {
+                    let mut val = ::core::default::Default::default();
+                    ctx.register_element_memory(::core::mem::size_of_val(&val))?;
+                    ::buffa::Message::merge_length_delimited(&mut val, buf, ctx)?;
+                    self.result = ::core::option::Option::Some(
+                        __buffa::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
+                            ::buffa::alloc::boxed::Box::new(val),
+                        ),
+                    );
+                }
+            }
             9000u32 => {
                 ::buffa::encoding::check_wire_type(
                     tag,
@@ -55983,20 +56098,22 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 46usize
                             }
                             "multibaseDecode" | "multibase_decode" => 47usize,
-                            "canonicalizeJson" | "canonicalize_json" => 48usize,
-                            "providerInfo" | "provider_info" => 49usize,
+                            "multibaseBase32lowerEncode"
+                            | "multibase_base32lower_encode" => 48usize,
+                            "canonicalizeJson" | "canonicalize_json" => 49usize,
+                            "providerInfo" | "provider_info" => 50usize,
                             "generalCborFloatProperties"
-                            | "general_cbor_float_properties" => 50usize,
+                            | "general_cbor_float_properties" => 51usize,
                             "generalCborFloatEquivalent"
-                            | "general_cbor_float_equivalent" => 51usize,
-                            "tlvReadHeader" | "tlv_read_header" => 52usize,
-                            "tlvFramePrefix" | "tlv_frame_prefix" => 53usize,
-                            "tlvFrameExact" | "tlv_frame_exact" => 54usize,
-                            "tlvReadIdentifier" | "tlv_read_identifier" => 55usize,
-                            "tlvReadLength" | "tlv_read_length" => 56usize,
-                            "jsonDecode" | "json_decode" => 57usize,
-                            ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY => 58usize,
-                            _ => 59usize,
+                            | "general_cbor_float_equivalent" => 52usize,
+                            "tlvReadHeader" | "tlv_read_header" => 53usize,
+                            "tlvFramePrefix" | "tlv_frame_prefix" => 54usize,
+                            "tlvFrameExact" | "tlv_frame_exact" => 55usize,
+                            "tlvReadIdentifier" | "tlv_read_identifier" => 56usize,
+                            "tlvReadLength" | "tlv_read_length" => 57usize,
+                            "jsonDecode" | "json_decode" => 58usize,
+                            ::buffa::json_helpers::SERDE_JSON_NUMBER_KEY => 59usize,
+                            _ => 60usize,
                         }),
                     )?
                 {
@@ -57174,7 +57291,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                     ),
                                 )?;
                             if let ::core::option::Option::Some(v) = v {
-                                let __variant = __buffa::oneof::codec_api_operation_result::Result::CanonicalizeJson(
+                                let __variant = __buffa::oneof::codec_api_operation_result::Result::MultibaseBase32lowerEncode(
                                     ::buffa::alloc::boxed::Box::new(v),
                                 );
                                 if __r.result.is_some() {
@@ -57188,6 +57305,30 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                             }
                         }
                         49usize => {
+                            let v: ::core::option::Option<CodecTextResult> = map
+                                .next_value_seed(
+                                    ::buffa::json_helpers::NullableDeserializeSeed(
+                                        ::buffa::__private::NestedBoxedMessageSeed::<
+                                            CodecTextResult,
+                                            ::buffa::alloc::boxed::Box<CodecTextResult>,
+                                        >::new(),
+                                    ),
+                                )?;
+                            if let ::core::option::Option::Some(v) = v {
+                                let __variant = __buffa::oneof::codec_api_operation_result::Result::CanonicalizeJson(
+                                    ::buffa::alloc::boxed::Box::new(v),
+                                );
+                                if __r.result.is_some() {
+                                    return ::core::result::Result::Err(
+                                        ::serde::de::Error::custom(
+                                            "multiple oneof fields set for 'result'",
+                                        ),
+                                    );
+                                }
+                                __r.result = ::core::option::Option::Some(__variant);
+                            }
+                        }
+                        50usize => {
                             let v: ::core::option::Option<CodecProviderInfo> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57211,7 +57352,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        50usize => {
+                        51usize => {
                             let v: ::core::option::Option<
                                 CodecGeneralCborFloatProperties,
                             > = map
@@ -57237,7 +57378,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        51usize => {
+                        52usize => {
                             let v: ::core::option::Option<CodecBoolResult> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57261,7 +57402,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        52usize => {
+                        53usize => {
                             let v: ::core::option::Option<CodecTlvHeader> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57285,7 +57426,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        53usize => {
+                        54usize => {
                             let v: ::core::option::Option<CodecTlvFrame> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57309,7 +57450,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        54usize => {
+                        55usize => {
                             let v: ::core::option::Option<CodecTlvFrame> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57333,7 +57474,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        55usize => {
+                        56usize => {
                             let v: ::core::option::Option<CodecTlvIdentifier> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57357,7 +57498,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        56usize => {
+                        57usize => {
                             let v: ::core::option::Option<CodecTlvLength> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57381,7 +57522,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        57usize => {
+                        58usize => {
                             let v: ::core::option::Option<CodecJsonDecodeResult> = map
                                 .next_value_seed(
                                     ::buffa::json_helpers::NullableDeserializeSeed(
@@ -57405,7 +57546,7 @@ impl<'de> ::serde::Deserialize<'de> for CodecApiOperationResult {
                                 __r.result = ::core::option::Option::Some(__variant);
                             }
                         }
-                        58usize => {
+                        59usize => {
                             return ::core::result::Result::Err(
                                 <__A::Error as ::serde::de::Error>::invalid_type(
                                     ::serde::de::Unexpected::Other("number"),

@@ -13,7 +13,7 @@ import Foundation
 private let expectedCodecAbiVersion: UInt32 = 7
 private let expectedCodecPackageMajor: UInt32 = 0
 private let expectedCodecPackageMinor: UInt32 = 5
-private let expectedCodecPackagePatch: UInt32 = 1
+private let expectedCodecPackagePatch: UInt32 = 2
 // Shared transport cap includes JSON expansion and operation framing. Its value
 // is derived and checked by scripts/generate_codec_limits.mjs.
 private let maxProtoJsonRequestLength = 22_373_720

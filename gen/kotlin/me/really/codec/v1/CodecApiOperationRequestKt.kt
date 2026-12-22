@@ -1529,6 +1529,7 @@ public object CodecApiOperationRequestKt {
 
     /**
      * ```
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * ```
      *
@@ -1543,6 +1544,7 @@ public object CodecApiOperationRequestKt {
       }
     /**
      * ```
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * ```
      *
@@ -1553,6 +1555,7 @@ public object CodecApiOperationRequestKt {
     }
     /**
      * ```
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * ```
      *
@@ -1561,6 +1564,42 @@ public object CodecApiOperationRequestKt {
      */
     public fun hasMultibaseDecode(): kotlin.Boolean {
       return _builder.hasMultibaseDecode()
+    }
+
+    /**
+     * ```
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * ```
+     *
+     * `.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];`
+     */
+    public var multibaseBase32LowerEncode: me.really.codec.v1.CodecBytesRequest
+      @kotlin.jvm.JvmName("getMultibaseBase32LowerEncode")
+        get() = _builder.multibaseBase32LowerEncode
+      @kotlin.jvm.JvmName("setMultibaseBase32LowerEncode")
+        set(value) {
+        _builder.multibaseBase32LowerEncode = value
+      }
+    /**
+     * ```
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * ```
+     *
+     * `.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];`
+     */
+    public fun clearMultibaseBase32LowerEncode() {
+      _builder.clearMultibaseBase32LowerEncode()
+    }
+    /**
+     * ```
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * ```
+     *
+     * `.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];`
+     * @return Whether the multibaseBase32lowerEncode field is set.
+     */
+    public fun hasMultibaseBase32LowerEncode(): kotlin.Boolean {
+      return _builder.hasMultibaseBase32LowerEncode()
     }
 
     /**
@@ -1996,6 +2035,9 @@ public val me.really.codec.v1.CodecApiOperationRequestOrBuilder.multibaseBase64U
 
 public val me.really.codec.v1.CodecApiOperationRequestOrBuilder.multibaseDecodeOrNull: me.really.codec.v1.CodecTextRequest?
   get() = if (hasMultibaseDecode()) getMultibaseDecode() else null
+
+public val me.really.codec.v1.CodecApiOperationRequestOrBuilder.multibaseBase32LowerEncodeOrNull: me.really.codec.v1.CodecBytesRequest?
+  get() = if (hasMultibaseBase32LowerEncode()) getMultibaseBase32LowerEncode() else null
 
 public val me.really.codec.v1.CodecApiOperationRequestOrBuilder.canonicalizeJsonOrNull: me.really.codec.v1.CodecTextRequest?
   get() = if (hasCanonicalizeJson()) getCanonicalizeJson() else null

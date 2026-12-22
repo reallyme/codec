@@ -773,6 +773,7 @@ public interface CodecApiOperationRequestOrBuilder extends
 
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -782,6 +783,7 @@ public interface CodecApiOperationRequestOrBuilder extends
   boolean hasMultibaseDecode();
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -789,6 +791,25 @@ public interface CodecApiOperationRequestOrBuilder extends
    * @return The multibaseDecode.
    */
   me.really.codec.v1.CodecTextRequest getMultibaseDecode();
+
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   * @return Whether the multibaseBase32lowerEncode field is set.
+   */
+  boolean hasMultibaseBase32LowerEncode();
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   * @return The multibaseBase32lowerEncode.
+   */
+  me.really.codec.v1.CodecBytesRequest getMultibaseBase32LowerEncode();
 
   /**
    * <pre>

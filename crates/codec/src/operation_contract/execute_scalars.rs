@@ -124,6 +124,16 @@ pub(super) fn execute(operation: &mut Operation) -> Result<OperationResult, Code
                 },
             )))
         }
+        Operation::MultibaseBase32lowerEncode(request) => {
+            check_lengths(&[request.value.len()])?;
+            Ok(OperationResult::MultibaseBase32lowerEncode(Box::new(
+                proto::CodecTextResult {
+                    value: scalar::encode_multibase_base32lower(&request.value)
+                        .map_err(multibase_error)?
+                        .into(),
+                },
+            )))
+        }
         Operation::MultibaseBase64urlEncode(request) => {
             check_lengths(&[request.value.len()])?;
             Ok(OperationResult::MultibaseBase64urlEncode(Box::new(
@@ -364,6 +374,9 @@ fn base58_error(error: codec_multibase::Base58Error) -> CodecWireError {
 fn multibase_error(error: codec_multibase::MultibaseError) -> CodecWireError {
     match error {
         codec_multibase::MultibaseError::Base58(error) => base58_error(error),
+        codec_multibase::MultibaseError::Base32Lower => {
+            base_error(Reason::CODEC_ERROR_REASON_BASE_INVALID_ENCODING)
+        }
         codec_multibase::MultibaseError::Base64Url => {
             base_error(Reason::CODEC_ERROR_REASON_BASE_INVALID_BASE64URL)
         }

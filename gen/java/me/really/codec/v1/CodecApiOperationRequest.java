@@ -97,6 +97,7 @@ public  final class CodecApiOperationRequest extends
     MULTIBASE_BASE58BTC_ENCODE(8040),
     MULTIBASE_BASE64URL_ENCODE(8041),
     MULTIBASE_DECODE(8042),
+    MULTIBASE_BASE32LOWER_ENCODE(8043),
     CANONICALIZE_JSON(9000),
     PROVIDER_INFO(10000),
     GENERAL_CBOR_FLOAT_PROPERTIES(6009),
@@ -170,6 +171,7 @@ public  final class CodecApiOperationRequest extends
         case 8040: return MULTIBASE_BASE58BTC_ENCODE;
         case 8041: return MULTIBASE_BASE64URL_ENCODE;
         case 8042: return MULTIBASE_DECODE;
+        case 8043: return MULTIBASE_BASE32LOWER_ENCODE;
         case 9000: return CANONICALIZE_JSON;
         case 10000: return PROVIDER_INFO;
         case 6009: return GENERAL_CBOR_FLOAT_PROPERTIES;
@@ -3164,6 +3166,7 @@ public  final class CodecApiOperationRequest extends
   public static final int MULTIBASE_DECODE_FIELD_NUMBER = 8042;
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -3175,6 +3178,7 @@ public  final class CodecApiOperationRequest extends
   }
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -3189,6 +3193,7 @@ public  final class CodecApiOperationRequest extends
   }
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -3201,6 +3206,7 @@ public  final class CodecApiOperationRequest extends
   }
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -3219,6 +3225,7 @@ public  final class CodecApiOperationRequest extends
   }
   /**
    * <pre>
+   * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
    * wasm: multiformat multibase_decode multibaseDecode
    * </pre>
    *
@@ -3226,6 +3233,76 @@ public  final class CodecApiOperationRequest extends
    */
   private void clearMultibaseDecode() {
     if (operationCase_ == 8042) {
+      operationCase_ = 0;
+      operation_ = null;
+    }
+  }
+
+  public static final int MULTIBASE_BASE32LOWER_ENCODE_FIELD_NUMBER = 8043;
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  @java.lang.Override
+  public boolean hasMultibaseBase32LowerEncode() {
+    return operationCase_ == 8043;
+  }
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  @java.lang.Override
+  public me.really.codec.v1.CodecBytesRequest getMultibaseBase32LowerEncode() {
+    if (operationCase_ == 8043) {
+       return (me.really.codec.v1.CodecBytesRequest) operation_;
+    }
+    return me.really.codec.v1.CodecBytesRequest.getDefaultInstance();
+  }
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  private void setMultibaseBase32LowerEncode(me.really.codec.v1.CodecBytesRequest value) {
+    java.util.Objects.requireNonNull(value);
+    operation_ = value;
+    operationCase_ = 8043;
+  }
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  private void mergeMultibaseBase32LowerEncode(me.really.codec.v1.CodecBytesRequest value) {
+    java.util.Objects.requireNonNull(value);
+    if (operationCase_ == 8043 &&
+        operation_ != me.really.codec.v1.CodecBytesRequest.getDefaultInstance()) {
+      operation_ = me.really.codec.v1.CodecBytesRequest.newBuilder((me.really.codec.v1.CodecBytesRequest) operation_)
+          .mergeFrom(value).buildPartial();
+    } else {
+      operation_ = value;
+    }
+    operationCase_ = 8043;
+  }
+  /**
+   * <pre>
+   * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+   * </pre>
+   *
+   * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+   */
+  private void clearMultibaseBase32LowerEncode() {
+    if (operationCase_ == 8043) {
       operationCase_ = 0;
       operation_ = null;
     }
@@ -6899,6 +6976,7 @@ public  final class CodecApiOperationRequest extends
 
     /**
      * <pre>
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * </pre>
      *
@@ -6910,6 +6988,7 @@ public  final class CodecApiOperationRequest extends
     }
     /**
      * <pre>
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * </pre>
      *
@@ -6921,6 +7000,7 @@ public  final class CodecApiOperationRequest extends
     }
     /**
      * <pre>
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * </pre>
      *
@@ -6933,6 +7013,7 @@ public  final class CodecApiOperationRequest extends
     }
     /**
      * <pre>
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * </pre>
      *
@@ -6946,6 +7027,7 @@ public  final class CodecApiOperationRequest extends
     }
     /**
      * <pre>
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * </pre>
      *
@@ -6958,6 +7040,7 @@ public  final class CodecApiOperationRequest extends
     }
     /**
      * <pre>
+     * Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
      * wasm: multiformat multibase_decode multibaseDecode
      * </pre>
      *
@@ -6966,6 +7049,78 @@ public  final class CodecApiOperationRequest extends
     public Builder clearMultibaseDecode() {
       copyOnWrite();
       instance.clearMultibaseDecode();
+      return this;
+    }
+
+    /**
+     * <pre>
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * </pre>
+     *
+     * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    @java.lang.Override
+    public boolean hasMultibaseBase32LowerEncode() {
+      return instance.hasMultibaseBase32LowerEncode();
+    }
+    /**
+     * <pre>
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * </pre>
+     *
+     * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    @java.lang.Override
+    public me.really.codec.v1.CodecBytesRequest getMultibaseBase32LowerEncode() {
+      return instance.getMultibaseBase32LowerEncode();
+    }
+    /**
+     * <pre>
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * </pre>
+     *
+     * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder setMultibaseBase32LowerEncode(me.really.codec.v1.CodecBytesRequest value) {
+      copyOnWrite();
+      instance.setMultibaseBase32LowerEncode(value);
+      return this;
+    }
+    /**
+     * <pre>
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * </pre>
+     *
+     * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder setMultibaseBase32LowerEncode(
+        me.really.codec.v1.CodecBytesRequest.Builder builderForValue) {
+      copyOnWrite();
+      instance.setMultibaseBase32LowerEncode(builderForValue.build());
+      return this;
+    }
+    /**
+     * <pre>
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * </pre>
+     *
+     * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder mergeMultibaseBase32LowerEncode(me.really.codec.v1.CodecBytesRequest value) {
+      copyOnWrite();
+      instance.mergeMultibaseBase32LowerEncode(value);
+      return this;
+    }
+    /**
+     * <pre>
+     * wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+     * </pre>
+     *
+     * <code>.reallyme.codec.v1.CodecBytesRequest multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];</code>
+     */
+    public Builder clearMultibaseBase32LowerEncode() {
+      copyOnWrite();
+      instance.clearMultibaseBase32LowerEncode();
       return this;
     }
 
@@ -7595,6 +7750,7 @@ public  final class CodecApiOperationRequest extends
             me.really.codec.v1.CodecBytesRequest.class,
             me.really.codec.v1.CodecBytesRequest.class,
             me.really.codec.v1.CodecTextRequest.class,
+            me.really.codec.v1.CodecBytesRequest.class,
             me.really.codec.v1.CodecTextRequest.class,
             me.really.codec.v1.CodecProviderInfoRequest.class,
             me.really.codec.v1.CodecTlvSourceRequest.class,
@@ -7605,7 +7761,7 @@ public  final class CodecApiOperationRequest extends
             me.really.codec.v1.CodecJsonDecodeRequest.class,
           };
           java.lang.String info =
-              "\u0000:\u0001\u0000\u03e8\u2ee0:\u0000\u0000\u0000\u03e8<\u0000\u03e9<\u0000\u03ea" +
+              "\u0000;\u0001\u0000\u03e8\u2ee0;\u0000\u0000\u0000\u03e8<\u0000\u03e9<\u0000\u03ea" +
               "<\u0000\u03eb<\u0000\u07d0<\u0000\u07d1<\u0000\u07d2<\u0000\u07d3<\u0000\u07d4<\u0000" +
               "\u0bb8<\u0000\u0bb9<\u0000\u0bba<\u0000\u0bbb<\u0000\u0bbc<\u0000\u0bbd<\u0000\u0bbe" +
               "<\u0000\u0bbf<\u0000\u0bc0<\u0000\u0fa0<\u0000\u0fa1<\u0000\u0fa2<\u0000\u1388<\u0000" +
@@ -7613,8 +7769,8 @@ public  final class CodecApiOperationRequest extends
               "<\u0000\u1776<\u0000\u1777<\u0000\u1778<\u0000\u1779<\u0000\u177a<\u0000\u1b58<\u0000" +
               "\u1b59<\u0000\u1b5a<\u0000\u1f40<\u0000\u1f41<\u0000\u1f42<\u0000\u1f4a<\u0000\u1f4b" +
               "<\u0000\u1f4c<\u0000\u1f54<\u0000\u1f55<\u0000\u1f5e<\u0000\u1f5f<\u0000\u1f68<\u0000" +
-              "\u1f69<\u0000\u1f6a<\u0000\u2328<\u0000\u2710<\u0000\u2af8<\u0000\u2af9<\u0000\u2afa" +
-              "<\u0000\u2afb<\u0000\u2afc<\u0000\u2ee0<\u0000";
+              "\u1f69<\u0000\u1f6a<\u0000\u1f6b<\u0000\u2328<\u0000\u2710<\u0000\u2af8<\u0000\u2af9" +
+              "<\u0000\u2afa<\u0000\u2afb<\u0000\u2afc<\u0000\u2ee0<\u0000";
           return newMessageInfo(DEFAULT_INSTANCE, info, objects);
       }
       case GET_DEFAULT_INSTANCE: {

@@ -22,6 +22,7 @@ type Multiformat = Readonly<{
   multibaseBase58btcEncode: (value: Uint8Array) => string;
   multibaseBase64urlEncode: (value: Uint8Array) => string;
   multibaseDecode: (value: string) => Uint8Array;
+  multibaseBase32lowerEncode: (value: Uint8Array) => string;
   multicodecPrefixForName: (name: string) => ReallyMeMulticodecMetadata;
   multicodecLookupPrefix: (value: Uint8Array) => ReallyMeMulticodecLookupResult;
   multicodecTable: () => ReallyMeMulticodecTable;

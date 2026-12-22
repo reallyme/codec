@@ -107,6 +107,12 @@ const base58btcDecode = (encoded: string): Uint8Array => {
   return readBytesOutput(requireReallyMeCodecWasmProvider().base58btcDecode(encoded));
 };
 
+const multibaseBase32lowerEncode = (bytes: Uint8Array): string => {
+  return withSnapshotBytesInput(bytes, (snapshot) =>
+    readStringOutput(requireReallyMeCodecWasmProvider().multibaseBase32lowerEncode(snapshot)),
+  );
+};
+
 const multibaseBase64urlEncode = (bytes: Uint8Array): string => {
   return withSnapshotBytesInput(bytes, (snapshot) =>
     readStringOutput(requireReallyMeCodecWasmProvider().multibaseBase64urlEncode(snapshot)),
@@ -325,6 +331,7 @@ const requireVoidProviderOutput = (value: unknown): void => {
 bindings.multiformat.bind({
   base58btcEncode,
   base58btcDecode,
+  multibaseBase32lowerEncode,
   multibaseBase64urlEncode,
   multibaseBase58btcEncode,
   multibaseDecode,

@@ -11,6 +11,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { codecGenerationPolicy } from "./release-readiness/native-proto-policy.mjs";
+import { approvedPlan } from "./prepare_codec_generators.mjs";
+import { verifyTools } from "./rebuild_codec_bindings.mjs";
 
 const checker = "scripts/check_codec_generation.mjs";
 const generator = "scripts/generate_codec_proto.mjs";
@@ -114,4 +116,31 @@ test("the shared freshness check and the clean build use the same output roots a
   assert.ok(args.includes("--input=buf.gen.tools.yaml"));
   assert.ok(generatedPaths.includes("packages/ts/scripts/generated"));
   assert.ok(!args.includes("--input=" + unrelated));
+});
+
+test("approved generation binds tools and excludes candidate outputs from the input set", (t) => {
+  const bin = mkdtempSync(join(tmpdir(), "codec-toolchain-"));
+  t.after(() => rmSync(bin, { recursive: true, force: true }));
+  for (const name of ["buf", "rustfmt", "protoc", "protoc-gen-swift"]) {
+    writeFileSync(join(bin, name), name);
+  }
+  const plan = approvedPlan(join(import.meta.dirname, ".."), bin);
+  assert.deepEqual(plan.outputDirectories, codecGenerationPolicy(schema, []).generatedPaths);
+  assert.ok(plan.extraInputs.includes(generator));
+  assert.ok(!plan.extraInputs.includes(entryPoint));
+  assert.ok(plan.extraInputs.every(path => !plan.outputDirectories.some(dir => path.startsWith(dir + "/"))));
+  assert.ok(plan.generators.every(tool => tool.executablePath === join(bin, tool.id)));
+  const hashes = plan.commands.at(-1)[1].slice(1);
+  verifyTools(bin, hashes);
+  assert.throws(() => verifyTools(bin, hashes.slice(1)), /missing generator digests/u);
+  writeFileSync(join(bin, "buf"), "changed");
+  assert.throws(() => verifyTools(bin, hashes), /generator executable changed/u);
+});
+
+test("the isolated generator cannot run directly in a working checkout", () => {
+  const result = spawnSync(process.execPath, ["scripts/rebuild_codec_bindings.mjs"], {
+    encoding: "utf8", env: {},
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /expected an isolated generator directory/u);
 });

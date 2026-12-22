@@ -4,7 +4,7 @@
 
 [package]
 name = "reallyme-codec-multibase"
-version = "0.5.1"
+version = "0.5.2"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -17,9 +17,11 @@ include = ["/src/**/*.rs", "/tests/**/*.rs", "/Cargo.toml", "/LICENSE", "/NOTICE
 name = "codec_multibase"
 
 [dependencies]
+data-encoding = "^2.11.1"
+data-encoding-macro = "^0.1.21"
 base64 = { workspace = true }
 bs58 = { workspace = true }
-codec-base64url = { package = "reallyme-codec-base64url", version = "^0.5.1", path = "../base64url" }
+codec-base64url = { package = "reallyme-codec-base64url", version = "^0.5.2", path = "../base64url" }
 thiserror = { workspace = true }
 zeroize = { workspace = true }
 

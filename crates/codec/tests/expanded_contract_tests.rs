@@ -123,7 +123,7 @@ fn scalar_contract_matches_independent_literals() {
             result.package_minor,
             result.package_patch
         ),
-        (0, 5, 1)
+        (0, 5, 2)
     );
 }
 
@@ -733,4 +733,44 @@ fn receipt_collection_boundary_is_reachable_and_the_next_item_fails_closed() {
         error.detail.as_known(),
         Some(proto::CodecGeneralCborErrorReason::EntryLimit)
     );
+}
+
+#[test]
+fn base32lower_operation_round_trip_and_canonical_rejection() {
+    literal!(MultibaseBase32lowerEncode, bytes(b"foobar"), "bmzxw6ytboi");
+    literal!(MultibaseDecode, text("bmzxw6ytboi"), b"foobar");
+    for invalid in ["bmz", "bmy=", "bMY", "bmzxw6ytboj", "b0a"] {
+        let mut reply = response(Operation::MultibaseDecode(text(invalid)));
+        let Some(proto::codec_api_operation_response::Outcome::Error(ref error)) =
+            reply.outcome.take()
+        else {
+            panic!("expected a typed Base32 error");
+        };
+        assert_eq!(
+            error.origin.as_known(),
+            Some(proto::CodecErrorOrigin::CODEC_ERROR_ORIGIN_CALLER)
+        );
+        let Some(proto::codec_api_error::Error::BaseEncoding(error)) = error.error.as_ref() else {
+            panic!("expected the base encoding error family");
+        };
+        assert_eq!(
+            error.reason.as_known(),
+            Some(proto::CodecErrorReason::CODEC_ERROR_REASON_BASE_INVALID_ENCODING)
+        );
+    }
+}
+
+#[test]
+fn base32lower_wire_limit_is_symmetric() {
+    use reallyme_codec::operation_contract::scalar_ops::{
+        decode_multibase, encode_multibase_base32lower,
+    };
+    let mut bytes = vec![0xff; 1_310_720];
+    let encoded = encode_multibase_base32lower(&bytes).unwrap();
+    assert_eq!(decode_multibase(&encoded).unwrap(), bytes);
+    bytes.push(0);
+    assert!(matches!(
+        encode_multibase_base32lower(&bytes),
+        Err(reallyme_codec::multibase::MultibaseError::InputTooLarge)
+    ));
 }

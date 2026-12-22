@@ -1194,6 +1194,30 @@ public object CodecApiOperationResultKt {
     }
 
     /**
+     * `.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];`
+     */
+    public var multibaseBase32LowerEncode: me.really.codec.v1.CodecTextResult
+      @kotlin.jvm.JvmName("getMultibaseBase32LowerEncode")
+        get() = _builder.multibaseBase32LowerEncode
+      @kotlin.jvm.JvmName("setMultibaseBase32LowerEncode")
+        set(value) {
+        _builder.multibaseBase32LowerEncode = value
+      }
+    /**
+     * `.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];`
+     */
+    public fun clearMultibaseBase32LowerEncode() {
+      _builder.clearMultibaseBase32LowerEncode()
+    }
+    /**
+     * `.reallyme.codec.v1.CodecTextResult multibase_base32lower_encode = 8043 [json_name = "multibaseBase32lowerEncode"];`
+     * @return Whether the multibaseBase32lowerEncode field is set.
+     */
+    public fun hasMultibaseBase32LowerEncode(): kotlin.Boolean {
+      return _builder.hasMultibaseBase32LowerEncode()
+    }
+
+    /**
      * `.reallyme.codec.v1.CodecTextResult canonicalize_json = 9000 [json_name = "canonicalizeJson"];`
      */
     public var canonicalizeJson: me.really.codec.v1.CodecTextResult
@@ -1587,6 +1611,9 @@ public val me.really.codec.v1.CodecApiOperationResultOrBuilder.multibaseBase64Ur
 
 public val me.really.codec.v1.CodecApiOperationResultOrBuilder.multibaseDecodeOrNull: me.really.codec.v1.CodecBytesResult?
   get() = if (hasMultibaseDecode()) getMultibaseDecode() else null
+
+public val me.really.codec.v1.CodecApiOperationResultOrBuilder.multibaseBase32LowerEncodeOrNull: me.really.codec.v1.CodecTextResult?
+  get() = if (hasMultibaseBase32LowerEncode()) getMultibaseBase32LowerEncode() else null
 
 public val me.really.codec.v1.CodecApiOperationResultOrBuilder.canonicalizeJsonOrNull: me.really.codec.v1.CodecTextResult?
   get() = if (hasCanonicalizeJson()) getCanonicalizeJson() else null

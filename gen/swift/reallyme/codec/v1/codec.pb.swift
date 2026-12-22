@@ -791,6 +791,7 @@ nonisolated public enum ReallyMeProtoCodecErrorReason: SwiftProtobuf.Enum, Swift
   /// rust-failure: Base58Error DecodeFailed base58btc decode failed
   /// rust-failure: Base58Error InvalidCharacter invalid base58btc character
   /// rust-failure: Base58Error NonAsciiCharacter non-ascii base58btc character
+  /// rust-failure: MultibaseError Base32Lower invalid lowercase unpadded base32
   case baseInvalidEncoding // = 101
 
   /// rust-error: hex OddLength odd-length hex input
@@ -7570,6 +7571,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     set {operation = .multibaseBase64URLEncode(newValue)}
   }
 
+  /// Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
   /// wasm: multiformat multibase_decode multibaseDecode
   var multibaseDecode: ReallyMeProtoCodecTextRequest {
     get {
@@ -7577,6 +7579,15 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
       return ReallyMeProtoCodecTextRequest()
     }
     set {operation = .multibaseDecode(newValue)}
+  }
+
+  /// wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+  var multibaseBase32LowerEncode: ReallyMeProtoCodecBytesRequest {
+    get {
+      if case .multibaseBase32LowerEncode(let v)? = operation {return v}
+      return ReallyMeProtoCodecBytesRequest()
+    }
+    set {operation = .multibaseBase32LowerEncode(newValue)}
   }
 
   /// rust-api: jcs canonicalize_json_text depth=128
@@ -7754,8 +7765,11 @@ nonisolated struct ReallyMeProtoCodecApiOperationRequest: Sendable, CustomReflec
     case multibaseBase58BtcEncode(ReallyMeProtoCodecBytesRequest)
     /// wasm: multiformat multibase_base64url_encode multibaseBase64urlEncode
     case multibaseBase64URLEncode(ReallyMeProtoCodecBytesRequest)
+    /// Accept b only with lowercase RFC 4648 base32, no padding and zero trailing bits.
     /// wasm: multiformat multibase_decode multibaseDecode
     case multibaseDecode(ReallyMeProtoCodecTextRequest)
+    /// wasm: multiformat multibase_base32lower_encode multibaseBase32lowerEncode
+    case multibaseBase32LowerEncode(ReallyMeProtoCodecBytesRequest)
     /// rust-api: jcs canonicalize_json_text depth=128
     /// wasm: jcs canonicalize_json_wasm canonicalizeJson
     case canonicalizeJson(ReallyMeProtoCodecTextRequest)
@@ -8185,6 +8199,14 @@ nonisolated struct ReallyMeProtoCodecApiOperationResult: Sendable, CustomReflect
     set {result = .multibaseDecode(newValue)}
   }
 
+  var multibaseBase32LowerEncode: ReallyMeProtoCodecTextResult {
+    get {
+      if case .multibaseBase32LowerEncode(let v)? = result {return v}
+      return ReallyMeProtoCodecTextResult()
+    }
+    set {result = .multibaseBase32LowerEncode(newValue)}
+  }
+
   var canonicalizeJson: ReallyMeProtoCodecTextResult {
     get {
       if case .canonicalizeJson(let v)? = result {return v}
@@ -8320,6 +8342,7 @@ nonisolated struct ReallyMeProtoCodecApiOperationResult: Sendable, CustomReflect
     case multibaseBase58BtcEncode(ReallyMeProtoCodecTextResult)
     case multibaseBase64URLEncode(ReallyMeProtoCodecTextResult)
     case multibaseDecode(ReallyMeProtoCodecBytesResult)
+    case multibaseBase32LowerEncode(ReallyMeProtoCodecTextResult)
     case canonicalizeJson(ReallyMeProtoCodecTextResult)
     case providerInfo(ReallyMeProtoCodecProviderInfo)
     case generalCborFloatProperties(ReallyMeProtoCodecGeneralCborFloatProperties)
@@ -14046,7 +14069,7 @@ nonisolated extension ReallyMeProtoCodecWasmReinstantiateRequest: SwiftProtobuf.
 
 nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".CodecApiOperationRequest"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{4}h\u{f}multicodec_prefix_for_name\0\u{3}multicodec_lookup_prefix\0\u{3}multicodec_table\0\u{3}multicodec_strip_prefix\0\u{4}e\u{f}multikey_parse\0\u{3}multikey_encode\0\u{3}binding_type_matches_codec\0\u{3}validate_key_binding\0\u{3}require_supported_multicodec\0\u{4}d\u{f}dag_cbor_verify_cid\0\u{3}dag_cbor_encode\0\u{3}dag_cbor_decode\0\u{3}dag_cbor_compute_cid\0\u{3}dag_cbor_multihash\0\u{3}dag_cbor_sha256_content_hash\0\u{3}is_valid_cid_string\0\u{3}try_parse_cid\0\u{3}dag_cbor_codec_code\0\u{4}`\u{f}pem_decode\0\u{3}pem_encode\0\u{3}pem_bundle_decode\0\u{4}f\u{f}deterministic_cbor_encode\0\u{3}deterministic_cbor_decode\0\u{4}g\u{f}general_cbor_read_header\0\u{3}general_cbor_frame_exact\0\u{3}general_cbor_frame_prefix\0\u{3}general_cbor_validate_exact\0\u{3}general_cbor_validate_prefix\0\u{3}general_cbor_encode\0\u{3}general_cbor_inspect\0\u{3}general_cbor_cursor\0\u{3}general_cbor_validate_embedded\0\u{3}general_cbor_float_properties\0\u{3}general_cbor_float_equivalent\0\u{4}^\u{f}der_decode\0\u{3}der_decode_unsigned_integer_pair\0\u{3}der_read\0\u{4}f\u{f}base64_encode\0\u{3}base64_decode\0\u{3}base64_decode_with_limits\0\u{4}\u{8}base64url_encode\0\u{3}base64url_decode\0\u{3}base64url_decode_bytes\0\u{4}\u{8}lower_hex_encode\0\u{3}lower_hex_decode\0\u{4}\u{9}base58btc_encode\0\u{3}base58btc_decode\0\u{4}\u{9}multibase_base58btc_encode\0\u{3}multibase_base64url_encode\0\u{3}multibase_decode\0\u{4}~\u{e}canonicalize_json\0\u{4}h\u{f}provider_info\0\u{4}h\u{f}tlv_read_header\0\u{3}tlv_frame_prefix\0\u{3}tlv_frame_exact\0\u{3}tlv_read_identifier\0\u{3}tlv_read_length\0\u{4}d\u{f}json_decode\0\u{c}\u{1}g\u{f}")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{4}h\u{f}multicodec_prefix_for_name\0\u{3}multicodec_lookup_prefix\0\u{3}multicodec_table\0\u{3}multicodec_strip_prefix\0\u{4}e\u{f}multikey_parse\0\u{3}multikey_encode\0\u{3}binding_type_matches_codec\0\u{3}validate_key_binding\0\u{3}require_supported_multicodec\0\u{4}d\u{f}dag_cbor_verify_cid\0\u{3}dag_cbor_encode\0\u{3}dag_cbor_decode\0\u{3}dag_cbor_compute_cid\0\u{3}dag_cbor_multihash\0\u{3}dag_cbor_sha256_content_hash\0\u{3}is_valid_cid_string\0\u{3}try_parse_cid\0\u{3}dag_cbor_codec_code\0\u{4}`\u{f}pem_decode\0\u{3}pem_encode\0\u{3}pem_bundle_decode\0\u{4}f\u{f}deterministic_cbor_encode\0\u{3}deterministic_cbor_decode\0\u{4}g\u{f}general_cbor_read_header\0\u{3}general_cbor_frame_exact\0\u{3}general_cbor_frame_prefix\0\u{3}general_cbor_validate_exact\0\u{3}general_cbor_validate_prefix\0\u{3}general_cbor_encode\0\u{3}general_cbor_inspect\0\u{3}general_cbor_cursor\0\u{3}general_cbor_validate_embedded\0\u{3}general_cbor_float_properties\0\u{3}general_cbor_float_equivalent\0\u{4}^\u{f}der_decode\0\u{3}der_decode_unsigned_integer_pair\0\u{3}der_read\0\u{4}f\u{f}base64_encode\0\u{3}base64_decode\0\u{3}base64_decode_with_limits\0\u{4}\u{8}base64url_encode\0\u{3}base64url_decode\0\u{3}base64url_decode_bytes\0\u{4}\u{8}lower_hex_encode\0\u{3}lower_hex_decode\0\u{4}\u{9}base58btc_encode\0\u{3}base58btc_decode\0\u{4}\u{9}multibase_base58btc_encode\0\u{3}multibase_base64url_encode\0\u{3}multibase_decode\0\u{3}multibase_base32lower_encode\0\u{4}}\u{e}canonicalize_json\0\u{4}h\u{f}provider_info\0\u{4}h\u{f}tlv_read_header\0\u{3}tlv_frame_prefix\0\u{3}tlv_frame_exact\0\u{3}tlv_read_identifier\0\u{3}tlv_read_length\0\u{4}d\u{f}json_decode\0\u{c}\u{1}g\u{f}")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -14704,6 +14727,19 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
           self.operation = .multibaseDecode(v)
         }
       }()
+      case 8043: try {
+        var v: ReallyMeProtoCodecBytesRequest?
+        var hadOneofValue = false
+        if let current = self.operation {
+          hadOneofValue = true
+          if case .multibaseBase32LowerEncode(let m) = current {v = m; self.operation = nil}
+        }
+        try decoder.decodeSingularMessageField(value: &v)
+        if let v = v {
+          if hadOneofValue {try decoder.handleConflictingOneOf()}
+          self.operation = .multibaseBase32LowerEncode(v)
+        }
+      }()
       case 9000: try {
         var v: ReallyMeProtoCodecTextRequest?
         var hadOneofValue = false
@@ -15019,6 +15055,10 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
       guard case .multibaseDecode(let v)? = self.operation else { preconditionFailure() }
       try visitor.visitSingularMessageField(value: v, fieldNumber: 8042)
     }()
+    case .multibaseBase32LowerEncode?: try {
+      guard case .multibaseBase32LowerEncode(let v)? = self.operation else { preconditionFailure() }
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 8043)
+    }()
     case .canonicalizeJson?: try {
       guard case .canonicalizeJson(let v)? = self.operation else { preconditionFailure() }
       try visitor.visitSingularMessageField(value: v, fieldNumber: 9000)
@@ -15065,7 +15105,7 @@ nonisolated extension ReallyMeProtoCodecApiOperationRequest: SwiftProtobuf.Messa
 
 nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".CodecApiOperationResult"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{4}h\u{f}multicodec_prefix_for_name\0\u{3}multicodec_lookup_prefix\0\u{3}multicodec_table\0\u{3}multicodec_strip_prefix\0\u{4}e\u{f}multikey_parse\0\u{3}multikey_encode\0\u{3}binding_type_matches_codec\0\u{3}validate_key_binding\0\u{3}require_supported_multicodec\0\u{4}d\u{f}dag_cbor_verify_cid\0\u{3}dag_cbor_encode\0\u{3}dag_cbor_decode\0\u{3}dag_cbor_compute_cid\0\u{3}dag_cbor_multihash\0\u{3}dag_cbor_sha256_content_hash\0\u{3}is_valid_cid_string\0\u{3}try_parse_cid\0\u{3}dag_cbor_codec_code\0\u{4}`\u{f}pem_decode\0\u{3}pem_encode\0\u{3}pem_bundle_decode\0\u{4}f\u{f}deterministic_cbor_encode\0\u{3}deterministic_cbor_decode\0\u{4}g\u{f}general_cbor_read_header\0\u{3}general_cbor_frame_exact\0\u{3}general_cbor_frame_prefix\0\u{3}general_cbor_validate_exact\0\u{3}general_cbor_validate_prefix\0\u{3}general_cbor_encode\0\u{3}general_cbor_inspect\0\u{3}general_cbor_cursor\0\u{3}general_cbor_validate_embedded\0\u{3}general_cbor_float_properties\0\u{3}general_cbor_float_equivalent\0\u{4}^\u{f}der_decode\0\u{3}der_decode_unsigned_integer_pair\0\u{3}der_read\0\u{4}f\u{f}base64_encode\0\u{3}base64_decode\0\u{3}base64_decode_with_limits\0\u{4}\u{8}base64url_encode\0\u{3}base64url_decode\0\u{3}base64url_decode_bytes\0\u{4}\u{8}lower_hex_encode\0\u{3}lower_hex_decode\0\u{4}\u{9}base58btc_encode\0\u{3}base58btc_decode\0\u{4}\u{9}multibase_base58btc_encode\0\u{3}multibase_base64url_encode\0\u{3}multibase_decode\0\u{4}~\u{e}canonicalize_json\0\u{4}h\u{f}provider_info\0\u{4}h\u{f}tlv_read_header\0\u{3}tlv_frame_prefix\0\u{3}tlv_frame_exact\0\u{3}tlv_read_identifier\0\u{3}tlv_read_length\0\u{4}d\u{f}json_decode\0\u{c}\u{1}g\u{f}")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{4}h\u{f}multicodec_prefix_for_name\0\u{3}multicodec_lookup_prefix\0\u{3}multicodec_table\0\u{3}multicodec_strip_prefix\0\u{4}e\u{f}multikey_parse\0\u{3}multikey_encode\0\u{3}binding_type_matches_codec\0\u{3}validate_key_binding\0\u{3}require_supported_multicodec\0\u{4}d\u{f}dag_cbor_verify_cid\0\u{3}dag_cbor_encode\0\u{3}dag_cbor_decode\0\u{3}dag_cbor_compute_cid\0\u{3}dag_cbor_multihash\0\u{3}dag_cbor_sha256_content_hash\0\u{3}is_valid_cid_string\0\u{3}try_parse_cid\0\u{3}dag_cbor_codec_code\0\u{4}`\u{f}pem_decode\0\u{3}pem_encode\0\u{3}pem_bundle_decode\0\u{4}f\u{f}deterministic_cbor_encode\0\u{3}deterministic_cbor_decode\0\u{4}g\u{f}general_cbor_read_header\0\u{3}general_cbor_frame_exact\0\u{3}general_cbor_frame_prefix\0\u{3}general_cbor_validate_exact\0\u{3}general_cbor_validate_prefix\0\u{3}general_cbor_encode\0\u{3}general_cbor_inspect\0\u{3}general_cbor_cursor\0\u{3}general_cbor_validate_embedded\0\u{3}general_cbor_float_properties\0\u{3}general_cbor_float_equivalent\0\u{4}^\u{f}der_decode\0\u{3}der_decode_unsigned_integer_pair\0\u{3}der_read\0\u{4}f\u{f}base64_encode\0\u{3}base64_decode\0\u{3}base64_decode_with_limits\0\u{4}\u{8}base64url_encode\0\u{3}base64url_decode\0\u{3}base64url_decode_bytes\0\u{4}\u{8}lower_hex_encode\0\u{3}lower_hex_decode\0\u{4}\u{9}base58btc_encode\0\u{3}base58btc_decode\0\u{4}\u{9}multibase_base58btc_encode\0\u{3}multibase_base64url_encode\0\u{3}multibase_decode\0\u{3}multibase_base32lower_encode\0\u{4}}\u{e}canonicalize_json\0\u{4}h\u{f}provider_info\0\u{4}h\u{f}tlv_read_header\0\u{3}tlv_frame_prefix\0\u{3}tlv_frame_exact\0\u{3}tlv_read_identifier\0\u{3}tlv_read_length\0\u{4}d\u{f}json_decode\0\u{c}\u{1}g\u{f}")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -15723,6 +15763,19 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
           self.result = .multibaseDecode(v)
         }
       }()
+      case 8043: try {
+        var v: ReallyMeProtoCodecTextResult?
+        var hadOneofValue = false
+        if let current = self.result {
+          hadOneofValue = true
+          if case .multibaseBase32LowerEncode(let m) = current {v = m; self.result = nil}
+        }
+        try decoder.decodeSingularMessageField(value: &v)
+        if let v = v {
+          if hadOneofValue {try decoder.handleConflictingOneOf()}
+          self.result = .multibaseBase32LowerEncode(v)
+        }
+      }()
       case 9000: try {
         var v: ReallyMeProtoCodecTextResult?
         var hadOneofValue = false
@@ -16037,6 +16090,10 @@ nonisolated extension ReallyMeProtoCodecApiOperationResult: SwiftProtobuf.Messag
     case .multibaseDecode?: try {
       guard case .multibaseDecode(let v)? = self.result else { preconditionFailure() }
       try visitor.visitSingularMessageField(value: v, fieldNumber: 8042)
+    }()
+    case .multibaseBase32LowerEncode?: try {
+      guard case .multibaseBase32LowerEncode(let v)? = self.result else { preconditionFailure() }
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 8043)
     }()
     case .canonicalizeJson?: try {
       guard case .canonicalizeJson(let v)? = self.result else { preconditionFailure() }

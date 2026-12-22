@@ -61,14 +61,14 @@ const POLICY_MODULE_SHA256 = new Map([
   ["scripts/generate_parser_views.mjs", "def7e94d9cbf94a95ea073363552b364131d10d2e5683f0f264c71c3495b05c0"],
   ["scripts/generate_multikey_api.mjs", "b7dc1913caaadaaff6b01b7dcd8cacf035184226e34f210084a0d3ef68fe144e"],
   ["scripts/generate_pem_api.mjs", "daa6c2d1ee4371bd735406d043f6e0c2b4da7d5ccea9879921546ff3bbbbe76b"],
-  ["scripts/generate_multiformat.mjs", "351daedea37ec3b845ccfe3e447b0316f8eb73b1ba5793e4189a3cbd57d1a9fa"],
+  ["scripts/generate_multiformat.mjs", "01bafa35093517a32e456cc95d494c1319225b2af5cbc56974991e8a58266dcd"],
   ["scripts/generate_native_failures.mjs", "5a895d1091eebe8d8103619a6456f2c0605852e4f923d22d154b3dbfd0420a06"],
   ["scripts/generate_wire_errors.mjs", "da782e4def28722919c042d8b24332204a8a9dcf6c35439b8a24161c22f4e58a"],
-  ["scripts/generate_rust_bindings.mjs", "60d68081c3b326a69cc53fa0b99631fbab8fd61cf7e0265d78e82e65145dd6a9"],
+  ["scripts/generate_rust_bindings.mjs", "8b6b1fc30552d6c2f0c5de92b4f255b63eafe1cb1214e40f6d888773a965e735"],
   ["scripts/generate_cbor_api.mjs", "2738d34b5d895524b5d3cc5d273a3fec1e7ddc20af7404197bdb2202935c895e"],
   ["scripts/read_codec_limits.mjs", "26f63b1d919da107f4fa8a1a174c6e1f4157aca195c19a4bda8d8974eef3356f"],
   ["scripts/generate_json_api.mjs", "99f292783fcfbcdbd8ee17e0bf511ab101c59d782dd505147afa85d2c476e695"],
-  ["scripts/generate_swift_scalars.mjs", "382a895a14d78a4c72ba0dc5b3e49c37c99e7986cf92284254eb1c28d87a9a4e"],
+  ["scripts/generate_swift_scalars.mjs", "a17dd33f3b6b2ad77dc39f7f2886e93af79c75c4046103b36f24741fd0a39921"],
   ["scripts/generate_kotlin_api.mjs", "b911c6e7a3c9243b142f2765b07f9af249b0017aebc4c1314200ff76b46f0c77"],
   ["scripts/generate_result_owners.mjs", "6fadc8dbce09c9e238a914f3b66b6285709ff5dad6372de406fcc265adf488ca"],
   ["scripts/generate_wasm_exports.mjs", "cf785641601966ad57cdaa518f226cc0addd651567aea2cba5ece718596e1d33"],
@@ -359,7 +359,7 @@ const assertTypescriptProtoFacadeCompleteness = ({ facadePath, generatedPath }) 
   });
 };
 
-assertReallyMeReleasePackagePolicy({ version: "0.9.24" });
+assertReallyMeReleasePackagePolicy({ version: "0.10.0" });
 const rustChecks = ".github/workflows/code-checks.yml";
 assertRustReleasePolicy({
   release: { workflow: rustChecks, job: "rust", step: "Test on the release toolchain" },
@@ -411,8 +411,8 @@ for (const workflow of [".github/workflows/fuzz.yml", ".github/workflows/fuzz-sc
   });
 }
 
-const codecPackageVersion = "0.5.1";
-const codecProtoPackageVersion = "0.5.1";
+const codecPackageVersion = "0.5.2";
+const codecProtoPackageVersion = "0.5.2";
 assertContains("Package.swift", `let ffiArtifactVersion = "${codecPackageVersion}"`);
 // The probes are separate Cargo workspaces. Root workspace metadata cannot
 // detect a release bump that leaves their own lockfile package entries stale.
@@ -905,7 +905,7 @@ assertContains(
 );
 assertContains(
   "scripts/run_pinned_release_readiness.mjs",
-  'const RELEASE_READINESS_COMMIT = "bbc691f2c24b5356796f7f6dde605376b3c783ce"',
+  'const RELEASE_READINESS_COMMIT = "c77261f6ef3e59caa493cdc4707ad08ecede4df9"',
 );
 const readinessCoreDigest = createHash("sha256")
   .update(readFileSync(new URL(process.env.RELEASE_READINESS_CORE_URL)))

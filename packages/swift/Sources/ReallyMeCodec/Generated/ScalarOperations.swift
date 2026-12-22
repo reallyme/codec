@@ -435,6 +435,24 @@ extension ReallyMeCodec {
         return Array(payload.value)
     }
 
+    public func multibaseBase32lowerEncode(_ bytes: [UInt8]) throws(ReallyMeCodecError) -> String {
+        try requireBoundaryAggregate([bytes.count], maxFfiInputLength: provider.ffiInputLimit)
+        var request = ReallyMeProtoCodecBytesRequest()
+        request.value = Data(bytes)
+        defer { ReallyMeCodecMemory.clearDataField(&request, \.value) }
+        var response = try withOwnedBytes(
+            operationRequest(.multibaseBase32LowerEncode(request), maxFfiInputLength: maxOperationRequestBytes)
+        ) { (bytes) throws(ReallyMeCodecError) in
+            try processGeneratedOperation(request: bytes)
+        }
+        guard case .multibaseBase32LowerEncode(let payload)? = response.result else {
+            clearUnexpectedOperationResult(&response)
+            throw ReallyMeCodecError.providerFailure
+        }
+        guard payload.unknownFields.data.isEmpty else { throw ReallyMeCodecError.providerFailure }
+        return payload.value
+    }
+
     public func canonicalizeJson(_ text: String) throws(ReallyMeCodecError) -> String {
         try requireBoundaryAggregate([text.utf8.count], maxFfiInputLength: provider.ffiInputLimit)
         var request = ReallyMeProtoCodecTextRequest()

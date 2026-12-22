@@ -42,7 +42,7 @@ ktlint {
 }
 
 group = "me.really"
-version = "0.5.1"
+version = "0.5.2"
 
 // The JVM jar and Android AAR expose the same me.really.codec classes.
 // The shared capability makes Gradle reject a graph containing both.

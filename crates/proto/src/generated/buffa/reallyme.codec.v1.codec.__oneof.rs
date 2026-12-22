@@ -1340,6 +1340,9 @@ pub mod codec_api_operation_request {
         MultibaseDecode(
             ::buffa::alloc::boxed::Box<super::super::super::CodecTextRequest>,
         ),
+        MultibaseBase32lowerEncode(
+            ::buffa::alloc::boxed::Box<super::super::super::CodecBytesRequest>,
+        ),
         CanonicalizeJson(
             ::buffa::alloc::boxed::Box<super::super::super::CodecTextRequest>,
         ),
@@ -1525,6 +1528,9 @@ pub mod codec_api_operation_request {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
                 Self::MultibaseDecode(value) => {
+                    ::buffa::sensitive::Zeroize::zeroize(&mut **value)
+                }
+                Self::MultibaseBase32lowerEncode(value) => {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
                 Self::CanonicalizeJson(value) => {
@@ -2042,6 +2048,9 @@ pub mod codec_api_operation_request {
                 Self::MultibaseDecode(v) => {
                     map.serialize_entry("multibaseDecode", &**v)?;
                 }
+                Self::MultibaseBase32lowerEncode(v) => {
+                    map.serialize_entry("multibaseBase32lowerEncode", &**v)?;
+                }
                 Self::CanonicalizeJson(v) => {
                     map.serialize_entry("canonicalizeJson", &**v)?;
                 }
@@ -2216,6 +2225,9 @@ pub mod codec_api_operation_result {
         MultibaseDecode(
             ::buffa::alloc::boxed::Box<super::super::super::CodecBytesResult>,
         ),
+        MultibaseBase32lowerEncode(
+            ::buffa::alloc::boxed::Box<super::super::super::CodecTextResult>,
+        ),
         CanonicalizeJson(
             ::buffa::alloc::boxed::Box<super::super::super::CodecTextResult>,
         ),
@@ -2389,6 +2401,9 @@ pub mod codec_api_operation_result {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
                 Self::MultibaseDecode(value) => {
+                    ::buffa::sensitive::Zeroize::zeroize(&mut **value)
+                }
+                Self::MultibaseBase32lowerEncode(value) => {
                     ::buffa::sensitive::Zeroize::zeroize(&mut **value)
                 }
                 Self::CanonicalizeJson(value) => {
@@ -2891,6 +2906,9 @@ pub mod codec_api_operation_result {
                 }
                 Self::MultibaseDecode(v) => {
                     map.serialize_entry("multibaseDecode", &**v)?;
+                }
+                Self::MultibaseBase32lowerEncode(v) => {
+                    map.serialize_entry("multibaseBase32lowerEncode", &**v)?;
                 }
                 Self::CanonicalizeJson(v) => {
                     map.serialize_entry("canonicalizeJson", &**v)?;

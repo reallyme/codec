@@ -26,6 +26,7 @@ export const {
   multibaseBase58btcEncode,
   multibaseBase64urlEncode,
   multibaseDecode,
+  multibaseBase32lowerEncode,
   multicodecPrefixForName,
   multicodecLookupPrefix,
   multicodecTable,

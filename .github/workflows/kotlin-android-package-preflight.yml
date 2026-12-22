@@ -13,7 +13,7 @@ on:
         description: Release version without leading v
         required: true
         type: string
-        default: 0.5.1
+        default: 0.5.2
       source_sha:
         description: Full commit SHA on main used for this release
         required: true
@@ -66,7 +66,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 
@@ -162,7 +162,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 
@@ -229,7 +229,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 
@@ -339,7 +339,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: reallyme/release-readiness
-          ref: bbc691f2c24b5356796f7f6dde605376b3c783ce
+          ref: c77261f6ef3e59caa493cdc4707ad08ecede4df9
           path: .release-readiness
           persist-credentials: false
 

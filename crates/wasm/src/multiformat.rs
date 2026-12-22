@@ -4,8 +4,8 @@
 
 use codec_adapter::scalar_ops::{
     binding_matches_codec, decode_base58btc, decode_multibase, encode_base58btc,
-    encode_multibase_base58btc, encode_multibase_base64url, encode_multikey,
-    validate_encoded_binding, MultikeyError,
+    encode_multibase_base32lower, encode_multibase_base58btc, encode_multibase_base64url,
+    encode_multikey, validate_encoded_binding, MultikeyError,
 };
 use codec_core::multicodec::{
     prefix_for_name as semantic_multicodec_prefix_for_name,
@@ -64,6 +64,14 @@ pub(crate) fn base58btc_decode_wasm(encoded: &JsString) -> Result<Uint8Array, Js
     let encoded = zeroizing_string(encoded)?;
     let decoded = Zeroizing::new(decode_base58btc(&encoded).map_err(|_| invalid_input())?);
     Ok(Uint8Array::from(decoded.as_slice()))
+}
+
+/// Encode bytes with the multibase base32lower prefix.
+pub(crate) fn multibase_base32lower_encode(bytes: &Uint8Array) -> Result<JsString, JsValue> {
+    let input = zeroizing_bytes(bytes)?;
+    encode_multibase_base32lower(input.as_slice())
+        .map(js_string_from_owned)
+        .map_err(|_| invalid_input())
 }
 
 /// Encode bytes with the multibase base64url prefix.

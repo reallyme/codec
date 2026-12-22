@@ -29,6 +29,7 @@ export const REALLYME_CODEC_WASM_EXPORTS = [
   "multibaseBase58btcEncode",
   "multibaseBase64urlEncode",
   "multibaseDecode",
+  "multibaseBase32lowerEncode",
   "canonicalizeJson",
   "processOperation",
   "processOperationJson",
@@ -58,6 +59,7 @@ export type ReallyMeCodecWasmProvider = Readonly<{
   multibaseBase58btcEncode: (value: Uint8Array) => unknown;
   multibaseBase64urlEncode: (value: Uint8Array) => unknown;
   multibaseDecode: (value: string) => unknown;
+  multibaseBase32lowerEncode: (value: Uint8Array) => unknown;
   canonicalizeJson: (value: string) => unknown;
   processOperation: (request: Uint8Array) => unknown;
   processOperationJson: (request_json: Uint8Array) => unknown;
@@ -91,6 +93,7 @@ export const bindWasmProvider = (
   multibaseBase58btcEncode: bind("multibaseBase58btcEncode"),
   multibaseBase64urlEncode: bind("multibaseBase64urlEncode"),
   multibaseDecode: bind("multibaseDecode"),
+  multibaseBase32lowerEncode: bind("multibaseBase32lowerEncode"),
   canonicalizeJson: bind("canonicalizeJson"),
   processOperation: bind("processOperation"),
   processOperationJson: bind("processOperationJson"),

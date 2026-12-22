@@ -34,6 +34,7 @@ export {
   isValidCidString,
   lowerHexToBytes,
   multibaseBase58btcEncode,
+  multibaseBase32lowerEncode,
   multibaseBase64urlEncode,
   multibaseDecode,
   multicodecLookupPrefix,

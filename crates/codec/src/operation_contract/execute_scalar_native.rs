@@ -18,8 +18,9 @@ use codec_hex::{bytes_to_lower_hex, lower_hex_to_bytes};
 use codec_jcs::canonicalize_json_text;
 pub use codec_jcs::JcsError;
 use codec_multibase::{
-    base58btc_decode, base58btc_encode, bytes_to_multibase58btc, bytes_to_multibase_base64url,
-    multibase_to_bytes, Base58Error, MultibaseError, MAX_BASE58BTC_INPUT_LEN,
+    base58btc_decode, base58btc_encode, bytes_to_multibase58btc, bytes_to_multibase_base32lower,
+    bytes_to_multibase_base64url, multibase_to_bytes, Base58Error, MultibaseError,
+    MAX_BASE58BTC_INPUT_LEN,
 };
 use codec_multikey::{
     binding_type_matches_codec, encode_multikey as encode_multikey_primitive, parse_multikey,
@@ -88,6 +89,18 @@ pub fn encode_multibase_base58btc(input: &[u8]) -> Result<String, Base58Error> {
 /// Encode bytes with the Base64url multibase prefix.
 pub fn encode_multibase_base64url(input: &[u8]) -> Result<String, MultibaseError> {
     bytes_to_multibase_base64url(input)
+}
+
+/// Encode five bits per symbol, keeping the result within the decoder budget.
+pub fn encode_multibase_base32lower(input: &[u8]) -> Result<String, MultibaseError> {
+    let bits = input
+        .len()
+        .checked_mul(8)
+        .ok_or(MultibaseError::LengthOverflow)?;
+    if bits.div_ceil(5) > codec_base64url::MAX_BASE64URL_INPUT_LEN {
+        return Err(MultibaseError::InputTooLarge);
+    }
+    Ok(bytes_to_multibase_base32lower(input))
 }
 
 /// Decode a supported multibase string within the text budget.
