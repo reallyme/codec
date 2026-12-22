@@ -85,3 +85,13 @@ for (const file of ["crates-release", "npm-package-release", "swift-package-rele
     assert.match(script, /gh api --hostname github\.com/u);
   });
 }
+
+test("npm cache inputs belong to setup-node and cannot execute in the generator shell", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/npm-package-preflight.yml", import.meta.url), "utf8");
+  const steps = workflow.split("\n  npm-package:\n")[1].split("\n      - name: ");
+  const install = steps.find(step => step.startsWith("Install Node\n"));
+  assert.match(install, /uses: actions\/setup-node@/u);
+  assert.match(install, /\n        with:\n          node-version: '26'\n          cache: npm\n          cache-dependency-path: packages\/ts\/package-lock\.json\s*$/u);
+  const prepare = steps.find(step => step.startsWith("Prepare approved Codec generators\n"));
+  assert.match(prepare, /scripts\/setup_codec_generation\.sh --ci\s*$/u);
+});
