@@ -4,9 +4,10 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 import { createHash, timingSafeEqual } from "node:crypto";
-import { closeSync, constants, fstatSync, openSync, readSync, realpathSync, writeFileSync } from "node:fs";
+import { closeSync, constants, existsSync, fstatSync, mkdtempSync, openSync, readSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { tmpdir } from "node:os";
 import { resolve, sep } from "node:path";
 
 // Verify the immutable official package before executing its runner. Local
@@ -386,10 +387,28 @@ if (arguments_.has("--check-pins")) {
 const checkerArguments = [...arguments_].filter((argument) =>
   argument === "--generated-freshness" || argument === "--release-packages",
 );
+// CI supplies the policy before the official runner starts. For local runs,
+// derive the same policy in a temporary directory from the reviewed revision.
+const localEnvironment = {};
+if (process.env.RELEASE_READINESS_CI_GENERATORS === undefined &&
+    process.env.RELEASE_READINESS_GENERATOR_POLICY === undefined &&
+    process.env.CI === undefined && existsSync(resolve(repositoryRoot, "buf.gen.yaml"))) {
+  const setup = resolve(repositoryRoot, "scripts/setup_codec_generation.sh");
+  const setupDigest = sha256(readBoundedRegularFile(setup, MAX_CORE_BYTES, "generator setup"));
+  if (setupDigest.toString("hex") !== "893ee3c3818c3cc8251fc14b773f5ed4af71dbe78535fe0d75463f40997ba371") fail("generator setup pin mismatch");
+  const directory = mkdtempSync(resolve(tmpdir(), "codec-tools-"));
+  process.once("exit", () => rmSync(directory, { recursive: true, force: true }));
+  const policy = spawnSync(setup, ["--local", directory], {
+    cwd: repositoryRoot, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"],
+  });
+  if (policy.status !== 0 || !policy.stdout) fail("could not prepare reviewed generators");
+  localEnvironment.RELEASE_READINESS_CI_GENERATORS = policy.stdout;
+}
 const checker = spawnSync(process.execPath, [fileURLToPath(officialRunnerUrl), ...checkerArguments], {
   cwd: repositoryRoot,
   env: {
     ...process.env,
+    ...localEnvironment,
     RELEASE_READINESS_PUBLIC_REPO: process.env.RELEASE_READINESS_PUBLIC_REPO ?? "true",
   },
   stdio: "inherit",
